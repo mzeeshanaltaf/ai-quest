@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log).
-**Last updated:** 2026-12-13 (Prompt Engineering planned)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG is planned too (Phases 9–11), so after Phase 8 the next session goes straight to Phase 9.
+**Last updated:** 2026-12-13 (RAG planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -16,6 +16,9 @@
 | 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ⬜ Not started | |
 | 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ⬜ Not started | |
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ⬜ Not started | |
+| 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
+| 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
+| 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -100,6 +103,39 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [ ] Games: prompt-diet, ship-or-rollback, prompt-or-code, support-builder
 - [ ] Advanced review; "Topic complete" with RAG up next
 - [ ] Quality bar for a new topic, over all 12 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 9: RAG, setup & Beginner
+- [ ] Three live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
+- [ ] Acme facts moved to `data/scenarios/acme.ts`
+- [ ] Corpus and question bank (`data/topics/rag/`) + tests (token counts, evidence IDs)
+- [ ] `lib/rag/` core: `vectors`, `toyEmbed`, `chunk`, `search` + tests
+- [ ] `FACTS.embeddings` with `asOf`
+- [ ] Beginner lessons 01–05 (MDX)
+- [ ] Animations: RagFlow, ChunkSlicer, EmbedTwice, CosineCompass, GroundedOrNot
+- [ ] Games: pipeline-detective, chunk-chopper, same-space, top-k-tuner, stay-grounded (verdicts computed, tested)
+- [ ] Beginner review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 10: RAG, Intermediate
+- [ ] `FACTS.vectorStores` and `FACTS.parsingTools`, verified with `asOf`
+- [ ] Corpus additions (raw extractions, layout boxes, OCR text, full metadata)
+- [ ] `lib/rag/clean.ts`, `ann.ts`, `filter.ts` + tests
+- [ ] Intermediate lessons 06–10 (MDX)
+- [ ] Animations: ParseLayers, ChunkTags, VectorRecord, GraphHop, FilterFunnel
+- [ ] Games: clean-the-extract, tag-the-chunk, index-keeper, graph-hopper, filter-first (verdicts computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 11: RAG, Advanced & topic finish
+- [ ] Hybrid part of `FACTS.vectorStores`, `FACTS.rerankers`, `FACTS.citations`, verified with `asOf`
+- [ ] `lib/rag/bm25.ts`, `fusion.ts`, `rerank.ts`, `metrics.ts`, `pipeline.ts` + tests
+- [ ] Advanced lessons 11–15 (MDX), lesson 15 the capstone
+- [ ] Animations: TwoListsMerge, RerankShuffle, CiteTrail, RecallMeter, KnowledgePipeline
+- [ ] Games: hybrid-blender, rerank-race, cite-check, retrieval-lab, knowledge-builder
+- [ ] Advanced review; "Topic complete" with AI Agents up next
+- [ ] Quality bar for a new topic, over all 15 lessons
 - [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
@@ -342,6 +378,14 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - What the engine still assumes about one topic (found while planning; Phase 6 fixes these): `data/topics/topics.test.ts` and `lib/dashboard.test.ts` test only `llm-fundamentals`; the FAQ and PathTrail copy say only LLM Fundamentals is out; `mdx-components.tsx` has no `a` mapping. Routes, the dashboard, the arcade, the sitemap and share cards already read the registry.
 - No code was written.
 
+### RAG planning session (2026-12-13)
+- Curriculum: [docs/curriculum/rag.md](docs/curriculum/rag.md). 15 lessons, 5 per level; the lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 9–11 (setup + Beginner, Intermediate, Advanced + quality pass). Phase X is still last. Phase 8's end-of-session step now points to Phase 9 instead of "write the RAG plan".
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-rag-library`, about lines 547–608). The roadmap names three tools (pgvector, Qdrant, Elasticsearch/OpenSearch), a pipeline diagram and a project, and no anti-patterns.
+- The curriculum's "The retrieval engine" section is the core design: retrieval in games is computed by `lib/rag/` over one shared Acme corpus, and only model answers are canned.
+- Phase 9 depends on Phase 6's work (multi-topic engine, `BinSorter`, `Choice`, the `a` mapping, the Acme scenario) and moves the Acme facts to `data/scenarios/acme.ts`.
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -398,6 +442,12 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · Structured-output verdicts come from code: a small JSON Schema validator for the subset the games use (`lib/jsonSchema.ts`, no Ajv) and a browser simulation of Pydantic v2's lax-mode checks · content can't drift from the truth, and no heavy dependency or Python runtime.
 - 2026-12-13 · planning · One fictional shop, Acme Outdoor, is the running example across the topic, with its facts in one file · the capstone builds on everything before it.
 - 2026-12-13 · planning · Prompt Engineering goes `live` in Phase 6 with only Beginner available, as LLM Fundamentals did in Phase 2 · nothing is deployed until Phase X.
+- 2026-12-13 · planning · RAG has 15 lessons, 5 per level: the pipeline diagram opens it, the 13 subtopics get a lesson each, and the project is the capstone · it is the longest topic on the roadmap (2–8 weeks), and the roadmap names no anti-patterns to add.
+- 2026-12-13 · planning · RAG's Beginner level builds the smallest working RAG on clean text; parsing & OCR moves to Intermediate, and similarity search comes before vector search · the reverse of the roadmap's group order, so the first level ends with something that works.
+- 2026-12-13 · planning · RAG retrieval is computed, not authored: a shared fictional corpus runs through `lib/rag/` (chunker, cosine, a one-layer ANN graph, BM25, RRF, filters, metrics), and tests check every authored expectation against it · content can't drift from the truth, as with Prompt Engineering's validator.
+- 2026-12-13 · planning · RAG uses a labelled toy embedding (about 8 named concept dimensions; a chunk is the mean of its sentences) instead of a real model · a browser embedding model is a download of tens of MB, precomputed real vectors can't follow the chunks learners create, and named dimensions make the scores explainable.
+- 2026-12-13 · planning · Acme Outdoor is RAG's running example too, and its shared facts move to `data/scenarios/acme.ts` in Phase 9 · one fictional company across topics; a topic folder shouldn't import from another topic's folder.
+- 2026-12-13 · planning · RAG was planned before Prompt Engineering was built, and Phase 8's end-of-session step was changed to point to Phase 9 · the user asked for the plan now; Phase 8 had not started.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)

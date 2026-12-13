@@ -43,4 +43,4 @@
 - lint, typecheck, test and build pass.
 
 ## End of session
-Run `/end-phase`. In the handoff notes, include the complete Prompt Engineering inventory (lessons, animations, games, IDs, max scores). Set "Next up" to writing the RAG curriculum and phase plan, as this session did for Prompt Engineering.
+Run `/end-phase`. In the handoff notes, include the complete Prompt Engineering inventory (lessons, animations, games, IDs, max scores). Set "Next up" to Phase 9, [RAG: setup & Beginner](phase-9-rag-beginner.md) (the RAG curriculum and phase plans were written before Phase 6 started).

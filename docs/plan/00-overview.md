@@ -54,7 +54,10 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 6 | [Prompt Engineering: setup & Beginner](phase-6-prompt-engineering-beginner.md) | Two live topics; manifest for 12 lessons; 4 Beginner lessons, animations and games; Beginner review |
 | 7 | [Prompt Engineering: Intermediate](phase-7-prompt-engineering-intermediate.md) | 4 structured-output lessons, JSON Schema validator, Pydantic simulator, Intermediate review |
 | 8 | [Prompt Engineering: Advanced](phase-8-prompt-engineering-advanced.md) | 4 lessons ending in the support-assistant capstone, Advanced review, quality pass for the topic |
-| — | Other topics | One at a time, each as a new phase set (RAG → AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
+| 9 | [RAG: setup & Beginner](phase-9-rag-beginner.md) | Three live topics; manifest for 15 lessons; Acme knowledge base; retrieval engine core; 5 Beginner lessons, animations and games; Beginner review |
+| 10 | [RAG: Intermediate](phase-10-rag-intermediate.md) | 5 lessons on real documents and vector stores; text cleaning, ANN graph search and filters in the engine; Intermediate review |
+| 11 | [RAG: Advanced](phase-11-rag-advanced.md) | 5 lessons ending in the knowledge-assistant capstone; BM25, fusion, reranking and metrics; Advanced review; quality pass for the topic |
+| — | Other topics | One at a time, each as a new phase set (AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:

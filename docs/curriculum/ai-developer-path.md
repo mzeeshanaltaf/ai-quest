@@ -27,7 +27,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Anti-patterns: endlessly making prompts longer; putting business logic entirely inside prompts; trusting LLM output without validation
 - Project: AI Customer Support Assistant
 
-**3. RAG.** Tools: PostgreSQL + pgvector, Qdrant, Elasticsearch/OpenSearch.
+**3. RAG.** Tools: PostgreSQL + pgvector, Qdrant, Elasticsearch/OpenSearch. Curriculum: [rag.md](rag.md).
 - Ingestion: parsing & OCR, chunking, metadata, embeddings
 - Retrieval: vector databases, vector search, similarity search, metadata filtering, hybrid search, reranking
 - Answer & check: grounding, citations, retrieval evaluation
