@@ -57,7 +57,10 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 9 | [RAG: setup & Beginner](phase-9-rag-beginner.md) | Three live topics; manifest for 15 lessons; Acme knowledge base; retrieval engine core; 5 Beginner lessons, animations and games; Beginner review |
 | 10 | [RAG: Intermediate](phase-10-rag-intermediate.md) | 5 lessons on real documents and vector stores; text cleaning, ANN graph search and filters in the engine; Intermediate review |
 | 11 | [RAG: Advanced](phase-11-rag-advanced.md) | 5 lessons ending in the knowledge-assistant capstone; BM25, fusion, reranking and metrics; Advanced review; quality pass for the topic |
-| — | Other topics | One at a time, each as a new phase set (AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
+| 12 | [AI Agents: setup & Beginner](phase-12-ai-agents-beginner.md) | Four live topics; manifest for 16 lessons; Acme ops world and tools; agent engine core (tools, loop, state); 5 Beginner lessons, animations and games; Beginner review |
+| 13 | [AI Agents: Intermediate](phase-13-ai-agents-intermediate.md) | 6 lessons on keeping agents on track; plans, memory, workflows, routing, retries and approval in the engine; Intermediate review |
+| 14 | [AI Agents: Advanced](phase-14-ai-agents-advanced.md) | 5 lessons ending in the research-agent capstone; graph and handoff runners, in-memory MCP, research pipeline; Advanced review; quality pass for the topic |
+| — | Other topics | One at a time, each as a new phase set (AI Application Engineering → AI Evaluation & Security → AI Observability) |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:

@@ -52,4 +52,4 @@
 - lint, typecheck, test and build pass.
 
 ## End of session
-Run `/end-phase`. In the handoff notes, include the complete RAG inventory (lessons, animations, games, IDs, max scores) and the final `lib/rag/` API. Set "Next up" to writing the AI Agents curriculum and phase plans, as was done for Prompt Engineering and RAG.
+Run `/end-phase`. In the handoff notes, include the complete RAG inventory (lessons, animations, games, IDs, max scores) and the final `lib/rag/` API. Set "Next up" to Phase 12, [AI Agents: setup & Beginner](phase-12-ai-agents-beginner.md); its curriculum and plans are already written.

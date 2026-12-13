@@ -33,7 +33,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Answer & check: grounding, citations, retrieval evaluation
 - Project: Company Knowledge Assistant
 
-**4. AI Agents.**
+**4. AI Agents.** Curriculum: [ai-agents.md](ai-agents.md).
 - Tools: tool calling, function calling
 - Reasoning: agent loops, ReAct, planning
 - State & memory: state, memory

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG is planned too (Phases 9–11), so after Phase 8 the next session goes straight to Phase 9.
-**Last updated:** 2026-12-13 (RAG planned)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11) and AI Agents (Phases 12–14) are planned too, so each topic's last phase hands straight on to the next topic's first.
+**Last updated:** 2026-12-13 (AI Agents planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -19,6 +19,9 @@
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
+| 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
+| 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
+| 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -136,6 +139,39 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [ ] Games: hybrid-blender, rerank-race, cite-check, retrieval-lab, knowledge-builder
 - [ ] Advanced review; "Topic complete" with AI Agents up next
 - [ ] Quality bar for a new topic, over all 15 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 12: AI Agents, setup & Beginner
+- [ ] Four live topics: manifest (16 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 5]`
+- [ ] World, tools and task bank (`data/topics/ai-agents/`) + tests (fixed "today", schemas, expected outcomes)
+- [ ] `lib/agents/` core: `types`, `tools`, `runtime`, `state`, `tokens` + tests
+- [ ] `FACTS.toolCalling` and `FACTS.reasoning` with `asOf`; `ToolCallFields`
+- [ ] Beginner lessons 01–05 (MDX)
+- [ ] Animations: ToolHandshake, CallRoundTrip, LoopOrbit, ThinkActObserve, StateLedger
+- [ ] Games: tool-or-talk, call-builder, loop-runner, next-move, state-keeper (runs computed, tested)
+- [ ] Beginner review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 13: AI Agents, Intermediate
+- [ ] `FACTS.sdkRetries`, verified with `asOf`
+- [ ] World and task additions (failure schedule, routing labels, memory snippets, logged proposals)
+- [ ] `lib/agents/plan.ts`, `memory.ts`, `workflow.ts`, `router.ts`, `retry.ts`, `approval.ts` + tests
+- [ ] Intermediate lessons 06–11 (MDX)
+- [ ] Animations: PlanBoard, MemoryShelves, FlowShapes, RouterSwitch, BackoffClock, ApprovalGate
+- [ ] Games: plan-it, remember-this, pattern-picker, switchboard, retry-tuner, approval-desk (verdicts computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 14: AI Agents, Advanced & topic finish
+- [ ] `FACTS.frameworks` and `FACTS.mcp`, verified with `asOf`
+- [ ] Simulated web (`web.ts`), `web_search` and `fetch_page`
+- [ ] `lib/agents/graph.ts`, `handoffs.ts`, `mcp.ts`, `research.ts` + tests
+- [ ] Advanced lessons 12–16 (MDX), lesson 16 the capstone
+- [ ] Animations: GraphRun, HandoffRelay, McpPlug, PrimitiveTrio, ResearchPipeline
+- [ ] Games: graph-wire, handoff-hub, mcp-connect, primitive-sort, research-builder
+- [ ] Advanced review; "Topic complete" with AI Application Engineering up next
+- [ ] Quality bar for a new topic, over all 16 lessons
 - [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
@@ -386,6 +422,15 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Phase 9 depends on Phase 6's work (multi-topic engine, `BinSorter`, `Choice`, the `a` mapping, the Acme scenario) and moves the Acme facts to `data/scenarios/acme.ts`.
 - No code was written.
 
+### AI Agents planning session (2026-12-13)
+- Curriculum: [docs/curriculum/ai-agents.md](docs/curriculum/ai-agents.md). 16 lessons: Beginner 5, Intermediate 6, Advanced 5. The lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 12–14 (setup + Beginner, Intermediate, Advanced + quality pass). Phase X is still last. Phase 11's end-of-session step now points to Phase 12 instead of "write the AI Agents plan".
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-agent-hq`, about lines 610–677). The roadmap names 15 subtopics and a project (AI Research Agent), and no tools list, diagram or anti-patterns.
+- The curriculum's "The agent engine" section is the core design: model choices are scripted policies that branch on real tool results, and everything else (tool runs, argument validation, loop limits, retries, approvals, graph paths, MCP messages) is computed by `lib/agents/` on a fictional Acme ops world with a fixed "today".
+- Dependencies: Phase 7's `lib/jsonSchema.ts` (tool arguments), Phase 9's `data/scenarios/acme.ts` (the $100 approval rule), Phase 11's `lib/rag/` (`search_help`, the capstone's RAG and web workers), and Phase 6's `BinSorter` and `Choice`.
+- Framework and MCP details change quickly, so the lessons read every API name from `FACTS.frameworks` and `FACTS.mcp`, verified in Phase 14.
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -448,6 +493,12 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · RAG uses a labelled toy embedding (about 8 named concept dimensions; a chunk is the mean of its sentences) instead of a real model · a browser embedding model is a download of tens of MB, precomputed real vectors can't follow the chunks learners create, and named dimensions make the scores explainable.
 - 2026-12-13 · planning · Acme Outdoor is RAG's running example too, and its shared facts move to `data/scenarios/acme.ts` in Phase 9 · one fictional company across topics; a topic folder shouldn't import from another topic's folder.
 - 2026-12-13 · planning · RAG was planned before Prompt Engineering was built, and Phase 8's end-of-session step was changed to point to Phase 9 · the user asked for the plan now; Phase 8 had not started.
+- 2026-12-13 · planning · AI Agents has 16 lessons (5, 6, 5): each of the 15 subtopics gets a lesson and the project is the capstone · the same rule as RAG; the roadmap names no diagram or anti-patterns to add, and merging tool calling with function calling would lose the API round trip the rest of the topic builds on.
+- 2026-12-13 · planning · AI Agents' Beginner level ends with state, and planning opens Intermediate · the first level then ends with a working minimal agent (tools, round trip, loop, ReAct, state); planning and long-term memory refine it.
+- 2026-12-13 · planning · Agent runs are computed, not authored: scripted policies stand in for the model and branch on real tool results, and `lib/agents/` computes everything else · the same rule as Prompt Engineering's validator and RAG's engine, so content can't drift from the truth.
+- 2026-12-13 · planning · The LangGraph and Agents SDK games run small simplified runners modelled on those frameworks' ideas (labelled so), and MCP runs as an in-memory JSON-RPC server and client; lesson code samples show the real APIs from `data/facts.ts` · no Python runtime or live model in the browser, and real API names stay checkable in one place.
+- 2026-12-13 · planning · Acme Outdoor is AI Agents' running example too: a staff ops agent for Beginner and Intermediate, and a product-team research agent for the capstone; the simulated web uses only `.example` domains · one fictional company across topics, and the capstone reuses the RAG engine as the roadmap's "RAG Agent".
+- 2026-12-13 · planning · AI Agents was planned before RAG was built, and Phase 11's end-of-session step was changed to point to Phase 12 · the user asked for the plan now; Phase 11 had not started.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)

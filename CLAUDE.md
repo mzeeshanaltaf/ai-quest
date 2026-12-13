@@ -29,9 +29,12 @@ The project is built in phases, **one phase per Claude Code session**.
 | 9 | [phase-9-rag-beginner.md](docs/plan/phase-9-rag-beginner.md): RAG setup, corpus, retrieval engine core + Beginner |
 | 10 | [phase-10-rag-intermediate.md](docs/plan/phase-10-rag-intermediate.md) |
 | 11 | [phase-11-rag-advanced.md](docs/plan/phase-11-rag-advanced.md): Advanced + topic quality pass |
+| 12 | [phase-12-ai-agents-beginner.md](docs/plan/phase-12-ai-agents-beginner.md): AI Agents setup, world, agent engine core + Beginner |
+| 13 | [phase-13-ai-agents-intermediate.md](docs/plan/phase-13-ai-agents-intermediate.md) |
+| 14 | [phase-14-ai-agents-advanced.md](docs/plan/phase-14-ai-agents-advanced.md): Advanced + topic quality pass |
 | X (last) | [phase-x-deploy.md](docs/plan/phase-x-deploy.md): deployment, numbered once all topic phases are done |
 
-**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
+**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
 ## Locked decisions
 - **Name:** AI Quest.
