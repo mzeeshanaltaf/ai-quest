@@ -59,4 +59,4 @@
 - lint, typecheck, test and build pass.
 
 ## End of session
-Run `/end-phase`. In the handoff notes, include the complete AI Evaluation & Security inventory (lessons, animations, games, IDs, max scores), the final `lib/evalsec/` API, and the content safety review. Set "Next up" to writing the AI Observability curriculum and phase plans, as was done for the earlier topics.
+Run `/end-phase`. In the handoff notes, include the complete AI Evaluation & Security inventory (lessons, animations, games, IDs, max scores), the final `lib/evalsec/` API, and the content safety review. Set "Next up" to Phase 21, [AI Observability: setup & Beginner](phase-21-ai-observability-beginner.md); its curriculum and plans are already written.

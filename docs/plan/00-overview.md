@@ -66,7 +66,9 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 18 | [AI Evaluation & Security: setup & Beginner](phase-18-ai-eval-security-beginner.md) | Six live topics; manifest for 17 lessons; reply test set, judge labels and attack bank; eval & security engine core (datasets, judge, attacks, guardrails); 5 Beginner lessons, animations and games; Beginner review |
 | 19 | [AI Evaluation & Security: Intermediate](phase-19-ai-eval-security-intermediate.md) | 6 lessons on what the AI reads; claim checks, RAG evaluation, indirect attacks, leakage, AI-path access tests and isolation probes in the engine; Intermediate review |
 | 20 | [AI Evaluation & Security: Advanced](phase-20-ai-eval-security-advanced.md) | 6 lessons on agents, ending in regression testing as the release gate; agent eval, privilege and regression modules; Advanced review; quality pass for the topic |
-| — | Other topics | One at a time, each as a new phase set (AI Observability) |
+| 21 | [AI Observability: setup & Beginner](phase-21-ai-observability-beginner.md) | Seven live topics, none left "soon"; manifest for 12 lessons; the seeded traffic day; observability engine core (traces, instrumentation, logs); 4 Beginner lessons, animations and games; Beginner review |
+| 22 | [AI Observability: Intermediate](phase-22-ai-observability-intermediate.md) | 4 lessons on every request: latency, cost, success rates and OpenTelemetry; metrics, spend, outcomes, alerts and an in-memory Collector in the engine; Intermediate review |
+| 23 | [AI Observability: Advanced](phase-23-ai-observability-advanced.md) | 4 lessons ending in "From black box to full visibility"; conventions, tool-log replay, hash-chained audit log and incident modules; Advanced review; quality pass for the topic; "Path complete" |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:

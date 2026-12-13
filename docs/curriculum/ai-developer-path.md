@@ -54,7 +54,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Attacks: prompt injection, indirect prompt injection, jailbreaks, sensitive data leakage, tool abuse
 - Guardrails & access: input & output guardrails, least privilege, authorization, tenant isolation
 
-**7. AI Observability.** Tools: LangSmith, Langfuse, Arize Phoenix, Cloud observability.
+**7. AI Observability.** Tools: LangSmith, Langfuse, Arize Phoenix, Cloud observability. Curriculum: [ai-observability.md](ai-observability.md).
 - Traces: traces & spans, LLM & tool call tracing, retrieval tracing
 - Metrics: latency, token usage & cost, success & failure rates
 - Logs: error & request logs, tool logs, audit logs

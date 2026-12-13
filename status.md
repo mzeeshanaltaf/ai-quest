@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17) and AI Evaluation & Security (Phases 18–20) are planned too, so each topic's last phase hands straight on to the next topic's first.
-**Last updated:** 2026-12-13 (AI Evaluation & Security planned)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
+**Last updated:** 2026-12-13 (AI Observability planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -28,6 +28,9 @@
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
+| 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ⬜ Not started | |
+| 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ⬜ Not started | |
+| 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -246,6 +249,39 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [ ] Advanced review; "Topic complete" with AI Observability up next
 - [ ] Quality bar for a new topic, over all 17 lessons
 - [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 21: AI Observability, setup & Beginner
+- [ ] Seven live topics, none "soon": manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[4, 4, 4]`
+- [ ] Traffic day (`traffic.ts`), Beginner traces and tickets + tests; generation time measured against the budget
+- [ ] `lib/obs/` core: `types`, `trace`, `instrument`, `logs`, `traffic` + tests
+- [ ] First parts of `FACTS.otel`, `genaiSemconv`, `otelGenaiInstrumentation`, `observabilityPlatforms` with `asOf`
+- [ ] Beginner lessons 01–04 (MDX)
+- [ ] Animations: SpanWaterfall, AgentTraceTree, RetrievalSpan, LogTrail
+- [ ] Games: trace-detective, span-inspector, chunk-trail, log-sleuth (answers computed, tested)
+- [ ] Beginner review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 22: AI Observability, Intermediate
+- [ ] `FACTS.otel` completed and `FACTS.slo` added, verified with `asOf`; provider usage fields checked
+- [ ] Stubbed incidents filled in; labelled incidents and the provider usage report
+- [ ] `lib/obs/metrics.ts`, `spend.ts`, `outcomes.ts`, `alerts.ts`, `otel.ts` + tests
+- [ ] Intermediate lessons 05–08 (MDX)
+- [ ] Animations: TailLatency, TokenMeter, OutcomeFunnel, CollectorPipeline
+- [ ] Games: p95-hunter, spend-watch, alert-desk, collector-config (answers computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 23: AI Observability, Advanced & path finish
+- [ ] `FACTS.genaiSemconv` and `observabilityPlatforms` completed, verified with `asOf`; `otel` re-checked
+- [ ] Tool runs, disputed-refund audit log, Night Shift material
+- [ ] `lib/obs/semconv.ts`, `toolLog.ts`, `audit.ts`, `incident.ts` + tests
+- [ ] Advanced lessons 09–12 (MDX), lesson 12 the topic's and the path's close
+- [ ] Animations: SharedNames, ToolLedger, HashChain, FullVisibility
+- [ ] Games: attribute-fixer, replay-desk, audit-trail, night-shift
+- [ ] Advanced review; "Topic complete" with the path-complete message
+- [ ] Quality bar for a new topic, over all 12 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes; deployment phase numbered (24)
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase X: Deployment
@@ -521,6 +557,16 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Attack content is harmless by rule (Acme's own rules, `.example` addresses, techniques described, not quoted); each phase reviews its new attack material and records the review.
 - No code was written.
 
+### AI Observability planning session (2026-12-13)
+- Curriculum: [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md). 12 lessons, 4 per level: the 11 subtopics plus the roadmap's diagram as the closing lesson. The lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 21–23 (setup + Beginner, Intermediate, Advanced + quality pass + path complete). Phase X is still last; Phase 23's end-of-session step numbers it 24. Phase 20's end-of-session step now points to Phase 21 instead of "write the AI Observability plan".
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-watchtower`, about lines 801–860). The roadmap names 11 subtopics in 4 groups, a tools list (LangSmith, Langfuse, Arize Phoenix, Cloud observability), a diagram ("From black box to full visibility") and no project, anti-patterns or duration.
+- The curriculum's "The observability engine" section is the core design: traffic, replies, timings, prices, feedback and judged verdicts are simulated and labelled; spans, waterfalls, percentiles, costs, outcomes, alerts, sampling, log queries, convention checks, replays and hash-chain verification run for real in `lib/obs/`, recording runs of the earlier engines.
+- The running example is Acme Assist in production on one seeded **traffic day** with six scheduled incidents (table in the curriculum); later lessons and games all read from it.
+- Dependencies: `lib/latency.ts` (Phase 15), `lib/appeng/api.ts`, `gateway.ts` and `cost.ts` (Phases 15–17), `lib/rag/pipeline.ts` and the corpus with document versions (Phases 9–11), `lib/agents/runtime.ts` and `handoffs.ts` (Phases 12–14), `lib/evalsec/guardrails.ts`, `judge.ts`, `ragEval.ts` and `regression.ts` (Phases 18–20), and Phase 6's `BinSorter`.
+- Phase 23 also adds the "Path complete" experience: AI Observability is the last topic, so its "Topic complete" card has no "Up next".
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -603,6 +649,12 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · Security games assume the model is fooled (a stored susceptibility table that no prompt defence brings to zero; an "obedient" policy for agent attacks) and score the system design, never prompt wording · prompt injection is unsolved, and the lesson to learn is limiting what a fooled model can reach and do.
 - 2026-12-13 · planning · Attack examples are harmless by rule: aimed at Acme's own rules, described rather than quoted, `.example` addresses only, no working jailbreak strings; each phase records a content safety review of its new attacks · a public learning site must teach the defence without publishing usable attacks.
 - 2026-12-13 · planning · AI Evaluation & Security was planned before AI Application Engineering was built, and Phase 17's end-of-session step was changed to point to Phase 18 · the user asked for the plan now; Phase 17 had not started.
+- 2026-12-13 · planning · AI Observability has 12 lessons (4, 4, 4): one per subtopic plus "From black box to full visibility", built from the roadmap's diagram, as the closing lesson · RAG also turned its named diagram into a lesson; the roadmap names no project, so the diagram plays the closing role. It goes last, not first, because its final stage (choosing a platform) needs every earlier piece; B1 shows it in one line as the map.
+- 2026-12-13 · planning · AI Observability's groups are regrouped by scope: one request (Beginner: the three tracing lessons and error & request logs), every request (Intermediate: latency, token usage & cost, success & failure rates, OpenTelemetry), agents, accountability and portability (Advanced: GenAI semantic conventions, tool logs, audit logs, the closing lesson) · a request ID joining a log line to its trace belongs with a single request; OpenTelemetry's sampling and cardinality matter once there is a lot of telemetry; tool and audit logs need agents, approvals and the acting user.
+- 2026-12-13 · planning · AI Observability simulates the traffic and computes the telemetry: replies, timings, prices, feedback and judged verdicts are authored or seeded and labelled; everything a learner reads off a trace, chart, log or audit log is computed in `lib/obs/` from runs of the earlier engines · the same rule as the earlier engines, so content can't drift from the truth.
+- 2026-12-13 · planning · The roadmap's four platforms (LangSmith, Langfuse, Arize Phoenix, cloud observability) are taught evenly in A12 from verified facts, never ranked, with no logos or imitations of their screens; lesson code uses OpenTelemetry's API so it works with any of them · the roadmap names them, and a learning site must not endorse or impersonate a product.
+- 2026-12-13 · planning · The audit log uses a real SHA-256 hash chain (a small pure TypeScript implementation tested against the standard vectors, or Web Crypto) · tamper evidence is the point of the lesson, and a synchronous hash avoids secure-context and async issues; the phase logs the final choice.
+- 2026-12-13 · planning · AI Observability was planned before AI Evaluation & Security was built, and Phase 20's end-of-session step was changed to point to Phase 21 · the user asked for the plan now; Phase 20 had not started.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
