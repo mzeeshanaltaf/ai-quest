@@ -13,11 +13,11 @@ const QUESTIONS = [
   },
   {
     q: "What should I know before I start?",
-    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals.",
+    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals, and Prompt Engineering builds on it.",
   },
   {
     q: "Which topics come next?",
-    a: "Prompt Engineering, then Retrieval-Augmented Generation, AI Agents and the rest of the AI Developer path, one at a time.",
+    a: "LLM Fundamentals is complete and Prompt Engineering has started with its Beginner level. Its other levels come next, then Retrieval-Augmented Generation, AI Agents and the rest of the AI Developer path, one at a time.",
   },
 ];
 

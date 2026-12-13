@@ -7,8 +7,9 @@ import TopicComplete from "@/components/learn/TopicComplete";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
+import PathfinderLink from "@/components/ui/PathfinderLink";
 import { LevelPill } from "@/components/ui/Pill";
-import { LIVE_TOPICS, TOPICS } from "@/data/curriculum";
+import { levelTagline, LIVE_TOPICS, TOPICS } from "@/data/curriculum";
 import { GAME_TITLES } from "@/data/games";
 import { arcadeHref, lessonHref, levelLessons, reviewHref } from "@/data/topics";
 import { loadLesson, REVIEWS } from "@/data/topics/loaders";
@@ -69,19 +70,20 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
       </Link>
       <header className="mt-3">
         <h1 className="text-[clamp(34px,5vw,52px)] leading-[1.05] font-semibold tracking-tight">{topic.title}</h1>
-        <p className="mt-2 font-mono text-xs text-soft">
-          {topic.islandName}
-          {topic.duration && ` · ${topic.duration}`}
-          {topic.tools && ` · ${topic.tools.join(", ")}`}
-        </p>
+        <p className="mt-2 font-mono text-xs text-soft">{[topic.duration, topic.tools?.join(", ")].filter(Boolean).join(" · ")}</p>
         <p className="mt-4 max-w-[68ch] text-lg leading-relaxed">{topic.summary}</p>
+        <PathfinderLink islandName={topic.islandName} />
       </header>
 
       <Card className="mt-6 p-5">
         <HubContinue topicId={topic.id} reviewLevels={levels.filter((l) => l.questions).map((l) => l.id)} />
       </Card>
 
-      <TopicComplete topicId={topic.id} title={topic.title} upNext={upNext && { title: upNext.title, live: upNext.status === "live" }} />
+      <TopicComplete
+        topicId={topic.id}
+        title={topic.title}
+        upNext={upNext && { title: upNext.title, href: upNext.status === "live" ? `/learn/${upNext.id}` : null }}
+      />
 
       {levels.map((level) => {
         const colors = LEVEL_COLORS[level.id];
@@ -89,7 +91,7 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
           <section key={level.id} aria-labelledby={`level-${level.id}`} className="mt-12">
             <LevelPill level={level.id} />
             <h2 id={`level-${level.id}`} className="mt-3 text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight">
-              {level.tagline}
+              {levelTagline(topic, level.id)}
             </h2>
             <ol className="mt-5 flex flex-col gap-3">
               {level.lessons.map((lesson) => {

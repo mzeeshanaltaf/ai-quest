@@ -76,6 +76,38 @@ export const FACTS = {
     google: "Google's Gemini 3.6 and newer models ignore them.",
     asOf: "2026-12",
   },
+  /**
+   * Prompt caching: reusing the unchanged start of a prompt across requests. Checked 2026-12-13.
+   * OpenAI: https://developers.openai.com/api/docs/guides/prompt-caching
+   * Anthropic: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+   * Google: https://ai.google.dev/gemini-api/docs/caching (redirects to aistudio.google.com/docs/caching)
+   */
+  promptCaching: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI",
+        how: "Automatic on supported models.",
+        minimum: "Prompts of 1,024 tokens or more on GPT-5.6 and later.",
+        price: "Reading from the cache is discounted by up to 95%. Newer models charge extra to write it.",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic",
+        how: "You turn it on with a cache_control field.",
+        minimum: "512 tokens on the Claude 5.5 models; more on some older ones.",
+        price: "Cached reads cost a tenth of the input price or less. Writing the cache costs extra.",
+      },
+      {
+        id: "google",
+        label: "Google",
+        how: "Automatic on Gemini 2.5 and newer.",
+        minimum: "4,096 tokens on Gemini 4.",
+        price: "Cached tokens cost up to 95% less, depending on the model.",
+      },
+    ],
+    asOf: "2026-12",
+  },
   /** Examples of open-weights model families and of tools that run them. Not a ranking. */
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],

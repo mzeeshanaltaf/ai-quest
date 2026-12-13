@@ -1,7 +1,7 @@
-import { ArrowUpRight, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
+import PathfinderLink from "@/components/ui/PathfinderLink";
 import Pill, { LevelPill } from "@/components/ui/Pill";
 import type { LessonMeta, TopicMeta } from "@/data/types";
-import { PATHFINDER_DEVELOPER_URL } from "@/lib/seo";
 
 export default function LessonHeader({ topic, lesson }: { topic: TopicMeta; lesson: LessonMeta }) {
   return (
@@ -20,15 +20,7 @@ export default function LessonHeader({ topic, lesson }: { topic: TopicMeta; less
         {lesson.title}
       </h1>
       <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-soft">{lesson.summary}</p>
-      <a
-        href={PATHFINDER_DEVELOPER_URL}
-        target="_blank"
-        rel="noopener"
-        className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-medium underline decoration-brand-dark underline-offset-4 hover:decoration-2"
-      >
-        On Pathfinder: {topic.islandName}
-        <ArrowUpRight aria-hidden className="size-4" />
-      </a>
+      <PathfinderLink islandName={topic.islandName} />
     </header>
   );
 }

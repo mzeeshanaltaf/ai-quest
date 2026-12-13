@@ -1,64 +1,96 @@
-/** The real manifest, lesson files and review: structure, and the selectors that run over them. */
+/** The real manifests, lesson files and reviews of every live topic, and the selectors over them. */
 import { compile } from "@mdx-js/mdx";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { GAME_TITLES } from "@/data/games";
 import { LIVE_TOPICS } from "@/data/curriculum";
+import { GAME_TITLES } from "@/data/games";
+import { LEVELS, type LevelId } from "@/data/types";
 import { reviewBreakdown } from "@/lib/review";
 import remarkStepIndex from "@/lib/mdx/remark-step-index.mjs";
 import { continueTarget, levelProgress, suggestedNext, topicProgress } from "@/lib/progress";
 import { lessonById, lessonsFor, levelLessons } from "./index";
-import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
+import { loaderKeys, REVIEWS } from "./loaders";
 
-const lessons = lessonsFor("llm-fundamentals");
+/** Planned lessons per level. A new live topic is added here. */
+const SIZES: Record<string, [number, number, number]> = {
+  "llm-fundamentals": [5, 6, 4],
+  "prompt-engineering": [4, 4, 4],
+};
 
-describe("LLM Fundamentals manifest", () => {
-  it("lists all 15 lessons in order, matching the topic's count", () => {
-    expect(lessons).toHaveLength(LIVE_TOPICS[0].lessonCount!);
+const LEVEL_IDS = LEVELS.map((l) => l.id);
+const done = { stepReached: 9, startedAt: "", completedAt: "x", firstTryCorrect: 0, checksTotal: 0, updatedAt: "" };
+
+it("knows the size of every live topic", () => {
+  expect(LIVE_TOPICS.map((t) => t.id).sort()).toEqual(Object.keys(SIZES).sort());
+});
+
+it("uses each game in one lesson only", () => {
+  const ids = LIVE_TOPICS.flatMap((t) => lessonsFor(t.id).map((l) => l.gameId));
+  expect(new Set(ids).size).toBe(ids.length);
+});
+
+describe.each(LIVE_TOPICS.map((t) => [t.id, t] as const))("%s manifest", (topicId, topic) => {
+  const lessons = lessonsFor(topicId);
+
+  it("lists every lesson in order, matching the topic's count", () => {
+    expect(lessons).toHaveLength(topic.lessonCount!);
     expect(lessons.map((l) => l.order)).toEqual(lessons.map((_, i) => i + 1));
-    expect([5, 6, 4]).toEqual(["beginner", "intermediate", "advanced"].map((l) => levelLessons("llm-fundamentals", l as never).length));
+    expect(LEVEL_IDS.map((level) => levelLessons(topicId, level).length)).toEqual(SIZES[topicId]);
   });
 
   it("has unique IDs made of topic, level and slug", () => {
-    expect(new Set(lessons.map((l) => l.id)).size).toBe(15);
-    for (const l of lessons) expect(l.id).toBe(`llm-fundamentals/${l.level}/${l.slug}`);
-    expect(lessonById("llm-fundamentals/beginner/tokens")?.title).toBe("Tokens");
+    expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length);
+    for (const l of lessons) {
+      expect(l.id).toBe(`${topicId}/${l.level}/${l.slug}`);
+      expect(lessonById(l.id)).toBe(l);
+    }
   });
 
   it("names a game for every lesson", () => {
     for (const l of lessons) expect(GAME_TITLES[l.gameId], l.gameId).toBeDefined();
   });
 
-  it("makes all 15 lessons available", () => {
-    expect(lessons.filter((l) => l.available)).toHaveLength(15);
+  it("has a loader for exactly the available lessons", () => {
+    expect(loaderKeys(topicId).sort()).toEqual(
+      lessons
+        .filter((l) => l.available)
+        .map((l) => `${l.level}/${l.slug}`)
+        .sort(),
+    );
   });
 
   it("works with the progress selectors", () => {
-    const done = { stepReached: 9, startedAt: "", completedAt: "x", firstTryCorrect: 0, checksTotal: 0, updatedAt: "" };
-    const records = { "llm-fundamentals/beginner/what-llms-are": done } as const;
-    expect(topicProgress(lessons, records)).toEqual({ completed: 1, total: 15, percent: 7 });
-    expect(levelProgress(lessons, records, "beginner").percent).toBe(20);
-    expect(suggestedNext(lessons, records)).toBe("llm-fundamentals/beginner/tokens");
-    expect(continueTarget(lessons, records, "llm-fundamentals/beginner/context-window")).toBe(
-      "llm-fundamentals/beginner/context-window",
-    );
+    const [first, second] = lessons;
+    const records = { [first.id]: done };
+    expect(topicProgress(lessons, records)).toMatchObject({ completed: 1, total: lessons.length });
+    expect(levelProgress(lessons, records, "beginner").completed).toBe(1);
+    expect(suggestedNext(lessons, records)).toBe(second.id);
+    expect(continueTarget(lessons, records, second.id)).toBe(second.id);
+    // Another topic's last lesson doesn't disturb this one.
+    expect(continueTarget(lessons, records, "another-topic/beginner/x")).toBe(second.id);
   });
 });
 
-describe.each(["beginner", "intermediate", "advanced"] as const)("%s lesson files", (level) => {
-  const dir = join(process.cwd(), "content", "llm-fundamentals", level);
-  const files = readdirSync(dir).filter((f) => f.endsWith(".mdx"));
-  const inLevel = levelLessons("llm-fundamentals", level);
+const filesIn = (topicId: string, level: LevelId) => {
+  const dir = join(process.cwd(), "content", topicId, level);
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".mdx")).map((file) => ({ file, path: join(dir, file) })) : [];
+};
+
+const PAIRS = LIVE_TOPICS.flatMap((t) => LEVEL_IDS.map((level) => [t.id, level] as const));
+
+describe.each(PAIRS)("%s %s lesson files", (topicId, level) => {
+  const files = filesIn(topicId, level);
+  const inLevel = levelLessons(topicId, level);
 
   it("has one file per available lesson", () => {
-    expect(files.map((f) => f.replace(/^\d+-|\.mdx$/g, ""))).toEqual(inLevel.filter((l) => l.available).map((l) => l.slug));
+    expect(files.map(({ file }) => file.replace(/^\d+-|\.mdx$/g, ""))).toEqual(inLevel.filter((l) => l.available).map((l) => l.slug));
   });
 
-  it.each(files)("%s follows the lesson anatomy", async (file) => {
-    const source = readFileSync(join(dir, file), "utf8");
+  it.each(files)("$file follows the lesson anatomy", async ({ file, path }) => {
+    const source = readFileSync(path, "utf8");
     const compiled = String(await compile(source, { remarkPlugins: [remarkStepIndex] }));
     expect(compiled).toMatch(/export const steps = \[/);
 
@@ -81,17 +113,19 @@ describe.each(["beginner", "intermediate", "advanced"] as const)("%s lesson file
   });
 });
 
-describe.each([
-  ["beginner", BEGINNER_REVIEW],
-  ["intermediate", INTERMEDIATE_REVIEW],
-  ["advanced", ADVANCED_REVIEW],
-] as const)("%s review", (level, review) => {
-  it("has 10 questions covering every lesson in the level", () => {
+describe.each(PAIRS)("%s %s review", (topicId, level) => {
+  const review = REVIEWS[topicId]?.[level];
+  const inLevel = levelLessons(topicId, level);
+
+  it("exists once every lesson in the level is written", () => {
+    expect(review !== undefined).toBe(inLevel.every((l) => l.available));
+  });
+
+  it.runIf(review)("has 10 questions covering every lesson in the level", () => {
     expect(review).toHaveLength(10);
-    expect(new Set(review.map((q) => q.id)).size).toBe(10);
-    const slugs = levelLessons("llm-fundamentals", level).map((l) => l.slug);
-    expect(new Set(review.map((q) => q.lesson))).toEqual(new Set(slugs));
-    for (const q of review) if (q.type === "mcq") expect(q.options[q.answer]).toBeDefined();
+    expect(new Set(review!.map((q) => q.id)).size).toBe(10);
+    expect(new Set(review!.map((q) => q.lesson))).toEqual(new Set(inLevel.map((l) => l.slug)));
+    for (const q of review!) if (q.type === "mcq") expect(q.options[q.answer]).toBeDefined();
   });
 });
 

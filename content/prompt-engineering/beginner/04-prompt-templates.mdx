@@ -1,0 +1,127 @@
+import { PromptCachingNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="Write it once">
+
+In an app, nobody writes each prompt by hand. You write a **prompt template** once, with fixed instructions and **placeholders** such as `{customer_name}` and `{message}`, and your code fills it in for each request. Filling it in is called **rendering**.
+
+Templates keep prompts consistent, easy to review and easy to test.
+
+</Step>
+
+<Step kind="explain" title="A mail merge">
+
+<Analogy>
+
+It is like a mail merge: one letter, a spreadsheet of names, and a slot where each name goes. It saves hours, and it is also how someone ends up receiving a letter that begins "Dear {'{first_name}'}".
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Filling the slots">
+
+<Animation name="TemplateFill" />
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+Python can fill a template with an f-string or `str.format`. Template engines such as Jinja2 add loops and optional parts, and several LLM frameworks have prompt-template helpers. TypeScript has template literals.
+
+```python
+TEMPLATE = """Reply to the customer in under {limit} words.
+
+<message>
+{message}
+</message>"""
+
+prompt = TEMPLATE.format(limit=80, message=ticket_text)
+```
+
+Keep templates in their own files rather than gluing strings together across your code.
+
+</Step>
+
+<Step kind="explain" title="Fill it safely">
+
+- **Wrap user text in tags**, so it is treated as data. This helps, but it is not a complete defence against **prompt injection**: text that tries to give the model orders of its own.
+- **Check that nothing is left unfilled.** A missing value can send the literal text `{message}` to the model, and it will answer something anyway.
+- **Format values for the model.** A list should read as lines, not as `['a', 'b']`.
+- **Leave out empty sections.** Add "Earlier conversation:" only when there is one.
+
+<Callout type="tip">
+
+Log the **rendered** prompt. When a reply looks odd, the first question is what the model actually saw.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Fixed text first">
+
+Put the text that never changes at the **start** of the prompt and the per-request values at the **end**. Providers can cache a repeated start, which cuts cost and waiting time.
+
+<PromptCachingNotes />
+
+</Step>
+
+<Step kind="game" title="Template doctor">
+
+<Game id="template-doctor" />
+
+</Step>
+
+<Step kind="check" title="What is separated?">
+
+<Check
+  type="mcq"
+  question="What does a prompt template separate?"
+  options={[
+    { text: "The fixed instructions from the values that change per request", why: "Right. That is why one template can serve every request." },
+    { text: "The system instruction from the model", why: "The model isn't part of the template." },
+    { text: "Cheap tokens from expensive ones", why: "A template doesn't price anything." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="“I can't see your message”">
+
+<Check
+  type="mcq"
+  question="In production, the model replies “I can't see your message”. What most likely happened?"
+  options={[
+    { text: "The temperature was too high", why: "That varies wording. It doesn't remove input." },
+    { text: "A placeholder wasn't filled", why: "Right. Look at the rendered prompt: you may find the literal {message}." },
+    { text: "The model is too small", why: "Even a small model reads what it is sent." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Are tags enough?">
+
+<Check
+  type="true-false"
+  question="Putting user text inside tags fully prevents prompt injection."
+  answer={false}
+  why="False. Tags help the model tell data from instructions, but it can still be fooled. Limit what a fooled model can do."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Prompt template", definition: "A prompt with fixed text and slots that code fills in." },
+    { term: "Placeholder", definition: "A named slot in a template, such as {message}." },
+    { term: "Rendering", definition: "Filling a template's slots to get the actual prompt." },
+    { term: "Delimiter", definition: "A marker around user text, such as a tag." },
+    { term: "Prompt injection", definition: "Text that tries to give the model instructions of its own." },
+  ]}
+/>
+
+</Step>

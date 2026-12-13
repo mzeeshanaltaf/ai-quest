@@ -81,6 +81,7 @@ function TopicReport({ topic, stepCounts }: { topic: TopicMeta; stepCounts: Reco
   const lessons = lessonsFor(topic.id);
   const progress = topicProgress(lessons, records);
   const target = lessons.find((l) => l.id === continueTarget(lessons, records, lastLesson));
+  const started = lessons.some((l) => records[l.id]);
 
   return (
     <section aria-labelledby={`topic-${topic.id}`} className="mt-10">
@@ -95,7 +96,7 @@ function TopicReport({ topic, stepCounts }: { topic: TopicMeta; stepCounts: Reco
           </p>
         </div>
         <Button href={target ? lessonHref(target) : `/learn/${topic.id}`}>
-          {target ? `Continue: ${target.title}` : "Back to the topic"}
+          {target ? `${started ? "Continue" : "Start"}: ${target.title}` : "Back to the topic"}
           <ArrowRight aria-hidden className="size-4 shrink-0" />
         </Button>
       </div>
@@ -106,6 +107,7 @@ function TopicReport({ topic, stepCounts }: { topic: TopicMeta; stepCounts: Reco
           const done = levelProgress(lessons, records, level.id);
           const accuracy = firstTryAccuracy(inLevel, records);
           const review = reviews[`${topic.id}/${level.id}`];
+          const written = inLevel.some((l) => l.available);
           return (
             <li key={level.id}>
               <Card className="h-full p-4">
@@ -119,8 +121,9 @@ function TopicReport({ topic, stepCounts }: { topic: TopicMeta; stepCounts: Reco
                 <dl className="mt-3 flex flex-col gap-1 text-[15px]">
                   <Stat label="Lessons" value={`${done.completed} of ${done.total}`} />
                   <Stat label="Right first try" value={accuracy.percent === null ? "–" : `${accuracy.percent}%`} />
-                  <Stat label="Best review" value={review ? `${review.best} of ${review.total}` : "Not taken"} />
+                  <Stat label="Best review" value={review ? `${review.best} of ${review.total}` : written ? "Not taken" : "–"} />
                 </dl>
+                {!written && <p className="mt-2 text-sm text-soft">Coming in a later update</p>}
               </Card>
             </li>
           );
@@ -129,18 +132,30 @@ function TopicReport({ topic, stepCounts }: { topic: TopicMeta; stepCounts: Reco
 
       <h3 className="mt-8 text-lg font-semibold">Lessons</h3>
       <ol className="mt-3 flex flex-col gap-2">
-        {lessons.map((lesson) => (
-          <li key={lesson.id}>
-            <Link
-              href={lessonHref(lesson)}
-              className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-control border border-line px-4 py-2 hover:border-line-strong hover:bg-mist"
-            >
+        {lessons.map((lesson) => {
+          const body = (
+            <>
               <span className="w-6 text-soft tabular-nums">{lesson.order}</span>
               <span className="min-w-0 flex-1 basis-40 font-semibold">{lesson.title}</span>
-              <LessonStatusLabel lessonId={lesson.id} stepCount={stepCounts[lesson.id] ?? 0} />
-            </Link>
-          </li>
-        ))}
+            </>
+          );
+          const row = "flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-control border px-4 py-2";
+          return (
+            <li key={lesson.id}>
+              {lesson.available ? (
+                <Link href={lessonHref(lesson)} className={`${row} border-line hover:border-line-strong hover:bg-mist`}>
+                  {body}
+                  <LessonStatusLabel lessonId={lesson.id} stepCount={stepCounts[lesson.id] ?? 0} />
+                </Link>
+              ) : (
+                <div className={`${row} border-dashed border-line`}>
+                  {body}
+                  <span className="text-sm text-soft">Coming in a later update</span>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-2">

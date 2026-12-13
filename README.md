@@ -8,7 +8,7 @@ It is the companion to [Pathfinder AI](https://pathfinder.zeeshanai.cloud): Path
 
 ## What's in it
 
-- **AI Developer path**, with **LLM Fundamentals** open: 15 lessons over Beginner, Intermediate and Advanced, each with an animation and a game, plus three level reviews. The other topics are marked "coming soon".
+- **AI Developer path**, with **LLM Fundamentals** open: 15 lessons over Beginner, Intermediate and Advanced, each with an animation and a game, plus three level reviews. **Prompt Engineering** has its Beginner level (4 lessons and a review); its other levels and the remaining topics are still to come.
 - **Real tokenization** in the browser with the GPT-4o (`o200k_base`) tokenizer. Other simulations use made-up numbers and say so.
 - **Progress** saved in your browser, with export, import and reset. No account, no backend and no calls to any AI model.
 - Works with mouse, touch and keyboard, and respects reduced motion (there is also a setting on the progress page).

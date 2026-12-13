@@ -6,7 +6,7 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import { LIVE_TOPICS } from "@/data/curriculum";
 import { lessonHref, lessonsFor } from "@/data/topics";
 import { useHydrated } from "@/hooks/useHydrated";
-import { continueTarget, topicProgress } from "@/lib/progress";
+import { continueTarget, isComplete, topicProgress } from "@/lib/progress";
 import { useProgress } from "@/store/progress";
 
 /** "Continue where you left off". Renders nothing until there is saved progress. */
@@ -30,7 +30,8 @@ export default function ContinueCard() {
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-brand-ink">
-          {target ? "Continue where you left off" : "Topic complete"}
+          {/* No target and not complete: every written lesson is done, with more to come. */}
+          {target ? "Continue where you left off" : isComplete(progress) ? "Topic complete" : "All caught up for now"}
         </span>
         <span className="block font-semibold">{target ? target.title : topic.title}</span>
         <ProgressBar value={progress.percent} label={`${topic.title} progress`} className="mt-2" />

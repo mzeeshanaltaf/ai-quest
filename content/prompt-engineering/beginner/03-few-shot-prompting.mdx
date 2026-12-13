@@ -1,0 +1,129 @@
+
+<Step kind="explain" title="Show, don't just tell">
+
+A **zero-shot** prompt gives only instructions. A **few-shot** prompt adds a few worked examples, each one an input followed by the output you want, before the real input.
+
+The model copies what it sees: the format, the labels, the length and the style. Showing often works better than describing.
+
+</Step>
+
+<Step kind="explain" title="Three filled-in forms">
+
+<Analogy>
+
+You could hand a new colleague a page explaining how to file a support ticket. Or you could show them three tickets that were filed well. With the examples in front of them, they copy the layout and the choices, including any habits those three happen to share.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="The pattern is copied">
+
+<Animation name="ShotsToPattern" />
+
+</Step>
+
+<Step kind="explain" title="Examples are a format spec">
+
+Examples pin down **labels** and **output shape** more exactly than a description does. Mark them clearly, so they aren't mistaken for the real input.
+
+```python
+prompt = """Reply with one category: billing, shipping or returns.
+
+<example>Ticket: I was charged twice. → billing</example>
+<example>Ticket: Where is my parcel? → shipping</example>
+<example>Ticket: These boots don't fit. → returns</example>
+
+Ticket: """ + ticket + " →"
+```
+
+Instructions **plus** examples usually beats either one alone.
+
+</Step>
+
+<Step kind="explain" title="Choosing good examples">
+
+- **Make them look like real inputs**, not tidy ones you invented to be easy.
+- **Vary them**, so the model learns the rule and not one instance of it.
+- **Include a tricky case**, such as sarcasm or a message about two things.
+- **Balance the labels.** If most examples say `billing`, borderline messages drift to `billing`.
+- **Write every answer the same way.** One example in a different style invites output your code can't read.
+
+Usually 2 to 5 examples are enough to start.
+
+</Step>
+
+<Step kind="explain" title="Every example costs tokens">
+
+Examples are sent with every request, so they cost [tokens](/learn/llm-fundamentals/beginner/tokens) every time. Add them while results improve on your test messages, then stop.
+
+In chat APIs, examples can sit in the system instruction, or be written as earlier user and assistant turns.
+
+<Callout type="tip">
+
+Test with inputs that are **not** among the examples. An example the model has just been shown is no test at all.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Pick the examples">
+
+<Game id="example-picker" />
+
+</Step>
+
+<Step kind="check" title="What are they for?">
+
+<Check
+  type="mcq"
+  question="What is the main job of few-shot examples?"
+  options={[
+    { text: "To retrain the model on your data", why: "Nothing is trained. The examples are just part of the prompt." },
+    { text: "To show the pattern and format the output should follow", why: "Right. The model copies them." },
+    { text: "To make the reply longer", why: "Length follows whatever the examples show." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="More is better?">
+
+<Check
+  type="true-false"
+  question="Adding more examples always makes the output better."
+  answer={false}
+  why="False. Each one costs tokens on every request, and any quirk they share gets copied."
+/>
+
+</Step>
+
+<Step kind="check" title="Four of a kind">
+
+<Check
+  type="mcq"
+  question="All four of your examples are labelled billing. What is the likely effect?"
+  options={[
+    { text: "The model refuses other categories with an error", why: "It won't error. It will just lean." },
+    { text: "Nothing, because the instruction lists all five", why: "The instruction helps, but the examples pull as well." },
+    { text: "Borderline tickets are more likely to be labelled billing", why: "Right. A lopsided set pulls unclear cases its way." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Zero-shot", definition: "A prompt with instructions and no examples." },
+    { term: "Few-shot", definition: "A prompt with a few worked examples before the real input." },
+    { term: "Example", definition: "One input paired with the output you want for it." },
+    { term: "Edge case", definition: "An input that is unusual or easy to get wrong." },
+    { term: "Label balance", definition: "Giving the categories a fair share among the examples." },
+  ]}
+/>
+
+</Step>

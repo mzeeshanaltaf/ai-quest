@@ -1,4 +1,4 @@
-import type { TopicId, TopicMeta } from "./types";
+import { LEVELS, type LevelId, type TopicId, type TopicMeta } from "./types";
 
 /**
  * The AI Developer path in roadmap order. Names, summaries, durations, tools and subtopic
@@ -35,8 +35,14 @@ export const TOPICS: readonly TopicMeta[] = [
       { title: "Structured outputs", topics: ["structured outputs", "JSON Schema", "Pydantic"] },
       { title: "Prompts as code", topics: ["prompt templates", "prompt versioning"] },
     ],
+    levelTaglines: {
+      beginner: "How do I tell the model what I want?",
+      intermediate: "How do I get answers my code can rely on?",
+      advanced: "How do I run prompts like real software?",
+    },
     icon: "prompt",
-    status: "soon",
+    status: "live",
+    lessonCount: 12,
   },
   {
     id: "rag",
@@ -141,3 +147,7 @@ export const TOPICS: readonly TopicMeta[] = [
 export const LIVE_TOPICS = TOPICS.filter((t) => t.status === "live");
 
 export const topicById = (id: TopicId) => TOPICS.find((t) => t.id === id);
+
+/** A level's question for this topic. LLM Fundamentals' own taglines are the defaults in `LEVELS`. */
+export const levelTagline = (topic: TopicMeta, level: LevelId) =>
+  topic.levelTaglines?.[level] ?? LEVELS.find((l) => l.id === level)!.tagline;

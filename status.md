@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
-**Last updated:** 2026-12-13 (AI Observability planned)
+**Next up:** Phase 7, [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md). Read the Phase 6 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
+**Last updated:** 2026-12-13 (Phase 6 done)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -13,7 +13,7 @@
 | 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
 | 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ✅ Done | 2026-12-13 |
-| 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ⬜ Not started | |
+| 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ✅ Done | 2026-12-13 |
 | 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ⬜ Not started | |
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ⬜ Not started | |
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
@@ -91,14 +91,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified on a local production build
 
 ### Phase 6: Prompt Engineering, setup & Beginner
-- [ ] Two live topics: manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked
-- [ ] `topics.test.ts` runs for every live topic; landing copy updated
-- [ ] `a` styling in `mdx-components.tsx`; Acme scenario file; `BinSorter` and `Choice` moved to the kit
-- [ ] Beginner lessons 01–04 (MDX)
-- [ ] Animations: PromptSharpen, SystemPin, ShotsToPattern, TemplateFill
-- [ ] Games: brief-the-bot, system-or-user, example-picker, template-doctor
-- [ ] Beginner review; `FACTS.promptCaching` with `asOf`
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Two live topics: manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked
+- [x] `topics.test.ts` runs for every live topic; landing copy updated
+- [x] `a` styling in `mdx-components.tsx`; Acme scenario file; `BinSorter` and `Choice` moved to the kit
+- [x] Beginner lessons 01–04 (MDX)
+- [x] Animations: PromptSharpen, SystemPin, ShotsToPattern, TemplateFill
+- [x] Games: brief-the-bot, system-or-user, example-picker, template-doctor
+- [x] Beginner review; `FACTS.promptCaching` with `asOf`
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 7: Prompt Engineering, Intermediate
 - [ ] `FACTS.structuredOutputs` and `FACTS.pydantic`, verified with `asOf`
@@ -567,6 +567,63 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Phase 23 also adds the "Path complete" experience: AI Observability is the last topic, so its "Topic complete" card has no "Up next".
 - No code was written.
 
+### Phase 6 (2026-12-13)
+**What exists**
+- Two topics are live. Prompt Engineering has 12 lessons in `data/topics/prompt-engineering.ts`; the 4 Beginner ones are `available`.
+- Content: `content/prompt-engineering/beginner/01…04-*.mdx` (11 steps each). Review: `data/topics/prompt-engineering/reviews/beginner.ts`.
+- **Acme Outdoor** is `data/topics/prompt-engineering/scenario.ts`: `ACME { name, sells, orderIdExample, orderIdPattern, categories, returnWindowDays 30, refundApprovalLimit 100, giftCardRefunds false, shipsTo }` and the type `TicketCategory`. Games and lesson 2 import it.
+- `FACTS.promptCaching` (per provider: `how`, `minimum`, `price`), shown by `<PromptCachingNotes />` in `components/lesson/FactExamples.tsx`.
+- `lib/promptTemplate.ts`: `renderTemplate(template, data)` (leaves unknown `{slots}`, prints lists the Python way, supports `[[if name]]…[[end]]`) and `unfilled(lines)`.
+- `mdx-components.tsx` styles `a`: internal links go through `next/link`. Lessons link back to LLM Fundamentals lessons.
+
+**Beginner inventory** (lesson ID is `prompt-engineering/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `user-prompts` | PromptSharpen | `brief-the-bot` | 10 | `brief-the-bot/` (5 missions; a reply is composed from chips and measured) |
+| 2 | `system-instructions` | SystemPin | `system-or-user` | 12 | `system-or-user/` (8 cards, 4 conversations) |
+| 3 | `few-shot-prompting` | ShotsToPattern | `example-picker` | 9 | `example-picker/` (toy model; its rules are `TOY_RULES`) |
+| 4 | `prompt-templates` | TemplateFill | `template-doctor` | 10 | `template-doctor/` (bugs come from the real renderer) |
+
+Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test.ts`. 258 tests, 2 skipped (reviews not written yet).
+
+**Added to the game kit** (`components/games/kit/`)
+- `BinSorter({ bins, cards, question?, doneLabel, onDone(placed) })`. `bins`: `SortBin { id, label, hint? }` (2 or 3). `cards`: `SortCard { id, text, bin, also?, why }`, already in the order they should appear. Gives feedback per card and shows the `doneLabel` button once all are placed. Used by Limit or Not and System or User?; Prompt or Code? uses it in Phase 8.
+- `sorting.ts`: `isRight(card, bin)`, `countRight(cards, placed)`.
+- `Choice({ legend, options: { value, label }[], value, onChange })`: one of many, moved from API Playground.
+- `PickOne({ label, options: { text, why }[], answer, onPick(correct) })`: one question, one try, with its own feedback.
+- `ProviderFields` takes `only={["system", "messages"]}`.
+
+**What changed for two live topics**
+- `TopicMeta.levelTaglines` with `levelTagline(topic, level)`; used by the hub and arcade.
+- `TopicComplete` takes `upNext { title, href | null }` and links to a live next topic.
+- `/progress` doesn't link unwritten lessons and says "Start:" for an untouched topic; the arcade leaves out levels without games; the Continue card says "All caught up for now" when the written lessons are done.
+- The FAQ and PathTrail copy name both topics. `README.md` too.
+
+**Still single-topic, on purpose**
+- The landing Hero and final CTA, the Levels section (and `LEVELS` taglines) and the empty dashboard's "Start learning" point at LLM Fundamentals.
+- The Continue card stays on the last lesson's topic; it doesn't jump to the other one when that runs out.
+- The topic share card counts all planned lessons ("12 short lessons"), not the written ones.
+
+**For Phase 7**
+- To add a lesson: write the MDX, set `available: true` in the manifest, add its loader to `loaders.ts`. `topics.test.ts` now covers every live topic by itself: loaders must match the available lessons, and a level's review must exist exactly when all its lessons are written. So the last Intermediate lesson and the Intermediate review (added to `REVIEWS`) land together, or the test fails.
+- A new live topic is also added to `SIZES` in `topics.test.ts`.
+- The FAQ's "Which topics come next?" answer says only Beginner is out; update it as levels land.
+- The GameIds for all 12 lessons are already in `data/games.ts`.
+- Code samples are Python, and provider field names come from `data/facts.ts`, never typed into a lesson.
+
+**Verification done** (production build, plus a hydration pass on the user's dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 4 lessons, games and the review completed at 1280px and 375px; Play again and best-after-reload on all four games; all four by keyboard at 375px with no lost focus and no axe violations.
+- With progress in both topics: `/learn`, `/progress`, header badge and Continue card agree; export → reset → import restores both exactly.
+- Unwritten lessons, reviews and topics 404; sitemap, share cards and Course JSON-LD cover the new topic; lesson text is in the server HTML.
+- Regression: one LLM Fundamentals lesson in full with Limit or Not, mouse drag in both bin games, API Playground 5/5, LLM's "Topic complete" links to Prompt Engineering.
+
+**Gotchas**
+- MDX reads `{…}` in prose as code. Put placeholders in backticks, or write `{'{name}'}`.
+- Stopping `next start` again left the child `node` process on the port; check and stop it by PID.
+- A background `next start` needs a moment: wait for it (`curl --retry-connrefused`) before running browser scripts.
+- A saved Playwright `storageState` is tied to its port.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -655,6 +712,13 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · The roadmap's four platforms (LangSmith, Langfuse, Arize Phoenix, cloud observability) are taught evenly in A12 from verified facts, never ranked, with no logos or imitations of their screens; lesson code uses OpenTelemetry's API so it works with any of them · the roadmap names them, and a learning site must not endorse or impersonate a product.
 - 2026-12-13 · planning · The audit log uses a real SHA-256 hash chain (a small pure TypeScript implementation tested against the standard vectors, or Web Crypto) · tamper evidence is the point of the lesson, and a synchronous hash avoids secure-context and async issues; the phase logs the final choice.
 - 2026-12-13 · planning · AI Observability was planned before AI Evaluation & Security was built, and Phase 20's end-of-session step was changed to point to Phase 21 · the user asked for the plan now; Phase 20 had not started.
+- 2026-12-13 · 6 · `TopicMeta` gained an optional `levelTaglines`, read through `levelTagline()` in `data/curriculum.ts` · the curriculum gives Prompt Engineering its own level questions, and `LEVELS` holds LLM Fundamentals'. The landing page's Levels section still uses `LEVELS`.
+- 2026-12-13 · 6 · Screens now handle a partly written topic: unwritten lessons are not linked on `/progress`, the arcade hides levels with no games, and the landing Continue card says "All caught up for now" rather than "Topic complete" · the first two would have led to 404s or empty sections, and the card claimed completion at 4 of 12.
+- 2026-12-13 · 6 · Besides `BinSorter` and `Choice`, the kit gained `PickOne` (one question, one try) and `sorting.ts`; `ProviderFields` takes `only` · two new games need the same one-try question, and lesson B2 needs just the system and message fields.
+- 2026-12-13 · 6 · The template renderer is `lib/promptTemplate.ts`, with `[[if name]]` blocks, not part of Template Doctor · the TemplateFill animation uses it too.
+- 2026-12-13 · 6 · Brief the Bot measures word limits and bullet counts on the composed reply, and each mission can be skipped for 0 · code decides what code can decide, and no mission can trap a learner.
+- 2026-12-13 · 6 · Example Picker's 8 ticket tests cover four of the five categories (no bug report), and an odd-format example affects messages of its own kind · three examples can't cover five labels, so with all five a 3-point answer wouldn't exist.
+- 2026-12-13 · 6 · The topic hub's "On Pathfinder" link is `components/ui/PathfinderLink.tsx`, shared with the lesson header, and the island name left the hub's small header line · the hub never had the link this phase's acceptance criteria ask for, on either topic.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -665,9 +729,12 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
   - Google's guides now lead with the Interactions API. The API Playground and lesson I11 still show `generateContent`, and say so.
   - Google's docs give two tiling formulas for large images that disagree; lesson A14 states the simple 768×768 one.
 - The open-weights family list (`FACTS.openModels`) is from the roadmap and model knowledge. Attention weights, trade-off meters and model archetypes are made up and labelled as such.
+- Phase 6's lessons, game scenarios and review (Prompt Engineering, Beginner) are in the same position: written and checked by Claude only.
+- `FACTS.promptCaching` was read from the three official docs through a fetching agent. Google's page announces a write charge for Gemini 4 caching from **2027-01-12**, which the lesson doesn't mention: re-check after that date.
 
 **Not checked**
 - Real phones, Safari and Firefox.
+- Lighthouse since Phase 6 (Phase 8's quality pass covers the new topic).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
 
 **Minor**

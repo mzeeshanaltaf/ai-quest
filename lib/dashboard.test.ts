@@ -92,3 +92,39 @@ describe("export file", () => {
     expect(old).toEqual({ ok: false, error: "This file comes from a different version of AI Quest." });
   });
 });
+
+describe("two live topics", () => {
+  const prompt = lessonsFor("prompt-engineering");
+  const first = prompt[0];
+
+  it("counts both towards the path, and keeps each topic's own total", () => {
+    const records = { [lessons[0].id]: record(1, 1, at), [first.id]: record(0, 1, at) };
+    expect(topicProgress([...lessons, ...prompt], records)).toMatchObject({ completed: 2, total: 27 });
+    expect(topicProgress(lessons, records)).toMatchObject({ completed: 1, total: 15 });
+    expect(topicProgress(prompt, records)).toMatchObject({ completed: 1, total: 12 });
+  });
+
+  it("restores both topics after a reset", () => {
+    const store = createProgressStore(KNOWN_IDS);
+    for (const lesson of [lessons[0], first]) {
+      store.getState().markStep(lesson.id, 4);
+      store.getState().completeLesson(lesson.id);
+      store.getState().recordGame(lesson.gameId, 3, 10);
+    }
+    store.getState().recordReview("llm-fundamentals/beginner", 7, 10);
+    store.getState().recordReview("prompt-engineering/beginner", 8, 10);
+
+    const snapshot = () => {
+      const { lessons: l, reviews, games, lastLesson } = store.getState();
+      return { lessons: l, reviews, games, lastLesson };
+    };
+    const before = snapshot();
+    const json = store.getState().exportProgress();
+    store.getState().resetProgress();
+    expect(store.getState().importProgress(json)).toEqual({ ok: true });
+    expect(snapshot()).toEqual(before);
+    expect(Object.keys(before.lessons)).toHaveLength(2);
+    expect(Object.keys(before.reviews)).toHaveLength(2);
+    expect(before.lastLesson).toBe(first.id);
+  });
+});

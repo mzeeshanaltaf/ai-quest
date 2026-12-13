@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Arcade, { ArcadeView, type ArcadeLevel } from "@/components/arcade/Arcade";
 import Container from "@/components/ui/Container";
-import { LIVE_TOPICS } from "@/data/curriculum";
+import { levelTagline, LIVE_TOPICS } from "@/data/curriculum";
 import { GAME_TITLES } from "@/data/games";
 import { arcadeHref, lessonHref, levelLessons } from "@/data/topics";
 import { LEVELS } from "@/data/types";
@@ -32,13 +32,14 @@ export default async function ArcadePage({ params }: PageProps<"/learn/[topic]/a
   const topic = liveTopic((await params).topic);
   if (!topic) notFound();
 
+  // A level whose lessons aren't written yet has no games, so it is left out.
   const levels: ArcadeLevel[] = LEVELS.map((level) => ({
     id: level.id,
-    tagline: level.tagline,
+    tagline: levelTagline(topic, level.id),
     games: levelLessons(topic.id, level.id)
       .filter((l) => l.available)
       .map((l) => ({ gameId: l.gameId, title: GAME_TITLES[l.gameId], lessonTitle: l.title, lessonHref: lessonHref(l) })),
-  }));
+  })).filter((level) => level.games.length > 0);
 
   return (
     <Container className="py-8 sm:py-12">

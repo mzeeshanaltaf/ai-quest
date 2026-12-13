@@ -37,6 +37,8 @@ export interface TopicMeta {
   tools?: string[];
   icon: TopicIcon;
   status: TopicStatus;
+  /** Each level's question on the hub and arcade, when the defaults in `LEVELS` don't fit. */
+  levelTaglines?: Record<LevelId, string>;
   /** Planned lessons, for progress bars. Set on live topics. */
   lessonCount?: number;
 }

@@ -70,7 +70,7 @@ The project is built in phases, **one phase per Claude Code session**.
 - Env vars are all optional: the two Umami ones, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_FEEDBACK_EMAIL` (the footer's feedback link). `.env.example` is committed to a public repo, so its values stay blank; real values go in `.env.local`.
 - **Cache Components stays off** (`next.config.ts`): pages are statically generated and `/learn/[topic]` relies on `dynamicParams = false`.
 - Scripts: `npm run lint`, `npm run typecheck` (runs `next typegen` first), `npm test`, `npm run build`. Tests run in node; a test that needs the DOM starts with `// @vitest-environment jsdom`.
-- UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `Logo`, `Header`, `Footer`).
+- UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `PathfinderLink`, `Logo`, `Header`, `Footer`).
 
 ## Routes
 | Route | Purpose | Phase |
@@ -83,7 +83,7 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
 
-The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. v1 has one live topic, `llm-fundamentals`.
+The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. Two topics are live: `llm-fundamentals` and `prompt-engineering`. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
 
 **Metadata:** every page sets a `title`, `description` and canonical, and **no `openGraph`**: the layout leaves social titles to be filled from the page's own, and share images come from the `opengraph-image.tsx` files. `sitemap.ts` and the share cards are built from the topic registry.
 
@@ -96,7 +96,8 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 
 **Data files**
 - `data/types.ts`: the shared types above plus `LessonMeta`, `TopicMeta`.
-- `data/curriculum.ts`: the AI Developer path topics in roadmap order.
+- `data/curriculum.ts`: the AI Developer path topics in roadmap order. A topic can set its own `levelTaglines`; read them with `levelTagline(topic, level)`.
+- `data/topics/<topicId>/scenario.ts`: a topic's running example (Prompt Engineering's Acme Outdoor facts). Import them; don't restate them.
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
@@ -107,8 +108,8 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 **Lesson MDX** (`content/<topicId>/<level>/<nn>-<slug>.mdx`)
 - The body is a sequence of top-level `<Step kind="explain|animation|game|check|recap" title="…">` blocks, with string `kind` and `title`.
 - `lib/mdx/remark-step-index.mjs` adds `index` and `count` to each `Step` and exports `steps: { kind, title }[]` from the module, which the player and the hub read. `next.config.ts` names the plugin by **absolute path**: `@next/mdx` resolves the string from the MDX file's folder.
-- Lesson files use these without importing: `Step`, `Check`, `Callout`, `Analogy`, `KeyTerms`, `Reveal`, `<Animation name="…" />`, `<Game id="…" />` (registered in `mdx-components.tsx`).
-- A `check` step holds exactly one `<Check>`; other steps hold none. `data/topics/topics.test.ts` enforces the lesson anatomy.
+- Lesson files use these without importing: `Step`, `Check`, `Callout`, `Analogy`, `KeyTerms`, `Reveal`, `<Animation name="…" />`, `<Game id="…" />` (registered in `mdx-components.tsx`). Markdown links work too: internal ones go through `next/link`.
+- A `check` step holds exactly one `<Check>`; other steps hold none. `data/topics/topics.test.ts` enforces the lesson anatomy for every live topic (a new topic adds its level sizes to `SIZES`).
 - `LessonPlayer` reveals the steps one after another: Continue shows the next step and scrolls to it, and earlier steps stay readable.
 - A `check` step has to be answered correctly before Continue unlocks. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
 - A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
@@ -134,6 +135,7 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 **Game contract** (`components/games/kit`)
 - Every game is a client component typed `GameProps { onComplete(result: { score: number; max: number }): void; mode: 'lesson' | 'arcade' }`.
 - It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
+- Reuse the kit before writing a control: `BinSorter` (cards into bins), `Choice` (one of many), `PickOne` (one question, one try), `Slider`, `ProgressDots`, `GameButton`.
 - `GameShell` records the result through `recordGame`.
 - Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`.
 - Games are loaded lazily (`next/dynamic`).

@@ -24,6 +24,10 @@ export const ANIMATIONS = {
   DataRoutes: lazy(() => import("./DataRoutes")),
   PatchTokens: lazy(() => import("./PatchTokens")),
   SelectionFunnel: lazy(() => import("./SelectionFunnel")),
+  PromptSharpen: lazy(() => import("./PromptSharpen")),
+  SystemPin: lazy(() => import("./SystemPin")),
+  ShotsToPattern: lazy(() => import("./ShotsToPattern")),
+  TemplateFill: lazy(() => import("./TemplateFill")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

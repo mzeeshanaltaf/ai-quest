@@ -1,0 +1,133 @@
+
+<Step kind="explain" title="The request itself">
+
+The **user prompt** is the message asking for something: "Summarise this email", "Write a product description", "Why does this code fail?".
+
+The model can't read your mind. Whatever you leave out, it fills in with the most generic, most likely answer. So a vague request gets a vague reply, and the fix is usually to say more, not to say it more forcefully.
+
+</Step>
+
+<Step kind="explain" title="A contractor on day one">
+
+<Analogy>
+
+Imagine briefing a very capable contractor on their first day. They are quick and well read, but they know nothing about your project, your customers or what "done" looks like until you tell them. "Write about our tents" would get you a polite, general essay. A proper brief gets you the thing you wanted.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Sharpening a vague prompt">
+
+<Animation name="PromptSharpen" />
+
+</Step>
+
+<Step kind="explain" title="The parts of a good request">
+
+You don't need every part every time. Ask which of these the model would otherwise have to guess.
+
+- **Task:** what to do ("write", "summarise", "classify").
+- **Context:** the facts it needs, such as the product notes or the error message.
+- **Audience:** who will read it.
+- **Format:** bullets, a table, JSON, one sentence.
+- **Constraints:** a length, a tone, things that must be included.
+- **What good looks like:** an example, or the test you will judge it by.
+
+Compare `Write about our tents` with `Describe our two-person tent to first-time campers in 3 bullet points, under 60 words, using only these notes: …`.
+
+</Step>
+
+<Step kind="explain" title="Keep instructions and material apart">
+
+When the model should work **on** something, such as an email, a document or a log, put it inside clear markers. Tags like `<email>…</email>` or triple quotes both work. Then it can tell your instructions from the text.
+
+```python
+prompt = f"""Summarise the email in 2 bullet points.
+
+<email>
+{email_text}
+</email>"""
+```
+
+In TypeScript, a template literal with backticks does the same job.
+
+Say **what to do** rather than only what not to do: "answer in plain sentences" works better than "no markdown". When a rule matters, give the reason, so the model can apply it sensibly.
+
+</Step>
+
+<Step kind="explain" title="Read, change, compare">
+
+Your first prompt is a draft. Read the reply, **change one thing**, and compare. Changing five things at once tells you nothing about which one helped.
+
+In an app, the end user types the message and your code wraps it with the instructions and data around it. That wrapper is a [prompt template](/learn/prompt-engineering/beginner/prompt-templates), the fourth lesson of this level.
+
+<Callout type="remember">
+
+A reply is **simulated** in this lesson's game: it shows how details change an answer. A real model will word things differently each time.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Brief the bot">
+
+<Game id="brief-the-bot" />
+
+</Step>
+
+<Step kind="check" title="Which prompt?">
+
+<Check
+  type="mcq"
+  question="Which prompt is most likely to get a useful answer?"
+  options={[
+    { text: "Write something about our return policy.", why: "It doesn't say what kind of text, for whom or how long." },
+    { text: "Write a REALLY good return policy text. This is very important!!!", why: "Urgency adds no information about the task." },
+    { text: "Explain our returns to a customer who just received the wrong size, in 3 short steps, using only the policy below.", why: "It names the task, the audience, the format and the source of facts." },
+    { text: "You are a genius copywriter. Write about returns.", why: "Praise and a role don't tell it what you need." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="check" title="Missing details">
+
+<Check
+  type="true-false"
+  question="If your prompt leaves out something important, the model will ask you for it before answering."
+  answer={false}
+  why="False. It usually fills the gap with a generic guess. You can ask it to question you first, but you have to say so."
+/>
+
+</Step>
+
+<Step kind="check" title="Why the tags?">
+
+<Check
+  type="mcq"
+  question="Why wrap a pasted email in <email> tags?"
+  options={[
+    { text: "So the model can tell your instructions from the material", why: "Right. The tags mark where the text to work on starts and ends." },
+    { text: "Because models only read text inside tags", why: "They read everything you send." },
+    { text: "To make the request cheaper", why: "Tags add a few tokens." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "User prompt", definition: "The message with the specific request the model should answer." },
+    { term: "Context", definition: "The facts and material the model needs for the task." },
+    { term: "Delimiter", definition: "A marker, such as a tag, that shows where material starts and ends." },
+    { term: "Constraint", definition: "A limit on the answer: length, tone, what must be in it." },
+    { term: "Iteration", definition: "Improving a prompt by changing one thing and comparing the replies." },
+  ]}
+/>
+
+</Step>

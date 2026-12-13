@@ -1,0 +1,125 @@
+import ProviderFields from "@/components/lesson/ProviderFields";
+import { ACME } from "@/data/topics/prompt-engineering/scenario";
+
+<Step kind="explain" title="Rules for the whole conversation">
+
+The **system instruction** (also called the system prompt, or developer message) is written by the app's developer, not the end user. It says who the assistant is, what it should and shouldn't do, its tone and its output format, and it applies to **every turn**.
+
+The user message carries the specific request. Most models are trained to give system instructions more weight than user messages, but that is not a guarantee.
+
+</Step>
+
+<Step kind="explain" title="What goes where">
+
+- **System instruction:** the role, the audience, the rules, the tone, the output format, what to do when unsure, and when to hand over to a human.
+- **User message:** this request, and the data that comes with it.
+
+For our example shop, {ACME.name}, which sells {ACME.sells}: "Hand any refund over ${ACME.refundApprovalLimit} to a person" is a system instruction. "My order {ACME.orderIdExample} hasn't arrived" is a user message.
+
+</Step>
+
+<Step kind="animation" title="Pinned on top, every time">
+
+<Animation name="SystemPin" />
+
+</Step>
+
+<Step kind="explain" title="It travels with every request">
+
+A model [keeps no memory between requests](/learn/llm-fundamentals/intermediate/llm-apis). The system instruction is sent again every time, along with the history, so it **costs tokens on every call**.
+
+Each provider puts it in its own field:
+
+<ProviderFields only={["system", "messages"]} />
+
+</Step>
+
+<Step kind="explain" title="Writing a good one">
+
+Keep it organised, with short sections and bullet rules, and **say why** a rule exists.
+
+```text
+You are the support assistant for Acme Outdoor, a camping shop.
+
+Tone: friendly, plain, under 80 words.
+Rules:
+- Never promise a refund. A person approves them.
+- If you don't know, say so and offer a person.
+```
+
+A role focuses tone and scope. It does **not** add knowledge: calling a model a stock expert doesn't tell it what is on your shelves.
+
+</Step>
+
+<Step kind="explain" title="Not a vault, not a lock">
+
+A determined user can sometimes get a model to **repeat** its system prompt or to **ignore** it. So plan for both.
+
+<Callout type="warning">
+
+Never put a secret in a system prompt: no API keys, no private discount codes. And don't use it as a security control. Anything that must hold, such as who may get a refund, is checked **in your code**.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="System or user?">
+
+<Game id="system-or-user" />
+
+</Step>
+
+<Step kind="check" title="Which line?">
+
+<Check
+  type="mcq"
+  question="Which line belongs in the system instruction?"
+  options={[
+    { text: "Where is order A-10234?", why: "That is one customer's request." },
+    { text: "Always answer in the customer's language.", why: "Right. It holds for every turn and every customer." },
+    { text: "Here is a photo of my broken pole.", why: "It is material that arrives with one request." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A safe place?">
+
+<Check
+  type="true-false"
+  question="A system prompt is a safe place for an API key, because users can't see it."
+  answer={false}
+  why="False. A model can be talked into repeating its instructions. Keys stay in your server code and are never sent to the model."
+/>
+
+</Step>
+
+<Step kind="check" title="The bill">
+
+<Check
+  type="mcq"
+  question="Why does a long system instruction cost money on every request?"
+  options={[
+    { text: "Providers charge a storage fee for it", why: "It is billed as ordinary input." },
+    { text: "The model is retrained on it each time", why: "Sending a prompt doesn't train anything." },
+    { text: "It is sent again with each request", why: "Right. The API is stateless, so the whole text is read again. Caching can lower the price, not the need to send it." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "System instruction", definition: "The developer's standing rules, sent above every turn." },
+    { term: "System prompt", definition: "Another name for the system instruction." },
+    { term: "Developer message", definition: "What some APIs call the same thing." },
+    { term: "Role", definition: "Who the assistant is asked to be. It shapes tone, not knowledge." },
+    { term: "Instruction priority", definition: "Models are trained to weigh system rules above user messages, without guaranteeing it." },
+  ]}
+/>
+
+</Step>

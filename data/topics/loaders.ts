@@ -8,6 +8,7 @@ import type { LevelId, ReviewQuestion, TopicId } from "../types";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
+import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
 
 export interface LessonModule {
   default: ComponentType;
@@ -36,7 +37,16 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "advanced/multimodal": () => import("@/content/llm-fundamentals/advanced/14-multimodal.mdx"),
     "advanced/model-selection": () => import("@/content/llm-fundamentals/advanced/15-model-selection.mdx"),
   },
+  "prompt-engineering": {
+    "beginner/user-prompts": () => import("@/content/prompt-engineering/beginner/01-user-prompts.mdx"),
+    "beginner/system-instructions": () => import("@/content/prompt-engineering/beginner/02-system-instructions.mdx"),
+    "beginner/few-shot-prompting": () => import("@/content/prompt-engineering/beginner/03-few-shot-prompting.mdx"),
+    "beginner/prompt-templates": () => import("@/content/prompt-engineering/beginner/04-prompt-templates.mdx"),
+  },
 };
+
+/** Which lessons have a file registered, for the tests. */
+export const loaderKeys = (topicId: TopicId) => Object.keys(LESSON_LOADERS[topicId] ?? {});
 
 export async function loadLesson(topicId: TopicId, level: LevelId, slug: string): Promise<LessonModule> {
   const load = LESSON_LOADERS[topicId]?.[`${level}/${slug}`];
@@ -46,4 +56,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
+  "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW },
 };

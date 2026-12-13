@@ -3,6 +3,7 @@
 /** Shown on the topic hub once every lesson is complete. */
 import { motion } from "motion/react";
 import { Trophy } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import Card from "@/components/ui/Card";
 import { lessonsFor, levelLessons } from "@/data/topics";
@@ -20,7 +21,8 @@ export default function TopicComplete({
 }: {
   topicId: TopicId;
   title: string;
-  upNext?: { title: string; live: boolean };
+  /** `href` is null while that topic is still to come. */
+  upNext?: { title: string; href: string | null };
 }) {
   const hydrated = useHydrated();
   const records = useProgress((s) => s.lessons);
@@ -61,8 +63,17 @@ export default function TopicComplete({
       )}
       {upNext && (
         <p className="mt-4 font-semibold">
-          Up next: {upNext.title}
-          {!upNext.live && <span className="font-normal text-soft"> (coming soon)</span>}
+          Up next:{" "}
+          {upNext.href ? (
+            <Link href={upNext.href} className="inline-flex min-h-11 items-center underline underline-offset-4">
+              {upNext.title}
+            </Link>
+          ) : (
+            <>
+              {upNext.title}
+              <span className="font-normal text-soft"> (coming soon)</span>
+            </>
+          )}
         </p>
       )}
     </Card>

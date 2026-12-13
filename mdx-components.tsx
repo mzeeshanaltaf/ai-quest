@@ -1,4 +1,5 @@
 import type { MDXComponents } from "mdx/types";
+import Link from "next/link";
 import Animation from "@/components/anim/Animation";
 import Analogy from "@/components/lesson/Analogy";
 import Callout from "@/components/lesson/Callout";
@@ -23,6 +24,19 @@ const components: MDXComponents = {
   ol: (props) => <ol className="flex max-w-[68ch] list-decimal flex-col gap-1.5 pl-5 marker:font-semibold" {...props} />,
   h3: (props) => <h3 className="mt-2 text-lg font-semibold" {...props} />,
   strong: (props) => <strong className="font-semibold" {...props} />,
+  // Internal links stay in the app; anything else opens in a new tab. The focus ring is global.
+  a: ({ href = "", children, ...props }) => {
+    const style = "rounded-sm font-medium underline decoration-brand-dark underline-offset-4 hover:decoration-2";
+    return href.startsWith("/") ? (
+      <Link {...props} href={href} className={style}>
+        {children}
+      </Link>
+    ) : (
+      <a {...props} href={href} target="_blank" rel="noopener" className={style}>
+        {children}
+      </a>
+    );
+  },
   code: (props) => <code className="rounded bg-mist px-1.5 py-0.5 font-mono text-[0.88em]" {...props} />,
   pre: (props) => (
     <pre

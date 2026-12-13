@@ -66,3 +66,13 @@ export function ModelTiers() {
     />
   );
 }
+
+export function PromptCachingNotes() {
+  const { providers, asOf } = FACTS.promptCaching;
+  return (
+    <Rows
+      rows={providers.map((p) => [p.label, `${p.how} ${p.minimum} ${p.price}`])}
+      note={`From each provider's docs, as of ${formatAsOf(asOf)}. All three only reuse a start that is exactly the same. Minimums, lifetimes and prices differ by model and change often.`}
+    />
+  );
+}

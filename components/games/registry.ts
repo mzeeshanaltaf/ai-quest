@@ -5,6 +5,10 @@ import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
 import { MISSION_COUNT } from "./api-playground/config";
 import { MAX_SCORE as ATTENTION_MAX } from "./attention-beams/logic";
+import { MAX_SCORE as BRIEF_MAX } from "./brief-the-bot/logic";
+import { MAX_SCORE as EXAMPLE_MAX } from "./example-picker/logic";
+import { MAX_SCORE as ROLE_MAX } from "./system-or-user/logic";
+import { MAX_SCORE as TEMPLATE_MAX } from "./template-doctor/logic";
 import { MAX_SCORE as HOSTING_MAX } from "./host-or-hosted/logic";
 import { MAX_SCORE as MODALITY_MAX } from "./modality-match/logic";
 import { MAX_SCORE as MATCHMAKER_MAX } from "./model-matchmaker/logic";
@@ -127,5 +131,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Pick a model type, and add routing if it helps.", "Up to 2 points for each of 6 jobs."],
     max: MATCHMAKER_MAX,
     Component: lazy(() => import("./model-matchmaker/Game")),
+  },
+  "brief-the-bot": {
+    intro: "Build a prompt from chips and get the reply the goal asks for.",
+    howTo: ["Add chips, press Run, and read what the checklist says.", "2 points if every check passes first time, 1 if it takes more runs."],
+    max: BRIEF_MAX,
+    Component: lazy(() => import("./brief-the-bot/Game")),
+  },
+  "system-or-user": {
+    intro: "What belongs in the system instruction, and how do you fix it when a reply goes wrong?",
+    howTo: ["Round 1: sort eight sentences. Round 2: fix four conversations.", "1 point each."],
+    max: ROLE_MAX,
+    Component: lazy(() => import("./system-or-user/Game")),
+  },
+  "example-picker": {
+    intro: "Choose the few-shot examples, then see how a toy model handles messages it hasn't seen.",
+    howTo: ["Three tasks, each tested on 8 hidden messages.", "Up to 3 points for each task."],
+    max: EXAMPLE_MAX,
+    Component: lazy(() => import("./example-picker/Game")),
+  },
+  "template-doctor": {
+    intro: "Five templates produced bad prompts. Find the broken line and prescribe the fix.",
+    howTo: ["1 point for finding the line, 1 for the fix.", "You get one try at each."],
+    max: TEMPLATE_MAX,
+    Component: lazy(() => import("./template-doctor/Game")),
   },
 };
