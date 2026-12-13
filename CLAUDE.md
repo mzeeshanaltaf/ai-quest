@@ -23,9 +23,12 @@ The project is built in phases, **one phase per Claude Code session**.
 | 3 | [phase-3-intermediate-level.md](docs/plan/phase-3-intermediate-level.md) |
 | 4 | [phase-4-advanced-level-and-progress.md](docs/plan/phase-4-advanced-level-and-progress.md) |
 | 5 | [phase-5-polish.md](docs/plan/phase-5-polish.md) |
+| 6 | [phase-6-prompt-engineering-beginner.md](docs/plan/phase-6-prompt-engineering-beginner.md): Prompt Engineering setup + Beginner |
+| 7 | [phase-7-prompt-engineering-intermediate.md](docs/plan/phase-7-prompt-engineering-intermediate.md) |
+| 8 | [phase-8-prompt-engineering-advanced.md](docs/plan/phase-8-prompt-engineering-advanced.md): Advanced + topic quality pass |
 | X (last) | [phase-x-deploy.md](docs/plan/phase-x-deploy.md): deployment, numbered once all topic phases are done |
 
-**Content source of truth:** [docs/curriculum/llm-fundamentals.md](docs/curriculum/llm-fundamentals.md) has every lesson's explanation, animation, game and checks. [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
+**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
 ## Locked decisions
 - **Name:** AI Quest.

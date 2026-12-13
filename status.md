@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** the next topic, **Prompt Engineering**. It has no curriculum or phase plan yet, so the next session writes those first, following "Adding a new topic later" in [00-overview.md](docs/plan/00-overview.md); `/start-phase` needs a plan file. The user plans to share a private preview before that topic is built (see the decisions log).
-**Last updated:** 2026-12-13 (Phase 5 done)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log).
+**Last updated:** 2026-12-13 (Prompt Engineering planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -13,6 +13,9 @@
 | 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
 | 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ✅ Done | 2026-12-13 |
+| 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ⬜ Not started | |
+| 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ⬜ Not started | |
+| 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -71,6 +74,34 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Per-lesson feedback (Umami events) + footer feedback link
 - [x] README
 - [x] Acceptance criteria verified on a local production build
+
+### Phase 6: Prompt Engineering, setup & Beginner
+- [ ] Two live topics: manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked
+- [ ] `topics.test.ts` runs for every live topic; landing copy updated
+- [ ] `a` styling in `mdx-components.tsx`; Acme scenario file; `BinSorter` and `Choice` moved to the kit
+- [ ] Beginner lessons 01–04 (MDX)
+- [ ] Animations: PromptSharpen, SystemPin, ShotsToPattern, TemplateFill
+- [ ] Games: brief-the-bot, system-or-user, example-picker, template-doctor
+- [ ] Beginner review; `FACTS.promptCaching` with `asOf`
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 7: Prompt Engineering, Intermediate
+- [ ] `FACTS.structuredOutputs` and `FACTS.pydantic`, verified with `asOf`
+- [ ] `lib/jsonSchema.ts` (subset validator) and `lib/pydanticSim.ts` + tests
+- [ ] Intermediate lessons 05–08 (MDX)
+- [ ] Animations: ConstrainedDecode, SchemaCheck, ValidateGate, ValidationLayers
+- [ ] Games: parse-or-fail, schema-smith, validation-station, guard-the-pipeline (verdicts computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 8: Prompt Engineering, Advanced & topic finish
+- [ ] Advanced lessons 09–12 (MDX), lesson 12 the capstone
+- [ ] Animations: PromptBloat, VersionTimeline, RuleSplit, SupportPipeline
+- [ ] Games: prompt-diet, ship-or-rollback, prompt-or-code, support-builder
+- [ ] Advanced review; "Topic complete" with RAG up next
+- [ ] Quality bar for a new topic, over all 12 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase X: Deployment
 - [ ] Release check (quality checklist on later topics, facts re-verified, lint, typecheck, test, build)
@@ -304,6 +335,13 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Next.js does not load `.env.example`; local values go in `.env.local`.
 - The user may have `next dev` running on port 3000. Its output is `.next/dev`, so a build doesn't disturb it; serve production on another port.
 
+### Prompt Engineering planning session (2026-12-13)
+- Curriculum: [docs/curriculum/prompt-engineering.md](docs/curriculum/prompt-engineering.md). 12 lessons, 4 per level; the lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 6–8 (setup + Beginner, Intermediate, Advanced + quality pass). Phase X is still last.
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-prompt-workshop`, about lines 489–546). The roadmap names no tools for this topic.
+- What the engine still assumes about one topic (found while planning; Phase 6 fixes these): `data/topics/topics.test.ts` and `lib/dashboard.test.ts` test only `llm-fundamentals`; the FAQ and PathTrail copy say only LLM Fundamentals is out; `mdx-components.tsx` has no `a` mapping. Routes, the dashboard, the arcade, the sitemap and share cards already read the registry.
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -354,6 +392,12 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · 5 · API Playground sends no `temperature` to Anthropic or Google, and says why; lessons I8 and I9 now name the providers (replaces the Phase 3 "without naming models") · their newest models reject or ignore it.
 - 2026-12-13 · 5 · The context window range in `facts.ts` starts at 200,000 instead of 128,000 · matches the current models pages.
 - 2026-12-13 · 5 · Pushed-out, cut and eliminated items in three animations are struck through instead of faded · faded text failed AA contrast.
+- 2026-12-13 · planning · Prompt Engineering has 12 lessons, 4 per level: instructing (Beginner), structured and validated output (Intermediate), prompts as software (Advanced) · the roadmap has 9 subtopics, 3 anti-patterns and a project; each anti-pattern and the project get a lesson.
+- 2026-12-13 · planning · User prompts come before system instructions, the reverse of the roadmap's order · every developer has written a user prompt, so it is the easier way in.
+- 2026-12-13 · planning · Prompt games grade only chips, toggles and picks, never free-text prompts, and model replies are canned · there are no live LLM calls, and free text can't be graded without a model.
+- 2026-12-13 · planning · Structured-output verdicts come from code: a small JSON Schema validator for the subset the games use (`lib/jsonSchema.ts`, no Ajv) and a browser simulation of Pydantic v2's lax-mode checks · content can't drift from the truth, and no heavy dependency or Python runtime.
+- 2026-12-13 · planning · One fictional shop, Acme Outdoor, is the running example across the topic, with its facts in one file · the capstone builds on everything before it.
+- 2026-12-13 · planning · Prompt Engineering goes `live` in Phase 6 with only Beginner available, as LLM Fundamentals did in Phase 2 · nothing is deployed until Phase X.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)

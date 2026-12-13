@@ -20,7 +20,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Generation & limits: inference, temperature, top-p, hallucination, model limitations
 - Choosing models: open models, model selection, multimodal models
 
-**2. Prompt Engineering.**
+**2. Prompt Engineering.** Curriculum: [prompt-engineering.md](prompt-engineering.md).
 - Instructing: system instructions, user prompts, few-shot prompting, context engineering
 - Structured outputs: structured outputs, JSON Schema, Pydantic
 - Prompts as code: prompt templates, prompt versioning

@@ -51,7 +51,10 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 3 | Intermediate level | 6 lessons, animations and games (including ported *Turn the Dial*), sampling library, Intermediate review |
 | 4 | Advanced level & progress | 4 lessons, animations and games (including ported *Attention Beams*), Advanced review, `/progress` dashboard, arcade |
 | 5 | Polish | Content and accuracy pass, accessibility and mobile, performance, SEO/OG, error states, per-lesson feedback, README |
-| — | Other topics | One at a time, each as a new phase set (Prompt Engineering → RAG → AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
+| 6 | [Prompt Engineering: setup & Beginner](phase-6-prompt-engineering-beginner.md) | Two live topics; manifest for 12 lessons; 4 Beginner lessons, animations and games; Beginner review |
+| 7 | [Prompt Engineering: Intermediate](phase-7-prompt-engineering-intermediate.md) | 4 structured-output lessons, JSON Schema validator, Pydantic simulator, Intermediate review |
+| 8 | [Prompt Engineering: Advanced](phase-8-prompt-engineering-advanced.md) | 4 lessons ending in the support-assistant capstone, Advanced review, quality pass for the topic |
+| — | Other topics | One at a time, each as a new phase set (RAG → AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:
@@ -60,7 +63,7 @@ After deployment:
 - Optional accounts and sync: Better Auth + the shared Postgres on the VPS, merging local progress by timestamp.
 
 ## Adding a new topic later (the pattern v1 sets up)
-1. Write `docs/curriculum/<topic>.md`, following the LLM Fundamentals format.
+1. Write `docs/curriculum/<topic>.md`, following the LLM Fundamentals format, and its phase plans (Prompt Engineering's three, `phase-6` to `phase-8`, are the template: setup + Beginner, Intermediate, Advanced + quality pass).
 2. Add `data/topics/<topic>.ts` (manifest + loader map) and the review files.
 3. Add the MDX under `content/<topic>/…`, the animations and the games.
 4. Flip the topic to `status: 'live'` in `data/curriculum.ts`. The routes are generic by `[topic]` from Phase 2 on (see the Phase 2 note on route generality).
