@@ -1,0 +1,161 @@
+@AGENTS.md
+
+# AI Quest
+
+**Tagline:** *Master AI, one quest at a time.*
+
+AI Quest is an interactive learning site that teaches each topic of an AI career roadmap in depth. Every lesson explains a concept in plain words, shows it as an animation and lets the learner play with it in a mini-game, with inline checks along the way. Each topic has three levels: **Beginner**, **Intermediate** and **Advanced**. Progress is tracked in the browser.
+
+AI Quest is the companion to **Pathfinder AI** (https://pathfinder.zeeshanai.cloud, local repo `E:\Projects\Claude Code\4_Others\Roadmaps`). Pathfinder shows *what* to learn; AI Quest teaches it. v1 covers the **landing page** and the **LLM Fundamentals** topic of the **AI Developer** path. The other AI Developer topics come later, one at a time, after user feedback.
+
+## Session workflow (read first)
+The project is built in phases, **one phase per Claude Code session**.
+
+1. **Start of session:** run `/start-phase`, or do its steps by hand: read [status.md](status.md), then the current phase's plan in [docs/plan/](docs/plan/) and every file its "Read first" list names. Skim the handoff notes of earlier phases.
+2. **During the session:** implement only that phase's scope. If you must deviate from the plan or the contracts below, record it under "Decisions log" in status.md.
+3. **End of session:** run `/end-phase`. It verifies the work, updates status.md (checklist, status, handoff notes, known issues, next up) and proposes a commit, which needs the user's go-ahead. Update this file only if a project-wide convention or contract changed. The phase plan files are not edited after the fact; deviations go in the decisions log.
+
+| Phase | Plan file |
+|---|---|
+| — | [00-overview.md](docs/plan/00-overview.md): vision, decisions, architecture, future work |
+| 1 | [phase-1-scaffold-and-landing.md](docs/plan/phase-1-scaffold-and-landing.md) |
+| 2 | [phase-2-lesson-engine-and-beginner.md](docs/plan/phase-2-lesson-engine-and-beginner.md) |
+| 3 | [phase-3-intermediate-level.md](docs/plan/phase-3-intermediate-level.md) |
+| 4 | [phase-4-advanced-level-and-progress.md](docs/plan/phase-4-advanced-level-and-progress.md) |
+| 5 | [phase-5-polish-and-deploy.md](docs/plan/phase-5-polish-and-deploy.md) |
+
+**Content source of truth:** [docs/curriculum/llm-fundamentals.md](docs/curriculum/llm-fundamentals.md) has every lesson's explanation, animation, game and checks. [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
+
+## Locked decisions
+- **Name:** AI Quest.
+- **Scope:** the AI Developer path, without the foundation phases (Programming, Math, ML). v1 is the landing page plus LLM Fundamentals.
+- **Levels:** each topic's subtopics are **split across** Beginner, Intermediate and Advanced (not the same subtopics repeated at each level).
+- **Lesson anatomy (every lesson):** **Explain** (a few sentences) → **See it** (an animation) → **Play it** (a mini-game) → **Checks** (inline questions) → **Key terms** recap. Each level ends with a 10-question **review quiz**.
+- **Animations:** "animated GIFs" are built in code as SVG plus the `motion` library, not GIF files. Each one loops, has play/pause, and becomes a static frame when reduced motion is on.
+- **Gamification is light:** progress bars, ticks, review scores and mini-game best scores. **No XP, streaks or badges.**
+- **No hard locks:** every level and lesson is open from the start. Progress *suggests* the next lesson and never gates it, the same rule as Pathfinder.
+- **Persistence:** localStorage only (zustand `persist`), with no accounts and no backend in v1. The data model must stay ready for accounts and sync later: stable IDs and timestamps on every entry.
+- **No live LLM calls** in v1. Every interactive runs in the browser, and illustrative numbers are labelled as illustrative.
+- **Look:** a sibling of Pathfinder. Light, friendly and rounded, using Pathfinder's palette with developer green as the main accent.
+- **Hosting:** the Coolify VPS on a subdomain (proposed `quest.zeeshanai.cloud`, confirmed in Phase 5), auto-deployed from GitHub Actions like Pathfinder.
+- **Cross-links:** AI Quest links to Pathfinder. "Learn in depth →" links from Pathfinder to AI Quest are a later follow-up in the Pathfinder repo.
+
+## Stack
+- Next.js 16 (App Router, TypeScript, Turbopack) and Tailwind v4 through `@tailwindcss/postcss`, with design tokens in `app/globals.css` `@theme`.
+- `zustand` (persist), `motion` (animations), `lucide-react` (icons).
+- `@next/mdx` for lesson bodies (from Phase 2).
+- `gpt-tokenizer` (o200k_base, loaded lazily) for real tokenization in the browser. It is labelled "GPT-4o tokenizer; other models tokenize differently".
+- Vitest for logic tests.
+- Fonts: **Instrument Sans** for UI and **Geist Mono** for tokens and code, both through `next/font/google`.
+- Self-hosted Umami analytics, gated on `NEXT_PUBLIC_UMAMI_SCRIPT_URL` / `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+- **Cache Components stays off** (`next.config.ts`): pages are statically generated and `/learn/[topic]` relies on `dynamicParams = false`.
+- Scripts: `npm run lint`, `npm run typecheck` (runs `next typegen` first), `npm test`, `npm run build`. Tests run in node; a test that needs the DOM starts with `// @vitest-environment jsdom`.
+- UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `Logo`, `Header`, `Footer`).
+
+## Routes
+| Route | Purpose | Phase |
+|---|---|---|
+| `/` | Landing page | 1 |
+| `/learn` | AI Developer path: 7 topic cards (`live` or `soon`) | 1 |
+| `/learn/[topic]` | Topic hub: levels, lessons, progress, Continue | 2 (LLM Fundamentals placeholder in 1) |
+| `/learn/[topic]/[level]/[lesson]` | Lesson player (pages generated statically) | 2 |
+| `/learn/[topic]/[level]/review` | Level review quiz | 2 |
+| `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
+| `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
+
+The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. v1 has one live topic, `llm-fundamentals`.
+
+## Contracts (keep stable; changing one is a Decisions-log entry)
+**IDs**
+- `TopicId`: kebab-case slug, for example `llm-fundamentals`. Each topic also stores its Pathfinder `pathfinderPhaseId` (for example `dev-llm-lighthouse`) for cross-linking.
+- `LevelId`: `'beginner' | 'intermediate' | 'advanced'`.
+- `LessonId`: `` `${topicId}/${levelId}/${slug}` ``, for example `llm-fundamentals/beginner/tokens`. The lesson slug is also the URL segment. **Never rename a shipped ID**; add a migration instead.
+- `GameId`: kebab-case, for example `token-ninja`. `ReviewId`: `` `${topicId}/${levelId}` ``.
+
+**Data files**
+- `data/types.ts`: the shared types above plus `LessonMeta`, `TopicMeta`.
+- `data/curriculum.ts`: the AI Developer path topics in roadmap order.
+- `data/topics/<topicId>.ts`: the topic manifest: levels → `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }`, plus the loader map from lesson slug to `() => import('@/content/...mdx')`.
+- `data/topics/<topicId>/reviews/<level>.ts`: review questions, which reuse the `Check` question types.
+- `data/facts.ts`: figures that change quickly (context sizes, prices, model names) with an `asOf` date. Lessons read these values instead of hard-coding them.
+
+**Lesson MDX** (`content/<topicId>/<level>/<nn>-<slug>.mdx`)
+- The body is a sequence of `<Step kind="explain|animation|game|check|recap" title="…">` blocks. A remark plugin adds each `Step`'s index at build time; Phase 2 fixes the exact mechanism and records it here.
+- `LessonPlayer` reveals the steps one after another: Continue shows the next step and scrolls to it, and earlier steps stay readable.
+- A `check` step has to be answered before Continue unlocks. A wrong answer shows the explanation and lets the learner retry. Only the **first try** counts towards accuracy.
+- A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
+- The lesson counts as complete when the last step is reached.
+
+**Progress store** (`store/progress.ts`, key `ai-quest-progress` in `lib/storageKeys.ts`, starting at `version: 1`)
+```ts
+lessons:  Record<LessonId, { stepReached: number; startedAt: string; completedAt?: string;
+                             firstTryCorrect: number; checksTotal: number; updatedAt: string }>
+reviews:  Record<ReviewId, { best: number; total: number; lastScore: number; takenAt: string }>
+games:    Record<GameId,   { best: number; max: number; plays: number; updatedAt: string }>
+lastLesson: LessonId | null
+settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
+```
+- Follow Pathfinder's persist/version/migrate/merge/partialize pattern, and have `merge` drop IDs that are no longer known.
+- Actions: `markStep(lessonId, step)`, `recordCheck(lessonId, firstTryCorrect)`, `completeLesson(lessonId)`, `recordReview(reviewId, score, total)`, `recordGame(gameId, score, max)`, `setSetting(key, value)`, `resetProgress()` (keeps settings), `exportProgress(): string`, `importProgress(json): { ok: true } | { ok: false; error: string }` (replaces all progress). `recordCheck` does nothing once the lesson has `completedAt`, so replays don't change accuracy.
+- Data types, validation (`sanitizeProgress`) and import preview (`parseProgressExport`) are in `lib/progressSchema.ts`. The known-ID sets are in `data/knownIds.ts`; a kind with no set keeps every ID.
+- The export file is `{ app: 'ai-quest', version: 1, exportedAt, data }`.
+- Derived values (topic %, level %, suggested next lesson, Continue target) go in `lib/progress.ts` as pure functions with tests.
+
+**Game contract** (`components/games/kit`)
+- Every game is a client component typed `GameProps { onComplete(result: { score: number; max: number }): void; mode: 'lesson' | 'arcade' }`.
+- It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
+- `GameShell` records the result through `recordGame`.
+- Games are loaded lazily (`next/dynamic`).
+- Games must work with mouse, touch and keyboard.
+
+**Animation contract** (`components/anim`)
+- Every animation renders inside `AnimFrame`, which provides the caption, play/pause/replay, the optional "Illustrative" tag, a reduced-motion static frame, and pausing when off-screen.
+
+## Hydration rule (Next.js)
+- Lesson text is rendered on the server for SEO.
+- Anything that reads the progress store, `localStorage`, `Date.now()`, `Math.random()` or `window` must not run during the server render or the first client render. Gate it behind `useHydrated()` (`hooks/useHydrated.ts`), or load it with `dynamic(..., { ssr: false })` from a client component.
+- Games seed their randomness after mount.
+- For motion, read `useReducedMotionPref()` (`hooks/useReducedMotionPref.ts`), which applies the in-app setting over the system preference.
+- Real tokenization goes through `tokenize()` in `lib/tokenizer.ts`: one entry per token; `part` marks a token that holds only part of a character.
+- If buttons render but do nothing and there are no errors, suspect a hydration mismatch first.
+
+## Design
+- **Base:** white page, ink `#1f1c2c`, soft text `#5f5a72`, lines `#e3e2ea`, 10–16px radius, soft shadows, focus ring `#8b74cf`. This follows Pathfinder's landing page (`components/landing/ChoosePath.tsx`).
+- **Brand accent:** developer green, base `#7fd99a`, light `#c4f0cf`, dark `#45b06a`, saturated `#38c86b`.
+- **Level colors:**
+  - Beginner: green, light `#c4f0cf`, dark `#45b06a`.
+  - Intermediate: warm, base `#ffc078`, light `#ffe0b5`, dark `#e8954a`.
+  - Advanced: lavender, base `#b9a3ee`, light `#ddd2fa`, dark `#8b74cf`.
+- Category tints come from Pathfinder's `CATEGORY_TINTS`.
+- **Feel:** playful in the interactives, calm in the reading text (about 68ch measure, generous line height).
+- Mobile-first. Touch targets are at least 44px.
+- Respect `prefers-reduced-motion`, and the in-app setting overrides it.
+
+## Content rules
+- Topic and subtopic **names** come from Pathfinder's roadmap (`data/roadmap.ts`) and are not invented. The explanations, analogies, games and questions are authored content and follow [docs/curriculum/](docs/curriculum/).
+- Write for a developer who is new to AI: plain words, one idea per step, concrete examples. Avoid hype.
+- Be accurate. Hedge figures that change quickly and keep them in `data/facts.ts`. Label simulated numbers as "Illustrative".
+- Tokenizer demos say which tokenizer they use.
+
+## Reusable Pathfinder code (copy and adapt; there is no shared package)
+Base path: `E:\Projects\Claude Code\4_Others\Roadmaps\`
+| What | File |
+|---|---|
+| Palette | `lib/palette.ts` (`TRACK_COLORS`, `CATEGORY_TINTS`) |
+| Persisted store pattern | `store/progress.ts`, `lib/storageKeys.ts` |
+| Developer path content | `data/roadmap.ts` (LLM Fundamentals is at about lines 437–487; the other Developer phases follow it) |
+| Temperature / top-p sim | `components/minigames/sims/Temperature.tsx` (`distribution()`), config `TEMPERATURE` in `data/sims.ts` |
+| Attention sim | `components/minigames/sims/AttentionBeams.tsx` + its config in `data/sims.ts` |
+| Sim/game UI kit | `components/minigames/sims/simKit.tsx` (Slider, Illustrative, SimCard), `components/minigames/kit.tsx` (Feedback, GameButton, ProgressDots), `components/minigames/complete.ts` (shuffle, starsForAccuracy) |
+| Landing visual language | `components/landing/ChoosePath.tsx`, `app/page.tsx` |
+| Umami + metadata | `app/layout.tsx`, `lib/seo.ts` |
+| Deploy workflow | `.github/workflows/deploy.yml` (Coolify deploy API with retries) |
+
+When porting, remove Pathfinder's `MiniGameProps`, `PhaseId` and track coupling, and switch to AI Quest's `GameProps` and kit.
+
+## Environment gotchas (Windows)
+- The project path contains spaces (`AI Quest`). Quote paths in shell commands.
+- `create-next-app` refuses a folder that isn't empty and a folder name with spaces or capitals. Scaffold in a temp folder named `ai-quest`, then copy the files in (see Phase 1).
+- Don't use shell heredocs to write files. Use the Write/Edit tools.
+- Turbopack needs MDX remark/rehype plugins given by **string name** with serializable options in `next.config.ts`.
+- Next.js 16 has breaking changes compared with older versions. When in doubt, check the bundled guides in `node_modules/next/dist/docs/` (see `AGENTS.md`, which arrives with the Phase 1 scaffold) rather than memory.

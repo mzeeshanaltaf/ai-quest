@@ -1,0 +1,73 @@
+/** Shared types. The ID formats are contracts: see CLAUDE.md, "Contracts". */
+
+/** kebab-case slug, e.g. `llm-fundamentals`. */
+export type TopicId = string;
+
+export type LevelId = "beginner" | "intermediate" | "advanced";
+
+/** `${topicId}/${levelId}/${slug}`, e.g. `llm-fundamentals/beginner/tokens`. Never rename a shipped ID. */
+export type LessonId = `${string}/${LevelId}/${string}`;
+
+/** kebab-case, e.g. `token-ninja`. */
+export type GameId = string;
+
+export type ReviewId = `${string}/${LevelId}`;
+
+export type TopicStatus = "live" | "soon";
+
+export type TopicIcon = "llm" | "prompt" | "rag" | "agents" | "app" | "shield" | "watch";
+
+export interface SubtopicGroup {
+  title: string;
+  /** Subtopic names, verbatim from Pathfinder's roadmap. */
+  topics: string[];
+}
+
+export interface TopicMeta {
+  id: TopicId;
+  title: string;
+  /** The topic's island name on Pathfinder. */
+  islandName: string;
+  pathfinderPhaseId: string;
+  /** Verbatim from Pathfinder's roadmap. */
+  summary: string;
+  /** Pathfinder's suggested duration; some phases have none. */
+  duration?: string;
+  groups: SubtopicGroup[];
+  tools?: string[];
+  icon: TopicIcon;
+  status: TopicStatus;
+  /** Planned lessons, for progress bars. Set on live topics. */
+  lessonCount?: number;
+}
+
+export interface LessonMeta {
+  id: LessonId;
+  slug: string;
+  level: LevelId;
+  /** Position within the topic, starting at 1. */
+  order: number;
+  title: string;
+  summary: string;
+  minutes: number;
+  roadmapTopics: string[];
+  gameId: GameId;
+  /** Animation component name. */
+  animation: string;
+  /** False until the lesson's content exists. */
+  available: boolean;
+}
+
+export interface LevelMeta {
+  id: LevelId;
+  label: string;
+  tagline: string;
+  /** Key into `LEVEL_COLORS` (lib/palette.ts). */
+  color: LevelId;
+}
+
+export const LEVELS: readonly LevelMeta[] = [
+  { id: "beginner", label: "Beginner", tagline: "What is this thing?", color: "beginner" },
+  { id: "intermediate", label: "Intermediate", tagline: "How does it behave when I use it?", color: "intermediate" },
+  { id: "advanced", label: "Advanced", tagline: "What's inside, and which one should I pick?", color: "advanced" },
+];
