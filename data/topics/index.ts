@@ -21,3 +21,7 @@ export const lessonById = (id: string) =>
 export const lessonHref = (lesson: LessonMeta) => `/learn/${lesson.id}`;
 
 export const reviewHref = (topicId: TopicId, level: LevelId) => `/learn/${topicId}/${level}/review`;
+
+/** The topic's arcade, optionally with one game open. */
+export const arcadeHref = (topicId: TopicId, gameId?: string) =>
+  `/learn/${topicId}/arcade${gameId ? `?game=${gameId}` : ""}`;

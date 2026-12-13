@@ -1,28 +1,34 @@
-import { Flag } from "lucide-react";
 import type { Metadata } from "next";
-import Button from "@/components/ui/Button";
+import Dashboard from "@/components/progress/Dashboard";
 import Container from "@/components/ui/Container";
+import { LIVE_TOPICS } from "@/data/curriculum";
+import { lessonsFor } from "@/data/topics";
+import { loadLesson } from "@/data/topics/loaders";
+import type { LessonId } from "@/data/types";
 
 export const metadata: Metadata = {
   title: "Your progress",
   robots: { index: false },
 };
 
-/** Placeholder: the dashboard with export, import and reset arrives in Phase 4. */
-export default function ProgressPage() {
+/** Step counts come from the lesson files, so they are read here on the server. */
+async function stepCounts(): Promise<Record<LessonId, number>> {
+  const entries = await Promise.all(
+    LIVE_TOPICS.flatMap((topic) =>
+      lessonsFor(topic.id)
+        .filter((l) => l.available)
+        .map(async (l) => [l.id, (await loadLesson(topic.id, l.level, l.slug)).steps.length] as const),
+    ),
+  );
+  return Object.fromEntries(entries);
+}
+
+export default async function ProgressPage() {
   return (
-    <Container className="py-16 sm:py-24">
-      <div className="mx-auto flex max-w-xl flex-col items-center rounded-card border border-dashed border-line-strong px-6 py-12 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-brand-light">
-          <Flag aria-hidden className="size-7 text-brand-ink" />
-        </span>
-        <h1 className="mt-5 text-3xl font-semibold tracking-tight">Your progress dashboard is on the way</h1>
-        <p className="mt-3 leading-relaxed text-soft">
-          Lessons, review scores and game bests will show up here. Everything is saved in this browser only.
-        </p>
-        <Button href="/learn" size="lg" className="mt-7">
-          See the path
-        </Button>
+    <Container className="py-8 sm:py-12">
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-[clamp(34px,5vw,52px)] leading-[1.05] font-semibold tracking-tight">Your progress</h1>
+        <Dashboard stepCounts={await stepCounts()} />
       </div>
     </Container>
   );

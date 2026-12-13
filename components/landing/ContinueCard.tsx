@@ -29,7 +29,9 @@ export default function ContinueCard() {
       className="group mt-6 flex max-w-md items-center gap-4 rounded-card border border-brand-dark/40 bg-brand-light/40 p-4 transition-colors hover:border-brand-dark motion-safe:animate-rise"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold text-brand-ink">Continue where you left off</span>
+        <span className="block text-sm font-semibold text-brand-ink">
+          {target ? "Continue where you left off" : "Topic complete"}
+        </span>
         <span className="block font-semibold">{target ? target.title : topic.title}</span>
         <ProgressBar value={progress.percent} label={`${topic.title} progress`} className="mt-2" />
         <span className="mt-1.5 block text-sm text-soft tabular-nums">

@@ -1,0 +1,125 @@
+import { ModelTiers } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="Start from the task">
+
+Choosing a model means asking what the job needs:
+
+- **Quality:** how hard is it, and what does a mistake cost?
+- **Speed:** is someone waiting for the reply?
+- **Cost:** how many requests, and what budget?
+- **Context length:** how much has to fit at once?
+- **Modality:** text only, or images and audio too?
+- **Privacy and deployment:** where may the data go?
+
+The biggest model is rarely the right default.
+
+</Step>
+
+<Step kind="explain" title="Sizes of model">
+
+Providers usually offer several sizes. Larger models handle harder problems; smaller ones answer faster and cost much less. **Reasoning** models, or a reasoning setting, spend extra time thinking before they answer: more accurate on hard problems, slower and dearer.
+
+<ModelTiers />
+
+</Step>
+
+<Step kind="animation" title="Narrow the field">
+
+<Animation name="SelectionFunnel" />
+
+</Step>
+
+<Step kind="explain" title="A process that works">
+
+1. **Prove the task works** with a capable model. If the best one can't do it, a smaller one won't.
+2. **Build a small evaluation set:** real inputs with the answers you expect.
+3. **Try smaller and cheaper models** against that set.
+4. **Route** easy requests to a small, fast model and keep the big model for hard ones.
+
+Have a **fallback** too: a second model to use when the first is unavailable.
+
+<Callout type="remember">
+
+Rankings change often. Leaderboards are a starting point; your own evaluations are the evidence. Run them again when a new model ships.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Everything you learned, in one decision">
+
+Say you are building a support bot over your company's PDF manuals:
+
+- **Tokens and context** (Beginner): the manuals don't all fit, and every token you send costs money.
+- **Hallucination and limits:** the model doesn't know your products, so **retrieve** the right pages with **embeddings** and ask it to answer only from them.
+- **Temperature and APIs:** keep it low for factual answers, keep the key on your server, and check the finish reason.
+- **Multimodal:** diagrams in the PDFs may need a model with vision.
+- **Open or hosted, big or small:** decided by privacy, budget and what your evaluation set says.
+
+</Step>
+
+<Step kind="game" title="Model matchmaker">
+
+<Game id="model-matchmaker" />
+
+</Step>
+
+<Step kind="check" title="The process">
+
+<Check
+  type="order"
+  question="Put the model selection process in order."
+  items={[
+    "Prove the task works with a capable model",
+    "Build a small evaluation set",
+    "Try smaller, cheaper models against it",
+    "Route easy requests to the small model",
+  ]}
+  why="First show it can be done, then measure, then make it cheaper without losing quality."
+/>
+
+</Step>
+
+<Step kind="check" title="High volume">
+
+<Check
+  type="mcq"
+  question="A simple classification runs millions of times a day on a tight budget. Where do you start looking?"
+  options={[
+    { text: "The largest frontier model", why: "You would pay for ability this job doesn't use." },
+    { text: "A small, fast model", why: "Right. Check it against your examples, then keep it if it passes." },
+    { text: "Whatever tops a public leaderboard", why: "Leaderboards don't test your task or your budget." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Why not the best?">
+
+<Check
+  type="mcq"
+  question="Why not use the most capable model for everything?"
+  options={[
+    { text: "It costs more and is slower, often with no benefit for the task", why: "Right. Pay for capability only where the task needs it." },
+    { text: "Capable models can't do simple tasks", why: "They can. It is just wasteful." },
+    { text: "Its knowledge is always older", why: "Size doesn't decide the knowledge cut-off." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Model tier", definition: "A size class: large, mid or small." },
+    { term: "Latency", definition: "How long you wait for the reply." },
+    { term: "Routing", definition: "Sending each request to the model that suits it." },
+    { term: "Evaluation set", definition: "Real examples with expected answers, used to compare models." },
+    { term: "Trade-off", definition: "Getting more of one thing by accepting less of another." },
+  ]}
+/>
+
+</Step>

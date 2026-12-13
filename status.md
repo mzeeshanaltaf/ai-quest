@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 4, [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md). Start a new session and run `/start-phase`.
-**Last updated:** 2026-12-13 (Phase 3 built and verified)
+**Next up:** Phase 5, [Polish, feedback hooks & deployment](docs/plan/phase-5-polish-and-deploy.md). Start a new session and run `/start-phase`.
+**Last updated:** 2026-12-13 (Phase 4 built and verified)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -11,7 +11,7 @@
 | 1 | [Scaffold, design system & landing page](docs/plan/phase-1-scaffold-and-landing.md) | ✅ Done | 2026-12-13 |
 | 2 | [Lesson engine & Beginner level](docs/plan/phase-2-lesson-engine-and-beginner.md) | ✅ Done | 2026-12-13 |
 | 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
-| 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ⬜ Not started | |
+| 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
 | 5 | [Polish, feedback hooks & deployment](docs/plan/phase-5-polish-and-deploy.md) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -51,15 +51,15 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 4: Advanced level, progress dashboard & arcade
-- [ ] Advanced lessons 12–15 (MDX)
-- [ ] Animations: TransformerFlow, DataRoutes, PatchTokens, SelectionFunnel
-- [ ] Games: attention-beams (+ pipeline round), host-or-hosted, modality-match, model-matchmaker
-- [ ] Advanced review; "Topic complete" card
-- [ ] `/progress` dashboard with export / import (with preview) / reset
-- [ ] Arcade (`/learn/[topic]/arcade`)
-- [ ] Progress touches: header indicator, landing Continue, `/learn` %
-- [ ] Inventory of lessons, animations and games in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Advanced lessons 12–15 (MDX)
+- [x] Animations: TransformerFlow, DataRoutes, PatchTokens, SelectionFunnel
+- [x] Games: attention-beams (+ pipeline round), host-or-hosted, modality-match, model-matchmaker
+- [x] Advanced review; "Topic complete" card
+- [x] `/progress` dashboard with export / import (with preview) / reset
+- [x] Arcade (`/learn/[topic]/arcade`)
+- [x] Progress touches: header indicator, landing Continue, `/learn` %
+- [x] Inventory of lessons, animations and games in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 5: Polish, feedback hooks & deployment
 - [ ] Content and accuracy pass (`data/facts.ts` re-verified, `asOf` updated)
@@ -202,6 +202,48 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - A browser with the ColorZilla extension logs a hydration warning about `cz-shortcut-listen` on `<body>`. It is the extension, not the app.
 - In browser scripts, wait for a lazily loaded game before counting its elements: `count()` doesn't wait, and a slow first load reads as "not there".
 
+### Phase 4 (2026-12-13)
+**What exists**
+- All 15 lessons and 3 reviews are written. New content: `content/llm-fundamentals/advanced/12…15-*.mdx` (9–11 steps), `data/topics/llm-fundamentals/reviews/advanced.ts` (two capstone questions tagged `model-selection`).
+- `/learn/[topic]/arcade`: `app/learn/[topic]/arcade/page.tsx` + `components/arcade/Arcade.tsx`. The open game is `?game=<GameId>` (`arcadeHref()` in `data/topics/index.ts`).
+- `/progress`: `app/progress/page.tsx` (reads step counts on the server) + `components/progress/{Dashboard,DataControls}.tsx`. Import is also offered to a visitor with no progress.
+- `components/learn/TopicComplete.tsx` on the hub (confetti once per visit, none with reduced motion); `components/ui/ProgressBadge.tsx` in the header.
+- `lib/progress.ts` gained `isComplete`, `firstTryAccuracy`, `summarizeProgress`, `exportFileName`.
+- `components/games/kit/useFocusOnChange.ts`: moves focus into a game when the round changes. The four new games use it.
+- `components/lesson/FactExamples.tsx` (`OpenModelExamples`, `ImageTokenNotes`, `ModelTiers`), imported by lessons 13–15. `data/facts.ts` gained `openModels`, `imageTokens`, `modelTiers`.
+- Tests: `components/games/advanced.test.ts`, `lib/dashboard.test.ts`; `topics.test.ts` covers all three levels. 168 tests in all.
+
+**Inventory for the Phase 5 audit** (lesson ID is `llm-fundamentals/<level>/<slug>`)
+
+| # | Level | Slug | Animation | GameId | Max |
+|---|---|---|---|---|---|
+| 1 | beginner | `what-llms-are` | NextTokenLoop | `next-token-roulette` | 6 |
+| 2 | beginner | `tokens` | TokenStream | `token-ninja` | 8 |
+| 3 | beginner | `tokenization` | BpeMerges | `merge-master` | 6 |
+| 4 | beginner | `context-window` | ContextSlide | `context-packer` | 9 |
+| 5 | beginner | `hallucination` | FactCheckSweep | `fact-or-fabrication` | 7 |
+| 6 | intermediate | `inference` | TrainVsInfer | `latency-race` | 6 |
+| 7 | intermediate | `embeddings` | EmbeddingSpace | `embedding-galaxy` | 9 |
+| 8 | intermediate | `temperature` | SoftmaxBars | `turn-the-dial` | 3 |
+| 9 | intermediate | `top-p` | NucleusCut | `turn-the-dial-top-p` | 3 |
+| 10 | intermediate | `model-limitations` | StrawberryTokens | `limit-or-not` | 10 |
+| 11 | intermediate | `llm-apis` | RequestRoundTrip | `api-playground` | 5 |
+| 12 | advanced | `transformer` | TransformerFlow | `attention-beams` | 7 |
+| 13 | advanced | `open-models` | DataRoutes | `host-or-hosted` | 6 |
+| 14 | advanced | `multimodal` | PatchTokens | `modality-match` | 8 |
+| 15 | advanced | `model-selection` | SelectionFunnel | `model-matchmaker` | 12 |
+
+**Verification done** (production and dev builds, installed Chrome via `playwright-core` from the session scratchpad; the scripts were not committed)
+- All 15 lessons and 3 reviews completed at 1280px and 375px (emulated), ending in "Topic complete". The four new games reach full score in their lessons.
+- Export → reset → import restores the saved state exactly; a broken file shows an error and changes nothing.
+- All 15 games open and start in the arcade. Only Modality Match and Attention Beams were played to the end there.
+- Attention Beams numbers are identical to Pathfinder's; reduced motion steps its loop by hand.
+- Regression: Token Ninja and Limit or Not played to the end. No hydration warnings.
+
+**Gotchas**
+- A dev server started before a page existed answered 404 to the first request for it (seen again with the Advanced review), then 200.
+- Stopping `next start` can leave the child `node` process serving the port. After a rebuild, that stale server breaks client chunks: check the port and stop it by PID.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -234,14 +276,20 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - 2026-12-13 · 3 · StrawberryTokens shows `st · raw · berry`, not the curriculum's `str · aw · berry` · that is the real o200k split.
 - 2026-12-13 · 3 · Lessons I8 and I9 say some newer models ignore or reject temperature and top-p (`FACTS.samplingSupport`) · true at the time of writing and not in the curriculum.
 - 2026-12-13 · 3 · Added `components/lesson/ProviderFields.tsx`, imported by lesson I11 · the field names then come from `data/facts.ts`.
+- 2026-12-13 · 4 · Attention Beams keeps Pathfinder's five sentences (none uses "they", which the curriculum mentions), runs ordering before the generation loop, and scores the pipeline 2 (first try), 1 (retry), 0 (shown): max 7 · the plan asks for Pathfinder's behaviour, and the loop would give the order away.
+- 2026-12-13 · 4 · Model Matchmaker scores 2 minus 1 per soft mismatch, and 0 for a hard one (privacy, a missing modality, or quality two tiers short). Routing through the hosted small model counts as sending data out · the curriculum says only "requirement fit".
+- 2026-12-13 · 4 · Host or Hosted's "50M requests" scenario mentions a few unclear cases, so Hybrid is the best answer once · otherwise one of the three choices was never right.
+- 2026-12-13 · 4 · No UI for the reduced-motion setting yet; left for the Phase 5 accessibility pass · no plan asks for it, and the CSS entrance effects would need wiring too.
+- 2026-12-13 · 4 · `QuestionCard`'s `onSolved` now says `"answered"` or `"shown"` · the pipeline round scores them differently.
+- 2026-12-13 · 4 · Model tier names, open-model families and image-token rules are in `data/facts.ts`; lessons read them through `components/lesson/FactExamples.tsx` · they change often. Google's models page labels no tiers, so that grouping is ours.
 
 ## Known issues
 - Accuracy points to re-check in Phase 5 (`FACTS.providers`, checked 2026-12-13): the official pages are long and were read through a summarising fetch. Not confirmed from them: Anthropic's temperature range of 0–1, OpenAI's response-level `status` values and `usage` field names, and Gemini's `contents` schema. These rest on secondary sources or model knowledge. Also open: that OpenAI's reasoning models reject temperature (model knowledge), and whether Gemini 3.6+ ignores `temperature` as well as top-p and top-k (the two readings disagreed).
 - The tokenizer chunk is about 2 MB (about 1 MB gzipped) and downloads right after the landing page mounts. It doesn't block the first paint, but check its Lighthouse cost in Phase 5 (for example, load it when idle or on first interaction).
-- Export, import and reset exist in the store and are unit-tested, but have no UI until Phase 4.
 - Not yet checked: real phones, Safari and Firefox, a screen reader, Lighthouse.
-- Keyboard: when a game button disappears after an answer, focus drops to the page. Tab still reaches the next control (checked in Next-Token Roulette), but when replaying an already finished game, Enter on the page would continue the lesson. The Phase 3 games do the same where a button goes away ("Next match-up", the last card in Limit or Not). Fix in the Phase 5 accessibility pass.
-- The in-app reduced-motion setting stills the animations and game motion, but not the CSS entrance effects (`motion-safe:` classes). No plan file gives that setting a UI yet; decide in Phase 4.
+- Keyboard: in the Phase 2 and 3 games, when a button disappears after an answer, focus drops to the page. Tab still reaches the next control (checked in Next-Token Roulette), but when replaying an already finished game, Enter on the page would continue the lesson. Seen where a button goes away ("Next match-up", the last card in Limit or Not). Fix in the Phase 5 accessibility pass, for example with `useFocusOnChange`.
+- The in-app reduced-motion setting stills the animations and game motion, but not the CSS entrance effects (`motion-safe:` classes), and it has no UI. Add both or neither in the Phase 5 accessibility pass.
+- Advanced facts to re-check in Phase 5: the model tier names and image-token rules came from the providers' pages through a summarising fetch (2026-12-13); the open-weights family list is from the roadmap and model knowledge. The Advanced lesson text, game scenarios and review were written from model knowledge. Attention weights, trade-off meters and model archetypes are made up and labelled as such.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
 - The lesson facts, the Fact or Fabrication claims and the made-up-but-realistic example price were written from model knowledge; only the context window range was checked on the web. The same goes for the Intermediate lesson text and game feedback, apart from the provider field names. Re-verify in the Phase 5 accuracy pass.
 - `README.md` is still the `create-next-app` default (Phase 5 writes it).

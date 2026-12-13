@@ -9,6 +9,7 @@ import { reviewBreakdown } from "@/lib/review";
 import remarkStepIndex from "@/lib/mdx/remark-step-index.mjs";
 import { continueTarget, levelProgress, suggestedNext, topicProgress } from "@/lib/progress";
 import { lessonById, lessonsFor, levelLessons } from "./index";
+import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 
@@ -31,11 +32,8 @@ describe("LLM Fundamentals manifest", () => {
     for (const l of lessons) expect(GAME_TITLES[l.gameId], l.gameId).toBeDefined();
   });
 
-  it("makes the Beginner and Intermediate lessons available", () => {
-    expect(lessons.filter((l) => l.available).map((l) => l.level)).toEqual([
-      ...Array(5).fill("beginner"),
-      ...Array(6).fill("intermediate"),
-    ]);
+  it("makes all 15 lessons available", () => {
+    expect(lessons.filter((l) => l.available)).toHaveLength(15);
   });
 
   it("works with the progress selectors", () => {
@@ -50,7 +48,7 @@ describe("LLM Fundamentals manifest", () => {
   });
 });
 
-describe.each(["beginner", "intermediate"] as const)("%s lesson files", (level) => {
+describe.each(["beginner", "intermediate", "advanced"] as const)("%s lesson files", (level) => {
   const dir = join(process.cwd(), "content", "llm-fundamentals", level);
   const files = readdirSync(dir).filter((f) => f.endsWith(".mdx"));
   const inLevel = levelLessons("llm-fundamentals", level);
@@ -86,6 +84,7 @@ describe.each(["beginner", "intermediate"] as const)("%s lesson files", (level) 
 describe.each([
   ["beginner", BEGINNER_REVIEW],
   ["intermediate", INTERMEDIATE_REVIEW],
+  ["advanced", ADVANCED_REVIEW],
 ] as const)("%s review", (level, review) => {
   it("has 10 questions covering every lesson in the level", () => {
     expect(review).toHaveLength(10);

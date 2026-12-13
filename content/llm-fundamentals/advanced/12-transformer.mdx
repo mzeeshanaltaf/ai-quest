@@ -1,0 +1,121 @@
+
+<Step kind="explain" title="The machine under the hood">
+
+Nearly every LLM you use is built on the **Transformer**. You don't need to build one. Knowing how text flows through it explains a lot of behaviour you have already seen.
+
+The flow has four parts:
+
+1. Text becomes **tokens**.
+2. Each token becomes an **embedding**, plus information about its **position**.
+3. These vectors pass through a stack of **layers** of the same design.
+4. The last position's vector becomes **probabilities** for the next token.
+
+</Step>
+
+<Step kind="explain" title="A meeting that runs in rounds">
+
+<Analogy>
+
+Picture a meeting where every word has a seat. In each round, a word glances back at the words that spoke before it, takes notes from the ones that matter to it, then thinks on its own for a moment. After many rounds, the last seat knows enough about the whole conversation to guess what comes next.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="From words to the next word">
+
+<Animation name="TransformerFlow" />
+
+</Step>
+
+<Step kind="explain" title="What each layer does">
+
+**Self-attention** lets every token look at the earlier tokens and decide how much each one matters to it. In "The cat sat because it was tired", the token *it* gives most of its weight to *cat*. You can think of it as a soft look-up: not one answer, but a mix, weighted by relevance.
+
+A layer runs several attention **heads** side by side. Different heads can track different relationships, such as which noun a pronoun points to, or which verb goes with a subject.
+
+A small **feed-forward network** then refines each token's vector on its own. The next layer starts from that result.
+
+<Callout type="remember">
+
+The model's **parameters** are the learned numbers inside these layers. When a model is described as having billions of parameters, these are what is counted.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Two consequences you can feel">
+
+**It only looks back.** In a model like GPT, a **causal mask** hides later tokens: each token sees itself and what came before. That is why text is written left to right, one token at a time.
+
+**Long inputs are expensive.** Attention compares tokens with each other, so doubling the input much more than doubles the number of comparisons. Real systems use shortcuts to reduce this, but long contexts still cost more time and money.
+
+</Step>
+
+<Step kind="game" title="Attention beams and the pipeline">
+
+<Game id="attention-beams" />
+
+</Step>
+
+<Step kind="check" title="Put it in order">
+
+<Check
+  type="order"
+  question="Order what happens between your prompt and the next token."
+  items={[
+    "The text is split into tokens",
+    "Tokens become vectors with position information",
+    "The vectors pass through the layers",
+    "The last vector becomes next-token probabilities",
+  ]}
+  why="Tokens, then embeddings and positions, then the stack of layers, then probabilities. One token is picked and the loop starts again."
+/>
+
+</Step>
+
+<Step kind="check" title="What attention is for">
+
+<Check
+  type="mcq"
+  question="What does self-attention let a token do?"
+  options={[
+    { text: "Look up facts in a database", why: "There is no database inside the model." },
+    { text: "Weigh how relevant other tokens are to it", why: "Right. It mixes in information from the tokens that matter most." },
+    { text: "Change the tokens that came before it", why: "Earlier tokens can't be affected by later ones in a causal model." },
+    { text: "Pick the temperature", why: "Temperature is a setting you choose, applied after the model's output." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Why length costs">
+
+<Check
+  type="mcq"
+  question="Why do longer contexts cost more compute?"
+  options={[
+    { text: "Attention compares tokens with each other", why: "Right. More tokens means many more comparisons." },
+    { text: "Each extra token adds a new layer", why: "The number of layers is fixed when the model is built." },
+    { text: "The model has to grow more parameters", why: "Parameters don't change while the model runs." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Transformer", definition: "The network design behind most LLMs." },
+    { term: "Self-attention", definition: "How each token weighs the other tokens' relevance to it." },
+    { term: "Attention head", definition: "One of several attention computations running side by side." },
+    { term: "Positional information", definition: "What tells the model the order of the tokens." },
+    { term: "Layer", definition: "One block of attention plus feed-forward. Models stack many." },
+    { term: "Causal mask", definition: "The rule that a token can't see later tokens." },
+  ]}
+/>
+
+</Step>

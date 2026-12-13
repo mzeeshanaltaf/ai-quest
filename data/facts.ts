@@ -58,6 +58,38 @@ export const FACTS = {
    * models have not accepted them. Lessons say this without naming models.
    */
   samplingSupport: { asOf: "2026-12" },
+  /** Examples of open-weights model families and of tools that run them. Not a ranking. */
+  openModels: {
+    families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],
+    localRunners: ["Ollama", "LM Studio"],
+    servingEngines: ["vLLM"],
+    asOf: "2026-12",
+  },
+  /**
+   * How an image is counted in tokens. The two providers shown count differently on purpose.
+   * Anthropic: one token per 28×28-pixel patch, large images are scaled down first.
+   * https://platform.claude.com/docs/en/build-with-claude/vision
+   * Google: small images cost a flat amount, larger ones are cut into 768×768 tiles.
+   * https://ai.google.dev/gemini-api/docs/tokens
+   */
+  imageTokens: {
+    anthropic: { patchPx: 28, example: { width: 1000, height: 1000, tokens: 1296 } },
+    google: { smallMaxPx: 384, tilePx: 768, tokensPerTile: 258 },
+    asOf: "2026-12",
+  },
+  /**
+   * Example model names per size tier, from each provider's own models page:
+   * https://platform.claude.com/docs/en/about-claude/models/overview
+   * https://developers.openai.com/api/docs/models
+   * https://ai.google.dev/gemini-api/docs/models
+   * Google's page doesn't label tiers; the grouping of its names here is ours.
+   */
+  modelTiers: {
+    large: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Carbon"],
+    mid: ["Claude Sonnet 5.5", "GPT-6.2 Sol", "Gemini 4 Hydrogen"],
+    small: ["Claude Haiku 5.5", "GPT-6 Luna", "Gemini 3.5 Flash-Lite"],
+    asOf: "2026-12",
+  },
 } as const;
 
 export type ProviderId = "openai" | "anthropic" | "google";

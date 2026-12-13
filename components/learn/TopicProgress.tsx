@@ -17,7 +17,7 @@ export default function TopicProgress({ topicId, title }: { topicId: TopicId; ti
     <div>
       <ProgressBar value={progress.percent} label={`${title} progress`} />
       <p className="mt-1.5 text-sm text-soft tabular-nums">
-        {progress.completed} of {progress.total} lessons complete
+        {progress.completed} of {progress.total} lessons complete · {progress.percent}%
       </p>
     </div>
   );

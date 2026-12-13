@@ -1,0 +1,95 @@
+import { OpenModelExamples } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="A model you can download">
+
+So far you have mostly met **hosted** models: you send a request to a provider's API. An **open-weights** model is one whose learned numbers you can download and run yourself, on your laptop, your server or your own cloud account.
+
+That changes who controls the data, the cost and the upkeep.
+
+</Step>
+
+<Step kind="explain" title="Open weights is not always open source">
+
+- **Closed, hosted:** you can only call the model through an API.
+- **Open weights:** you can download and run the model. The training data and training code are often not shared.
+- **Open source:** in the fuller sense, enough is published to study and rebuild the model. Fewer models go this far.
+
+</Step>
+
+<Step kind="animation" title="Where does your data go?">
+
+<Animation name="DataRoutes" />
+
+</Step>
+
+<Step kind="explain" title="What you gain and what you take on">
+
+**Self-hosting gives you** control over where data goes, the freedom to **fine-tune** the model, costs that can be lower at high and steady volume, and no dependence on a provider changing or retiring the model.
+
+**In return you take on** hardware, scaling, monitoring and updates. The largest hosted models often still lead on quality.
+
+**A hosted API gives you** top capability with no infrastructure. You pay per token, and your data goes to the provider, under its data policy. Read that policy.
+
+Many teams run a **hybrid**: their own model for sensitive or high-volume work, an API for the hardest requests.
+
+</Step>
+
+<Step kind="explain" title="Running one">
+
+Models come in sizes, and bigger ones need more memory. **Quantisation** stores the weights with less precision, so a model fits on smaller hardware, usually with some loss of quality.
+
+<OpenModelExamples />
+
+<Callout type="warning">
+
+Licences vary. Some allow any use, others restrict commercial use or large companies. Check the licence of the exact model before you ship.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Host or hosted?">
+
+<Game id="host-or-hosted" />
+
+</Step>
+
+<Step kind="check" title="The regulated company">
+
+<Check
+  type="mcq"
+  question="What is the main reason a regulated company might host a model itself?"
+  options={[
+    { text: "Open models always give better answers", why: "Often the strongest models are hosted ones." },
+    { text: "It keeps control over where its data goes", why: "Right. The data can stay on systems the company controls." },
+    { text: "It needs no staff to run", why: "Self-hosting adds operations work." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Always cheaper?">
+
+<Check
+  type="true-false"
+  question="Running an open model yourself is always cheaper than using an API."
+  answer={false}
+  why="False. Hardware costs money even when idle, and someone has to run it. At low or uneven volume, paying per token is often cheaper."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Open weights", definition: "A model whose learned numbers you can download and run." },
+    { term: "Self-hosting", definition: "Running the model on hardware or a cloud account you control." },
+    { term: "Quantisation", definition: "Storing weights with less precision so the model needs less memory." },
+    { term: "Fine-tuning", definition: "Extra training that adapts a model to your task or style." },
+    { term: "Licence", definition: "The terms that say what you may do with a model." },
+  ]}
+/>
+
+</Step>

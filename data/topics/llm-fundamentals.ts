@@ -133,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: [],
     gameId: "attention-beams",
     animation: "TransformerFlow",
+    available: true,
   },
   {
     slug: "open-models",
@@ -142,6 +143,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["open models"],
     gameId: "host-or-hosted",
     animation: "DataRoutes",
+    available: true,
   },
   {
     slug: "multimodal",
@@ -151,6 +153,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["multimodal models"],
     gameId: "modality-match",
     animation: "PatchTokens",
+    available: true,
   },
   {
     slug: "model-selection",
@@ -160,6 +163,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["model selection"],
     gameId: "model-matchmaker",
     animation: "SelectionFunnel",
+    available: true,
   },
 ];
 

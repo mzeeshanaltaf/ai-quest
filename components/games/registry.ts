@@ -4,6 +4,10 @@
 import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
 import { MISSION_COUNT } from "./api-playground/config";
+import { MAX_SCORE as ATTENTION_MAX } from "./attention-beams/logic";
+import { MAX_SCORE as HOSTING_MAX } from "./host-or-hosted/logic";
+import { MAX_SCORE as MODALITY_MAX } from "./modality-match/logic";
+import { MAX_SCORE as MATCHMAKER_MAX } from "./model-matchmaker/logic";
 import { MAX_SCORE as CONTEXT_MAX } from "./context-packer/config";
 import { MAX_SCORE as GALAXY_MAX } from "./embedding-galaxy/logic";
 import { MAX_SCORE as FACT_MAX } from "./fact-or-fabrication/logic";
@@ -99,5 +103,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Change the settings, then press Send. Nothing leaves your browser.", "1 point per mission."],
     max: MISSION_COUNT,
     Component: lazy(() => import("./api-playground/Game")),
+  },
+  "attention-beams": {
+    intro: "See which words a model looks at, then put its pipeline together.",
+    howTo: ["1 point per sentence.", "Up to 2 points for ordering the five stages."],
+    max: ATTENTION_MAX,
+    Component: lazy(() => import("./attention-beams/Game")),
+  },
+  "host-or-hosted": {
+    intro: "Six teams need a model. Should they call an API, run their own, or both?",
+    howTo: ["1 point for the best choice, ½ for a workable one.", "Watch what each choice trades away."],
+    max: HOSTING_MAX,
+    Component: lazy(() => import("./host-or-hosted/Game")),
+  },
+  "modality-match": {
+    intro: "Eight real jobs: what goes into the model, and what comes out?",
+    howTo: ["Pick the input, the output, and whether it must generate images or audio.", "1 point when all three are right."],
+    max: MODALITY_MAX,
+    Component: lazy(() => import("./modality-match/Game")),
+  },
+  "model-matchmaker": {
+    intro: "Match each job to a model that meets its needs without overpaying.",
+    howTo: ["Pick a model type, and add routing if it helps.", "Up to 2 points for each of 6 jobs."],
+    max: MATCHMAKER_MAX,
+    Component: lazy(() => import("./model-matchmaker/Game")),
   },
 };

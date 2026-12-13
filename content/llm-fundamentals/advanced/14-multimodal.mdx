@@ -1,0 +1,101 @@
+import { ImageTokenNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="More than text">
+
+A **modality** is a kind of data: text, images, audio, video. A **multimodal** model accepts more than text. It can take images, audio and speech, or whole documents such as PDFs, and some models can also produce images or audio.
+
+Typical uses: reading charts and screenshots, pulling fields from invoices, transcribing and summarising calls, and answering questions about a whole PDF.
+
+Check both directions separately: a model that **reads** images often can't **make** them.
+
+</Step>
+
+<Step kind="explain" title="One desk, many kinds of paper">
+
+<Analogy>
+
+A colleague at a desk can be handed a typed note, a photo, a chart or a voice recording, and answer about all of them together. A text-only model is that colleague with everything but the typed notes taken away.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="An image becomes input">
+
+<Animation name="PatchTokens" />
+
+</Step>
+
+<Step kind="explain" title="Pictures cost tokens too">
+
+The model doesn't look at a picture the way you do. The image is cut into small **patches**, and each patch (or group of them) becomes tokens or embeddings that sit in the context next to your text.
+
+So images **use up context and cost tokens**. A higher resolution means more patches, so more tokens. Shrinking an image saves money, until the small text in it becomes unreadable.
+
+<ImageTokenNotes />
+
+</Step>
+
+<Step kind="explain" title="Speech, and where it goes wrong">
+
+For audio there are two common routes. A **speech-to-text** step turns the recording into a transcript and an ordinary model reads it. Or a **native audio** model takes the sound directly, keeping things a transcript loses, such as tone.
+
+Watch out for these limits:
+
+- Small or blurry text in images gets misread.
+- Counting many objects is unreliable.
+- The model can **hallucinate** details that aren't in the picture.
+
+<Callout type="tip">
+
+For anything that matters, such as an amount on an invoice, ask for a structured answer and check it in code or by eye.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Modality match">
+
+<Game id="modality-match" />
+
+</Step>
+
+<Step kind="check" title="Big pictures">
+
+<Check
+  type="mcq"
+  question="Why might a high-resolution image cost more to process?"
+  options={[
+    { text: "It has more patches, so more tokens", why: "Right. Cost follows the number of tokens." },
+    { text: "It raises the temperature", why: "Temperature is a setting and has nothing to do with the image." },
+    { text: "It needs a longer system prompt", why: "The system prompt doesn't change with the picture." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Trusting your eyes">
+
+<Check
+  type="true-false"
+  question="Multimodal models can't hallucinate about images, because they can see them."
+  answer={false}
+  why="False. They can misread text, miscount and describe things that aren't there."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Multimodal", definition: "Able to work with more than one kind of data." },
+    { term: "Modality", definition: "A kind of data: text, image, audio or video." },
+    { term: "Vision", definition: "A model's ability to take images as input." },
+    { term: "Speech-to-text", definition: "Turning spoken audio into a written transcript." },
+    { term: "Image patches", definition: "The small squares an image is cut into before the model reads it." },
+  ]}
+/>
+
+</Step>

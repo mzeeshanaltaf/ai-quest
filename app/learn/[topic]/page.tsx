@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HubContinue, LessonStatusLabel, ReviewBest } from "@/components/learn/HubStatus";
+import TopicComplete from "@/components/learn/TopicComplete";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import { LevelPill } from "@/components/ui/Pill";
-import { LIVE_TOPICS } from "@/data/curriculum";
+import { LIVE_TOPICS, TOPICS } from "@/data/curriculum";
 import { GAME_TITLES } from "@/data/games";
-import { lessonHref, levelLessons, reviewHref } from "@/data/topics";
+import { arcadeHref, lessonHref, levelLessons, reviewHref } from "@/data/topics";
 import { loadLesson, REVIEWS } from "@/data/topics/loaders";
 import { LEVELS, type LessonMeta, type TopicId } from "@/data/types";
 import { LEVEL_COLORS } from "@/lib/palette";
@@ -36,6 +37,7 @@ async function stepCount(topicId: TopicId, lesson: LessonMeta) {
 export default async function TopicPage({ params }: PageProps<"/learn/[topic]">) {
   const topic = liveTopic((await params).topic);
   if (!topic) notFound();
+  const upNext = TOPICS[TOPICS.findIndex((t) => t.id === topic.id) + 1];
 
   const levels = await Promise.all(
     LEVELS.map(async (level) => ({
@@ -66,6 +68,8 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
       <Card className="mt-6 p-5">
         <HubContinue topicId={topic.id} reviewLevels={levels.filter((l) => l.questions).map((l) => l.id)} />
       </Card>
+
+      <TopicComplete topicId={topic.id} title={topic.title} upNext={upNext && { title: upNext.title, live: upNext.status === "live" }} />
 
       {levels.map((level) => {
         const colors = LEVEL_COLORS[level.id];
@@ -147,6 +151,17 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
           </section>
         );
       })}
+
+      <Card className="mt-12 flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="min-w-0 flex-1 basis-60">
+          <h2 className="text-xl font-semibold tracking-tight">Arcade</h2>
+          <p className="text-[15px] text-soft">Replay any mini-game and try to beat your best score.</p>
+        </div>
+        <Button href={arcadeHref(topic.id)} variant="secondary">
+          <Gamepad2 aria-hidden className="size-4" />
+          Open the arcade
+        </Button>
+      </Card>
     </Container>
   );
 }

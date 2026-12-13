@@ -20,6 +20,10 @@ export const ANIMATIONS = {
   NucleusCut: lazy(() => import("./NucleusCut")),
   StrawberryTokens: lazy(() => import("./StrawberryTokens")),
   RequestRoundTrip: lazy(() => import("./RequestRoundTrip")),
+  TransformerFlow: lazy(() => import("./TransformerFlow")),
+  DataRoutes: lazy(() => import("./DataRoutes")),
+  PatchTokens: lazy(() => import("./PatchTokens")),
+  SelectionFunnel: lazy(() => import("./SelectionFunnel")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

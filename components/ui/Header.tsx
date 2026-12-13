@@ -7,6 +7,7 @@ import { useState } from "react";
 import { PATHFINDER_DEVELOPER_URL } from "@/lib/seo";
 import Container from "./Container";
 import Logo from "./Logo";
+import ProgressBadge from "./ProgressBadge";
 
 const LINKS = [
   { href: "/learn", label: "Learn" },
@@ -31,6 +32,7 @@ export default function Header() {
             className={`${itemClass} ${active ? "bg-brand-light/60" : "hover:bg-mist"}`}
           >
             {l.label}
+            {l.href === "/progress" && <ProgressBadge />}
           </Link>
         );
       })}

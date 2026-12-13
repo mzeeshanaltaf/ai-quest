@@ -27,7 +27,7 @@ export interface QuestionCardProps {
   solved?: boolean;
   onFirstAnswer?: (correct: boolean) => void;
   /** Lesson: answered right (or shown). Review: answered. */
-  onSolved?: () => void;
+  onSolved?: (how: "answered" | "shown") => void;
 }
 
 /** A question with feedback, shared by lesson checks and level reviews. */
@@ -43,7 +43,7 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
     if (attempts === 0) onFirstAnswer?.(correct);
     setAttempts((n) => n + 1);
     setResult(correct ? "correct" : "wrong");
-    if (correct || mode === "review") onSolved?.();
+    if (correct || mode === "review") onSolved?.("answered");
     return correct;
   };
 
@@ -88,7 +88,7 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
           type="button"
           onClick={() => {
             setShown(true);
-            onSolved?.();
+            onSolved?.("shown");
           }}
           className="mt-2 min-h-11 rounded text-sm font-semibold underline underline-offset-4"
         >
