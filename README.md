@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Quest
 
-## Getting Started
+**Master AI, one quest at a time.**
 
-First, run the development server:
+AI Quest is an interactive site that teaches the topics of an AI career roadmap in depth. Every lesson explains one idea in plain words, shows it as an animation, lets you play with it in a mini-game and checks what you took in.
+
+It is the companion to [Pathfinder AI](https://pathfinder.zeeshanai.cloud): Pathfinder shows *what* to learn, AI Quest teaches it.
+
+## What's in it
+
+- **AI Developer path**, with **LLM Fundamentals** open: 15 lessons over Beginner, Intermediate and Advanced, each with an animation and a game, plus three level reviews. The other topics are marked "coming soon".
+- **Real tokenization** in the browser with the GPT-4o (`o200k_base`) tokenizer. Other simulations use made-up numbers and say so.
+- **Progress** saved in your browser, with export, import and reset. No account, no backend and no calls to any AI model.
+- Works with mouse, touch and keyboard, and respects reduced motion (there is also a setting on the progress page).
+
+## Run it locally
+
+You need Node.js 22 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (every page is generated statically) |
+| `npm start` | Serves the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Route types, then `tsc` |
+| `npm test` | Vitest |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+All are optional locally. Copy `.env.example` to `.env.local` to set them. `NEXT_PUBLIC_*` values are built into the pages, so rebuild after changing one.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Used for | When unset |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, share images, `sitemap.xml`, `robots.txt` | `http://localhost:3000` |
+| `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Self-hosted [Umami](https://umami.is) script | No analytics |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID | No analytics |
+| `NEXT_PUBLIC_FEEDBACK_EMAIL` | The footer's "Send feedback" mail link | The link is hidden |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With Umami set up, each lesson rating is sent as a `lesson-feedback` event with `lessonId`, `rating` (`up` or `down`) and `reason` (`too-easy`, `too-hard`, `confusing`, `loved-game` or `none`). No personal data is sent.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+app/                      routes, share images, sitemap, robots, manifest
+components/
+  lesson/                 lesson player, steps, checks, feedback
+  anim/                   one file per animation, inside AnimFrame
+  games/                  kit/ (shell, feedback, controls) and one folder per game
+  ui/                     buttons, cards, header, footer
+content/<topic>/<level>/  lessons as MDX
+data/                     curriculum, lesson manifests, reviews, game names, changing facts
+lib/                      progress, sampling, tokenizer and other logic
+store/progress.ts         saved progress (zustand, localStorage)
+docs/                     curriculum and build plan
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Built with Next.js (App Router), TypeScript, Tailwind CSS, MDX, `motion` and `zustand`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding a topic
+
+Routes are generic, so a topic is data and content.
+
+1. Write its curriculum in `docs/curriculum/<topic>.md`.
+2. Add the lesson manifest, `data/topics/<topic>.ts`, and register it in `data/topics/index.ts`.
+3. Write the lessons in `content/<topic>/<level>/<nn>-<slug>.mdx`, and one review per level in `data/topics/<topic>/reviews/`. Register both in `data/topics/loaders.ts`.
+4. Add each animation to `components/anim/` and register it in `Animation.tsx`.
+5. Add each game to `components/games/<gameId>/`, its name to `data/games.ts` and its entry to `components/games/registry.ts`.
+6. In `data/curriculum.ts`, set the topic to `status: "live"` with its `lessonCount`.
+7. Extend `data/topics/topics.test.ts` to cover the new files, and update `CONTENT_UPDATED` in `lib/seo.ts`.
+
+The sitemap, share images, progress page, arcade and saved-progress checks pick the topic up from these.
+
+A lesson is a series of `<Step>` blocks: 8 to 12 of them, starting with an explanation and ending with key terms, with one animation, one game and two or three checks. The rules for games, animations and stable IDs are in [CLAUDE.md](CLAUDE.md).
+
+Figures that change quickly (prices, context sizes, model names, API field names) belong in `data/facts.ts` with the month they were checked.
+
+## Links
+
+- Pathfinder AI: https://pathfinder.zeeshanai.cloud
+- Curriculum: [docs/curriculum/](docs/curriculum/)
+- Build plan and status: [docs/plan/](docs/plan/), [status.md](status.md)

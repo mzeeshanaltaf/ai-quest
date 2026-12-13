@@ -60,10 +60,10 @@ export default function SelectionFunnel() {
                   <motion.li
                     key={name}
                     className={`grid min-h-14 place-items-center rounded-control border-2 px-1 text-center text-xs font-semibold ${
-                      winner ? "border-brand-dark bg-brand-light" : out ? "border-dashed border-line text-soft" : "border-advanced-dark bg-white"
+                      winner ? "border-brand-dark bg-brand-light" : out ? "border-dashed border-line-strong text-soft line-through" : "border-advanced-dark bg-white"
                     }`}
                     initial={isStatic ? false : undefined}
-                    animate={{ y: out ? 12 : 0, opacity: out ? 0.4 : 1, rotate: out ? (fails! % 2 ? 6 : -6) : 0 }}
+                    animate={{ y: out ? 12 : 0, rotate: out ? (fails! % 2 ? 6 : -6) : 0 }}
                     transition={{ duration: isStatic ? 0 : 0.5 }}
                   >
                     <span>

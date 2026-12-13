@@ -2,6 +2,7 @@
 
 import { MotionConfig } from "motion/react";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotionPref } from "@/hooks/useReducedMotionPref";
 
@@ -74,7 +75,12 @@ export default function AnimFrame({
         <p className="text-[15px] leading-relaxed">{caption}</p>
         <div className="mt-1 flex flex-wrap items-center gap-x-1">
           {isStatic ? (
-            <span className="min-h-11 content-center text-sm text-soft">Still picture: reduced motion is on.</span>
+            <span className="min-h-11 content-center text-sm text-soft">
+              Still picture: reduced motion is on.{" "}
+              <Link href="/progress#settings" className="underline underline-offset-4">
+                Motion settings
+              </Link>
+            </span>
           ) : (
             <>
               <button type="button" className={control} onClick={() => setPaused((p) => !p)}>

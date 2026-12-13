@@ -19,6 +19,7 @@ export default function FactCheckSweep() {
     <AnimFrame
       label="A confident answer types out, then a fact check sweeps over it. Two claims are true. The cited study and the number are made up."
       caption="Every sentence sounds equally sure. Only checking tells you which parts are real."
+      illustrative
       frames={FRAMES}
       frameMs={(f) => (f === FRAMES - 1 ? 3600 : f < CLAIMS.length ? 800 : 1100)}
     >

@@ -5,6 +5,28 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* The in-app motion setting (`data-motion` on <html>) overrides the system preference. */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:where([data-motion="reduce"] *)) {
+      @slot;
+    }
+  }
+  &:where([data-motion="allow"] *) {
+    @slot;
+  }
+}
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:where([data-motion="allow"] *)) {
+      @slot;
+    }
+  }
+  &:where([data-motion="reduce"] *) {
+    @slot;
+  }
+}
+
 /* Design tokens. `-ink` shades are the ones dark enough for text on white or on the light tint. */
 @theme {
   --color-ink: #1f1c2c;

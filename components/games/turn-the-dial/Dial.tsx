@@ -3,6 +3,7 @@
 import { Check, Dices } from "lucide-react";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import { announce } from "@/lib/announce";
 import { freshSeed, seededRandom } from "@/lib/random";
 import { distribution, formatPercent, sample } from "@/lib/sampling";
 import Feedback from "../kit/Feedback";
@@ -33,6 +34,7 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
     setLeft((n) => n - 1);
     setDone(new Set([...done, ...judged.completed]));
     setNotes(judged.notes);
+    announce(`Ten words: ${next.map((i) => TOKENS[i].text + (TOKENS[i].odd ? " (weird)" : "")).join(", ")}.`);
   };
 
   const last = samples ? TOKENS[samples[samples.length - 1]].text : null;
@@ -53,7 +55,15 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
           const shown = cut ? dist.raw[i] : dist.final[i];
           return (
             <li key={token.text} className="flex items-center gap-2 text-sm">
-              <span className={`w-20 shrink-0 truncate text-right font-mono ${cut ? "text-soft line-through" : ""}`}>{token.text}</span>
+              <span className={`w-20 shrink-0 truncate text-right font-mono ${cut ? "text-soft line-through" : ""}`}>
+                {token.text}
+                {token.odd && (
+                  <>
+                    <span aria-hidden>*</span>
+                    <span className="sr-only"> (weird)</span>
+                  </>
+                )}
+              </span>
               <span className="h-5 min-w-0 flex-1 overflow-hidden rounded bg-mist">
                 <span
                   className="block h-full rounded transition-[width] duration-300 motion-reduce:transition-none"
@@ -74,7 +84,7 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
           );
         })}
       </ul>
-      <p className="-mt-2 text-sm text-soft">Pink bars are weird words.</p>
+      <p className="-mt-2 text-sm text-soft">Pink bars and * mark the weird words.</p>
 
       <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
         <Slider
@@ -107,7 +117,7 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
         </Button>
       )}
 
-      <div role="status" className="flex flex-col gap-2 empty:hidden">
+      <div className="flex flex-col gap-2 empty:hidden">
         {samples && (
           <ul className="flex flex-wrap gap-1.5" aria-label="The ten words the model wrote">
             {samples.map((i, k) => (
@@ -116,6 +126,7 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
                 className={`rounded-full border px-2.5 py-0.5 font-mono text-sm ${TOKENS[i].odd ? "border-[#e0606a] bg-[#ffe9e8]" : "border-line bg-white"}`}
               >
                 {TOKENS[i].text}
+                {TOKENS[i].odd && "*"}
               </li>
             ))}
           </ul>
@@ -151,6 +162,7 @@ export default function Dial({ mode, onComplete }: { mode: DialMode; onComplete:
 
       {(finished || done.size > 0) && (
         <Button
+          data-focus-next={finished || undefined}
           variant={finished ? "primary" : "ghost"}
           className="self-start"
           onClick={() => onComplete({ score: done.size, max: MAX_SCORE })}

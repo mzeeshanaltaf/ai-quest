@@ -2,7 +2,7 @@
 
 /** Ported from Pathfinder's `AttentionBeams`, with a round that orders the pipeline added. */
 import { motion } from "motion/react";
-import { ArrowRight, Lock, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Lock, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import QuestionCard from "@/components/check/QuestionCard";
 import Button from "@/components/ui/Button";
@@ -63,7 +63,7 @@ export default function AttentionBeams({ onComplete }: GameProps) {
             }
           />
           {points !== null && (
-            <Button className="self-start" onClick={() => setStage("loop")}>
+            <Button data-focus-next className="self-start" onClick={() => setStage("loop")}>
               Watch it write
               <ArrowRight aria-hidden className="size-4" />
             </Button>
@@ -124,7 +124,15 @@ function Sentence({
               onClick={() => !locked && onPick(i)}
               className={`grid min-h-11 min-w-11 place-items-center rounded-control border-2 px-2.5 text-base font-semibold aria-disabled:cursor-default ${tone}`}
             >
-              {masked ? <Lock aria-hidden className="size-4" /> : token}
+              {masked ? (
+                <Lock aria-hidden className="size-4" />
+              ) : (
+                <span className="flex items-center gap-1">
+                  {done && i === answer && <Check aria-label="Answer:" className="size-4" />}
+                  {done && i === pick && i !== answer && <X aria-label="Your pick:" className="size-4" />}
+                  {token}
+                </span>
+              )}
             </button>
           );
         })}
@@ -133,12 +141,12 @@ function Sentence({
       {done && (
         <>
           <Beams round={round} pick={pick} />
-          <div role="status">
+          <div>
             <Feedback tone={pick === answer ? "good" : "bad"} title={pick === answer ? `Yes: “${round.tokens[answer]}”` : `It's “${round.tokens[answer]}”`}>
               {round.explain}
             </Feedback>
           </div>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             {last ? "Build the pipeline" : "Next sentence"}
             <ArrowRight aria-hidden className="size-4" />
           </Button>
@@ -202,7 +210,7 @@ function Beams({ round, pick }: { round: AttentionRound; pick: number }) {
             </text>
             {!masked && (
               <text x="278" y={rowY(i) + 4.5} fontSize="11" fontWeight={i === answer ? "700" : "400"} className="fill-ink">
-                {Math.round(round.weights[i] * 100)}%
+                {Math.round(round.weights[i] * 100)}%{i === answer ? " ✓" : i === pick ? " ✗" : ""}
               </text>
             )}
           </g>
@@ -306,7 +314,9 @@ function Generation({ onFinish }: { onFinish: () => void }) {
             Skip to the end
           </Button>
         )}
-        <Button onClick={onFinish}>See your result</Button>
+        <Button data-focus-next={done || undefined} onClick={onFinish}>
+          See your result
+        </Button>
       </div>
     </>
   );

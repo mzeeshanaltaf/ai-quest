@@ -1,4 +1,6 @@
 
+import { FACTS, formatAsOf } from "@/data/facts";
+
 <Step kind="explain" title="Cutting off the long tail">
 
 After scoring, there are many possible next tokens, and most are very unlikely. That is the **long tail**. Each one is a long shot, but together they can add up.
@@ -41,7 +43,7 @@ Temperature changes the **shape** of the odds. Top-p then decides **which tokens
 
 <Callout type="warning">
 
-As with temperature, some newer models ignore or reject top-p. Check the docs for the model you use.
+As with temperature, many newer models ignore or reject top-p. As of {formatAsOf(FACTS.samplingSupport.asOf)}: {FACTS.samplingSupport.anthropic} {FACTS.samplingSupport.google} Check the docs for the model you use.
 
 </Callout>
 

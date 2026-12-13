@@ -168,7 +168,7 @@ function Round({
         </ul>
       </div>
 
-      <div role="status" className="empty:hidden">
+      <div className="empty:hidden">
         {!locked && state.pushedOut.length > 0 && (
           <Feedback tone="bad" title="The window overflowed">
             Pushed out, oldest first: {state.pushedOut.map((id) => card(id).label).join("; ")}. The model can no longer see it.
@@ -178,10 +178,11 @@ function Round({
 
       {!locked && (
         <ul className="grid gap-2 sm:grid-cols-2" aria-label="Cards you can add">
-          {tray.map((c) => (
+          {tray.map((c, i) => (
             <li key={c.id}>
               <button
                 type="button"
+                data-focus-next={i === 0 || undefined}
                 {...drag(c.id)}
                 onClick={() => add(c.id)}
                 className="flex min-h-14 w-full items-center gap-2 rounded-control border-2 border-line bg-white px-3 py-1.5 text-left hover:border-line-strong"
@@ -233,7 +234,7 @@ function Round({
             </ul>
             <p>{scenario.lesson}</p>
           </Feedback>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             {last ? "See your result" : "Next scenario"}
           </Button>
         </>

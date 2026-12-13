@@ -7,6 +7,8 @@ import Feedback from "@/components/games/kit/Feedback";
 import GameButton, { type ChoiceState } from "@/components/games/kit/GameButton";
 import Button from "@/components/ui/Button";
 import type { Question } from "@/data/types";
+import { useKeepFocus } from "@/hooks/useKeepFocus";
+import { announce } from "@/lib/announce";
 import { isCorrect, scramble, type Response } from "@/lib/checks";
 
 type Of<T extends Question["type"]> = Extract<Question, { type: T }>;
@@ -36,6 +38,7 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
   const [shown, setShown] = useState(false);
   const done = solved || shown || result === "correct" || (mode === "review" && result !== null);
+  const keepFocus = useKeepFocus<HTMLDivElement>();
 
   const submit = (response: Response) => {
     const correct = isCorrect(question, response);
@@ -52,7 +55,11 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
   const part = { done, submit };
 
   return (
-    <div className="rounded-card border border-line bg-white p-4 shadow-soft sm:p-5">
+    <div
+      ref={keepFocus}
+      tabIndex={-1}
+      className="rounded-card border border-line bg-white p-4 shadow-soft focus-visible:outline-none sm:p-5"
+    >
       <p className="text-lg leading-snug font-semibold">{prompt}</p>
       <div className="mt-4">
         {question.type === "mcq" && <Mcq question={question} {...part} />}
@@ -62,10 +69,11 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
         {question.type === "estimate" && <Estimate question={question} {...part} />}
       </div>
 
-      <div role="status" className="empty:hidden">
+      <div className="empty:hidden">
         {done ? (
           <div className="mt-4">
             <Feedback
+              silent={solved}
               tone={shown ? "info" : result === "wrong" ? "bad" : "good"}
               title={shown ? "Here is the answer" : result === "wrong" ? "Not quite" : "Correct"}
             >
@@ -77,7 +85,7 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
           // Multiple choice explains each wrong option under the option itself.
           question.type !== "mcq" && (
             <div className="mt-4">
-              <Feedback tone="bad" title="Not quite. Try again." />
+              <Feedback key={attempts} tone="bad" title="Not quite. Try again." />
             </div>
           )
         )}
@@ -115,14 +123,14 @@ function Mcq({ question, done, submit }: PartProps<Of<"mcq">>) {
               onClick={() => {
                 if (done || picked) return;
                 setTried((t) => [...t, i]);
-                submit({ type: "mcq", choice: i });
+                if (!submit({ type: "mcq", choice: i })) announce(`Not quite. ${option.why}`);
               }}
               className="w-full justify-start text-left"
             >
               {option.text}
             </GameButton>
             {picked && i !== question.answer && (
-              <p role="status" className="mt-1.5 px-1 text-[15px] leading-relaxed text-[#8f2a30]">
+              <p className="mt-1.5 px-1 text-[15px] leading-relaxed text-[#8f2a30]">
                 {option.why}
               </p>
             )}

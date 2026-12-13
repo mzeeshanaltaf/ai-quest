@@ -48,7 +48,8 @@ The project is built in phases, **one phase per Claude Code session**.
 - `gpt-tokenizer` (o200k_base, loaded lazily) for real tokenization in the browser. It is labelled "GPT-4o tokenizer; other models tokenize differently".
 - Vitest for logic tests.
 - Fonts: **Instrument Sans** for UI and **Geist Mono** for tokens and code, both through `next/font/google`.
-- Self-hosted Umami analytics, gated on `NEXT_PUBLIC_UMAMI_SCRIPT_URL` / `NEXT_PUBLIC_UMAMI_WEBSITE_ID`.
+- Self-hosted Umami analytics, gated on `NEXT_PUBLIC_UMAMI_SCRIPT_URL` / `NEXT_PUBLIC_UMAMI_WEBSITE_ID`. Custom events go through `track()` in `lib/analytics.ts`.
+- Env vars are all optional: the two Umami ones, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_FEEDBACK_EMAIL` (the footer's feedback link). `.env.example` is committed to a public repo, so its values stay blank; real values go in `.env.local`.
 - **Cache Components stays off** (`next.config.ts`): pages are statically generated and `/learn/[topic]` relies on `dynamicParams = false`.
 - Scripts: `npm run lint`, `npm run typecheck` (runs `next typegen` first), `npm test`, `npm run build`. Tests run in node; a test that needs the DOM starts with `// @vitest-environment jsdom`.
 - UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `Logo`, `Header`, `Footer`).
@@ -65,6 +66,8 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
 
 The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. v1 has one live topic, `llm-fundamentals`.
+
+**Metadata:** every page sets a `title`, `description` and canonical, and **no `openGraph`**: the layout leaves social titles to be filled from the page's own, and share images come from the `opengraph-image.tsx` files. `sitemap.ts` and the share cards are built from the topic registry.
 
 ## Contracts (keep stable; changing one is a Decisions-log entry)
 **IDs**
@@ -92,6 +95,7 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - A `check` step has to be answered correctly before Continue unlocks. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
 - A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
 - The lesson counts as complete when the last step is reached.
+- The "Lesson complete" card asks for feedback, sent as the Umami event `lesson-feedback { lessonId, rating: 'up' | 'down', reason }`, where `reason` is `too-easy`, `too-hard`, `confusing`, `loved-game` or `none`. One event per rating.
 
 **Progress store** (`store/progress.ts`, key `ai-quest-progress` in `lib/storageKeys.ts`, starting at `version: 1`)
 ```ts
@@ -103,6 +107,7 @@ lastLesson: LessonId | null
 settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 ```
 - Follow Pathfinder's persist/version/migrate/merge/partialize pattern, and have `merge` drop IDs that are no longer known.
+- The store writes through `lib/safeStorage.ts`, which falls back to memory when localStorage is blocked or full (the header area then shows a notice). Don't call `localStorage` directly.
 - Actions: `markStep(lessonId, step)`, `recordCheck(lessonId, firstTryCorrect)`, `completeLesson(lessonId)`, `recordReview(reviewId, score, total)`, `recordGame(gameId, score, max)`, `setSetting(key, value)`, `resetProgress()` (keeps settings), `exportProgress(): string`, `importProgress(json): { ok: true } | { ok: false; error: string }` (replaces all progress). `recordCheck` does nothing once the lesson has `completedAt`, so replays don't change accuracy. Checks are answered in order, so the player only records a check whose position among the lesson's checks is `>= checksTotal` (no double counting after a reload).
 - Data types, validation (`sanitizeProgress`) and import preview (`parseProgressExport`) are in `lib/progressSchema.ts`. The known-ID sets are in `data/knownIds.ts`; a kind with no set keeps every ID.
 - The export file is `{ app: 'ai-quest', version: 1, exportedAt, data }`.
@@ -115,18 +120,22 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 - Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`.
 - Games are loaded lazily (`next/dynamic`).
 - Games must work with mouse, touch and keyboard.
+- Mark the button that moves on with `data-focus-next`: `GameShell` sends focus there when the pressed button disappears (`hooks/useKeepFocus.ts`).
+- Show answers with the kit's `Feedback`, which reads itself to screen readers, so don't wrap it in a live region. Use `announce()` (`lib/announce.ts`) for results shown any other way.
+- Color is never the only signal.
 
 **Animation contract** (`components/anim`)
 - Every animation renders inside `AnimFrame`, which provides the caption, play/pause/replay, the optional "Illustrative" tag, a reduced-motion static frame, and pausing when off-screen.
 - `AnimFrame { label, caption, illustrative?, frames, frameMs?, staticFrame?, children: (frame, { isStatic, playing }) }`. The animation draws one frame; the frame owns the clock. Run extra CSS loops only while `playing`.
 - Animations are registered by name in `components/anim/Animation.tsx` and built with HTML or SVG plus `motion`.
+- Show a removed or inactive item with a line-through or soft text, not by fading it: faded text fails contrast.
 
 ## Hydration rule (Next.js)
 - Lesson text is rendered on the server for SEO.
 - Anything that reads the progress store, `localStorage`, `Date.now()`, `Math.random()` or `window` must not run during the server render or the first client render. Gate it behind `useHydrated()` (`hooks/useHydrated.ts`), or load it with `dynamic(..., { ssr: false })` from a client component.
 - Games seed their randomness after mount.
 - For motion, read `useReducedMotionPref()` (`hooks/useReducedMotionPref.ts`), which applies the in-app setting over the system preference.
-- Real tokenization goes through `tokenize()` in `lib/tokenizer.ts`: one entry per token; `part` marks a token that holds only part of a character.
+- Real tokenization goes through `tokenize()` in `lib/tokenizer.ts`: one entry per token; `part` marks a token that holds only part of a character. The landing demo starts from stored sample tokens (`components/landing/samples.ts`), so the tokenizer downloads only when someone types.
 - If buttons render but do nothing and there are no errors, suspect a hydration mismatch first.
 
 ## Design
@@ -139,7 +148,7 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 - Category tints come from Pathfinder's `CATEGORY_TINTS`.
 - **Feel:** playful in the interactives, calm in the reading text (about 68ch measure, generous line height).
 - Mobile-first. Touch targets are at least 44px.
-- Respect `prefers-reduced-motion`, and the in-app setting overrides it.
+- Respect `prefers-reduced-motion`, and the in-app setting overrides it. The `motion-safe` / `motion-reduce` variants are redefined in `app/globals.css` to follow that setting too.
 
 ## Content rules
 - Topic and subtopic **names** come from Pathfinder's roadmap (`data/roadmap.ts`) and are not invented. The explanations, analogies, games and questions are authored content and follow [docs/curriculum/](docs/curriculum/).

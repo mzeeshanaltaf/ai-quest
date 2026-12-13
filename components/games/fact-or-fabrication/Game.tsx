@@ -72,7 +72,10 @@ export default function FactOrFabrication({ onComplete }: GameProps) {
                 onClick={() => toggle(i)}
                 className={`flex min-h-12 w-full items-start gap-3 rounded-control border-2 px-3 py-2.5 text-left text-base leading-snug aria-disabled:cursor-default ${tone}`}
               >
-                <Icon aria-hidden className={`mt-0.5 size-4 shrink-0 ${!checked && !on ? "text-line-strong" : ""}`} />
+                <Icon
+                  aria-hidden
+                  className={`mt-0.5 size-4 shrink-0 ${!checked && !on ? "text-line-strong" : ""} ${!checked && on ? "fill-current" : ""}`}
+                />
                 <span>{claim.text}</span>
               </button>
               {checked && (
@@ -106,7 +109,7 @@ export default function FactOrFabrication({ onComplete }: GameProps) {
           >
             Score so far: {formatScore(totalScore(points))} of {MAX_SCORE}.
           </Feedback>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {points.length === ANSWERS.length ? "See your result" : "Next answer"}
           </Button>
         </>

@@ -112,7 +112,7 @@ export default function TokenNinja({ onComplete }: GameProps) {
           >
             {phrase.note}
           </Feedback>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {scores.length === PHRASES.length ? "See your result" : "Next phrase"}
           </Button>
         </>

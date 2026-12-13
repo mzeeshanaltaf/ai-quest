@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useState, type DragEvent } from "react";
+import { useId, useState, type DragEvent } from "react";
 import Button from "@/components/ui/Button";
 import { freshSeed, seededRandom, shuffle } from "@/lib/random";
 import Feedback from "../kit/Feedback";
@@ -18,6 +18,7 @@ export default function LimitOrNot({ onComplete }: GameProps) {
   const [chosen, setChosen] = useState<string | null>(null);
   const [last, setLast] = useState<string | null>(null);
   const [over, setOver] = useState<Bin | null>(null);
+  const cardId = useId();
 
   const left = order.filter((c) => placed[c.id] === undefined);
   const lastCard = CARDS.find((c) => c.id === last);
@@ -57,6 +58,7 @@ export default function LimitOrNot({ onComplete }: GameProps) {
         <>
           <p className="font-semibold">Where does this card belong?</p>
           <p
+            id={cardId}
             draggable
             onDragStart={(e) => e.dataTransfer.setData(DRAG_TYPE, selected.id)}
             className="flex min-h-20 cursor-grab items-center justify-center rounded-card border-2 border-ink bg-intermediate-light/50 px-4 py-3 text-center text-lg leading-snug font-semibold"
@@ -69,7 +71,7 @@ export default function LimitOrNot({ onComplete }: GameProps) {
                 key={bin.id}
                 {...zone(bin.id)}
                 className={`w-full flex-col gap-0.5 ${over === bin.id ? "outline-2 outline-ink" : ""}`}
-                aria-label={`Put “${selected.text}” in: ${bin.label}`}
+                aria-describedby={cardId}
                 onClick={() => place(selected.id, bin.id)}
               >
                 <span>{bin.label}</span>
@@ -80,7 +82,7 @@ export default function LimitOrNot({ onComplete }: GameProps) {
         </>
       )}
 
-      <div role="status" className="empty:hidden">
+      <div className="empty:hidden">
         {lastCard && (
           <Feedback
             key={lastCard.id}
@@ -142,7 +144,7 @@ export default function LimitOrNot({ onComplete }: GameProps) {
       )}
 
       {left.length === 0 && (
-        <Button className="self-start" onClick={() => onComplete({ score: sortScore(placed), max: MAX_SCORE })}>
+        <Button data-focus-next className="self-start" onClick={() => onComplete({ score: sortScore(placed), max: MAX_SCORE })}>
           See your result
         </Button>
       )}

@@ -108,7 +108,7 @@ function Board({
       </ul>
 
       {move && (
-        <div role="status">
+        <div>
           <Feedback
             tone={move.pair.count === move.best ? "good" : "info"}
             title={`Merged ${move.pair.left} + ${move.pair.right}, seen ${move.pair.count} times.`}
@@ -141,7 +141,7 @@ function Board({
               ? "That is par. A real tokenizer learns tens of thousands of merges this way, from far more text."
               : `Par is ${level.par}. Always taking the most frequent pair gets there.`}
           </Feedback>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             {last ? "See your result" : "Next corpus"}
           </Button>
         </>

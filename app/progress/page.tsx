@@ -8,6 +8,8 @@ import type { LessonId } from "@/data/types";
 
 export const metadata: Metadata = {
   title: "Your progress",
+  description: "Lessons, reviews and game scores saved in this browser.",
+  alternates: { canonical: "/progress" },
   robots: { index: false },
 };
 

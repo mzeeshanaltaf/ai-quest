@@ -103,7 +103,7 @@ export default function ModelMatchmaker({ onComplete }: GameProps) {
         </Button>
       ) : (
         <>
-          <div role="status">
+          <div>
             <Feedback
               tone={score === POINTS_PER_JOB ? "good" : score > 0 ? "info" : "bad"}
               title={`${pickLabel(submitted)}: ${score} of ${POINTS_PER_JOB} points`}
@@ -121,7 +121,7 @@ export default function ModelMatchmaker({ onComplete }: GameProps) {
               </p>
             </Feedback>
           </div>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {last ? "See your result" : "Next job"}
             <ArrowRight aria-hidden className="size-4" />
           </Button>

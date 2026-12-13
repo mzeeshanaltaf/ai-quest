@@ -37,12 +37,15 @@ function Pin({
   point,
   text,
   dot = "bg-line-strong",
+  shape = "rounded-full",
   strong = false,
   above = false,
 }: {
   point: Point;
   text?: string;
   dot?: string;
+  /** Tailwind classes for the dot's outline, for when its color carries meaning. */
+  shape?: string;
   strong?: boolean;
   above?: boolean;
 }) {
@@ -51,7 +54,7 @@ function Pin({
       className={`pointer-events-none absolute flex -translate-x-1/2 items-center ${above ? "-translate-y-full flex-col-reverse" : "flex-col"}`}
       style={{ ...at(point), marginTop: above ? "0.3rem" : "-0.3rem" }}
     >
-      <span className={`block size-2.5 rounded-full ${dot}`} />
+      <span className={`block size-2.5 ${shape} ${dot}`} />
       {text && (
         <span className={`block text-center text-[11px] leading-tight whitespace-nowrap sm:text-xs ${strong ? "font-bold text-ink" : "text-soft"}`}>
           {text}
@@ -175,7 +178,11 @@ function Placing({ onScored, onNext }: RoundProps) {
           ? placed.map((p, i) => <Pin key={i} point={p} text={PLACEMENTS[i].text} dot="bg-intermediate-dark" strong />)
           : placed.map((p, i) => (
               <span key={i}>
-                <Pin point={p} dot={points[i] === 1 ? "bg-brand-dark" : points[i] > 0 ? "bg-intermediate-dark" : "bg-[#e0606a]"} />
+                <Pin
+                  point={p}
+                  dot={points[i] === 1 ? "bg-brand-ink" : points[i] > 0 ? "bg-intermediate-dark" : "bg-[#c23b46]"}
+                  shape={points[i] === 1 ? "rounded-full" : points[i] > 0 ? "rotate-45" : ""}
+                />
                 <Pin point={PLACEMENTS[i]} text={PLACEMENTS[i].text} dot="bg-ink" strong />
               </span>
             ))}
@@ -191,10 +198,11 @@ function Placing({ onScored, onNext }: RoundProps) {
       {!word && (
         <>
           <Feedback tone={placementScore(points) >= 2 ? "good" : "info"} title="Meaning became position">
-            Black dots show where each word sits; your guesses are green (close), orange (near) or red (far). A model places words
+            Black dots show where each word sits. Your guesses are green circles (close), orange diamonds (near) or red squares
+            (far). A model places words
             by how they are used, so “puppy” lands among the animals even though it shares no letters with “dog”.
           </Feedback>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             Next round
           </Button>
         </>
@@ -263,13 +271,13 @@ function Search({ seed, onScored, onNext }: RoundProps & { seed: number }) {
               />
             ))}
           </Map2D>
-          <div role="status">
+          <div>
             <Feedback tone={searchScore(picked) === PICKS ? "good" : "info"} title={`${searchScore(picked)} of ${PICKS} points`}>
               The nearest articles mean the same thing, though they barely share a word with the question. “Factory-reset your
               router” shares the word “reset” and is still far away. Keyword search would have been fooled.
             </Feedback>
           </div>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             Next round
           </Button>
         </>
@@ -346,13 +354,14 @@ function Arithmetic({ seed, onScored, onNext }: RoundProps & { seed: number }) {
 
       {picked !== null && (
         <>
-          <div role="status">
+          <div>
             <Feedback tone={right ? "good" : "bad"} title={right ? "Right. 1 point." : `It lands near “${answer.text}”.`}>
               {item.note}
               {last && " Real embeddings only do this approximately, so treat it as intuition rather than a rule."}
             </Feedback>
           </div>
           <Button
+            data-focus-next
             className="self-start"
             onClick={() => {
               if (last) onNext();

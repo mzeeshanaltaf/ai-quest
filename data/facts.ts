@@ -1,12 +1,16 @@
 /**
  * Figures that change quickly. Lessons and games read them from here instead of hard-coding them.
  * `asOf` is the month the figure was last checked; re-verify before shipping new content.
+ * The provider facts were last checked against the official docs on 2026-12-13.
  */
 export const FACTS = {
   /** OpenAI's rule of thumb for English text. */
   tokenRule: { wordsPerToken: 0.75, charsPerToken: 4, asOf: "2026-12" },
-  /** Rough span across current models from the major providers. Some go higher or lower. */
-  contextWindow: { typicalSmall: 128_000, typicalLarge: 1_000_000, asOf: "2026-12" },
+  /**
+   * Rough span across current models from the major providers. Some go higher or lower; most of the
+   * newest are about a million. From the three models pages listed under `modelTiers`.
+   */
+  contextWindow: { typicalSmall: 200_000, typicalLarge: 1_000_000, asOf: "2026-12" },
   /** A made-up but realistic price for one mid-sized model, in US dollars per million tokens. */
   examplePrice: { inputPerMillion: 3, outputPerMillion: 15, asOf: "2026-12" },
   /**
@@ -25,7 +29,12 @@ export const FACTS = {
       stopNormal: "status: completed",
       stopLength: "incomplete_details.reason: max_output_tokens",
       usage: "usage.input_tokens, usage.output_tokens",
+      /** The documented top of the range, or `null` where new models don't take temperature. */
       maxTemperature: 2,
+      /** Why this provider's request carries no temperature. */
+      samplingNote: null,
+      /** Anything else a reader should know about this API. */
+      apiNote: null,
     },
     anthropic: {
       label: "Anthropic",
@@ -36,7 +45,9 @@ export const FACTS = {
       stopNormal: "stop_reason: end_turn",
       stopLength: "stop_reason: max_tokens",
       usage: "usage.input_tokens, usage.output_tokens",
-      maxTemperature: 1,
+      maxTemperature: null,
+      samplingNote: "No temperature here: Claude 5.5 models don't take it, and sending it can return an error.",
+      apiNote: null,
     },
     google: {
       label: "Google",
@@ -47,17 +58,24 @@ export const FACTS = {
       stopNormal: "finishReason: STOP",
       stopLength: "finishReason: MAX_TOKENS",
       usage: "usageMetadata.promptTokenCount, usageMetadata.candidatesTokenCount",
-      maxTemperature: 2,
+      maxTemperature: null,
+      samplingNote: "No temperature here: Gemini 3.6 and newer models ignore it.",
+      apiNote: "Google's newer guides use its Interactions API. generateContent is still in the reference.",
     },
     asOf: "2026-12",
   },
   /**
-   * Temperature and top-p are not available everywhere. Seen in the providers' docs: Gemini 3.6 Flash
-   * and newer ignore top-p and top-k, and Claude Haiku 5.5's migration guide says to remove
-   * temperature, top-p and top-k. From model knowledge, not confirmed in the docs: OpenAI's reasoning
-   * models have not accepted them. Lessons say this without naming models.
+   * Temperature and top-p are not available everywhere.
+   * Anthropic: the Sonnet 5.5 and Opus 5.5 migration guides say sampling parameters return a 400
+   * error, and Haiku 5.5's says to omit them. https://platform.claude.com/docs/en/about-claude/models/migration-guide
+   * Google: ignored from Gemini 3.6 on, https://ai.google.dev/gemini-api/docs/text-generation
+   * OpenAI: the Responses reference documents both; no page saying a model rejects them was found.
    */
-  samplingSupport: { asOf: "2026-12" },
+  samplingSupport: {
+    anthropic: "Anthropic's Claude 5.5 models don't take them, and sending one can return an error.",
+    google: "Google's Gemini 3.6 and newer models ignore them.",
+    asOf: "2026-12",
+  },
   /** Examples of open-weights model families and of tools that run them. Not a ranking. */
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],
@@ -74,6 +92,7 @@ export const FACTS = {
    */
   imageTokens: {
     anthropic: { patchPx: 28, example: { width: 1000, height: 1000, tokens: 1296 } },
+    /** Newer Gemini models also take a media resolution setting that caps the tokens per image. */
     google: { smallMaxPx: 384, tilePx: 768, tokensPerTile: 258 },
     asOf: "2026-12",
   },

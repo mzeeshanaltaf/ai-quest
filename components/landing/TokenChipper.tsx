@@ -1,34 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TOKENIZER_LABEL, tokenize, type Tokenized } from "@/lib/tokenizer";
+import { preloadTokenizer, TOKENIZER_LABEL, tokenize, type Tokenized } from "@/lib/tokenizer";
+import { SAMPLES } from "./samples";
 import TokenChip from "./TokenChip";
-
-export const SAMPLES = [
-  { label: "Plain English", text: "Unbelievably, tokenizers split words!" },
-  { label: "Long word + emoji", text: "I love 🍕 and antidisestablishmentarianism." },
-  { label: "Code", text: "const total = price * 1.175;" },
-  { label: "Japanese", text: "こんにちは、世界！" },
-];
 
 /** Keeps the chip list short enough to read, and each keystroke cheap. */
 const MAX_LENGTH = 300;
 
-/** Live tokenization demo. Loaded with `ssr: false` (see TokenChipperLazy), so state may be anything. */
+const sampleFor = (text: string) => SAMPLES.find((s) => s.text === text);
+
+/**
+ * Live tokenization demo. It starts from a sample's stored tokens, so it renders on the server and
+ * downloads the tokenizer only when someone types.
+ */
 export default function TokenChipper() {
   const [text, setText] = useState(SAMPLES[0].text);
-  const [result, setResult] = useState<Tokenized | null>(null);
+  /** The latest tokens worked out, and the text they belong to. */
+  const [latest, setLatest] = useState<{ text: string; result: Tokenized }>(SAMPLES[0]);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [showIds, setShowIds] = useState(false);
 
+  const change = (next: string) => {
+    setText(next);
+    const sample = sampleFor(next);
+    if (!sample) return;
+    setLatest(sample);
+    setFailed(false);
+  };
+
   useEffect(() => {
+    if (sampleFor(text)) return;
     // Only the latest keystroke may set the result.
     let stale = false;
     tokenize(text).then(
-      (next) => {
+      (result) => {
         if (stale) return;
-        setResult(next);
+        setLatest({ text, result });
         setFailed(false);
       },
       () => {
@@ -41,6 +50,9 @@ export default function TokenChipper() {
   }, [text, attempt]);
 
   const characters = [...text].length;
+  const { result } = latest;
+  // Behind only while the tokenizer is still on its way.
+  const current = latest.text === text;
 
   return (
     <div className="flex h-full flex-col gap-3.5 rounded-card border border-line bg-white p-4 shadow-lift sm:p-5">
@@ -62,7 +74,9 @@ export default function TokenChipper() {
         id="token-input"
         value={text}
         maxLength={MAX_LENGTH}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => change(e.target.value)}
+        // Start the download as soon as typing looks likely.
+        onFocus={() => void preloadTokenizer().catch(() => {})}
         rows={2}
         spellCheck={false}
         className="w-full resize-none rounded-control border border-line bg-mist px-3 py-2.5 text-base leading-relaxed focus:bg-white"
@@ -74,7 +88,7 @@ export default function TokenChipper() {
             key={s.label}
             type="button"
             aria-pressed={text === s.text}
-            onClick={() => setText(s.text)}
+            onClick={() => change(s.text)}
             className="min-h-11 rounded-full border border-line px-3.5 text-sm font-medium transition-colors hover:border-line-strong aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
           >
             {s.label}
@@ -91,9 +105,8 @@ export default function TokenChipper() {
         </p>
       ) : (
         <div className="max-h-56 min-h-24 overflow-y-auto" tabIndex={0} role="region" aria-label="Tokens">
-          {!result ? (
-            <p className="text-sm text-soft">Loading the tokenizer…</p>
-          ) : result.count === 0 ? (
+          {!current && <p className="mb-2 text-sm text-soft">Loading the tokenizer…</p>}
+          {current && result.count === 0 ? (
             <p className="text-sm text-soft">Start typing to see tokens.</p>
           ) : (
             <ol className="flex flex-wrap items-start gap-1.5">
@@ -110,9 +123,9 @@ export default function TokenChipper() {
 
       <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-1 border-t border-line pt-3">
         <p aria-live="polite" className="tabular-nums">
-          <span className="text-2xl font-semibold">{result?.count ?? "–"}</span>{" "}
+          <span className="text-2xl font-semibold">{current ? result.count : "…"}</span>{" "}
           <span className="text-soft">
-            {result?.count === 1 ? "token" : "tokens"} from {characters} {characters === 1 ? "character" : "characters"}
+            {current && result.count === 1 ? "token" : "tokens"} from {characters} {characters === 1 ? "character" : "characters"}
           </span>
         </p>
         <p className="font-mono text-[11px] leading-snug text-soft">{TOKENIZER_LABEL}</p>

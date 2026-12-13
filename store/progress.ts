@@ -17,6 +17,7 @@ import {
   type ProgressData,
   type Settings,
 } from "@/lib/progressSchema";
+import { progressStorage } from "@/lib/safeStorage";
 import { PROGRESS_STORAGE_KEY } from "@/lib/storageKeys";
 
 export interface ProgressActions {
@@ -116,7 +117,7 @@ export function createProgressStore(known: KnownIds = {}) {
       {
         name: PROGRESS_STORAGE_KEY,
         version: PROGRESS_VERSION,
-        storage: createJSONStorage(() => localStorage),
+        storage: createJSONStorage(() => progressStorage.storage),
         // v1 is the first version; `merge` validates whatever is passed on.
         migrate: (persisted) => persisted as ProgressData,
         merge: (persisted, current) => ({ ...current, ...sanitizeProgress(persisted, known) }),

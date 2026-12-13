@@ -19,6 +19,7 @@ import { continueTarget, firstTryAccuracy, levelProgress, summarizeProgress, top
 import { LEVEL_COLORS } from "@/lib/palette";
 import { useProgress } from "@/store/progress";
 import DataControls from "./DataControls";
+import MotionSetting from "./MotionSetting";
 
 export default function Dashboard({ stepCounts }: { stepCounts: Record<LessonId, number> }) {
   const hydrated = useHydrated();
@@ -66,6 +67,7 @@ export default function Dashboard({ stepCounts }: { stepCounts: Record<LessonId,
         </>
       )}
       <DataControls />
+      <MotionSetting />
     </>
   );
 }

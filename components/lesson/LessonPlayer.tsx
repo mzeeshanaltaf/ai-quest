@@ -21,6 +21,7 @@ import {
 } from "@/lib/lessonFlow";
 import { useProgress } from "@/store/progress";
 import { LessonContext } from "./context";
+import LessonFeedback from "./LessonFeedback";
 import { stepId } from "./Step";
 
 export interface NextUp {
@@ -199,6 +200,7 @@ export default function LessonPlayer({
             {next.label}
             <ArrowRight aria-hidden className="size-5" />
           </Button>
+          <LessonFeedback lessonId={lessonId} />
         </Card>
       )}
     </LessonContext>

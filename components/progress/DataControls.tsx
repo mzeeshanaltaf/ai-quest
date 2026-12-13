@@ -179,7 +179,7 @@ export default function DataControls() {
         </Card>
       )}
 
-      <div role="status" className="mt-4 empty:hidden">
+      <div className="mt-4 empty:hidden">
         {message && <Feedback tone={message.tone} title={message.text} />}
       </div>
     </section>

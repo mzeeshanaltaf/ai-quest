@@ -34,11 +34,11 @@ The logits are **divided by the temperature** before softmax.
 
 **Temperature 0** is close to always picking the most likely token. Outputs can still differ slightly in practice.
 
-The range depends on the provider: up to {FACTS.providers.openai.maxTemperature} for OpenAI and Google, up to {FACTS.providers.anthropic.maxTemperature} for Anthropic, as of {formatAsOf(FACTS.providers.asOf)}.
+Where you can set it, the range usually runs from 0 to a maximum the provider chooses. OpenAI's is {FACTS.providers.openai.maxTemperature}, as of {formatAsOf(FACTS.providers.asOf)}.
 
 <Callout type="warning">
 
-Not every model lets you turn this dial. Some newer models, including some reasoning models, ignore temperature or reject it. Check the docs for the model you use.
+Many new models no longer let you turn this dial. As of {formatAsOf(FACTS.samplingSupport.asOf)}: {FACTS.samplingSupport.anthropic} {FACTS.samplingSupport.google} The model still samples, but the setting is chosen for you. Check the docs for the model you use.
 
 </Callout>
 

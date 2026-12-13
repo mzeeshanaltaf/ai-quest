@@ -92,12 +92,12 @@ export default function ModalityMatch({ onComplete }: GameProps) {
         </Button>
       ) : (
         <>
-          <div role="status">
+          <div>
             <Feedback tone={right ? "good" : "bad"} title={right ? "All three right. 1 point." : "Not all three"}>
               {task.why}
             </Feedback>
           </div>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {last ? "See your result" : "Next task"}
             <ArrowRight aria-hidden className="size-4" />
           </Button>

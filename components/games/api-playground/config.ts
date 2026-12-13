@@ -54,7 +54,7 @@ export const MISSIONS: Mission[] = [
     goal: "Change the settings so that sending the same request again gives the same reply.",
     controls: ["temperature"],
     start: { ...base, user: "Suggest a name for my bakery." },
-    done: "At a low temperature both sends matched. That is mostly repeatable, not guaranteed: real APIs can still vary a little.",
+    done: "At a low temperature both sends matched. That is mostly repeatable, not guaranteed: real APIs can still vary, and many new models no longer let you set temperature.",
     hint: "The two sends differ. Turn the temperature down to 0.2 or less.",
   },
   {

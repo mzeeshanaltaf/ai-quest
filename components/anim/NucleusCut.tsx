@@ -51,10 +51,10 @@ export default function NucleusCut() {
                 return (
                   <li
                     key={TOKENS[i].text}
-                    className={`flex items-center gap-2 font-mono text-sm ${move} ${out ? "translate-y-1 text-soft opacity-40" : ""}`}
+                    className={`flex items-center gap-2 font-mono text-sm ${move} ${out ? "translate-y-1 text-soft" : ""}`}
                   >
                     <span className={`w-20 shrink-0 text-right ${out ? "line-through" : ""}`}>{TOKENS[i].text}</span>
-                    <span className="h-4 flex-1 overflow-hidden rounded bg-mist">
+                    <span className={`h-4 flex-1 overflow-hidden rounded bg-mist ${out ? "opacity-40" : ""}`}>
                       <span
                         className={`block h-full rounded ${inside ? "bg-brand-dark" : "bg-line-strong"} ${move}`}
                         style={{ width: `${HIGH.raw[i] * 200}%` }}

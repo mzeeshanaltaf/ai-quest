@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 5, [Polish & feedback hooks](docs/plan/phase-5-polish.md). Start a new session and run `/start-phase`.
-**Last updated:** 2026-12-13 (deployment moved out of Phase 5 into Phase X)
+**Next up:** the next topic, **Prompt Engineering**. It has no curriculum or phase plan yet, so the next session writes those first, following "Adding a new topic later" in [00-overview.md](docs/plan/00-overview.md); `/start-phase` needs a plan file. The user plans to share a private preview before that topic is built (see the decisions log).
+**Last updated:** 2026-12-13 (Phase 5 done)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -12,7 +12,7 @@
 | 2 | [Lesson engine & Beginner level](docs/plan/phase-2-lesson-engine-and-beginner.md) | ✅ Done | 2026-12-13 |
 | 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
-| 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ⬜ Not started | |
+| 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ✅ Done | 2026-12-13 |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -63,14 +63,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 5: Polish & feedback hooks
-- [ ] Content and accuracy pass (`data/facts.ts` re-verified, `asOf` updated)
-- [ ] Accessibility (keyboard games, ARIA, contrast, reduced motion) and mobile pass
-- [ ] Performance (lazy chunks, Lighthouse ≥ 90)
-- [ ] SEO/social: metadata, OG images, sitemap, robots, manifest, icons
-- [ ] Error states + localStorage-unavailable fallback
-- [ ] Per-lesson feedback (Umami events) + footer feedback link
-- [ ] README
-- [ ] Acceptance criteria verified on a local production build
+- [x] Content and accuracy pass (`data/facts.ts` re-verified, `asOf` updated)
+- [x] Accessibility (keyboard games, ARIA, contrast, reduced motion) and mobile pass
+- [x] Performance (lazy chunks, Lighthouse ≥ 90)
+- [x] SEO/social: metadata, OG images, sitemap, robots, manifest, icons
+- [x] Error states + localStorage-unavailable fallback
+- [x] Per-lesson feedback (Umami events) + footer feedback link
+- [x] README
+- [x] Acceptance criteria verified on a local production build
 
 ### Phase X: Deployment
 - [ ] Release check (quality checklist on later topics, facts re-verified, lint, typecheck, test, build)
@@ -250,6 +250,60 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - A dev server started before a page existed answered 404 to the first request for it (seen again with the Advanced review), then 200.
 - Stopping `next start` can leave the child `node` process serving the port. After a rebuild, that stale server breaks client chunks: check the port and stop it by PID.
 
+### Phase 5 (2026-12-13)
+**What exists**
+- SEO and social: `app/{sitemap,robots,manifest}.ts`, `app/apple-icon.tsx`, `app/opengraph-image.tsx` (plus one under `learn/[topic]/` and one per lesson), `lib/shareCard.tsx`, a `Course` JSON-LD on the topic hub. All built from the registry. There are no `twitter-image` files.
+- Errors and storage: `app/error.tsx`, `app/global-error.tsx`, `components/ui/{ErrorScreen,StorageNotice}.tsx`, `lib/safeStorage.ts` (the store's storage; keeps values in memory when localStorage is blocked or full).
+- Feedback: `components/lesson/LessonFeedback.tsx`, `lib/feedback.ts`, `lib/analytics.ts` (`track(event, data)`, a no-op without Umami).
+- Accessibility: `hooks/useKeepFocus.ts`, `lib/announce.ts`, `components/ui/MotionPreference.tsx`, `components/progress/MotionSetting.tsx` (on `/progress#settings`).
+- Performance: `components/landing/samples.ts` holds the token demo's sample tokens.
+- `README.md`, `.env.example` (committed, so its values stay blank). `.env.local` on this machine holds `NEXT_PUBLIC_FEEDBACK_EMAIL`.
+- 181 tests in all; new ones for safe storage, feedback events and the stored sample tokens.
+
+**The `lesson-feedback` event** (for reading it in Umami after deployment)
+
+| Field | Values |
+|---|---|
+| `lessonId` | for example `llm-fundamentals/beginner/tokens` |
+| `rating` | `up`, `down` |
+| `reason` | `too-easy`, `too-hard`, `confusing`, `loved-game`, `none` |
+
+One event per rating, sent when a reason is picked, or with `reason: "none"` when the reader leaves the lesson. No personal data. Break the event down by these properties; the share of `down` per `lessonId`, with its reasons, shows which lessons to rework.
+
+**Added for reuse**
+- `data-focus-next` on a game's move-on button: where focus goes when the pressed button disappears.
+- `Feedback` reads itself out; `silent` for a card that only restores an earlier answer. `announce(message)` for results shown outside a `Feedback`.
+- `FACTS.providers[id].samplingNote` / `apiNote`: a provider with a `samplingNote` gets no `temperature` in the API Playground.
+
+**Quality bar for each new topic**
+- [ ] Accuracy: provider claims checked against official docs; changing figures in `data/facts.ts` with `asOf`; simulated numbers labelled Illustrative; quoted token counts tested; every "true" claim in a game really true.
+- [ ] Keyboard: every game playable to the end; move-on buttons carry `data-focus-next`; feedback goes through `Feedback`.
+- [ ] Color is never the only signal; contrast meets AA; dim with a line-through or soft text, not opacity.
+- [ ] Motion follows `useReducedMotionPref()` or the `motion-safe` / `motion-reduce` classes.
+- [ ] Mobile: no horizontal scroll at 360–414px, targets at least 44px, every drag has a tap alternative.
+- [ ] Performance: games stay lazy; heavy libraries load on use; Lighthouse Performance and Accessibility ≥ 90 on `/` and a lesson.
+- [ ] SEO: each page has a title, description and canonical and sets no `openGraph`; the topic is registered, so the sitemap and share cards include it; `CONTENT_UPDATED` bumped.
+- [ ] `data/topics/topics.test.ts` extended to the new lesson files.
+
+**For Phase X (only checkable on the live site)**
+- Set `NEXT_PUBLIC_FEEDBACK_EMAIL` in Coolify as a build-time variable. It is not in the Phase X plan's env list.
+- With `NEXT_PUBLIC_SITE_URL` set, check canonicals, share images (with a social preview tool), `sitemap.xml` and `robots.txt` use the live domain.
+- Umami: page views and `lesson-feedback` arrive, including the one sent while leaving a page. Only a stubbed `window.umami` has been tested.
+- Lighthouse over the real network, and real phones, Safari and Firefox.
+
+**Verification done** (production build, plus a hydration pass on the dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- Lighthouse: 100 in all four categories on `/` and on a lesson.
+- All 15 lessons and 3 reviews completed by keyboard at 360px with no lost focus or overflow, and at 1280px with motion on earlier in the session. A Tab-only run finishes the Tokens lesson and its game.
+- axe on 24 routes and 75 other states; one known item (see Known issues). No console errors or hydration warnings.
+- Feedback events with and without Umami, storage blocked and full, both error screens (by forced crashes), the motion setting both ways, tap alternatives for the drag interactions.
+
+**Gotchas**
+- A page that sets `openGraph` loses its share image and the titles it would inherit.
+- `motion-safe` / `motion-reduce` are redefined in `app/globals.css` to follow `data-motion` on `<html>`.
+- axe reports false contrast failures on text caught mid entrance animation; audit with reduced motion on.
+- Next.js does not load `.env.example`; local values go in `.env.local`.
+- The user may have `next dev` running on port 3000. Its output is `.next/dev`, so a build doesn't disturb it; serve production on another port.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -290,14 +344,35 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - 2026-12-13 · 4 · Model tier names, open-model families and image-token rules are in `data/facts.ts`; lessons read them through `components/lesson/FactExamples.tsx` · they change often. Google's models page labels no tiers, so that grouping is ours.
 - 2026-12-13 · planning · Deployment moved out of Phase 5 into Phase X, which runs after all the topic phases; the Phase 5 plan file is now `phase-5-polish.md` · the user wants to deploy the completed application. Earlier notes that expect deployment in Phase 5 now mean Phase X.
 - 2026-12-13 · planning · A private preview is shared with a few people before the next topic is built · their feedback informs the later topics, since the public release comes last.
+- 2026-12-13 · 5 · The footer's "Send feedback" is a `mailto` built from the new `NEXT_PUBLIC_FEEDBACK_EMAIL`, hidden when unset · the user's choice; the repo is public. Phase X sets it with the other env vars.
+- 2026-12-13 · 5 · No `twitter-image` files · Next fills Twitter's image from the Open Graph one, and a root `twitter-image` would override the per-lesson cards.
+- 2026-12-13 · 5 · The layout's `openGraph` has no title or description, and pages don't set `openGraph` · each page's own title and description then fill the social tags, and it keeps its share image.
+- 2026-12-13 · 5 · `lesson-feedback` is held until a reason is picked or the reader leaves (`reason: "none"`) · one event per rating, so counts in Umami aren't doubled.
+- 2026-12-13 · 5 · Focus and announcements are in the shared kit: `useKeepFocus` (GameShell, QuestionCard) with `data-focus-next` on a game's move-on button, and `Feedback` reads itself out, so it isn't wrapped in a live region · new games get both for little work.
+- 2026-12-13 · 5 · Added the motion setting on `/progress`, and redefined the `motion-safe` / `motion-reduce` variants to follow it · closes the Phase 4 deferral.
+- 2026-12-13 · 5 · The token demo starts from stored sample tokens (`components/landing/samples.ts`, checked by a test), renders on the server, and downloads the tokenizer only on focus or typing; `TokenChipperLazy` is gone · landing page Lighthouse performance went from 88 to 100 on mobile.
+- 2026-12-13 · 5 · API Playground sends no `temperature` to Anthropic or Google, and says why; lessons I8 and I9 now name the providers (replaces the Phase 3 "without naming models") · their newest models reject or ignore it.
+- 2026-12-13 · 5 · The context window range in `facts.ts` starts at 200,000 instead of 128,000 · matches the current models pages.
+- 2026-12-13 · 5 · Pushed-out, cut and eliminated items in three animations are struck through instead of faded · faded text failed AA contrast.
 
 ## Known issues
-- Accuracy points to re-check in Phase 5 (`FACTS.providers`, checked 2026-12-13): the official pages are long and were read through a summarising fetch. Not confirmed from them: Anthropic's temperature range of 0–1, OpenAI's response-level `status` values and `usage` field names, and Gemini's `contents` schema. These rest on secondary sources or model knowledge. Also open: that OpenAI's reasoning models reject temperature (model knowledge), and whether Gemini 3.6+ ignores `temperature` as well as top-p and top-k (the two readings disagreed).
-- The tokenizer chunk is about 2 MB (about 1 MB gzipped) and downloads right after the landing page mounts. It doesn't block the first paint, but check its Lighthouse cost in Phase 5 (for example, load it when idle or on first interaction).
-- Not yet checked: real phones, Safari and Firefox, a screen reader, Lighthouse.
-- Keyboard: in the Phase 2 and 3 games, when a button disappears after an answer, focus drops to the page. Tab still reaches the next control (checked in Next-Token Roulette), but when replaying an already finished game, Enter on the page would continue the lesson. Seen where a button goes away ("Next match-up", the last card in Limit or Not). Fix in the Phase 5 accessibility pass, for example with `useFocusOnChange`.
-- The in-app reduced-motion setting stills the animations and game motion, but not the CSS entrance effects (`motion-safe:` classes), and it has no UI. Add both or neither in the Phase 5 accessibility pass.
-- Advanced facts to re-check in Phase 5: the model tier names and image-token rules came from the providers' pages through a summarising fetch (2026-12-13); the open-weights family list is from the roadmap and model knowledge. The Advanced lesson text, game scenarios and review were written from model knowledge. Attention weights, trade-off meters and model archetypes are made up and labelled as such.
+**For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
+- All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
+- Provider facts were checked against the official docs through a summarising fetch. Still open:
+  - No OpenAI page was found saying any model rejects `temperature` or `top_p`, so the lessons name only Anthropic and Google.
+  - OpenAI's response-level `status` and `usage` fields were confirmed from guide examples, not the response schema.
+  - Google's guides now lead with the Interactions API. The API Playground and lesson I11 still show `generateContent`, and say so.
+  - Google's docs give two tiling formulas for large images that disagree; lesson A14 states the simple 768×768 one.
+- The open-weights family list (`FACTS.openModels`) is from the roadmap and model knowledge. Attention weights, trade-off meters and model archetypes are made up and labelled as such.
+
+**Not checked**
+- Real phones, Safari and Firefox.
+- A real screen reader: the announcer and the focus moves were checked in the DOM only.
+
+**Minor**
+- axe reports low contrast on the faded chart labels in the multimodal animation (`PatchTokens`). They are part of a picture and left as they are.
+- The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
-- The lesson facts, the Fact or Fabrication claims and the made-up-but-realistic example price were written from model knowledge; only the context window range was checked on the web. The same goes for the Intermediate lesson text and game feedback, apart from the provider field names. Re-verify in the Phase 5 accuracy pass.
-- `README.md` is still the `create-next-app` default (Phase 5 writes it).
+- A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.
+- Nothing remembers that a lesson was rated, so the question is asked again each time its end is reached.
+- With "Reduce motion" chosen on a device that allows motion, an entrance effect can start on first load before the setting applies.

@@ -65,12 +65,12 @@ export default function LatencyRace({ onComplete }: GameProps) {
       {picked !== null && (
         <>
           <Race key={index} match={match} />
-          <div role="status">
+          <div>
             <Feedback tone={right ? "good" : "bad"} title={right ? "Right. 1 point." : `Not this time: it is ${NAMES[winner(match)]}.`}>
               {match.note}
             </Feedback>
           </div>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {last ? "See your result" : "Next match-up"}
           </Button>
         </>

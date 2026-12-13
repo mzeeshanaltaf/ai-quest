@@ -6,6 +6,8 @@ import Button from "@/components/ui/Button";
 import { GAME_TITLES } from "@/data/games";
 import type { GameId } from "@/data/types";
 import { useHydrated } from "@/hooks/useHydrated";
+import { useKeepFocus } from "@/hooks/useKeepFocus";
+import { announce } from "@/lib/announce";
 import { useProgress } from "@/store/progress";
 import { formatScore, type GameDefinition, type GameProps, type GameResult } from "./types";
 
@@ -31,6 +33,9 @@ export default function GameShell({
   const hydrated = useHydrated();
   const saved = useProgress((s) => s.games[gameId]);
   const rootRef = useRef<HTMLDivElement>(null);
+  const keepFocus = useKeepFocus<HTMLDivElement>();
+  // One level below the heading above it: a lesson step, or the arcade page.
+  const Heading = mode === "lesson" ? "h3" : "h2";
   const title = GAME_TITLES[gameId];
   const { Component, AfterPlay } = game;
 
@@ -41,9 +46,10 @@ export default function GameShell({
       recordGame(gameId, score, max);
       setResult({ score, max, newBest: previous !== undefined && previous.max === max && score > previous.best });
       setPhase("result");
+      announce(`${title} finished. Score ${formatScore(score)} of ${max}.`);
       onFinished?.();
     },
-    [gameId, onFinished],
+    [gameId, onFinished, title],
   );
 
   const start = () => {
@@ -63,10 +69,10 @@ export default function GameShell({
       className="rounded-card border-2 border-intermediate bg-white p-4 shadow-soft focus-visible:outline-none sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-lg font-semibold">
+        <Heading className="flex items-center gap-2 text-lg font-semibold">
           <Gamepad2 aria-hidden className="size-5 text-intermediate-ink" />
           {title}
-        </p>
+        </Heading>
         {hydrated && saved && (
           <p className="text-sm text-soft tabular-nums">
             Best: {formatScore(saved.best)}/{saved.max}
@@ -89,14 +95,14 @@ export default function GameShell({
       )}
 
       {phase === "playing" && (
-        <div className="mt-4">
+        <div ref={keepFocus} tabIndex={-1} className="mt-4 focus-visible:outline-none">
           <Component key={run} mode={mode} onComplete={complete} />
         </div>
       )}
 
       {phase === "result" && result && (
         <div className="mt-4">
-          <div role="status" className="rounded-card bg-intermediate-light/50 px-4 py-6 text-center motion-safe:animate-rise">
+          <div className="rounded-card bg-intermediate-light/50 px-4 py-6 text-center motion-safe:animate-rise">
             <Trophy aria-hidden className="mx-auto size-8 text-intermediate-ink" />
             <p className="mt-2 text-4xl font-semibold tabular-nums">
               {formatScore(result.score)} / {result.max}

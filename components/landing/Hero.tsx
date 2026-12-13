@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import ContinueCard from "./ContinueCard";
-import TokenChipperLazy from "./TokenChipperLazy";
+import TokenChipper from "./TokenChipper";
 
 export default function Hero() {
   return (
@@ -37,9 +37,9 @@ export default function Hero() {
           <p className="mt-4 text-sm text-soft">Free · No account · Progress stays in your browser</p>
           <ContinueCard />
         </div>
-        {/* A fixed floor height, so the page doesn't jump when the demo arrives. */}
+        {/* A floor height, so the page doesn't move as the number of tokens changes. */}
         <div className="grid min-h-104 min-w-0 grid-cols-1">
-          <TokenChipperLazy />
+          <TokenChipper />
         </div>
       </Container>
     </section>

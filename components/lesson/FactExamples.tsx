@@ -45,7 +45,7 @@ export function ImageTokenNotes() {
         ],
         [
           "Google (Gemini)",
-          `Up to ${google.smallMaxPx} pixels on both sides: ${google.tokensPerTile} tokens. Larger images are cut into ${google.tilePx}×${google.tilePx} tiles of ${google.tokensPerTile} tokens each.`,
+          `Up to ${google.smallMaxPx} pixels on both sides: ${google.tokensPerTile} tokens. Larger images are cut into ${google.tilePx}×${google.tilePx} tiles of ${google.tokensPerTile} tokens each. Newer models also have a media resolution setting that caps the tokens per image.`,
         ],
       ]}
       note={`From each provider's docs, as of ${formatAsOf(asOf)}. The rules differ between providers and models, so check before estimating costs.`}

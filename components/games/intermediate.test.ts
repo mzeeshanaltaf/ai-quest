@@ -6,6 +6,7 @@ import { tokenize } from "@/lib/tokenizer";
 import { BUG_ANSWER, BUG_CODE, MISSION_COUNT, MISSIONS, TOKEN_LIMITS } from "./api-playground/config";
 import {
   missionPassed,
+  PROVIDER_IDS,
   requestBody,
   responseBody,
   sendsFor,
@@ -210,13 +211,19 @@ describe("API Playground", () => {
       system: "Be brief.",
       messages: [{ role: "assistant", content: "Hi" }, { role: "user", content: "Hello" }],
       max_tokens: 16,
-      temperature: 0.2,
     });
     expect(requestBody("google", request)).toEqual({
       systemInstruction: { parts: [{ text: "Be brief." }] },
       contents: [{ role: "model", parts: [{ text: "Hi" }] }, { role: "user", parts: [{ text: "Hello" }] }],
-      generationConfig: { maxOutputTokens: 16, temperature: 0.2 },
+      generationConfig: { maxOutputTokens: 16 },
     });
+  });
+
+  it("says why a request carries no temperature", () => {
+    for (const id of PROVIDER_IDS) {
+      const sent = JSON.stringify(requestBody(id, mission("repeatable").start)).includes("temperature");
+      expect(sent).toBe(FACTS.providers[id].samplingNote === null);
+    }
   });
 
   it("leaves out an empty system prompt and unsent history", () => {

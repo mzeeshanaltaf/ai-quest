@@ -25,7 +25,8 @@ const turns = (req: ApiRequest): Turn[] => [...(req.includeHistory ? req.history
 export function requestBody(provider: ProviderId, req: ApiRequest): Record<string, unknown> {
   const names = FACTS.providers[provider];
   const system = req.system.trim();
-  const sampling = { temperature: req.temperature };
+  // Sent only where current models still take it.
+  const sampling = names.samplingNote ? {} : { temperature: req.temperature };
 
   if (provider === "google") {
     return {

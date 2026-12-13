@@ -97,7 +97,7 @@ export const ADVANCED_REVIEW: ReviewQuestion[] = [
       "Capstone: a support bot must answer from 2,000 pages of your product PDFs, and answers must not be invented. Which design fits?",
     options: [
       { text: "Paste all the PDFs into every request and use a high temperature", why: "Slow, costly, possibly over the context window, and a high temperature adds variety you don't want." },
-      { text: "Retrieve the relevant pages with embeddings, use a low temperature, and ask for answers only from those pages", why: "This grounds the answer, keeps requests small and limits invention." },
+      { text: "Retrieve the relevant pages with embeddings and ask for answers only from those pages", why: "This grounds the answer, keeps requests small and limits invention." },
       { text: "Rely on the model's training, since it has probably seen similar products", why: "It doesn't know your documents, so it would guess." },
     ],
     answer: 1,

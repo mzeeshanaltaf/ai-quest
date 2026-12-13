@@ -51,13 +51,13 @@ export default function ContextSlide() {
                   initial={isStatic ? false : { opacity: 0, y: ROW * (IN_WINDOW + ABOVE) }}
                   animate={{
                     y: ROW * (IN_WINDOW + ABOVE - 1 - fromBottom),
-                    opacity: fromBottom >= IN_WINDOW + ABOVE ? 0 : out ? 0.55 : 1,
+                    opacity: fromBottom >= IN_WINDOW + ABOVE ? 0 : 1,
                   }}
                   transition={{ duration: isStatic ? 0 : 0.45 }}
                 >
                   <span
                     className={`max-w-[85%] truncate rounded-2xl px-3 py-1.5 text-[15px] ${
-                      out ? "bg-mist text-soft grayscale" : mine ? "bg-ink text-white" : "border border-line bg-white"
+                      out ? "border border-dashed border-line-strong bg-white text-soft line-through" : mine ? "bg-ink text-white" : "border border-line bg-white"
                     }`}
                   >
                     {message.text}

@@ -31,6 +31,7 @@ export default function ProviderFields() {
                   </div>
                 ))}
               </dl>
+              {provider.apiNote && <p className="mt-2 text-sm text-soft">{provider.apiNote}</p>}
             </li>
           );
         })}

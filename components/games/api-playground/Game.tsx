@@ -4,6 +4,7 @@ import { Send } from "lucide-react";
 import { useId, useState, type KeyboardEvent } from "react";
 import Button from "@/components/ui/Button";
 import { FACTS, formatAsOf, type ProviderId } from "@/data/facts";
+import { announce } from "@/lib/announce";
 import Feedback from "../kit/Feedback";
 import GameButton from "../kit/GameButton";
 import ProgressDots from "../kit/ProgressDots";
@@ -78,6 +79,7 @@ function Run({
     const results = Array.from({ length: sendsFor(mission.id) }, (_, i) => simulate(mission.id, request, sends + i));
     setSends((n) => n + results.length);
     setReplies(results);
+    announce(results.map((r, i) => `Reply ${results.length > 1 ? i + 1 : ""}: ${r.text}`).join(" "));
     if (!outcome && missionPassed(mission.id, request, results)) {
       setOutcome("passed");
       onScored(1);
@@ -153,7 +155,7 @@ function Run({
         {sendsFor(mission.id) === 2 ? "Send it twice" : "Send"}
       </Button>
 
-      <div role="status" className="flex flex-col gap-3 empty:hidden">
+      <div className="flex flex-col gap-3 empty:hidden">
         {replies?.map((reply, i) => (
           <div key={i} className="rounded-control border border-line bg-white px-3 py-2">
             <p className="text-sm font-semibold text-soft">{replies.length > 1 ? `Reply ${i + 1}` : "Reply"}</p>
@@ -174,7 +176,7 @@ function Run({
       </div>
 
       {outcome ? (
-        <Button className="self-start" onClick={onNext}>
+        <Button data-focus-next className="self-start" onClick={onNext}>
           Next mission
         </Button>
       ) : (
@@ -274,9 +276,13 @@ function ProviderView({
       </div>
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${provider}`} className="mt-2 flex flex-col gap-3">
         {json(`Request body · ${FACTS.providers[provider].api}`, requestBody(provider, request))}
+        {FACTS.providers[provider].samplingNote && (
+          <p className="text-sm font-semibold">{FACTS.providers[provider].samplingNote}</p>
+        )}
         {reply && json("Response body (trimmed)", responseBody(provider, reply))}
         <p className="text-sm text-soft">
-          Field names as of {formatAsOf(FACTS.providers.asOf)}. The Google model ID goes in the URL, not the body.
+          Field names as of {formatAsOf(FACTS.providers.asOf)}. The Google model ID goes in the URL, not the body.{" "}
+          {FACTS.providers[provider].apiNote}
         </p>
       </div>
     </div>
@@ -310,13 +316,13 @@ function SecurityBug({ onScored, onNext }: { onScored: (score: number) => void; 
       </div>
       {picked !== null && (
         <>
-          <div role="status">
+          <div>
             <Feedback tone={picked === BUG_ANSWER ? "good" : "bad"} title={picked === BUG_ANSWER ? "Right. 1 point." : "Not that line."}>
               {picked !== BUG_ANSWER && <p className="mb-1">{BUG_CODE[picked].why}</p>}
               <p>{BUG_CODE[BUG_ANSWER].why}</p>
             </Feedback>
           </div>
-          <Button className="self-start" onClick={onNext}>
+          <Button data-focus-next className="self-start" onClick={onNext}>
             See your result
           </Button>
         </>

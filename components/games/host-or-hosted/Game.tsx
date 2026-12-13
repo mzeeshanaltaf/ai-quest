@@ -106,7 +106,7 @@ export default function HostOrHosted({ onComplete }: GameProps) {
 
       {picked && (
         <>
-          <div role="status">
+          <div>
             <Feedback
               tone={score === 1 ? "good" : score > 0 ? "info" : "bad"}
               title={
@@ -120,7 +120,7 @@ export default function HostOrHosted({ onComplete }: GameProps) {
               {scenario.why}
             </Feedback>
           </div>
-          <Button className="self-start" onClick={next}>
+          <Button data-focus-next className="self-start" onClick={next}>
             {last ? "See your result" : "Next scenario"}
             <ArrowRight aria-hidden className="size-4" />
           </Button>

@@ -117,7 +117,7 @@ export default function NextTokenRoulette({ onComplete }: GameProps) {
           >
             {round.note}
           </Feedback>
-          <Button className="self-start" onClick={() => setPicked(null)}>
+          <Button data-focus-next className="self-start" onClick={() => setPicked(null)}>
             Next round
           </Button>
         </>
@@ -164,7 +164,7 @@ function Sentence({ seed, onDone }: { seed: number; onDone: (points: number) => 
           <Feedback tone="info" title={`Sentence built. ${sentenceScore(points)} of 1 point.`}>
             There was never one plan for the whole sentence. Each word was chosen from the odds left by the words before it.
           </Feedback>
-          <Button className="self-start" onClick={() => onDone(sentenceScore(points))}>
+          <Button data-focus-next className="self-start" onClick={() => onDone(sentenceScore(points))}>
             See your result
           </Button>
         </>

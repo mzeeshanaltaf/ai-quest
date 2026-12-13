@@ -3,6 +3,8 @@ import { Geist_Mono, Instrument_Sans } from "next/font/google";
 import Script from "next/script";
 import Footer from "@/components/ui/Footer";
 import Header from "@/components/ui/Header";
+import MotionPreference from "@/components/ui/MotionPreference";
+import StorageNotice from "@/components/ui/StorageNotice";
 import { SEO_DESCRIPTION, SEO_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -18,8 +20,10 @@ export const metadata: Metadata = {
   title: { default: SEO_TITLE, template: `%s | ${SITE_NAME}` },
   description: SEO_DESCRIPTION,
   applicationName: SITE_NAME,
-  openGraph: { title: SEO_TITLE, description: SEO_DESCRIPTION, siteName: SITE_NAME, type: "website", locale: "en_US" },
-  twitter: { card: "summary_large_image", title: SEO_TITLE, description: SEO_DESCRIPTION },
+  // No title or description here: each page's own then fills the social ones. Pages must not set
+  // `openGraph`, or they lose these fields and the share image (`opengraph-image.tsx`).
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -39,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Header />
+        <StorageNotice />
+        <MotionPreference />
         <main id="main" className="flex-1">
           {children}
         </main>

@@ -14,6 +14,7 @@ import { arcadeHref, lessonHref, levelLessons, reviewHref } from "@/data/topics"
 import { loadLesson, REVIEWS } from "@/data/topics/loaders";
 import { LEVELS, type LessonMeta, type TopicId } from "@/data/types";
 import { LEVEL_COLORS } from "@/lib/palette";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 // Only live topics exist; every other topic ID is a 404.
 export const dynamicParams = false;
@@ -49,9 +50,20 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
     })),
   );
 
+  const course = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: topic.title,
+    description: topic.summary,
+    url: `${SITE_URL}/learn/${topic.id}`,
+    isAccessibleForFree: true,
+    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+
   return (
     <Container className="py-8 sm:py-12">
-      <Link href="/learn" className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium text-soft hover:text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(course).replace(/</g, "\\u003c") }} />
+      <Link href="/learn"className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium text-soft hover:text-ink">
         <ArrowLeft aria-hidden className="size-4" />
         AI Developer path
       </Link>
