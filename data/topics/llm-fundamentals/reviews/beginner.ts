@@ -1,0 +1,108 @@
+/** The Beginner review: 10 questions across lessons B1–B5. */
+import type { ReviewQuestion } from "@/data/types";
+
+export const BEGINNER_REVIEW: ReviewQuestion[] = [
+  {
+    id: "writes-how",
+    lesson: "what-llms-are",
+    type: "mcq",
+    question: "How does an LLM produce a long answer?",
+    options: [
+      { text: "It retrieves a finished answer and prints it", why: "No finished answer is stored anywhere." },
+      { text: "It predicts one token, adds it, and repeats", why: "Each new token becomes part of the input for the next." },
+      { text: "It plans and writes all the words at the same instant", why: "Output is generated one token at a time." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "likely-not-true",
+    lesson: "what-llms-are",
+    type: "true-false",
+    question: "An LLM generates text that is likely, which is not the same as text that has been checked.",
+    answer: true,
+    why: "It was trained to predict what comes next. Nothing in that step verifies facts.",
+  },
+  {
+    id: "rule-of-thumb",
+    lesson: "tokens",
+    type: "mcq",
+    question: "Roughly how many English words are 2,000 tokens?",
+    options: [
+      { text: "About 500", why: "A token is closer to ¾ of a word than to ¼." },
+      { text: "About 1,500", why: "A token is about ¾ of a word, so 2,000 × 0.75 = 1,500." },
+      { text: "About 4,000", why: "That would make a token half a word, the wrong way round." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "count-guess",
+    lesson: "tokens",
+    type: "estimate",
+    question: "Guess the tokens (GPT-4o tokenizer): “The quick brown fox jumps over the lazy dog.”",
+    answer: 10,
+    tolerance: 1,
+    min: 1,
+    max: 30,
+    why: "Nine common words, one token each, plus the full stop. A guess of 9 to 11 counts.",
+  },
+  {
+    id: "journey",
+    lesson: "tokenization",
+    type: "order",
+    question: "Order the steps from your text to the model's reply on screen.",
+    items: ["Split the text into tokens", "Look up each token's ID", "The model predicts new token IDs", "Decode the IDs back into text"],
+    why: "Encode, predict, decode.",
+  },
+  {
+    id: "model-sees",
+    lesson: "tokenization",
+    type: "mcq",
+    question: "What does the model actually receive?",
+    options: [
+      { text: "Individual letters", why: "Letters are usually bundled inside tokens." },
+      { text: "Whole sentences as text", why: "The network works with numbers only." },
+      { text: "A list of token IDs", why: "Each token in the vocabulary has a number, and those are the input." },
+    ],
+    answer: 2,
+  },
+  {
+    id: "seems-to-remember",
+    lesson: "context-window",
+    type: "mcq",
+    question: "Why does a chat assistant seem to remember your first message?",
+    options: [
+      { text: "The model saved it in its parameters", why: "Parameters don't change when you chat." },
+      { text: "The app sends the history again with each request", why: "While it fits in the window, the model can read it again." },
+      { text: "The model keeps a session open in memory", why: "Each request is read on its own." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "window-reply",
+    lesson: "context-window",
+    type: "true-false",
+    question: "The model's reply has to fit inside the context window along with your input.",
+    answer: true,
+    why: "Instructions, documents, history and the reply share one budget.",
+  },
+  {
+    id: "made-up-source",
+    lesson: "hallucination",
+    type: "mcq",
+    question: "A model cites a paper you can't find anywhere. What is the most likely explanation?",
+    options: [
+      { text: "It hallucinated a plausible-looking citation", why: "Invented sources are one of the commonest forms of hallucination." },
+      { text: "The paper is secret", why: "Far more likely it never existed." },
+      { text: "Your search engine is broken", why: "Possible, but check the simpler explanation first." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "reduce",
+    lesson: "hallucination",
+    type: "true-false",
+    question: "Grounding a model in real source text and validating its output reduces the risk of hallucination, but doesn't remove it.",
+    answer: true,
+    why: "Both help a lot. Neither is a guarantee, so keep checking what matters.",
+  },
+];

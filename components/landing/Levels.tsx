@@ -1,15 +1,9 @@
 import Container from "@/components/ui/Container";
 import { LevelPill } from "@/components/ui/Pill";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { LEVELS, type LevelId } from "@/data/types";
+import { levelLessons } from "@/data/topics";
+import { LEVELS } from "@/data/types";
 import { LEVEL_COLORS } from "@/lib/palette";
-
-/** Lesson titles from the curriculum spec. Phase 2 should read them from the topic manifest. */
-const LESSONS: Record<LevelId, string[]> = {
-  beginner: ["What LLMs are", "Tokens", "Tokenization", "Context window", "Hallucination"],
-  intermediate: ["Inference", "Embeddings", "Temperature", "Top-p", "Model limitations", "Talking to LLM APIs"],
-  advanced: ["Inside the Transformer", "Open models", "Multimodal models", "Model selection"],
-};
 
 export default function Levels() {
   return (
@@ -21,6 +15,7 @@ export default function Levels() {
         <div className="mt-10 grid items-start gap-4 md:grid-cols-3">
           {LEVELS.map((level, i) => {
             const colors = LEVEL_COLORS[level.id];
+            const lessons = levelLessons("llm-fundamentals", level.id);
             return (
               <article
                 key={level.id}
@@ -31,13 +26,13 @@ export default function Levels() {
                 <LevelPill level={level.id} />
                 <h3 className="mt-4 text-2xl leading-tight font-semibold tracking-tight">{level.tagline}</h3>
                 <p className="mt-2 font-mono text-xs text-soft">
-                  LLM Fundamentals · {LESSONS[level.id].length} lessons
+                  LLM Fundamentals · {lessons.length} lessons
                 </p>
                 <ul className="mt-4 flex flex-col gap-2">
-                  {LESSONS[level.id].map((title) => (
-                    <li key={title} className="flex items-center gap-2.5 rounded-control bg-white/80 px-3 py-2 text-[15px]">
+                  {lessons.map((lesson) => (
+                    <li key={lesson.id} className="flex items-center gap-2.5 rounded-control bg-white/80 px-3 py-2 text-[15px]">
                       <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: colors.dark }} />
-                      {title}
+                      {lesson.title}
                     </li>
                   ))}
                 </ul>

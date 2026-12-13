@@ -1,0 +1,113 @@
+import { FACTS, formatAsOf } from "@/data/facts";
+
+<Step kind="explain" title="The model's working memory">
+
+The **context window** is the most tokens a model can consider at once. Everything shares that one budget: your instructions, any documents, the chat history **and the reply it is writing**.
+
+Anything outside the window doesn't exist for the model.
+
+</Step>
+
+<Step kind="explain" title="A desk of a fixed size">
+
+<Analogy>
+
+The window is a desk. You can only work with the papers that fit on it. To add a new one to a full desk, something else has to come off, and you can't read what is on the floor. The page you are writing on takes up desk space too.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Watch a chat outgrow the window">
+
+<Animation name="ContextSlide" />
+
+</Step>
+
+<Step kind="explain" title="What goes in the window">
+
+On a typical request it holds:
+
+- the **system prompt** (your standing instructions),
+- the **conversation so far**,
+- any **documents** or data you include,
+- room for the **reply**.
+
+A chat app seems to remember what you said because it **sends the history again** with every message. The model itself keeps nothing between requests.
+
+</Step>
+
+<Step kind="explain" title="When it fills up">
+
+As of {formatAsOf(FACTS.contextWindow.asOf)}, many current models offer windows of roughly {FACTS.contextWindow.typicalSmall.toLocaleString("en-US")} to {FACTS.contextWindow.typicalLarge.toLocaleString("en-US")} tokens. These numbers change often, so check the model you use.
+
+When the history no longer fits, apps **truncate** it (drop the oldest messages) or **summarise** it. Either way, detail is lost.
+
+<Callout type="warning">
+
+A bigger window isn't free. More tokens cost more money and take longer. Models can also overlook details buried in the middle of a very long context, which is often called **lost-in-the-middle**. Send what matters, not everything you have.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Pack the window">
+
+<Game id="context-packer" />
+
+</Step>
+
+<Step kind="check" title="What counts">
+
+<Check
+  type="mcq"
+  question="What counts towards the context window?"
+  options={[
+    { text: "Only your latest message", why: "Everything sent with it counts too, and so does the reply." },
+    { text: "Only what you send, not the reply", why: "The reply shares the same window, which is why you leave room for it." },
+    { text: "Instructions, history, documents and the reply", why: "Right. It is one shared budget." },
+    { text: "Every conversation you have ever had", why: "The model only sees what is sent in this request." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="check" title="Memory">
+
+<Check
+  type="true-false"
+  question="The model remembers your earlier conversations by itself."
+  answer={false}
+  why="False. It sees only what is in the window. Apps that seem to remember are putting that information back into the request."
+/>
+
+</Step>
+
+<Step kind="check" title="A long chat">
+
+<Check
+  type="mcq"
+  question="A support chat grows longer than the context window. What happens?"
+  options={[
+    { text: "Older messages must be dropped or summarised, or the request fails", why: "Right. The app or the API has to fit it in, and whatever is left out is invisible." },
+    { text: "The model grows its window to fit", why: "The window size is fixed for each model." },
+    { text: "The model reads the old messages from its memory", why: "It has no memory outside the request." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Context window", definition: "The most tokens a model can consider at once, reply included." },
+    { term: "Truncation", definition: "Cutting content, usually the oldest, so a request fits." },
+    { term: "Chat history", definition: "The earlier messages, sent again with each new one." },
+    { term: "Lost-in-the-middle", definition: "Details in the middle of a very long context being overlooked." },
+  ]}
+/>
+
+</Step>

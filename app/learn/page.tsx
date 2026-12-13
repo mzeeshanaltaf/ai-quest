@@ -56,7 +56,7 @@ export default function LearnPage() {
                 {live && (
                   <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="sm:w-80">
-                      <TopicProgress topicId={topic.id} title={topic.title} total={topic.lessonCount ?? 0} />
+                      <TopicProgress topicId={topic.id} title={topic.title} />
                     </div>
                     <Button href={`/learn/${topic.id}`} size="lg">
                       Open {topic.title}

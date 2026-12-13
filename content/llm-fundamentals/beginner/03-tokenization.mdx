@@ -1,0 +1,111 @@
+<Step kind="explain" title="From text to numbers">
+
+A neural network only works with numbers. A **tokenizer** turns your text into them in two moves:
+
+1. Split the text into tokens, using a fixed **vocabulary**: the list of every token the model knows.
+2. Replace each token with its number, the **token ID**.
+
+The model only ever sees those IDs. It also writes IDs, which are turned back into text. That step is called **decoding**.
+
+A vocabulary usually has tens to hundreds of thousands of entries.
+
+</Step>
+
+<Step kind="explain" title="A numbered phrasebook">
+
+<Analogy>
+
+Picture a phrasebook where every entry has a number. To send a message you look up each chunk and write down its number. The other side has the same book and reads the numbers back. If they had a different book, your numbers would mean nothing to them.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="How the vocabulary is built: Byte-Pair Encoding">
+
+Who decides what goes in the phrasebook? Most modern tokenizers learn it from data with **Byte-Pair Encoding (BPE)**:
+
+1. Start with the smallest pieces: single characters (strictly, bytes).
+2. Find the pair of neighbours that appears most often.
+3. Merge that pair into one new entry in the vocabulary.
+4. Repeat until the vocabulary is as big as you want.
+
+So common chunks earn their own token, and rare words stay as several smaller ones.
+
+</Step>
+
+<Step kind="animation" title="Watch the pairs merge">
+
+<Animation name="BpeMerges" />
+
+</Step>
+
+<Step kind="game" title="Train a tiny tokenizer">
+
+<Game id="merge-master" />
+
+</Step>
+
+<Step kind="explain" title="What the model can't see, and why tokenizers differ">
+
+With the GPT-4o tokenizer, `strawberry` on its own is three tokens, `st` `raw` `berry`. With a space in front, as it usually appears in a sentence, it is **one** token. Either way the model receives IDs, not letters. That is why counting the r's can trip it up, as you will see in the limitations lesson.
+
+<Callout type="warning">
+
+Each model family has its own tokenizer. The same text can be a different number of tokens on Claude than on GPT, so measure with the model you will actually use.
+
+</Callout>
+
+</Step>
+
+<Step kind="check" title="The journey of a sentence">
+
+<Check
+  type="order"
+  question="Put these in order, from your keyboard to the model."
+  items={["Your text", "Tokens", "Token IDs", "The model"]}
+  why="Text is split into tokens, each token becomes an ID, and the model works on the IDs."
+/>
+
+</Step>
+
+<Step kind="check" title="The BPE step">
+
+<Check
+  type="mcq"
+  question="What does Byte-Pair Encoding merge at each step?"
+  options={[
+    { text: "The most frequent pair of neighbouring pieces", why: "Right. Merging the commonest pair saves the most tokens." },
+    { text: "The two longest words", why: "BPE works on neighbouring pieces, not on whole words." },
+    { text: "The rarest pair, so rare words get their own token", why: "The other way round: frequent pieces earn a token, rare words stay split." },
+    { text: "Any two letters, in alphabetical order", why: "The choice comes from counting the text, not from the alphabet." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="One tokenizer for all?">
+
+<Check
+  type="true-false"
+  question="All LLMs share one tokenizer."
+  answer={false}
+  why="False. Model families have their own vocabularies, so the same text can give different tokens and counts."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tokenizer", definition: "The program that splits text into tokens and looks up their IDs." },
+    { term: "Vocabulary", definition: "The fixed list of all tokens a model knows." },
+    { term: "Token ID", definition: "The number that stands for a token. The model sees only these." },
+    { term: "BPE", definition: "Byte-Pair Encoding: building the vocabulary by merging frequent neighbours." },
+    { term: "Decoding", definition: "Turning token IDs back into text." },
+  ]}
+/>
+
+</Step>

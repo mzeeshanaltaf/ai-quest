@@ -1,0 +1,24 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+import { useStep } from "@/components/lesson/context";
+
+const loading = () => <div className="min-h-72 rounded-card border border-line bg-mist" />;
+const lazy = (load: () => Promise<{ default: ComponentType }>) => dynamic(load, { ssr: false, loading });
+
+/** Animations by the name used in the topic manifest and in MDX. */
+export const ANIMATIONS = {
+  NextTokenLoop: lazy(() => import("./NextTokenLoop")),
+  TokenStream: lazy(() => import("./TokenStream")),
+  BpeMerges: lazy(() => import("./BpeMerges")),
+  ContextSlide: lazy(() => import("./ContextSlide")),
+  FactCheckSweep: lazy(() => import("./FactCheckSweep")),
+};
+
+export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {
+  const { revealed } = useStep();
+  const Component = ANIMATIONS[name];
+  if (!Component) throw new Error(`Unknown animation "${name}"`);
+  return revealed ? <Component /> : null;
+}

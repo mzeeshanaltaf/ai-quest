@@ -1,0 +1,127 @@
+<Step kind="explain" title="A machine that guesses what comes next">
+
+A **large language model** (LLM) is a neural network trained on a huge amount of text to do one job: **predict the next token**. For now, read "token" as "word or piece of a word". The next lesson covers it properly.
+
+That sounds too small to be useful. But if you can guess what comes next, you can do it again with the longer text, and again. Do that a few hundred times and you have written an email, a summary or a function.
+
+</Step>
+
+<Step kind="explain" title="Autocomplete, scaled up">
+
+<Analogy>
+
+Think of your phone keyboard suggesting the next word. Now imagine one that has read a large part of the internet, pays attention to everything you have written so far, and can keep going for pages.
+
+</Analogy>
+
+The comparison is not perfect. An LLM is far better at following context than a keyboard is. But the basic move is the same: given the text so far, what is likely to come next?
+
+</Step>
+
+<Step kind="animation" title="Watch it write, one token at a time">
+
+<Animation name="NextTokenLoop" />
+
+</Step>
+
+<Step kind="explain" title="Predict, pick, add, repeat">
+
+Writing is a loop:
+
+1. The model reads all the text so far.
+2. It gives every possible next token a **probability**.
+3. One token is picked. This is called **sampling**.
+4. The token is added to the text, and the loop starts again.
+
+A model that feeds its own output back in like this is called **autoregressive**. It has no finished answer stored anywhere. The answer is built as it goes.
+
+<Reveal title="Does it always pick the most likely token?">
+
+No. If it did, the same prompt would give nearly the same answer every time, and the writing would often be dull. Usually there is some randomness in the pick. You will control it yourself in the temperature lesson.
+
+</Reveal>
+
+</Step>
+
+<Step kind="game" title="Now you be the model">
+
+<Game id="next-token-roulette" />
+
+</Step>
+
+<Step kind="explain" title="What “large” means, and what it can do">
+
+A model's **parameters** are the numbers it learned during training. "Large" means billions of them, learned from a very large pile of text.
+
+With enough of both, next-token prediction turns out to be good at:
+
+- writing and editing in many languages,
+- summarising long documents,
+- writing and explaining code,
+- working through problems step by step, in a way that looks a lot like reasoning.
+
+<Callout type="remember">
+
+An LLM produces text that is **likely**. It does not look facts up in a database. Often likely text is also correct, and sometimes it isn't.
+
+</Callout>
+
+**From predictor to chatbot:** a freshly trained model just continues text. Assistants you chat with are LLMs that got extra training to follow instructions and hold a conversation, often called **instruction tuning**.
+
+</Step>
+
+<Step kind="check" title="The one job">
+
+<Check
+  type="mcq"
+  question="What is an LLM fundamentally trained to do?"
+  options={[
+    { text: "Search a database of facts", why: "There is no fact database inside. What it knows is spread across its parameters." },
+    { text: "Predict the next token", why: "Right. Everything else it does is built from repeating that one prediction." },
+    { text: "Match your question to a stored answer", why: "Answers aren't stored ready-made. They are generated token by token." },
+    { text: "Follow rules written by programmers", why: "Nobody writes its rules. The behaviour comes from training on text." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Where the answers come from">
+
+<Check
+  type="true-false"
+  question="An LLM looks answers up in a database."
+  answer={false}
+  why="False. It generates likely text from what it learned in training. That is why it can write something new, and also why it can be confidently wrong."
+/>
+
+</Step>
+
+<Step kind="check" title="Put the loop in order">
+
+<Check
+  type="order"
+  question="Arrange the steps of the generation loop."
+  items={[
+    "Read the text so far",
+    "Give each possible next token a probability",
+    "Pick one token",
+    "Add it to the text and go again",
+  ]}
+  why="Read, score, pick, add. The new token becomes part of the input for the next round."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "LLM", definition: "A large neural network trained on text to predict the next token." },
+    { term: "Parameters", definition: "The numbers a model learned in training. Large models have billions." },
+    { term: "Next-token prediction", definition: "Giving each possible next token a probability, given the text so far." },
+    { term: "Autoregressive", definition: "Producing output one token at a time, feeding each back in as input." },
+  ]}
+/>
+
+</Step>

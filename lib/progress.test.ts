@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LessonId } from "@/data/types";
 import {
-  completedInTopic,
   continueTarget,
   lessonStatus,
   levelProgress,
@@ -54,10 +53,6 @@ describe("status and percentages", () => {
     expect(topicProgress(LESSONS, r)).toEqual({ completed: 1, total: 4, percent: 25 });
     expect(levelProgress(LESSONS, r, "beginner")).toEqual({ completed: 1, total: 2, percent: 50 });
     expect(topicProgress([], r)).toEqual({ completed: 0, total: 0, percent: 0 });
-  });
-
-  it("counts completed lessons by topic", () => {
-    expect(completedInTopic(records([A, B, "other/beginner/a"], [C]), "t")).toBe(2);
   });
 });
 

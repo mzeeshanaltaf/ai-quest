@@ -1,13 +1,18 @@
-import { ArrowLeft, Construction } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Gamepad2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import SubtopicGroups from "@/components/learn/SubtopicGroups";
+import { HubContinue, LessonStatusLabel, ReviewBest } from "@/components/learn/HubStatus";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import { LevelPill } from "@/components/ui/Pill";
 import { LIVE_TOPICS } from "@/data/curriculum";
-import { LEVELS } from "@/data/types";
+import { GAME_TITLES } from "@/data/games";
+import { lessonHref, levelLessons, reviewHref } from "@/data/topics";
+import { loadLesson, REVIEWS } from "@/data/topics/loaders";
+import { LEVELS, type LessonMeta, type TopicId } from "@/data/types";
+import { LEVEL_COLORS } from "@/lib/palette";
 
 // Only live topics exist; every other topic ID is a 404.
 export const dynamicParams = false;
@@ -24,10 +29,23 @@ export async function generateMetadata({ params }: PageProps<"/learn/[topic]">):
   return { title: topic.title, description: topic.summary, alternates: { canonical: `/learn/${topic.id}` } };
 }
 
-/** Placeholder hub: Phase 2 replaces the "on the way" card with levels, lessons and progress. */
+async function stepCount(topicId: TopicId, lesson: LessonMeta) {
+  return lesson.available ? (await loadLesson(topicId, lesson.level, lesson.slug)).steps.length : 0;
+}
+
 export default async function TopicPage({ params }: PageProps<"/learn/[topic]">) {
   const topic = liveTopic((await params).topic);
   if (!topic) notFound();
+
+  const levels = await Promise.all(
+    LEVELS.map(async (level) => ({
+      ...level,
+      questions: REVIEWS[topic.id]?.[level.id],
+      lessons: await Promise.all(
+        levelLessons(topic.id, level.id).map(async (lesson) => ({ ...lesson, steps: await stepCount(topic.id, lesson) })),
+      ),
+    })),
+  );
 
   return (
     <Container className="py-8 sm:py-12">
@@ -45,30 +63,90 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
         <p className="mt-4 max-w-[68ch] text-lg leading-relaxed">{topic.summary}</p>
       </header>
 
-      <Card className="mt-8 border-dashed p-5 sm:p-7">
-        <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">
-          <Construction aria-hidden className="size-6 text-intermediate-ink" />
-          Lessons are on the way
-        </h2>
-        <p className="mt-2 max-w-[60ch] leading-relaxed text-soft">
-          This topic is being built in three levels. Come back soon to play through them.
-        </p>
-        <ul className="mt-5 grid gap-3 md:grid-cols-3">
-          {LEVELS.map((level) => (
-            <li key={level.id} className="rounded-control border border-line p-4">
-              <LevelPill level={level.id} />
-              <p className="mt-2.5 leading-snug font-semibold">{level.tagline}</p>
-            </li>
-          ))}
-        </ul>
+      <Card className="mt-6 p-5">
+        <HubContinue topicId={topic.id} reviewLevels={levels.filter((l) => l.questions).map((l) => l.id)} />
       </Card>
 
-      <section aria-labelledby="covers" className="mt-10">
-        <h2 id="covers" className="mb-4 text-2xl font-semibold tracking-tight">
-          What you&apos;ll cover
-        </h2>
-        <SubtopicGroups groups={topic.groups} />
-      </section>
+      {levels.map((level) => {
+        const colors = LEVEL_COLORS[level.id];
+        return (
+          <section key={level.id} aria-labelledby={`level-${level.id}`} className="mt-12">
+            <LevelPill level={level.id} />
+            <h2 id={`level-${level.id}`} className="mt-3 text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight">
+              {level.tagline}
+            </h2>
+            <ol className="mt-5 flex flex-col gap-3">
+              {level.lessons.map((lesson) => {
+                const body = (
+                  <>
+                    <span
+                      aria-hidden
+                      className="grid size-10 shrink-0 place-items-center rounded-full font-semibold tabular-nums"
+                      style={{ background: colors.light, color: colors.ink }}
+                    >
+                      {lesson.order}
+                    </span>
+                    <span className="min-w-0 flex-1 basis-56">
+                      <span className="block text-lg leading-snug font-semibold">{lesson.title}</span>
+                      <span className="block text-[15px] leading-relaxed text-soft">{lesson.summary}</span>
+                      {lesson.available && (
+                        <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-soft">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock aria-hidden className="size-3.5" />
+                            {lesson.minutes} min
+                          </span>
+                          <span className="inline-flex items-center gap-1.5">
+                            <Gamepad2 aria-hidden className="size-3.5" />
+                            {GAME_TITLES[lesson.gameId]}
+                          </span>
+                        </span>
+                      )}
+                    </span>
+                  </>
+                );
+                return (
+                  <li key={lesson.id}>
+                    {lesson.available ? (
+                      <Link
+                        href={lessonHref(lesson)}
+                        className="flex flex-wrap items-center gap-4 rounded-card border border-line bg-white p-4 shadow-soft transition-colors hover:border-line-strong hover:bg-mist/60"
+                      >
+                        {body}
+                        <LessonStatusLabel lessonId={lesson.id} stepCount={lesson.steps} />
+                      </Link>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-4 rounded-card border border-dashed border-line p-4">
+                        {body}
+                        <span className="text-sm text-soft">Coming in a later update</span>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+
+            {level.questions ? (
+              <Card className="mt-3 flex flex-wrap items-center justify-between gap-4 p-4" style={{ borderColor: colors.base }}>
+                <div>
+                  <h3 className="text-lg font-semibold">{level.label} review</h3>
+                  <p className="text-[15px] text-soft">
+                    {level.questions.length} questions. Recommended after the {level.lessons.length} lessons.
+                  </p>
+                  <ReviewBest reviewId={`${topic.id}/${level.id}`} />
+                </div>
+                <Button href={reviewHref(topic.id, level.id)} variant="secondary">
+                  Take the review
+                  <ArrowRight aria-hidden className="size-4" />
+                </Button>
+              </Card>
+            ) : (
+              <p className="mt-3 rounded-card border border-dashed border-line p-4 text-[15px] text-soft">
+                The {level.label} review arrives with its lessons.
+              </p>
+            )}
+          </section>
+        );
+      })}
     </Container>
   );
 }

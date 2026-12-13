@@ -1,0 +1,100 @@
+<Step kind="explain" title="Confident and wrong">
+
+A **hallucination** is when a model states something false or made up, in the same confident voice it uses for everything else: a citation that doesn't exist, a wrong date, a function no library has.
+
+It isn't a rare bug. It comes from how LLMs work. The model is built to produce **likely** text, and a likely-looking answer is not always a true one.
+
+</Step>
+
+<Step kind="explain" title="The student who always answers">
+
+<Analogy>
+
+Imagine a well-read student in an oral exam who never says "I don't know". Asked about something half-remembered, they give a fluent answer that sounds like the right kind of thing: a plausible name, a plausible year. You can't tell from the delivery which parts they knew.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Watch a fact check">
+
+<Animation name="FactCheckSweep" />
+
+</Step>
+
+<Step kind="explain" title="Why it happens">
+
+The model learned patterns in text, not a table of facts. It has no reliable built-in signal that says "I'm not sure about this one". It is most likely to slip where its training data was thin: obscure details, recent events, private information.
+
+Common forms:
+
+- **invented sources**, such as papers, links or quotes,
+- **invented APIs**, functions or settings,
+- **wrong numbers** and dates,
+- **mixed-up people** or things with similar names.
+
+</Step>
+
+<Step kind="explain" title="How to reduce it">
+
+You can't switch it off, but you can lower the risk:
+
+- **Ground** the model: give it the real source text and ask it to answer from that. This is the idea behind retrieval-augmented generation (RAG).
+- **Ask for citations**, then open them.
+- **Let it say "I don't know"** in your instructions.
+- Use a **lower temperature** for factual tasks (more on that later).
+- **Validate** anything important: run the code, check the number, have a person review.
+
+<Callout type="remember">
+
+Fluent is not the same as true.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Fact or fabrication?">
+
+<Game id="fact-or-fabrication" />
+
+</Step>
+
+<Step kind="check" title="Your own documents">
+
+<Check
+  type="mcq"
+  question="You need factual answers about your company's documents. What helps most?"
+  options={[
+    { text: "Ask the model to be very confident", why: "That changes the tone, not the facts. It may make wrong answers more convincing." },
+    { text: "Use the largest model and trust it", why: "Even the largest model never saw your private documents." },
+    { text: "Give it the relevant documents and ask it to answer from them", why: "Right. Grounding gives it the facts to work from, and something you can check against." },
+    { text: "Raise the temperature", why: "More randomness makes made-up details more likely." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="check" title="Tone">
+
+<Check
+  type="true-false"
+  question="A confident tone means the answer is correct."
+  answer={false}
+  why="False. A model writes right and wrong answers in the same voice. Check what matters."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Hallucination", definition: "A false or made-up statement presented as fact." },
+    { term: "Grounding", definition: "Giving the model real source material to answer from." },
+    { term: "Citation", definition: "A pointer to the source of a claim. Open it to check it exists." },
+    { term: "Validation", definition: "Checking output by a test, a rule or a person before relying on it." },
+  ]}
+/>
+
+</Step>

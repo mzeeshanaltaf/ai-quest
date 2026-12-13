@@ -75,14 +75,20 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 **Data files**
 - `data/types.ts`: the shared types above plus `LessonMeta`, `TopicMeta`.
 - `data/curriculum.ts`: the AI Developer path topics in roadmap order.
-- `data/topics/<topicId>.ts`: the topic manifest: levels → `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }`, plus the loader map from lesson slug to `() => import('@/content/...mdx')`.
-- `data/topics/<topicId>/reviews/<level>.ts`: review questions, which reuse the `Check` question types.
+- `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
+- `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
+- `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
+- `data/topics/<topicId>/reviews/<level>.ts`: review questions: `ReviewQuestion` = `Question` (in `data/types.ts`: `mcq`, `true-false`, `order`, `match`, `estimate`) plus `id` and the `lesson` slug.
+- `data/games.ts`: every `GameId` with its display name.
 - `data/facts.ts`: figures that change quickly (context sizes, prices, model names) with an `asOf` date. Lessons read these values instead of hard-coding them.
 
 **Lesson MDX** (`content/<topicId>/<level>/<nn>-<slug>.mdx`)
-- The body is a sequence of `<Step kind="explain|animation|game|check|recap" title="…">` blocks. A remark plugin adds each `Step`'s index at build time; Phase 2 fixes the exact mechanism and records it here.
+- The body is a sequence of top-level `<Step kind="explain|animation|game|check|recap" title="…">` blocks, with string `kind` and `title`.
+- `lib/mdx/remark-step-index.mjs` adds `index` and `count` to each `Step` and exports `steps: { kind, title }[]` from the module, which the player and the hub read. `next.config.ts` names the plugin by **absolute path**: `@next/mdx` resolves the string from the MDX file's folder.
+- Lesson files use these without importing: `Step`, `Check`, `Callout`, `Analogy`, `KeyTerms`, `Reveal`, `<Animation name="…" />`, `<Game id="…" />` (registered in `mdx-components.tsx`).
+- A `check` step holds exactly one `<Check>`; other steps hold none. `data/topics/topics.test.ts` enforces the lesson anatomy.
 - `LessonPlayer` reveals the steps one after another: Continue shows the next step and scrolls to it, and earlier steps stay readable.
-- A `check` step has to be answered before Continue unlocks. A wrong answer shows the explanation and lets the learner retry. Only the **first try** counts towards accuracy.
+- A `check` step has to be answered correctly before Continue unlocks. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
 - A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
 - The lesson counts as complete when the last step is reached.
 
@@ -96,7 +102,7 @@ lastLesson: LessonId | null
 settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 ```
 - Follow Pathfinder's persist/version/migrate/merge/partialize pattern, and have `merge` drop IDs that are no longer known.
-- Actions: `markStep(lessonId, step)`, `recordCheck(lessonId, firstTryCorrect)`, `completeLesson(lessonId)`, `recordReview(reviewId, score, total)`, `recordGame(gameId, score, max)`, `setSetting(key, value)`, `resetProgress()` (keeps settings), `exportProgress(): string`, `importProgress(json): { ok: true } | { ok: false; error: string }` (replaces all progress). `recordCheck` does nothing once the lesson has `completedAt`, so replays don't change accuracy.
+- Actions: `markStep(lessonId, step)`, `recordCheck(lessonId, firstTryCorrect)`, `completeLesson(lessonId)`, `recordReview(reviewId, score, total)`, `recordGame(gameId, score, max)`, `setSetting(key, value)`, `resetProgress()` (keeps settings), `exportProgress(): string`, `importProgress(json): { ok: true } | { ok: false; error: string }` (replaces all progress). `recordCheck` does nothing once the lesson has `completedAt`, so replays don't change accuracy. Checks are answered in order, so the player only records a check whose position among the lesson's checks is `>= checksTotal` (no double counting after a reload).
 - Data types, validation (`sanitizeProgress`) and import preview (`parseProgressExport`) are in `lib/progressSchema.ts`. The known-ID sets are in `data/knownIds.ts`; a kind with no set keeps every ID.
 - The export file is `{ app: 'ai-quest', version: 1, exportedAt, data }`.
 - Derived values (topic %, level %, suggested next lesson, Continue target) go in `lib/progress.ts` as pure functions with tests.
@@ -105,11 +111,14 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 - Every game is a client component typed `GameProps { onComplete(result: { score: number; max: number }): void; mode: 'lesson' | 'arcade' }`.
 - It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
 - `GameShell` records the result through `recordGame`.
+- Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`.
 - Games are loaded lazily (`next/dynamic`).
 - Games must work with mouse, touch and keyboard.
 
 **Animation contract** (`components/anim`)
 - Every animation renders inside `AnimFrame`, which provides the caption, play/pause/replay, the optional "Illustrative" tag, a reduced-motion static frame, and pausing when off-screen.
+- `AnimFrame { label, caption, illustrative?, frames, frameMs?, staticFrame?, children: (frame, { isStatic, playing }) }`. The animation draws one frame; the frame owns the clock. Run extra CSS loops only while `playing`.
+- Animations are registered by name in `components/anim/Animation.tsx` and built with HTML or SVG plus `motion`.
 
 ## Hydration rule (Next.js)
 - Lesson text is rendered on the server for SEO.

@@ -1,5 +1,5 @@
 /** Derived progress values: pure functions over a topic's lesson list and the saved records. */
-import type { LessonId, LessonMeta, LevelId, TopicId } from "@/data/types";
+import type { LessonId, LessonMeta, LevelId } from "@/data/types";
 import { LEVELS } from "@/data/types";
 import type { LessonProgress } from "./progressSchema";
 
@@ -35,11 +35,6 @@ export function levelProgress(lessons: readonly LessonRef[], records: Records, l
     lessons.filter((l) => l.level === level),
     records,
   );
-}
-
-/** Completed lessons of a topic, for places that have no lesson list, only a planned lesson count. */
-export function completedInTopic(records: Records, topicId: TopicId): number {
-  return Object.entries(records).filter(([id, entry]) => id.startsWith(`${topicId}/`) && entry?.completedAt).length;
 }
 
 const levelIndex = (level: LevelId) => LEVELS.findIndex((l) => l.id === level);

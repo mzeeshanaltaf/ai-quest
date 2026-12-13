@@ -1,0 +1,111 @@
+import { FACTS, exampleCost, formatAsOf } from "@/data/facts";
+
+<Step kind="explain" title="Models read tokens, not words">
+
+A model doesn't read letter by letter, or word by word. It reads **tokens**: chunks of text. A token is often a whole word, sometimes part of a word, often a space plus a word, and sometimes a single symbol.
+
+A rough rule for English: **1 token is about ¾ of a word**, or around {FACTS.tokenRule.charsPerToken} characters. So 100 tokens is roughly 75 words.
+
+</Step>
+
+<Step kind="explain" title="Think of building bricks">
+
+<Analogy>
+
+Imagine building sentences from a big box of bricks. Common words come as one ready-made brick. A rare word isn't in the box, so you snap it together from several smaller ones.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Watch text break into tokens">
+
+<Animation name="TokenStream" />
+
+</Step>
+
+<Step kind="explain" title="The splits are uneven">
+
+- **Common words** are usually 1 token. **Rare words** split into several.
+- **Spaces and punctuation** count. A space is often glued to the word after it.
+- **Numbers and code** split in ways you might not expect.
+- **Text in other languages** often needs more tokens for the same meaning, especially in other writing systems.
+
+<Callout type="tip">
+
+Don't count words when you need to know the size of something. Run it through the tokenizer of the model you are using, or read the usage numbers its API sends back.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Why it matters: cost, speed and limits">
+
+Providers count in tokens. **Input tokens** are what you send, and **output tokens** are what the model writes back. You pay for both, output usually at a higher price, and size limits are in tokens too.
+
+Here is an example. Suppose a model charges ${FACTS.examplePrice.inputPerMillion} per million input tokens and ${FACTS.examplePrice.outputPerMillion} per million output tokens. One request with 1,000 tokens in and 500 out costs about ${exampleCost(1000, 500).toFixed(4)}. That looks like nothing, but 10,000 such requests cost about ${(exampleCost(1000, 500) * 10_000).toFixed(0)}.
+
+*Example prices, not any particular model's, as of {formatAsOf(FACTS.examplePrice.asOf)}. Real prices vary widely and change often.*
+
+</Step>
+
+<Step kind="game" title="Guess the count">
+
+<Game id="token-ninja" />
+
+</Step>
+
+<Step kind="check" title="Sizing a document">
+
+<Check
+  type="mcq"
+  question="About how many tokens is a 750-word English article?"
+  options={[
+    { text: "About 100", why: "That would be only about 75 words." },
+    { text: "About 750", why: "That assumes one token per word. On average a token is a bit less than a word." },
+    { text: "About 1,000", why: "Right. A token is about ¾ of a word, and 750 ÷ 0.75 = 1,000." },
+    { text: "About 7,500", why: "That is ten tokens per word, far too many for English." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="check" title="Which costs more?">
+
+<Check
+  type="mcq"
+  question="Which of these costs more tokens?"
+  options={[
+    { text: "“hello”", why: "It is so common that it is a single token." },
+    { text: "“antidisestablishmentarianism”", why: "Right. It is rare, so it is built from several pieces: 6 with the GPT-4o tokenizer." },
+    { text: "They cost the same, because each is one word", why: "Tokens aren't words. A rare word splits into several tokens." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="One word, one token?">
+
+<Check
+  type="true-false"
+  question="Every word is exactly one token."
+  answer={false}
+  why="False. Common words are often one token, rare words split into several, and punctuation and spaces count too."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Token", definition: "A chunk of text a model reads or writes: a word, part of a word or a symbol." },
+    { term: "Token count", definition: "How many tokens a text becomes. Prices and limits are stated in it." },
+    { term: "Input tokens", definition: "The tokens you send: instructions, documents and history." },
+    { term: "Output tokens", definition: "The tokens the model writes in its reply." },
+  ]}
+/>
+
+</Step>

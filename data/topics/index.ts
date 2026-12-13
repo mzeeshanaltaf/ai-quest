@@ -1,0 +1,23 @@
+/** Topic registry: lesson metadata by topic. A new live topic is added here and in `loaders.ts`. */
+import type { LessonMeta, LevelId, TopicId } from "../types";
+import { LLM_FUNDAMENTALS } from "./llm-fundamentals";
+
+export const TOPIC_LESSONS: Record<TopicId, readonly LessonMeta[]> = {
+  "llm-fundamentals": LLM_FUNDAMENTALS,
+};
+
+export const lessonsFor = (topicId: TopicId): readonly LessonMeta[] => TOPIC_LESSONS[topicId] ?? [];
+
+export const levelLessons = (topicId: TopicId, level: LevelId) => lessonsFor(topicId).filter((l) => l.level === level);
+
+export const findLesson = (topicId: TopicId, level: string, slug: string) =>
+  lessonsFor(topicId).find((l) => l.level === level && l.slug === slug);
+
+export const lessonById = (id: string) =>
+  Object.values(TOPIC_LESSONS)
+    .flat()
+    .find((l) => l.id === id);
+
+export const lessonHref = (lesson: LessonMeta) => `/learn/${lesson.id}`;
+
+export const reviewHref = (topicId: TopicId, level: LevelId) => `/learn/${topicId}/${level}/review`;
