@@ -1,0 +1,117 @@
+/** The Intermediate review: 10 questions across lessons I6–I11. */
+import type { ReviewQuestion } from "@/data/types";
+
+export const INTERMEDIATE_REVIEW: ReviewQuestion[] = [
+  {
+    id: "train-or-infer",
+    lesson: "inference",
+    type: "mcq",
+    question: "Which of these happens on every API call?",
+    options: [
+      { text: "Pre-training", why: "That happens once, long before you use the model." },
+      { text: "Inference", why: "The frozen model is run to produce an output." },
+      { text: "Fine-tuning", why: "That is extra training, done separately and on purpose." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "output-slow",
+    lesson: "inference",
+    type: "true-false",
+    question: "Output tokens are generated one at a time, so long answers are usually the slow part.",
+    answer: true,
+    why: "The prompt is processed in parallel; the answer is built token by token.",
+  },
+  {
+    id: "car-automobile",
+    lesson: "embeddings",
+    type: "mcq",
+    question: "Why can a search using embeddings find “automobile” when you type “car”?",
+    options: [
+      { text: "Their vectors are close, because they mean nearly the same", why: "Closeness in the space stands for similar meaning." },
+      { text: "The search engine has a hand-written list of synonyms", why: "Keyword search needs such lists. Embeddings learn the relation." },
+      { text: "The two words share letters", why: "They share almost none, and spelling isn't what is compared." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "slogan-temperature",
+    lesson: "temperature",
+    type: "mcq",
+    question: "You need 20 different slogan ideas for a campaign. Which temperature fits best?",
+    options: [
+      { text: "0", why: "You would get nearly the same slogan again and again." },
+      { text: "A moderately high one", why: "Variety is the goal, without flattening the odds so far that it stops making sense." },
+      { text: "The highest possible, on every task", why: "At the extreme, output often turns into nonsense." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "temperature-flattens",
+    lesson: "temperature",
+    type: "true-false",
+    question: "A higher temperature gives unlikely tokens a better chance of being picked.",
+    answer: true,
+    why: "It flattens the probability distribution.",
+  },
+  {
+    id: "nucleus-count",
+    lesson: "top-p",
+    type: "estimate",
+    question: "Probabilities: 0.4, 0.25, 0.15, 0.1, 0.06, 0.04. With top-p = 0.75, how many tokens can be picked?",
+    answer: 3,
+    tolerance: 0,
+    min: 1,
+    max: 6,
+    why: "0.4 + 0.25 = 0.65, still short. Adding 0.15 makes 0.80, which reaches 0.75. So 3 tokens.",
+  },
+  {
+    id: "date-question",
+    lesson: "model-limitations",
+    type: "mcq",
+    question: "A model states last year's figure as the current one. Which limit is the likely cause?",
+    options: [
+      { text: "Its knowledge cut-off", why: "It learned nothing after that date unless you supply it." },
+      { text: "Its tokenizer", why: "That affects how text is split, not how recent it is." },
+      { text: "Its output token limit", why: "That only shortens the reply." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "exact-sum",
+    lesson: "model-limitations",
+    type: "match",
+    question: "Match each need to the fix.",
+    pairs: [
+      { left: "An exact total of 5,000 numbers", right: "A tool that runs code" },
+      { left: "Answers from private documents", right: "Retrieval" },
+      { left: "Output your program can parse", right: "Structured output and validation" },
+    ],
+    why: "Code for exact work, retrieval for facts it can't have, validation for anything your program relies on.",
+  },
+  {
+    id: "api-history",
+    lesson: "llm-apis",
+    type: "mcq",
+    question: "How does a chatbot built on a stateless API keep a conversation going?",
+    options: [
+      { text: "The model stores it between calls", why: "Nothing is kept by the model." },
+      { text: "The app sends the earlier messages with each request", why: "The history travels with every call, and counts as input tokens." },
+      { text: "It raises the maximum output tokens", why: "That only allows longer replies." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "call-order",
+    lesson: "llm-apis",
+    type: "order",
+    question: "Order the steps when a web app asks a model a question safely.",
+    items: [
+      "The browser sends the question to your server",
+      "Your server calls the provider with the API key",
+      "The provider returns text, a finish reason and usage",
+      "Your server checks the response and sends the answer to the browser",
+    ],
+    why: "The key never leaves your server.",
+  },
+];

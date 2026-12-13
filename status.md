@@ -2,15 +2,15 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 3, [Intermediate level](docs/plan/phase-3-intermediate-level.md). Start a new session and run `/start-phase`.
-**Last updated:** 2026-12-13 (Phase 2 built and verified)
+**Next up:** Phase 4, [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md). Start a new session and run `/start-phase`.
+**Last updated:** 2026-12-13 (Phase 3 built and verified)
 
 ## Phase overview
 | # | Phase | Status | Session date |
 |---|---|---|---|
 | 1 | [Scaffold, design system & landing page](docs/plan/phase-1-scaffold-and-landing.md) | ✅ Done | 2026-12-13 |
 | 2 | [Lesson engine & Beginner level](docs/plan/phase-2-lesson-engine-and-beginner.md) | ✅ Done | 2026-12-13 |
-| 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ⬜ Not started | |
+| 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ⬜ Not started | |
 | 5 | [Polish, feedback hooks & deployment](docs/plan/phase-5-polish-and-deploy.md) | ⬜ Not started | |
 
@@ -43,12 +43,12 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 3: Intermediate level
-- [ ] `lib/sampling.ts` (ported `distribution` + topK + sample) + tests
-- [ ] Intermediate lessons 06–11 (MDX)
-- [ ] Animations: TrainVsInfer, EmbeddingSpace, SoftmaxBars, NucleusCut, StrawberryTokens, RequestRoundTrip
-- [ ] Games: latency-race, embedding-galaxy, turn-the-dial (+ top-p mode), limit-or-not, api-playground
-- [ ] Intermediate review; facts added with `asOf`
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `lib/sampling.ts` (ported `distribution` + topK + sample) + tests
+- [x] Intermediate lessons 06–11 (MDX)
+- [x] Animations: TrainVsInfer, EmbeddingSpace, SoftmaxBars, NucleusCut, StrawberryTokens, RequestRoundTrip
+- [x] Games: latency-race, embedding-galaxy, turn-the-dial (+ top-p mode), limit-or-not, api-playground
+- [x] Intermediate review; facts added with `asOf`
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 4: Advanced level, progress dashboard & arcade
 - [ ] Advanced lessons 12–15 (MDX)
@@ -160,6 +160,48 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - Only one `next dev` can run per project folder. Stopping `next start` or `next dev` can leave the child `node` process holding the port.
 - The lesson page renders every step on the server but animations and games only once their step is revealed (`useStep().revealed`). Keep it that way.
 
+### Phase 3 (2026-12-13)
+**What exists**
+- Content: `content/llm-fundamentals/intermediate/06…11-*.mdx` (9–11 steps each). Review: `data/topics/llm-fundamentals/reviews/intermediate.ts`.
+- Animations (`components/anim/`): TrainVsInfer, EmbeddingSpace, SoftmaxBars, NucleusCut, StrawberryTokens (+ `strawberryData.ts`), RequestRoundTrip.
+- Games (`components/games/`), with their IDs and max scores:
+
+| GameId | Folder and logic | Max |
+|---|---|---|
+| `latency-race` | `latency-race/` (`model.ts`) | 6 |
+| `embedding-galaxy` | `embedding-galaxy/` (`logic.ts`) | 9 |
+| `turn-the-dial` | `turn-the-dial/` (`Game.tsx`) | 3 |
+| `turn-the-dial-top-p` | `turn-the-dial/` (`TopPGame.tsx`) | 3 |
+| `limit-or-not` | `limit-or-not/` | 10 |
+| `api-playground` | `api-playground/` | 5 |
+
+- `lib/sampling.ts`: `softmax`, `byProbability`, `distribution(logits, temperature, topP)` → `{ raw, kept, final }`, `topK`, `sample(probs, rng)`, `formatPercent`. The dial game and two animations use it.
+- `data/facts.ts`: new `FACTS.providers` (field names, stop values, max temperature, `asOf`), `FACTS.samplingSupport`, type `ProviderId`.
+- Tests: `lib/sampling.test.ts`, `components/games/intermediate.test.ts`; `data/topics/topics.test.ts` now runs over both levels. 145 tests in all.
+
+**Added for reuse**
+- `Slider({ label, value, min, max, step, onChange, display?, hint?, disabled? })` in `components/games/kit/`.
+- `components/lesson/ProviderFields.tsx`: imported by an MDX file (MDX files can import components; they only need registering to be used without an import).
+- One engine for two GameIds: `turn-the-dial/Dial.tsx` takes a `mode`, with a thin component per ID.
+- Local, move to the kit if a second game needs them: `Choice` (one-of-many buttons, in `api-playground/Game.tsx`), `Map2D` and `Pin` (in `embedding-galaxy/Game.tsx`). The playground's provider tabs show a keyboard-friendly `tablist`.
+
+**For Phase 4**
+- The "how to add" checklists in the Phase 2 notes still hold. In `topics.test.ts`, add `advanced` to both `describe.each` lists and update the "Beginner and Intermediate lessons available" test.
+- The review result table lists only that level's lessons, so tag the capstone questions that span levels with an Advanced slug (`model-selection`), or they are missing from the breakdown.
+- Arcade: `GAMES` now has 11 entries; the four Advanced games make 15. Each `GameId` belongs to exactly one lesson in the manifest, so level and "Learn the concept" link come from there. No game uses lesson context.
+- Markdown tables don't render in lesson files (no `remark-gfm`).
+
+**Verification done** (production and dev builds, installed Chrome via `playwright-core` from the session scratchpad; the scripts were not committed)
+- All 6 lessons and the review completed at 1280px and 375px (emulated); every game reaches its result; the hub shows them done and the review's best score.
+- `distribution()` matches Pathfinder's at all 820 slider positions (within 7e-10); the only difference is the logged one at top-p 1, temperature 0.05–0.2.
+- Still frames with reduced motion, Beginner Tokens lesson and Token Ninja regression, server HTML has the lesson text, Latency Race by keyboard only, mouse drag in Limit or Not, no hydration warnings.
+- Not done: "Play again" was only exercised on Limit or Not, and Turn the Dial's early "Finish now" button on none (the game shell is unchanged from Phase 2).
+
+**Gotchas**
+- A `next dev` server started before new lessons existed answered one of them with a 404 on the first request, then 200. Probably a stale static-params list (not proven); restart it if it happens.
+- A browser with the ColorZilla extension logs a hydration warning about `cz-shortcut-listen` on `<body>`. It is the extension, not the app.
+- In browser scripts, wait for a lazily loaded game before counting its elements: `count()` doesn't wait, and a slow first load reads as "not there".
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -184,13 +226,22 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - 2026-12-13 · 2 · Added the `turn-the-dial-top-p` GameId for the top-p mode · the curriculum names it in I9.
 - 2026-12-13 · 2 · The hub's "What you'll cover" subtopic list was dropped · the lesson list replaces it.
 - 2026-12-13 · 2 · Added `@mdx-js/mdx` as a dev dependency · tests compile the lesson files.
+- 2026-12-13 · 3 · Turn the Dial's "creative but sane" task is: 3+ different words, none weird, and under a 5% chance of a weird one (not "no weird word possible") · top-p is locked at 1.0 in I8, so weird words are always possible there.
+- 2026-12-13 · 3 · `distribution()` cuts nothing at top-p 1 · Pathfinder's version dropped a sub-1e-9 tail at very low temperatures. No task outcome changes in practice.
+- 2026-12-13 · 3 · Embedding Galaxy round 3 is three analogies worth 1 point each · fills the round's 3 points.
+- 2026-12-13 · 3 · Limit or Not shows one card above the three bins, with the others selectable below; the exchange-rate card also accepts "tool" · on a phone the ten-card list put the bins and feedback out of view.
+- 2026-12-13 · 3 · API Playground: the OpenAI tab is the Responses API, the system instruction is picked from presets, temperature runs 0–1 (valid for all three), and missions 1–4 have "Skip this mission".
+- 2026-12-13 · 3 · StrawberryTokens shows `st · raw · berry`, not the curriculum's `str · aw · berry` · that is the real o200k split.
+- 2026-12-13 · 3 · Lessons I8 and I9 say some newer models ignore or reject temperature and top-p (`FACTS.samplingSupport`) · true at the time of writing and not in the curriculum.
+- 2026-12-13 · 3 · Added `components/lesson/ProviderFields.tsx`, imported by lesson I11 · the field names then come from `data/facts.ts`.
 
 ## Known issues
+- Accuracy points to re-check in Phase 5 (`FACTS.providers`, checked 2026-12-13): the official pages are long and were read through a summarising fetch. Not confirmed from them: Anthropic's temperature range of 0–1, OpenAI's response-level `status` values and `usage` field names, and Gemini's `contents` schema. These rest on secondary sources or model knowledge. Also open: that OpenAI's reasoning models reject temperature (model knowledge), and whether Gemini 3.6+ ignores `temperature` as well as top-p and top-k (the two readings disagreed).
 - The tokenizer chunk is about 2 MB (about 1 MB gzipped) and downloads right after the landing page mounts. It doesn't block the first paint, but check its Lighthouse cost in Phase 5 (for example, load it when idle or on first interaction).
 - Export, import and reset exist in the store and are unit-tested, but have no UI until Phase 4.
 - Not yet checked: real phones, Safari and Firefox, a screen reader, Lighthouse.
-- Keyboard: when a game button disappears after an answer, focus drops to the page. Tab still reaches the next control (checked in Next-Token Roulette), but when replaying an already finished game, Enter on the page would continue the lesson. Fix in the Phase 5 accessibility pass.
+- Keyboard: when a game button disappears after an answer, focus drops to the page. Tab still reaches the next control (checked in Next-Token Roulette), but when replaying an already finished game, Enter on the page would continue the lesson. The Phase 3 games do the same where a button goes away ("Next match-up", the last card in Limit or Not). Fix in the Phase 5 accessibility pass.
 - The in-app reduced-motion setting stills the animations and game motion, but not the CSS entrance effects (`motion-safe:` classes). No plan file gives that setting a UI yet; decide in Phase 4.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
-- The lesson facts, the Fact or Fabrication claims and the made-up-but-realistic example price were written from model knowledge; only the context window range was checked on the web. Re-verify in the Phase 5 accuracy pass.
+- The lesson facts, the Fact or Fabrication claims and the made-up-but-realistic example price were written from model knowledge; only the context window range was checked on the web. The same goes for the Intermediate lesson text and game feedback, apart from the provider field names. Re-verify in the Phase 5 accuracy pass.
 - `README.md` is still the `create-next-app` default (Phase 5 writes it).

@@ -1,0 +1,115 @@
+import { FACTS, formatAsOf } from "@/data/facts";
+
+<Step kind="explain" title="Train once, run many times">
+
+**Training** is the expensive, one-off process of adjusting a model's **weights**, the billions of numbers inside it, using a huge amount of text. It usually has two stages: **pre-training** teaches it to predict text, and **fine-tuning** shapes it into something that follows instructions.
+
+**Inference** is running that finished model to get an output. Every API call and every chat message is inference.
+
+</Step>
+
+<Step kind="explain" title="Studying and answering">
+
+<Analogy>
+
+Training is years of study. Inference is answering one question afterwards. You use what you learned to answer, but answering doesn't rewrite your textbooks. The model's weights are **frozen** while it answers.
+
+</Analogy>
+
+<Callout type="remember">
+
+A model doesn't learn from your chat while you use it. A provider may use conversations to train a **later** model, which is a separate step covered by its data policy.
+
+</Callout>
+
+</Step>
+
+<Step kind="animation" title="Watch the difference">
+
+<Animation name="TrainVsInfer" />
+
+</Step>
+
+<Step kind="explain" title="Reading is fast, writing is slow">
+
+A request runs in two phases:
+
+- **Prefill:** the model reads your whole prompt. The tokens are processed in parallel, so this is quick.
+- **Decode:** the model writes the answer **one token at a time**, because each new token depends on the ones before it. This is usually the slow part.
+
+That gives two different times to care about. **Time to first token** is how long until something appears. **Total time** is how long until the answer is complete.
+
+With **streaming**, the API sends each token as it is made. The answer doesn't finish any sooner, but the reader sees it start almost at once.
+
+</Step>
+
+<Step kind="explain" title="What you pay for">
+
+You pay for inference by the token: one price for **input** and, usually, a higher one for **output**. An example, as of {formatAsOf(FACTS.examplePrice.asOf)}, and not any particular model's price: ${FACTS.examplePrice.inputPerMillion} per million input tokens and ${FACTS.examplePrice.outputPerMillion} per million output tokens.
+
+So the two easiest ways to make a request cheaper and faster are to **send less** and to **ask for a shorter answer**.
+
+</Step>
+
+<Step kind="game" title="Latency race">
+
+<Game id="latency-race" />
+
+</Step>
+
+<Step kind="check" title="Does it learn?">
+
+<Check
+  type="true-false"
+  question="The model learns from my conversation while it is answering me."
+  answer={false}
+  why="False. The weights are frozen during inference. It only seems to remember because earlier messages are sent again with each request."
+/>
+
+</Step>
+
+<Step kind="check" title="Where the time goes">
+
+<Check
+  type="mcq"
+  question="A request has a 500-token prompt and a 2,000-token answer. What takes most of the time?"
+  options={[
+    { text: "Reading the prompt", why: "The prompt is processed in parallel, which is comparatively fast." },
+    { text: "Writing the output tokens", why: "Right. They are generated one at a time, and here there are many of them." },
+    { text: "Updating the model's weights", why: "Nothing is updated during inference." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Why stream?">
+
+<Check
+  type="mcq"
+  question="What does streaming improve?"
+  options={[
+    { text: "The total time to generate the answer", why: "The same tokens are generated at the same speed." },
+    { text: "The price per token", why: "Streamed tokens are priced the same." },
+    { text: "The time until the first words are visible", why: "Right. The reader starts reading while the rest is still being written." },
+    { text: "The quality of the answer", why: "Streaming changes how the answer is delivered, not what it says." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Training", definition: "Adjusting a model's weights with a large dataset. Done before you ever use it." },
+    { term: "Inference", definition: "Running the finished model to get an output." },
+    { term: "Weights", definition: "The learned numbers inside the model. Frozen during inference." },
+    { term: "Latency", definition: "How long a request takes." },
+    { term: "Time to first token", definition: "The wait before the first piece of the answer appears." },
+    { term: "Streaming", definition: "Sending the answer token by token as it is generated." },
+  ]}
+/>
+
+</Step>

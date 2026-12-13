@@ -1,0 +1,112 @@
+
+<Step kind="explain" title="Meaning as numbers">
+
+An **embedding** turns a piece of text into a list of numbers, called a **vector**. An embedding model is trained so that texts with similar meaning get similar numbers.
+
+That turns a question about meaning into a question about distance: **which of these are close to this one?**
+
+</Step>
+
+<Step kind="explain" title="Think of a map">
+
+<Analogy>
+
+Picture a map where every word or document is a town. Towns about animals cluster in one region, towns about cooking in another. “Kitten” lands next to “cat” although the words look different, because the map is laid out by meaning, not by spelling.
+
+</Analogy>
+
+A real embedding has **hundreds or thousands of dimensions**, not two. The flat map is only there to help you picture it.
+
+</Step>
+
+<Step kind="animation" title="Watch words find their neighbours">
+
+<Animation name="EmbeddingSpace" />
+
+</Step>
+
+<Step kind="explain" title="Measuring closeness">
+
+The usual measure is **cosine similarity**. Think of each embedding as an arrow from the same starting point: the smaller the angle between two arrows, the higher the score. A higher score means more alike. Compare scores only between embeddings from the same model.
+
+This is what makes **semantic search** different from keyword search. A search for “car” can find a page that only ever says “automobile”.
+
+</Step>
+
+<Step kind="explain" title="What you build with them">
+
+- **Semantic search:** find documents by meaning.
+- **RAG** (retrieval-augmented generation): find the passages that matter, then give them to a chat model to answer from. It gets its own topic on this path.
+- **Clustering, recommendations and duplicate detection:** group or match things that are close together.
+
+The embedding models you call for search are **separate from chat models**: you send text, you get back a vector. LLMs also turn tokens into embeddings internally, as their first step.
+
+<Callout type="tip">
+
+Directions in the space can carry meaning too. The well-known example is “king − man + woman ≈ queen”. It is a simplification that works only roughly, but it helps the idea stick.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Explore the galaxy">
+
+<Game id="embedding-galaxy" />
+
+</Step>
+
+<Step kind="check" title="Closest pair">
+
+<Check
+  type="mcq"
+  question="Which pair would an embedding model most likely score as the most similar?"
+  options={[
+    { text: "“How do I cancel my order?” and “I want to call off my purchase”", why: "Right. They share hardly any words but mean the same thing." },
+    { text: "“The bank raised its rates” and “We sat on the river bank”", why: "They share the word “bank”, but the meanings are unrelated." },
+    { text: "“How do I cancel my order?” and “How do I make an omelette?”", why: "They start the same way, but the topics have nothing in common." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="What for?">
+
+<Check
+  type="mcq"
+  question="What are embeddings mainly used for in applications?"
+  options={[
+    { text: "Writing the reply to the user", why: "A chat model writes replies. An embedding model returns numbers." },
+    { text: "Finding related text, for semantic search and RAG", why: "Right. Nearby vectors point to related meaning." },
+    { text: "Counting the tokens in a request", why: "A tokenizer does that." },
+    { text: "Encrypting private data", why: "An embedding is not encryption, and it can leak information about the text." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="How many dimensions?">
+
+<Check
+  type="true-false"
+  question="An embedding is a point in two dimensions."
+  answer={false}
+  why="False. Real embeddings usually have hundreds or thousands of dimensions. Two is only for drawing."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Embedding", definition: "A list of numbers that captures the meaning of a text." },
+    { term: "Vector", definition: "That list of numbers, seen as a point or an arrow in space." },
+    { term: "Dimensions", definition: "How many numbers are in the vector." },
+    { term: "Cosine similarity", definition: "A score for how closely two arrows point the same way." },
+    { term: "Semantic search", definition: "Searching by meaning instead of matching words." },
+  ]}
+/>
+
+</Step>

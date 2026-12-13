@@ -6,6 +6,7 @@ import type { ComponentType } from "react";
 import type { StepInfo } from "@/lib/lessonFlow";
 import type { LevelId, ReviewQuestion, TopicId } from "../types";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
+import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 
 export interface LessonModule {
   default: ComponentType;
@@ -23,6 +24,12 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "beginner/tokenization": () => import("@/content/llm-fundamentals/beginner/03-tokenization.mdx"),
     "beginner/context-window": () => import("@/content/llm-fundamentals/beginner/04-context-window.mdx"),
     "beginner/hallucination": () => import("@/content/llm-fundamentals/beginner/05-hallucination.mdx"),
+    "intermediate/inference": () => import("@/content/llm-fundamentals/intermediate/06-inference.mdx"),
+    "intermediate/embeddings": () => import("@/content/llm-fundamentals/intermediate/07-embeddings.mdx"),
+    "intermediate/temperature": () => import("@/content/llm-fundamentals/intermediate/08-temperature.mdx"),
+    "intermediate/top-p": () => import("@/content/llm-fundamentals/intermediate/09-top-p.mdx"),
+    "intermediate/model-limitations": () => import("@/content/llm-fundamentals/intermediate/10-model-limitations.mdx"),
+    "intermediate/llm-apis": () => import("@/content/llm-fundamentals/intermediate/11-llm-apis.mdx"),
   },
 };
 
@@ -33,5 +40,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 }
 
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
-  "llm-fundamentals": { beginner: BEGINNER_REVIEW },
+  "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW },
 };

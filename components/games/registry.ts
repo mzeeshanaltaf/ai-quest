@@ -3,12 +3,17 @@
 /** Each game's intro and code, loaded on demand. Lessons use it now; the arcade reuses it later. */
 import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
+import { MISSION_COUNT } from "./api-playground/config";
 import { MAX_SCORE as CONTEXT_MAX } from "./context-packer/config";
+import { MAX_SCORE as GALAXY_MAX } from "./embedding-galaxy/logic";
 import { MAX_SCORE as FACT_MAX } from "./fact-or-fabrication/logic";
 import type { GameDefinition, GameProps } from "./kit/types";
+import { MAX_SCORE as LATENCY_MAX } from "./latency-race/model";
+import { MAX_SCORE as LIMIT_MAX } from "./limit-or-not/logic";
 import { MAX_SCORE as MERGE_MAX } from "./merge-master/config";
 import { MAX_SCORE as ROULETTE_MAX } from "./next-token-roulette/logic";
 import { PHRASES } from "./token-ninja/config";
+import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
 const loading = () => createElement("p", { className: "text-soft" }, "Loading the game…");
 
@@ -58,5 +63,41 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Flag the claims you think are invented.", "+1 for each one found, −½ for each true claim you flag."],
     max: FACT_MAX,
     Component: lazy(() => import("./fact-or-fabrication/Game")),
+  },
+  "latency-race": {
+    intro: "Two requests start together. Call which one is quicker, or dearer, before the race runs.",
+    howTo: ["1 point for each of the 6 match-ups.", "Watch both: reading the prompt, then writing the answer."],
+    max: LATENCY_MAX,
+    Component: lazy(() => import("./latency-race/Game")),
+  },
+  "embedding-galaxy": {
+    intro: "Turn meaning into position: place words, search by meaning and do maths with words.",
+    howTo: ["Three rounds, up to 3 points each.", "Closer is better."],
+    max: GALAXY_MAX,
+    Component: lazy(() => import("./embedding-galaxy/Game")),
+  },
+  "turn-the-dial": {
+    intro: "Turn the temperature and sample the model ten words at a time to finish three tasks.",
+    howTo: ["1 point per task, with 8 presses of the sample button.", "Top-p stays locked until the next lesson."],
+    max: DIAL_MAX,
+    Component: lazy(() => import("./turn-the-dial/Game")),
+  },
+  "turn-the-dial-top-p": {
+    intro: "Same machine, both dials. Use temperature and top-p to shape what can be picked.",
+    howTo: ["1 point per task, with 8 presses of the sample button.", "A task is checked when you press Sample."],
+    max: DIAL_MAX,
+    Component: lazy(() => import("./turn-the-dial/TopPGame")),
+  },
+  "limit-or-not": {
+    intro: "Sort ten jobs: what can a model do on its own, and what does it need help with?",
+    howTo: ["Tap the bin the card belongs in, or drag it there.", "You can pick the cards in any order. 1 point per card."],
+    max: LIMIT_MAX,
+    Component: lazy(() => import("./limit-or-not/Game")),
+  },
+  "api-playground": {
+    intro: "Build a request, watch it take three providers' shapes, and complete five missions.",
+    howTo: ["Change the settings, then press Send. Nothing leaves your browser.", "1 point per mission."],
+    max: MISSION_COUNT,
+    Component: lazy(() => import("./api-playground/Game")),
   },
 };

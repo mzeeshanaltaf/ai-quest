@@ -1,0 +1,123 @@
+import ProviderFields from "@/components/lesson/ProviderFields";
+
+<Step kind="explain" title="One idea, three shapes">
+
+OpenAI, Anthropic and Google all offer a similar chat API. You **send** a model name, a list of messages and a few settings. You **get back** the text, the reason it stopped and how many tokens were used.
+
+The SDKs look different, but the concepts are the same. Learn the concepts and any SDK becomes a lookup.
+
+</Step>
+
+<Step kind="explain" title="An order slip and a receipt">
+
+<Analogy>
+
+A request is an order slip: what you want, house rules, and a limit on how much to bring. The response is the dish plus a receipt. And the kitchen forgets you the moment you're served: next time, you write the whole slip again.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Follow one request">
+
+<Animation name="RequestRoundTrip" />
+
+</Step>
+
+<Step kind="explain" title="What you send">
+
+- **Messages with roles:** `user` for what the person says and an assistant role for what the model said before.
+- **A system prompt:** your standing instructions. Each provider puts it in its own place.
+- **A maximum number of output tokens:** a cap on the reply. It is not the context window, which covers everything you send plus the reply.
+- **Settings** such as temperature, where the model supports them.
+
+<ProviderFields />
+
+</Step>
+
+<Step kind="explain" title="What comes back">
+
+- **The text.**
+- **A finish or stop reason:** did the model finish by itself, or hit your token limit? A reply cut off mid-sentence still arrives as a successful response, so **check this field**.
+- **Token usage:** input and output counts. Cost is those counts multiplied by the price per token.
+
+You can also ask for the reply to be **streamed**, token by token.
+
+</Step>
+
+<Step kind="explain" title="Two rules that catch people out">
+
+**The API is stateless** in its basic form. To continue a conversation, send the earlier turns again, and pay for them again. Some APIs can store the history for you, but the model still reads all of it each time.
+
+**API keys live on the server.** Anything sent to a browser or a mobile app can be extracted. Your app calls your server, and your server calls the provider with a key read from an environment variable:
+
+```ts
+// server code only
+const apiKey = process.env.PROVIDER_API_KEY;
+```
+
+</Step>
+
+<Step kind="game" title="API playground">
+
+<Game id="api-playground" />
+
+</Step>
+
+<Step kind="check" title="Memory">
+
+<Check
+  type="true-false"
+  question="The API remembers my previous request, so I only need to send the new message."
+  answer={false}
+  why="False, for the basic chat request. Each one is read on its own. If an API offers to keep the history, you have to ask for it."
+/>
+
+</Step>
+
+<Step kind="check" title="Cut off">
+
+<Check
+  type="mcq"
+  question="A reply ends mid-sentence, and the finish reason says it hit the length limit. What happened?"
+  options={[
+    { text: "The model crashed", why: "The request succeeded and told you why it stopped." },
+    { text: "The maximum number of output tokens was reached", why: "Right. Raise the limit, or ask for a shorter answer." },
+    { text: "The temperature was too low", why: "Temperature affects which tokens are picked, not where the reply is cut." },
+    { text: "The API key expired", why: "That would be an error with no reply at all." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="The key">
+
+<Check
+  type="mcq"
+  question="Where should the API key live?"
+  options={[
+    { text: "In the front-end JavaScript", why: "Every visitor could read it and spend your money." },
+    { text: "In a public repository, so the team can find it", why: "Automated scanners find committed keys within minutes." },
+    { text: "In a server-side environment variable", why: "Right. It stays on machines you control and out of your code." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Messages and roles", definition: "The conversation as a list, each entry marked as from the user or the model." },
+    { term: "System prompt", definition: "Standing instructions, separate from the conversation." },
+    { term: "Max tokens", definition: "The most output tokens the reply may use." },
+    { term: "Finish reason", definition: "Why generation stopped." },
+    { term: "Usage", definition: "The input and output token counts you are billed for." },
+    { term: "Streaming", definition: "Receiving the reply token by token." },
+    { term: "Stateless", definition: "Each request is handled on its own, with no memory of the last." },
+  ]}
+/>
+
+</Step>

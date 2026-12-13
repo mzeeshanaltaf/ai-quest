@@ -1,0 +1,98 @@
+
+<Step kind="explain" title="Cutting off the long tail">
+
+After scoring, there are many possible next tokens, and most are very unlikely. That is the **long tail**. Each one is a long shot, but together they can add up.
+
+**Top-p**, also called **nucleus sampling**, sorts the tokens by probability and keeps only the smallest group at the top whose probabilities add up to **p**. The model samples from that group. Everything else has no chance at all.
+
+</Step>
+
+<Step kind="explain" title="A shortlist with a target">
+
+<Analogy>
+
+You are shortlisting. Instead of saying “take the best three”, you say “keep adding the strongest candidates until we're 90% sure the right one is in the room”. Sometimes that is one person, sometimes twelve.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Watch the cut">
+
+<Animation name="NucleusCut" />
+
+</Step>
+
+<Step kind="explain" title="It adapts to confidence">
+
+Say the odds for the next token are 0.5, 0.3, 0.15 and 0.05, and p = 0.8. The first two add up to 0.8, so only those two stay.
+
+- When the model is **confident**, one or two tokens already reach p.
+- When it is **unsure**, many tokens are needed, so more stay.
+- At **p = 1.0**, nothing is cut.
+
+**Top-k** is a simpler relative: always keep the k most likely tokens, however confident the model is. Some APIs offer it.
+
+</Step>
+
+<Step kind="explain" title="Turn one dial at a time">
+
+Temperature changes the **shape** of the odds. Top-p then decides **which tokens stay**. Providers usually suggest tuning one or the other, not both, because it gets hard to tell which one caused a change.
+
+<Callout type="warning">
+
+As with temperature, some newer models ignore or reject top-p. Check the docs for the model you use.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Both dials">
+
+<Game id="turn-the-dial-top-p" />
+
+</Step>
+
+<Step kind="check" title="Count the survivors">
+
+<Check
+  type="mcq"
+  question="The probabilities are 0.5, 0.3, 0.15 and 0.05, and top-p is 0.8. How many tokens can be picked?"
+  options={[
+    { text: "1", why: "The top token alone is only 0.5, short of 0.8." },
+    { text: "2", why: "Right. 0.5 + 0.3 = 0.8, which reaches p." },
+    { text: "3", why: "The first two already reach 0.8, so no third is needed." },
+    { text: "4", why: "That is what p = 1.0 would keep." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Which one adapts?">
+
+<Check
+  type="mcq"
+  question="Which setting keeps more or fewer tokens depending on how confident the model is?"
+  options={[
+    { text: "Top-k", why: "It always keeps the same number, k." },
+    { text: "Top-p", why: "Right. It keeps as many as it takes to reach p." },
+    { text: "The maximum output tokens", why: "That limits how long the answer is, not which token is picked." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Top-p", definition: "Keep the smallest set of top tokens whose probabilities add up to p." },
+    { term: "Nucleus sampling", definition: "Another name for sampling with top-p." },
+    { term: "Top-k", definition: "Keep the k most likely tokens." },
+    { term: "Long tail", definition: "The many tokens that each have a tiny chance." },
+  ]}
+/>
+
+</Step>

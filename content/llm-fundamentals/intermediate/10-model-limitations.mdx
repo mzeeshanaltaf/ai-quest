@@ -1,0 +1,114 @@
+
+<Step kind="explain" title="Four limits to plan for">
+
+- **Knowledge cut-off:** a model only learned from text up to a certain date. It doesn't know what happened afterwards, and it never saw your private data.
+- **A limited window:** it can only use what fits in the context window.
+- **Slips on exact work:** arithmetic, counting letters and strict multi-step logic can go wrong.
+- **Inconsistency:** the same question can get different answers.
+
+None of these is a reason to give up on LLMs. They are things to design around.
+
+</Step>
+
+<Step kind="explain" title="A brilliant, cut-off consultant">
+
+<Analogy>
+
+Imagine a very well-read consultant who has been away without news since a certain day, has no calculator and has never seen your company's files. Ask them to draft or explain and they are great. Ask for this morning's numbers and they can only guess, unless you hand them the page.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="The letters it can't see">
+
+<Animation name="StrawberryTokens" />
+
+</Step>
+
+<Step kind="explain" title="Why the slips happen">
+
+A model reads **tokens**, not letters, so questions about spelling ask about something it doesn't see directly. Many recent models get the famous strawberry question right, often by spelling the word out first, but the underlying reason still applies.
+
+With **long multiplication**, it predicts plausible digits instead of carrying out the sum, so a result can look right and be off in the middle.
+
+It can also **contradict itself**: sampling adds variety, and two wordings of one question can lead to two different answers.
+
+</Step>
+
+<Step kind="explain" title="Design around them">
+
+- **Tools:** let the model call a calculator, run code or query an API. (This leads to AI agents.)
+- **Retrieval:** fetch fresh or private documents and put them in the context. (This is RAG.)
+- **Structured output and validation:** ask for a fixed format and check it in your code.
+- **Evaluation:** test with real examples, more than once, and track how often it is right.
+
+<Callout type="tip">
+
+Before you build a feature, ask two questions: does this need exact work, and does it need facts the model can't have? A yes to either means the model needs help.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Limit or not?">
+
+<Game id="limit-or-not" />
+
+</Step>
+
+<Step kind="check" title="Counting letters">
+
+<Check
+  type="mcq"
+  question="Why might a model miscount the letters in a word?"
+  options={[
+    { text: "It sees tokens, not individual letters", why: "Right. The letters are bundled inside the chunks it reads." },
+    { text: "The word was not in its training data", why: "It can miscount very common words too." },
+    { text: "The context window is too small", why: "One word takes hardly any of the window." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="The policy document">
+
+<Check
+  type="mcq"
+  question="Users ask “What's in our Q3 policy document?”. What is the best fix?"
+  options={[
+    { text: "Raise the temperature", why: "That only makes the guesses more varied." },
+    { text: "Retrieve the document and put it in the context", why: "Right. The model can't know a private document it has never been given." },
+    { text: "Wait for a model with a later cut-off", why: "A newer model still won't have seen your private files." },
+    { text: "Ask it to be more careful", why: "Care can't supply facts it doesn't have." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Same question, same answer?">
+
+<Check
+  type="true-false"
+  question="If you ask a model the same question twice, you are guaranteed the same answer."
+  answer={false}
+  why="False. Sampling adds variety, and even at low temperature small differences can occur. Test more than once."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Knowledge cut-off", definition: "The date after which a model's training data has nothing." },
+    { term: "Tool use", definition: "Letting the model call code or an API to do what it can't." },
+    { term: "Retrieval", definition: "Fetching relevant text and adding it to the request." },
+    { term: "Inconsistency", definition: "Different answers to the same or a reworded question." },
+    { term: "Validation", definition: "Checking output in code or by a person before relying on it." },
+  ]}
+/>
+
+</Step>

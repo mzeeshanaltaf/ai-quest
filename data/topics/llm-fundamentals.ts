@@ -70,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["inference"],
     gameId: "latency-race",
     animation: "TrainVsInfer",
+    available: true,
   },
   {
     slug: "embeddings",
@@ -79,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["embeddings"],
     gameId: "embedding-galaxy",
     animation: "EmbeddingSpace",
+    available: true,
   },
   {
     slug: "temperature",
@@ -88,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["temperature"],
     gameId: "turn-the-dial",
     animation: "SoftmaxBars",
+    available: true,
   },
   {
     slug: "top-p",
@@ -97,6 +100,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["top-p"],
     gameId: "turn-the-dial-top-p",
     animation: "NucleusCut",
+    available: true,
   },
   {
     slug: "model-limitations",
@@ -106,6 +110,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["model limitations"],
     gameId: "limit-or-not",
     animation: "StrawberryTokens",
+    available: true,
   },
   {
     slug: "llm-apis",
@@ -115,6 +120,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["OpenAI API", "Anthropic API", "Google API"],
     gameId: "api-playground",
     animation: "RequestRoundTrip",
+    available: true,
   },
 ];
 

@@ -10,6 +10,7 @@ import remarkStepIndex from "@/lib/mdx/remark-step-index.mjs";
 import { continueTarget, levelProgress, suggestedNext, topicProgress } from "@/lib/progress";
 import { lessonById, lessonsFor, levelLessons } from "./index";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
+import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 
 const lessons = lessonsFor("llm-fundamentals");
 
@@ -30,8 +31,11 @@ describe("LLM Fundamentals manifest", () => {
     for (const l of lessons) expect(GAME_TITLES[l.gameId], l.gameId).toBeDefined();
   });
 
-  it("makes only the Beginner lessons available", () => {
-    expect(lessons.filter((l) => l.available).map((l) => l.level)).toEqual(Array(5).fill("beginner"));
+  it("makes the Beginner and Intermediate lessons available", () => {
+    expect(lessons.filter((l) => l.available).map((l) => l.level)).toEqual([
+      ...Array(5).fill("beginner"),
+      ...Array(6).fill("intermediate"),
+    ]);
   });
 
   it("works with the progress selectors", () => {
@@ -46,12 +50,13 @@ describe("LLM Fundamentals manifest", () => {
   });
 });
 
-const dir = join(process.cwd(), "content", "llm-fundamentals", "beginner");
-const files = readdirSync(dir).filter((f) => f.endsWith(".mdx"));
+describe.each(["beginner", "intermediate"] as const)("%s lesson files", (level) => {
+  const dir = join(process.cwd(), "content", "llm-fundamentals", level);
+  const files = readdirSync(dir).filter((f) => f.endsWith(".mdx"));
+  const inLevel = levelLessons("llm-fundamentals", level);
 
-describe("Beginner lesson files", () => {
   it("has one file per available lesson", () => {
-    expect(files.map((f) => f.replace(/^\d+-|\.mdx$/g, ""))).toEqual(lessons.filter((l) => l.available).map((l) => l.slug));
+    expect(files.map((f) => f.replace(/^\d+-|\.mdx$/g, ""))).toEqual(inLevel.filter((l) => l.available).map((l) => l.slug));
   });
 
   it.each(files)("%s follows the lesson anatomy", async (file) => {
@@ -72,22 +77,34 @@ describe("Beginner lesson files", () => {
     // One question per check step, and none anywhere else: Continue relies on it.
     blocks.forEach((block, i) => expect(block.match(/<Check\b/g)?.length ?? 0).toBe(kinds[i] === "check" ? 1 : 0));
 
-    const lesson = lessons.find((l) => file.endsWith(`-${l.slug}.mdx`))!;
+    const lesson = inLevel.find((l) => file.endsWith(`-${l.slug}.mdx`))!;
     expect(source).toContain(`<Animation name="${lesson.animation}" />`);
     expect(source).toContain(`<Game id="${lesson.gameId}" />`);
   });
 });
 
-describe("Beginner review", () => {
-  it("has 10 questions covering all five lessons", () => {
-    expect(BEGINNER_REVIEW).toHaveLength(10);
-    expect(new Set(BEGINNER_REVIEW.map((q) => q.id)).size).toBe(10);
-    const slugs = levelLessons("llm-fundamentals", "beginner").map((l) => l.slug);
-    expect(new Set(BEGINNER_REVIEW.map((q) => q.lesson))).toEqual(new Set(slugs));
-    expect(BEGINNER_REVIEW.some((q) => q.type === "estimate")).toBe(true);
-    for (const q of BEGINNER_REVIEW) if (q.type === "mcq") expect(q.options[q.answer]).toBeDefined();
+describe.each([
+  ["beginner", BEGINNER_REVIEW],
+  ["intermediate", INTERMEDIATE_REVIEW],
+] as const)("%s review", (level, review) => {
+  it("has 10 questions covering every lesson in the level", () => {
+    expect(review).toHaveLength(10);
+    expect(new Set(review.map((q) => q.id)).size).toBe(10);
+    const slugs = levelLessons("llm-fundamentals", level).map((l) => l.slug);
+    expect(new Set(review.map((q) => q.lesson))).toEqual(new Set(slugs));
+    for (const q of review) if (q.type === "mcq") expect(q.options[q.answer]).toBeDefined();
   });
+});
 
+describe("Review contents the curriculum asks for", () => {
+  it("has a token-count guess, a top-p calculation and a temperature scenario", () => {
+    expect(BEGINNER_REVIEW.find((q) => q.id === "count-guess")?.type).toBe("estimate");
+    expect(INTERMEDIATE_REVIEW.find((q) => q.id === "nucleus-count")?.lesson).toBe("top-p");
+    expect(INTERMEDIATE_REVIEW.find((q) => q.id === "slogan-temperature")?.lesson).toBe("temperature");
+  });
+});
+
+describe("Review scoring", () => {
   it("scores by lesson", () => {
     const result = reviewBreakdown(BEGINNER_REVIEW, new Set(["writes-how", "rule-of-thumb", "count-guess"]));
     expect(result).toMatchObject({ score: 3, total: 10 });

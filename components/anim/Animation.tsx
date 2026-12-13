@@ -14,6 +14,12 @@ export const ANIMATIONS = {
   BpeMerges: lazy(() => import("./BpeMerges")),
   ContextSlide: lazy(() => import("./ContextSlide")),
   FactCheckSweep: lazy(() => import("./FactCheckSweep")),
+  TrainVsInfer: lazy(() => import("./TrainVsInfer")),
+  EmbeddingSpace: lazy(() => import("./EmbeddingSpace")),
+  SoftmaxBars: lazy(() => import("./SoftmaxBars")),
+  NucleusCut: lazy(() => import("./NucleusCut")),
+  StrawberryTokens: lazy(() => import("./StrawberryTokens")),
+  RequestRoundTrip: lazy(() => import("./RequestRoundTrip")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

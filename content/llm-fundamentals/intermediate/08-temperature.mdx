@@ -1,0 +1,100 @@
+import { FACTS, formatAsOf } from "@/data/facts";
+
+<Step kind="explain" title="Every next token is a lottery">
+
+At each step the model gives every possible next token a score, called a **logit**. A function called **softmax** turns the scores into a **probability distribution**: percentages that add up to 100%.
+
+Then one token is picked from those odds. That picking is called **sampling**, and **temperature** reshapes the odds just before it happens.
+
+</Step>
+
+<Step kind="explain" title="The usual order, or something new">
+
+<Analogy>
+
+Think of choosing lunch. At low temperature you order your usual every time. Turn it up and you start trying other things on the menu. Turn it up very high and you might order something that isn't really food.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Watch the bars change">
+
+<Animation name="SoftmaxBars" />
+
+</Step>
+
+<Step kind="explain" title="What the dial does">
+
+The logits are **divided by the temperature** before softmax.
+
+- **Low** (close to 0): the odds sharpen and the top token dominates. Output is focused and repeatable.
+- **Around 1:** the odds the model learned, unchanged.
+- **High** (above 1): the odds flatten and unlikely tokens get a real chance. Output is more varied, and riskier.
+
+**Temperature 0** is close to always picking the most likely token. Outputs can still differ slightly in practice.
+
+The range depends on the provider: up to {FACTS.providers.openai.maxTemperature} for OpenAI and Google, up to {FACTS.providers.anthropic.maxTemperature} for Anthropic, as of {formatAsOf(FACTS.providers.asOf)}.
+
+<Callout type="warning">
+
+Not every model lets you turn this dial. Some newer models, including some reasoning models, ignore temperature or reject it. Check the docs for the model you use.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Which setting for which job">
+
+- **Low:** pulling fields from a document, classifying, writing code, answering factual questions.
+- **Higher:** brainstorming, naming things, creative writing.
+
+A high temperature also means more odd output, which makes made-up content more likely. A low temperature doesn't cure hallucination though: a model can be confidently and repeatably wrong.
+
+</Step>
+
+<Step kind="game" title="Turn the dial">
+
+<Game id="turn-the-dial" />
+
+</Step>
+
+<Step kind="check" title="Invoices">
+
+<Check
+  type="mcq"
+  question="You are extracting invoice fields into JSON. Which temperature makes sense?"
+  options={[
+    { text: "Low, near 0", why: "Right. There is one correct answer, and you want the same one every time." },
+    { text: "High, to cover more possibilities", why: "Variety is the last thing you want when copying an invoice number." },
+    { text: "It makes no difference", why: "Where the model accepts it, temperature changes how often a less likely token is picked." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="More knowledge?">
+
+<Check
+  type="true-false"
+  question="Raising the temperature changes what the model knows."
+  answer={false}
+  why="False. The model and its scores are the same. Temperature only changes how a token is picked from them."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Logits", definition: "The raw scores the model gives to each possible next token." },
+    { term: "Softmax", definition: "The function that turns scores into probabilities." },
+    { term: "Probability distribution", definition: "The chance of each token; together they add up to 100%." },
+    { term: "Sampling", definition: "Picking a token at random according to those chances." },
+    { term: "Temperature", definition: "A setting that sharpens (low) or flattens (high) the chances." },
+  ]}
+/>
+
+</Step>
