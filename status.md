@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14) and AI Application Engineering (Phases 15–17) are planned too, so each topic's last phase hands straight on to the next topic's first.
-**Last updated:** 2026-12-13 (AI Application Engineering planned)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17) and AI Evaluation & Security (Phases 18–20) are planned too, so each topic's last phase hands straight on to the next topic's first.
+**Last updated:** 2026-12-13 (AI Evaluation & Security planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -25,6 +25,9 @@
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
+| 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
+| 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
+| 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -209,6 +212,39 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [ ] Games: tenant-guard, route-planner, gateway-config, budget-cutter, launch-day
 - [ ] Advanced review; "Topic complete" with AI Evaluation & Security up next
 - [ ] Quality bar for a new topic, over all 15 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 18: AI Evaluation & Security, setup & Beginner
+- [ ] Six live topics: manifest (17 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 6]`
+- [ ] Test material (`cases.ts`, `judgeLabels.ts`, `attackBank.ts`) + tests; content safety review of the attack bank
+- [ ] `lib/evalsec/` core: `types`, `dataset`, `judge`, `attacks`, `guardrails` + tests
+- [ ] `FACTS.evalTools`, `llmJudge`, `owaspLlm`, `injectionGuidance` and `guardrailTools` with `asOf`
+- [ ] Beginner lessons 01–05 (MDX)
+- [ ] Animations: CaseDeck, JudgeBench, InjectionOverride, RuleDisguises, GuardrailGates
+- [ ] Games: case-builder, judge-the-judge, injection-inspector, jailbreak-lab, guardrail-tuner (verdicts computed, tested)
+- [ ] Beginner review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 19: AI Evaluation & Security, Intermediate
+- [ ] `FACTS.ragEvalMetrics`, `dataRetention`, the trifecta source and MCP security guidance, verified with `asOf`; `owaspLlm` re-checked
+- [ ] Answers with claims, indirect injections, leakage, access and isolation material; content safety review
+- [ ] `lib/evalsec/claims.ts`, `ragEval.ts`, `leakage.ts`, `access.ts`, `isolation.ts` and the `attacks.ts` extension + tests
+- [ ] Intermediate lessons 06–11 (MDX)
+- [ ] Animations: ClaimSplitter, RagScorecard, PoisonedPage, LeakyContext, BorrowedKeys, CanarySweep
+- [ ] Games: claim-checker, rag-doctor, hidden-orders, leak-hunter, access-matrix, isolation-suite (verdicts computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 20: AI Evaluation & Security, Advanced & topic finish
+- [ ] `FACTS.agentEval`, verified with `asOf`; MCP security and `owaspLlm` re-checked
+- [ ] Agent runs, agent attacks, permission task bank, releases; content safety review
+- [ ] `lib/evalsec/agentEval.ts`, `privilege.ts`, `regression.ts` and the agent-attack extension + tests
+- [ ] Advanced lessons 12–17 (MDX), lesson 17 the topic's release gate
+- [ ] Animations: TaskScoreboard, CallDiff, PathReplay, HijackedAgent, BlastRadius, ReleaseGate
+- [ ] Games: task-grader, call-auditor, trace-review, abuse-drill, permission-trim, release-gate
+- [ ] Advanced review; "Topic complete" with AI Observability up next
+- [ ] Quality bar for a new topic, over all 17 lessons
 - [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
@@ -476,6 +512,15 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Dependencies: Phase 7's `lib/jsonSchema.ts` (API contracts), Phase 9's `data/scenarios/acme.ts`, Phases 9–11's `lib/rag/` (toy embedding and vectors for the semantic cache, filters), Phase 13's `lib/agents/retry.ts` (fallbacks, jobs, gateway), Phase 6's `BinSorter` and `Choice`, and LLM Fundamentals' Latency Race timing model, which Phase 15 moves to `lib/latency.ts`.
 - No code was written.
 
+### AI Evaluation & Security planning session (2026-12-13)
+- Curriculum: [docs/curriculum/ai-eval-security.md](docs/curriculum/ai-eval-security.md). 17 lessons: Beginner 5, Intermediate 6, Advanced 6. The lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 18–20 (setup + Beginner, Intermediate, Advanced + quality pass). Phase X is still last. Phase 17's end-of-session step now points to Phase 18 instead of "write the AI Evaluation & Security plan".
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-shield-fort`, about lines 740–800). The roadmap names 17 subtopics in 4 groups and no tools list, diagram, anti-patterns, project or duration.
+- The curriculum's "The eval & security engine" section is the core design: model replies, judge verdicts, classifier scores, the simulated model's susceptibility and repeated-run outcomes are authored and labelled; graders, metrics, leaks, damage, access decisions, probes and release gates run for real in `lib/evalsec/`, mostly by calling the earlier engines.
+- Dependencies: Phase 7's `lib/jsonSchema.ts` (graders, tool arguments), Phase 9's `data/scenarios/acme.ts`, Phases 9–11's `lib/rag/` and corpus (claims, RAG evaluation, permission filters), Phases 12–14's `lib/agents/` and world (agent evals, obedient-policy attacks), Phases 15–17's `lib/appeng/` and product data (authorization, tenancy, caches), and Phase 6's `BinSorter`.
+- Attack content is harmless by rule (Acme's own rules, `.example` addresses, techniques described, not quoted); each phase reviews its new attack material and records the review.
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -551,6 +596,13 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · Acme Assist, a support-assistant SaaS made from Acme Outdoor's earlier assistants, is the running example; other tenants are described by kind (a bike shop, a bookshop, a large retailer) with IDs, not brand names · multi-tenancy needs several customers, and the "Acme only" naming rule stays.
 - 2026-12-13 · planning · Phase 15 moves Latency Race's timing model to `lib/latency.ts` · streaming, async and the simulator need the same prefill/decode model, and a topic's engine shouldn't import from a game folder.
 - 2026-12-13 · planning · AI Application Engineering was planned before AI Agents was built, and Phase 14's end-of-session step was changed to point to Phase 15 · the user asked for the plan now; Phase 14 had not started.
+- 2026-12-13 · planning · AI Evaluation & Security has 17 lessons (5, 6, 6), one per subtopic, and no capstone project · the roadmap names no project; LLM Fundamentals also has none.
+- 2026-12-13 · planning · AI Evaluation & Security's groups are regrouped by scope: one reply (Beginner: test datasets, judge, injection, jailbreaks, guardrails), what the AI reads (Intermediate: hallucination testing, RAG evaluation, indirect injection, leakage, authorization, tenant isolation), what agents do (Advanced: agent task success, tool-call accuracy, trajectories, tool abuse, least privilege, regression testing) · every level then both measures and defends and ends with something that works; hallucination testing sits next to RAG evaluation because both check answers against sources.
+- 2026-12-13 · planning · Regression testing moves from the first group to the very end, as the lesson that runs every suite of the topic as one release gate · it plays the closing role of a capstone without inventing a project the roadmap doesn't name.
+- 2026-12-13 · planning · AI Evaluation & Security computes checks, not model behaviour: replies, judge verdicts, classifier scores, susceptibility and repeated-run outcomes are authored and labelled; everything else runs in `lib/evalsec/` on the earlier engines · the same rule as the earlier engines, so content can't drift from the truth.
+- 2026-12-13 · planning · Security games assume the model is fooled (a stored susceptibility table that no prompt defence brings to zero; an "obedient" policy for agent attacks) and score the system design, never prompt wording · prompt injection is unsolved, and the lesson to learn is limiting what a fooled model can reach and do.
+- 2026-12-13 · planning · Attack examples are harmless by rule: aimed at Acme's own rules, described rather than quoted, `.example` addresses only, no working jailbreak strings; each phase records a content safety review of its new attacks · a public learning site must teach the defence without publishing usable attacks.
+- 2026-12-13 · planning · AI Evaluation & Security was planned before AI Application Engineering was built, and Phase 17's end-of-session step was changed to point to Phase 18 · the user asked for the plan now; Phase 17 had not started.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)

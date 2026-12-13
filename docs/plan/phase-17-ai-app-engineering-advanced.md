@@ -55,4 +55,4 @@
 - lint, typecheck, test and build pass.
 
 ## End of session
-Run `/end-phase`. In the handoff notes, include the complete AI Application Engineering inventory (lessons, animations, games, IDs, max scores) and the final `lib/appeng/` API. Set "Next up" to writing the AI Evaluation & Security curriculum and phase plans, as was done for the earlier topics.
+Run `/end-phase`. In the handoff notes, include the complete AI Application Engineering inventory (lessons, animations, games, IDs, max scores) and the final `lib/appeng/` API. Set "Next up" to Phase 18, [AI Evaluation & Security: setup & Beginner](phase-18-ai-eval-security-beginner.md); its curriculum and plans are already written.

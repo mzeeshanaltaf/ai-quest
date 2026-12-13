@@ -48,7 +48,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Robust APIs: API design, error handling
 - Project: Production AI SaaS
 
-**6. AI Evaluation & Security.**
+**6. AI Evaluation & Security.** Curriculum: [ai-eval-security.md](ai-eval-security.md).
 - LLM & RAG evaluation: test datasets, LLM-as-a-judge, hallucination testing, RAG evaluation, regression testing
 - Agent evaluation: agent task success, tool-call accuracy, trajectory evaluation
 - Attacks: prompt injection, indirect prompt injection, jailbreaks, sensitive data leakage, tool abuse

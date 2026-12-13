@@ -35,9 +35,12 @@ The project is built in phases, **one phase per Claude Code session**.
 | 15 | [phase-15-ai-app-engineering-beginner.md](docs/plan/phase-15-ai-app-engineering-beginner.md): AI Application Engineering setup, Acme Assist product data, product engine core + Beginner |
 | 16 | [phase-16-ai-app-engineering-intermediate.md](docs/plan/phase-16-ai-app-engineering-intermediate.md) |
 | 17 | [phase-17-ai-app-engineering-advanced.md](docs/plan/phase-17-ai-app-engineering-advanced.md): Advanced + topic quality pass |
+| 18 | [phase-18-ai-eval-security-beginner.md](docs/plan/phase-18-ai-eval-security-beginner.md): AI Evaluation & Security setup, test material, eval & security engine core + Beginner |
+| 19 | [phase-19-ai-eval-security-intermediate.md](docs/plan/phase-19-ai-eval-security-intermediate.md) |
+| 20 | [phase-20-ai-eval-security-advanced.md](docs/plan/phase-20-ai-eval-security-advanced.md): Advanced + topic quality pass |
 | X (last) | [phase-x-deploy.md](docs/plan/phase-x-deploy.md): deployment, numbered once all topic phases are done |
 
-**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md), [ai-app-engineering.md](docs/curriculum/ai-app-engineering.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
+**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md), [ai-app-engineering.md](docs/curriculum/ai-app-engineering.md), [ai-eval-security.md](docs/curriculum/ai-eval-security.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
 ## Locked decisions
 - **Name:** AI Quest.

@@ -63,7 +63,10 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 15 | [AI Application Engineering: setup & Beginner](phase-15-ai-app-engineering-beginner.md) | Five live topics; manifest for 15 lessons; Acme Assist product data; shared latency model; product engine core (API pipeline, SSE, errors, auth, permissions); 5 Beginner lessons, animations and games; Beginner review |
 | 16 | [AI Application Engineering: Intermediate](phase-16-ai-app-engineering-intermediate.md) | 5 lessons on speed and load; simulator, job queue, caches, semantic cache and rate limiters in the engine; Intermediate review |
 | 17 | [AI Application Engineering: Advanced](phase-17-ai-app-engineering-advanced.md) | 5 lessons ending in the production-SaaS capstone; tenancy, model routing, gateway, cost and launch-day modules; Advanced review; quality pass for the topic |
-| — | Other topics | One at a time, each as a new phase set (AI Evaluation & Security → AI Observability) |
+| 18 | [AI Evaluation & Security: setup & Beginner](phase-18-ai-eval-security-beginner.md) | Six live topics; manifest for 17 lessons; reply test set, judge labels and attack bank; eval & security engine core (datasets, judge, attacks, guardrails); 5 Beginner lessons, animations and games; Beginner review |
+| 19 | [AI Evaluation & Security: Intermediate](phase-19-ai-eval-security-intermediate.md) | 6 lessons on what the AI reads; claim checks, RAG evaluation, indirect attacks, leakage, AI-path access tests and isolation probes in the engine; Intermediate review |
+| 20 | [AI Evaluation & Security: Advanced](phase-20-ai-eval-security-advanced.md) | 6 lessons on agents, ending in regression testing as the release gate; agent eval, privilege and regression modules; Advanced review; quality pass for the topic |
+| — | Other topics | One at a time, each as a new phase set (AI Observability) |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:
