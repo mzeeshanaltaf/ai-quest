@@ -10,7 +10,8 @@ Pathfinder AI (https://pathfinder.zeeshanai.cloud) maps *what* to learn for each
 - **AI Developer path page:** 7 topics, with **LLM Fundamentals** live and the others marked "Coming soon".
 - **LLM Fundamentals** in full: 15 lessons over 3 levels (Beginner 5, Intermediate 6, Advanced 4), each with an explanation, an animation and a mini-game, plus 3 level reviews.
 - **Progress tracking** in localStorage, with a dashboard and export/import.
-- **Deployment** to the Coolify VPS.
+
+Deployment to the Coolify VPS comes after all the AI Developer topics are built.
 
 **Not in v1:** the foundation phases, the other topics, accounts and sync, live LLM calls, XP/streaks/badges, and changes to the Pathfinder repo.
 
@@ -49,11 +50,12 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 2 | Lesson engine & Beginner | MDX lesson pipeline, LessonPlayer/Check/AnimFrame/GameShell, topic hub, 5 Beginner lessons with 5 animations and 5 games, Beginner review |
 | 3 | Intermediate level | 6 lessons, animations and games (including ported *Turn the Dial*), sampling library, Intermediate review |
 | 4 | Advanced level & progress | 4 lessons, animations and games (including ported *Attention Beams*), Advanced review, `/progress` dashboard, arcade |
-| 5 | Polish & deploy | Content and accuracy pass, accessibility and mobile, SEO/OG, per-lesson feedback, GitHub repo, Coolify deploy, domain, analytics |
+| 5 | Polish | Content and accuracy pass, accessibility and mobile, performance, SEO/OG, error states, per-lesson feedback, README |
+| — | Other topics | One at a time, each as a new phase set (Prompt Engineering → RAG → AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability) |
+| X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
-After v1:
+After deployment:
 - Refine based on user feedback, in its own session.
-- Add the other topics one at a time, each as a new phase set (Prompt Engineering → RAG → AI Agents → AI Application Engineering → AI Evaluation & Security → AI Observability).
 - Add the "Learn in depth" links in Pathfinder.
 - Optional accounts and sync: Better Auth + the shared Postgres on the VPS, merging local progress by timestamp.
 

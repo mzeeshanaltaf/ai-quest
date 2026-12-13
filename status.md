@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 5, [Polish, feedback hooks & deployment](docs/plan/phase-5-polish-and-deploy.md). Start a new session and run `/start-phase`.
-**Last updated:** 2026-12-13 (Phase 4 built and verified)
+**Next up:** Phase 5, [Polish & feedback hooks](docs/plan/phase-5-polish.md). Start a new session and run `/start-phase`.
+**Last updated:** 2026-12-13 (deployment moved out of Phase 5 into Phase X)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -12,7 +12,8 @@
 | 2 | [Lesson engine & Beginner level](docs/plan/phase-2-lesson-engine-and-beginner.md) | ✅ Done | 2026-12-13 |
 | 3 | [Intermediate level](docs/plan/phase-3-intermediate-level.md) | ✅ Done | 2026-12-13 |
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
-| 5 | [Polish, feedback hooks & deployment](docs/plan/phase-5-polish-and-deploy.md) | ⬜ Not started | |
+| 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ⬜ Not started | |
+| X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
 
@@ -61,15 +62,20 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Inventory of lessons, animations and games in the handoff notes
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
-### Phase 5: Polish, feedback hooks & deployment
+### Phase 5: Polish & feedback hooks
 - [ ] Content and accuracy pass (`data/facts.ts` re-verified, `asOf` updated)
 - [ ] Accessibility (keyboard games, ARIA, contrast, reduced motion) and mobile pass
 - [ ] Performance (lazy chunks, Lighthouse ≥ 90)
 - [ ] SEO/social: metadata, OG images, sitemap, robots, manifest, icons
 - [ ] Error states + localStorage-unavailable fallback
 - [ ] Per-lesson feedback (Umami events) + footer feedback link
-- [ ] GitHub repo, Coolify app, domain + DNS, env vars, deploy.yml + secrets, Umami website
-- [ ] README; status updated for v1 shipped
+- [ ] README
+- [ ] Acceptance criteria verified on a local production build
+
+### Phase X: Deployment
+- [ ] Release check (quality checklist on later topics, facts re-verified, lint, typecheck, test, build)
+- [ ] Coolify app, domain + DNS, env vars, deploy.yml + secrets, Umami website
+- [ ] README and status updated for the shipped app
 - [ ] Acceptance criteria verified on the live site
 
 ## Handoff notes
@@ -282,6 +288,8 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - 2026-12-13 · 4 · No UI for the reduced-motion setting yet; left for the Phase 5 accessibility pass · no plan asks for it, and the CSS entrance effects would need wiring too.
 - 2026-12-13 · 4 · `QuestionCard`'s `onSolved` now says `"answered"` or `"shown"` · the pipeline round scores them differently.
 - 2026-12-13 · 4 · Model tier names, open-model families and image-token rules are in `data/facts.ts`; lessons read them through `components/lesson/FactExamples.tsx` · they change often. Google's models page labels no tiers, so that grouping is ours.
+- 2026-12-13 · planning · Deployment moved out of Phase 5 into Phase X, which runs after all the topic phases; the Phase 5 plan file is now `phase-5-polish.md` · the user wants to deploy the completed application. Earlier notes that expect deployment in Phase 5 now mean Phase X.
+- 2026-12-13 · planning · A private preview is shared with a few people before the next topic is built · their feedback informs the later topics, since the public release comes last.
 
 ## Known issues
 - Accuracy points to re-check in Phase 5 (`FACTS.providers`, checked 2026-12-13): the official pages are long and were read through a summarising fetch. Not confirmed from them: Anthropic's temperature range of 0–1, OpenAI's response-level `status` values and `usage` field names, and Gemini's `contents` schema. These rest on secondary sources or model knowledge. Also open: that OpenAI's reasoning models reject temperature (model knowledge), and whether Gemini 3.6+ ignores `temperature` as well as top-p and top-k (the two readings disagreed).

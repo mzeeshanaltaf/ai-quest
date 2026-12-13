@@ -6,7 +6,7 @@
 
 AI Quest is an interactive learning site that teaches each topic of an AI career roadmap in depth. Every lesson explains a concept in plain words, shows it as an animation and lets the learner play with it in a mini-game, with inline checks along the way. Each topic has three levels: **Beginner**, **Intermediate** and **Advanced**. Progress is tracked in the browser.
 
-AI Quest is the companion to **Pathfinder AI** (https://pathfinder.zeeshanai.cloud, local repo `E:\Projects\Claude Code\4_Others\Roadmaps`). Pathfinder shows *what* to learn; AI Quest teaches it. v1 covers the **landing page** and the **LLM Fundamentals** topic of the **AI Developer** path. The other AI Developer topics come later, one at a time, after user feedback.
+AI Quest is the companion to **Pathfinder AI** (https://pathfinder.zeeshanai.cloud, local repo `E:\Projects\Claude Code\4_Others\Roadmaps`). Pathfinder shows *what* to learn; AI Quest teaches it. v1 covers the **landing page** and the **LLM Fundamentals** topic of the **AI Developer** path. The other AI Developer topics come next, one at a time, and the app is deployed once all of them are done.
 
 ## Session workflow (read first)
 The project is built in phases, **one phase per Claude Code session**.
@@ -22,7 +22,8 @@ The project is built in phases, **one phase per Claude Code session**.
 | 2 | [phase-2-lesson-engine-and-beginner.md](docs/plan/phase-2-lesson-engine-and-beginner.md) |
 | 3 | [phase-3-intermediate-level.md](docs/plan/phase-3-intermediate-level.md) |
 | 4 | [phase-4-advanced-level-and-progress.md](docs/plan/phase-4-advanced-level-and-progress.md) |
-| 5 | [phase-5-polish-and-deploy.md](docs/plan/phase-5-polish-and-deploy.md) |
+| 5 | [phase-5-polish.md](docs/plan/phase-5-polish.md) |
+| X (last) | [phase-x-deploy.md](docs/plan/phase-x-deploy.md): deployment, numbered once all topic phases are done |
 
 **Content source of truth:** [docs/curriculum/llm-fundamentals.md](docs/curriculum/llm-fundamentals.md) has every lesson's explanation, animation, game and checks. [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
@@ -37,7 +38,7 @@ The project is built in phases, **one phase per Claude Code session**.
 - **Persistence:** localStorage only (zustand `persist`), with no accounts and no backend in v1. The data model must stay ready for accounts and sync later: stable IDs and timestamps on every entry.
 - **No live LLM calls** in v1. Every interactive runs in the browser, and illustrative numbers are labelled as illustrative.
 - **Look:** a sibling of Pathfinder. Light, friendly and rounded, using Pathfinder's palette with developer green as the main accent.
-- **Hosting:** the Coolify VPS on a subdomain (proposed `quest.zeeshanai.cloud`, confirmed in Phase 5), auto-deployed from GitHub Actions like Pathfinder.
+- **Hosting:** the Coolify VPS on a subdomain (proposed `quest.zeeshanai.cloud`, confirmed in the deploy phase, after all topics are built), auto-deployed from GitHub Actions like Pathfinder.
 - **Cross-links:** AI Quest links to Pathfinder. "Learn in depth →" links from Pathfinder to AI Quest are a later follow-up in the Pathfinder repo.
 
 ## Stack
