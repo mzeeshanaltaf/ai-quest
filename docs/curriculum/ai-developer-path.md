@@ -41,7 +41,7 @@ The foundation phases (Programming, Math, ML; track `common`) are **out of scope
 - Frameworks & MCP: LangGraph, OpenAI Agents SDK, MCP, MCP primitives
 - Project: AI Research Agent
 
-**5. AI Application Engineering.**
+**5. AI Application Engineering.** Curriculum: [ai-app-engineering.md](ai-app-engineering.md).
 - Speed & scale: streaming responses, async processing, background jobs, caching, semantic caching
 - Users & access: authentication, authorization, multi-tenancy, rate limiting
 - Model layer: model routing, LLM gateways, cost optimization

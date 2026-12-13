@@ -54,4 +54,4 @@
 - lint, typecheck, test and build pass.
 
 ## End of session
-Run `/end-phase`. In the handoff notes, include the complete AI Agents inventory (lessons, animations, games, IDs, max scores) and the final `lib/agents/` API. Set "Next up" to writing the AI Application Engineering curriculum and phase plans, as was done for the earlier topics.
+Run `/end-phase`. In the handoff notes, include the complete AI Agents inventory (lessons, animations, games, IDs, max scores) and the final `lib/agents/` API. Set "Next up" to Phase 15, [AI Application Engineering: setup & Beginner](phase-15-ai-app-engineering-beginner.md); its curriculum and plans are already written.

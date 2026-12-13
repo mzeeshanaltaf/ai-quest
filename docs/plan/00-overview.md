@@ -60,7 +60,10 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 12 | [AI Agents: setup & Beginner](phase-12-ai-agents-beginner.md) | Four live topics; manifest for 16 lessons; Acme ops world and tools; agent engine core (tools, loop, state); 5 Beginner lessons, animations and games; Beginner review |
 | 13 | [AI Agents: Intermediate](phase-13-ai-agents-intermediate.md) | 6 lessons on keeping agents on track; plans, memory, workflows, routing, retries and approval in the engine; Intermediate review |
 | 14 | [AI Agents: Advanced](phase-14-ai-agents-advanced.md) | 5 lessons ending in the research-agent capstone; graph and handoff runners, in-memory MCP, research pipeline; Advanced review; quality pass for the topic |
-| — | Other topics | One at a time, each as a new phase set (AI Application Engineering → AI Evaluation & Security → AI Observability) |
+| 15 | [AI Application Engineering: setup & Beginner](phase-15-ai-app-engineering-beginner.md) | Five live topics; manifest for 15 lessons; Acme Assist product data; shared latency model; product engine core (API pipeline, SSE, errors, auth, permissions); 5 Beginner lessons, animations and games; Beginner review |
+| 16 | [AI Application Engineering: Intermediate](phase-16-ai-app-engineering-intermediate.md) | 5 lessons on speed and load; simulator, job queue, caches, semantic cache and rate limiters in the engine; Intermediate review |
+| 17 | [AI Application Engineering: Advanced](phase-17-ai-app-engineering-advanced.md) | 5 lessons ending in the production-SaaS capstone; tenancy, model routing, gateway, cost and launch-day modules; Advanced review; quality pass for the topic |
+| — | Other topics | One at a time, each as a new phase set (AI Evaluation & Security → AI Observability) |
 | X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
 
 After deployment:

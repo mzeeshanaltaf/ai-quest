@@ -32,9 +32,12 @@ The project is built in phases, **one phase per Claude Code session**.
 | 12 | [phase-12-ai-agents-beginner.md](docs/plan/phase-12-ai-agents-beginner.md): AI Agents setup, world, agent engine core + Beginner |
 | 13 | [phase-13-ai-agents-intermediate.md](docs/plan/phase-13-ai-agents-intermediate.md) |
 | 14 | [phase-14-ai-agents-advanced.md](docs/plan/phase-14-ai-agents-advanced.md): Advanced + topic quality pass |
+| 15 | [phase-15-ai-app-engineering-beginner.md](docs/plan/phase-15-ai-app-engineering-beginner.md): AI Application Engineering setup, Acme Assist product data, product engine core + Beginner |
+| 16 | [phase-16-ai-app-engineering-intermediate.md](docs/plan/phase-16-ai-app-engineering-intermediate.md) |
+| 17 | [phase-17-ai-app-engineering-advanced.md](docs/plan/phase-17-ai-app-engineering-advanced.md): Advanced + topic quality pass |
 | X (last) | [phase-x-deploy.md](docs/plan/phase-x-deploy.md): deployment, numbered once all topic phases are done |
 
-**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
+**Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md), [ai-app-engineering.md](docs/curriculum/ai-app-engineering.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
 ## Locked decisions
 - **Name:** AI Quest.

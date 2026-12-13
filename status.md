@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11) and AI Agents (Phases 12–14) are planned too, so each topic's last phase hands straight on to the next topic's first.
-**Last updated:** 2026-12-13 (AI Agents planned)
+**Next up:** Phase 6, [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md). The curriculum and the three phase plans (6–8) are written. The user plans to share a private preview before the topic is built (see the decisions log). RAG (Phases 9–11), AI Agents (Phases 12–14) and AI Application Engineering (Phases 15–17) are planned too, so each topic's last phase hands straight on to the next topic's first.
+**Last updated:** 2026-12-13 (AI Application Engineering planned)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -22,6 +22,9 @@
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
+| 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
+| 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
+| 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -172,6 +175,40 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [ ] Games: graph-wire, handoff-hub, mcp-connect, primitive-sort, research-builder
 - [ ] Advanced review; "Topic complete" with AI Application Engineering up next
 - [ ] Quality bar for a new topic, over all 16 lessons
+- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 15: AI Application Engineering, setup & Beginner
+- [ ] Five live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
+- [ ] Latency model moved to `lib/latency.ts`; Latency Race reads it
+- [ ] Acme Assist product data (`data/topics/ai-app-engineering/product.ts`) + tests (fixed "now", schemas, one tenant per user)
+- [ ] `lib/appeng/` core: `types`, `api`, `sse`, `errors`, `auth`, `authz` + tests
+- [ ] `FACTS.streaming`, `providerErrors`, `auth` and `webStack` with `asOf`
+- [ ] Beginner lessons 01–05 (MDX)
+- [ ] Animations: EndpointBlueprint, StreamRace, FallbackLadder, BadgeCheckpoint, PermissionGate
+- [ ] Games: contract-check, stream-stitcher, fail-gracefully, badge-check, who-can (verdicts computed, tested)
+- [ ] Beginner review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 16: AI Application Engineering, Intermediate
+- [ ] `FACTS.queues`, `batchApis`, `redis` and `rateLimits`, verified with `asOf`; `webStack` async clients re-checked
+- [ ] Traffic, request logs and cache questions (`traffic.ts`, `cacheQuestions.ts`)
+- [ ] `lib/appeng/sim.ts`, `jobs.ts`, `cache.ts`, `semanticCache.ts`, `ratelimit.ts` + tests
+- [ ] Intermediate lessons 06–10 (MDX)
+- [ ] Animations: EventLoopJuggle, JobConveyor, CacheShelf, MeaningMatch, TokenBucket
+- [ ] Games: concurrency-lab, job-board, cache-key, close-enough, limit-setter (targets computed, tested)
+- [ ] Intermediate review
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 17: AI Application Engineering, Advanced & topic finish
+- [ ] `FACTS.postgresRls` and `FACTS.gateways`, verified with `asOf`; `batchApis` re-checked
+- [ ] Tenancy tables, eval set, incident day, cost profiles, launch-day incidents
+- [ ] `lib/appeng/tenancy.ts`, `modelRouter.ts`, `gateway.ts`, `cost.ts`, `launch.ts` + tests
+- [ ] Advanced lessons 11–15 (MDX), lesson 15 the capstone
+- [ ] Animations: TenantTower, ModelSwitchyard, GatewayHub, CostWaterfall, SaasStack
+- [ ] Games: tenant-guard, route-planner, gateway-config, budget-cutter, launch-day
+- [ ] Advanced review; "Topic complete" with AI Evaluation & Security up next
+- [ ] Quality bar for a new topic, over all 15 lessons
 - [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
@@ -431,6 +468,14 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - Framework and MCP details change quickly, so the lessons read every API name from `FACTS.frameworks` and `FACTS.mcp`, verified in Phase 14.
 - No code was written.
 
+### AI Application Engineering planning session (2026-12-13)
+- Curriculum: [docs/curriculum/ai-app-engineering.md](docs/curriculum/ai-app-engineering.md). 15 lessons, 5 per level; the lesson map table gives slugs, `roadmapTopics`, animations and GameIds.
+- Plans: Phases 15–17 (setup + Beginner, Intermediate, Advanced + quality pass). Phase X is still last. Phase 14's end-of-session step now points to Phase 15 instead of "write the AI Application Engineering plan".
+- Names and bites were checked against Pathfinder's `data/roadmap.ts` (`dev-app-factory`, about lines 679–738). The roadmap names 14 subtopics and a project (Production AI SaaS, whose pipeline names the stack: Next.js, FastAPI, PostgreSQL, pgvector, Redis), and no tools list, diagram or anti-patterns.
+- The curriculum's "The product engine" section is the core design: traffic, the model provider, timings, prices and model-quality labels are simulated and labelled; the mechanisms (API pipeline, SSE parsing, token and permission checks, fallbacks, job queue, caches, rate limiters, tenant filters, routing, gateway, cost) run for real in `lib/appeng/` on a fictional SaaS, Acme Assist, with a fixed "now".
+- Dependencies: Phase 7's `lib/jsonSchema.ts` (API contracts), Phase 9's `data/scenarios/acme.ts`, Phases 9–11's `lib/rag/` (toy embedding and vectors for the semantic cache, filters), Phase 13's `lib/agents/retry.ts` (fallbacks, jobs, gateway), Phase 6's `BinSorter` and `Choice`, and LLM Fundamentals' Latency Race timing model, which Phase 15 moves to `lib/latency.ts`.
+- No code was written.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -499,6 +544,13 @@ One event per rating, sent when a reason is picked, or with `reason: "none"` whe
 - 2026-12-13 · planning · The LangGraph and Agents SDK games run small simplified runners modelled on those frameworks' ideas (labelled so), and MCP runs as an in-memory JSON-RPC server and client; lesson code samples show the real APIs from `data/facts.ts` · no Python runtime or live model in the browser, and real API names stay checkable in one place.
 - 2026-12-13 · planning · Acme Outdoor is AI Agents' running example too: a staff ops agent for Beginner and Intermediate, and a product-team research agent for the capstone; the simulated web uses only `.example` domains · one fictional company across topics, and the capstone reuses the RAG engine as the roadmap's "RAG Agent".
 - 2026-12-13 · planning · AI Agents was planned before RAG was built, and Phase 11's end-of-session step was changed to point to Phase 12 · the user asked for the plan now; Phase 11 had not started.
+- 2026-12-13 · planning · AI Application Engineering has 15 lessons (5, 5, 5): each of the 14 subtopics gets a lesson and the project is the capstone · the same rule as RAG and AI Agents.
+- 2026-12-13 · planning · AI Application Engineering's roadmap groups are reordered: API design, streaming, error handling, authentication and authorization make Beginner; rate limiting joins Speed & scale in Intermediate; multi-tenancy opens Advanced before the model layer · each level then ends with something that works: a production endpoint, an app that holds up under load, and a multi-tenant product whose model layer is configured, limited and billed per tenant.
+- 2026-12-13 · planning · AI Application Engineering computes mechanisms, not traffic: arrivals, the provider's latency and failures, prices and per-model quality labels are authored and labelled Illustrative; everything else runs for real in `lib/appeng/` · the same rule as the earlier engines, so content can't drift from the truth.
+- 2026-12-13 · planning · Tokens in Badge Check use a toy signature (labelled), and Tenant Guard's SQL is rendered from small query objects run on an in-memory database · no real crypto or database in the browser, and the SQL shown can't disagree with what runs.
+- 2026-12-13 · planning · Acme Assist, a support-assistant SaaS made from Acme Outdoor's earlier assistants, is the running example; other tenants are described by kind (a bike shop, a bookshop, a large retailer) with IDs, not brand names · multi-tenancy needs several customers, and the "Acme only" naming rule stays.
+- 2026-12-13 · planning · Phase 15 moves Latency Race's timing model to `lib/latency.ts` · streaming, async and the simulator need the same prefill/decode model, and a topic's engine shouldn't import from a game folder.
+- 2026-12-13 · planning · AI Application Engineering was planned before AI Agents was built, and Phase 14's end-of-session step was changed to point to Phase 15 · the user asked for the plan now; Phase 14 had not started.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
