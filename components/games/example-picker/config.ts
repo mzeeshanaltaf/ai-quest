@@ -1,5 +1,5 @@
 /** Example Picker's three tasks: candidate examples, and the hidden messages they are tested on. */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 export interface Example {
   id: string;

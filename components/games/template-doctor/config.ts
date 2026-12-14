@@ -2,7 +2,7 @@
  * Template Doctor's five patients. The broken prompt is never typed in here: `logic.ts` renders
  * each template with its data, so the bug is whatever the renderer really produces.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import type { TemplateData } from "@/lib/promptTemplate";
 
 export type BugKind = "unfilled" | "undelimited" | "python-list" | "empty-section";

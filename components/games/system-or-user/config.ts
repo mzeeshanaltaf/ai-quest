@@ -1,5 +1,5 @@
 /** System or User?: sort the sentences, then fix four conversations that went wrong. */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import type { Option } from "../kit/PickOne";
 import type { SortBin, SortCard } from "../kit/sorting";
 

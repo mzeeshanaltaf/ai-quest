@@ -11,6 +11,7 @@ import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 import { ADVANCED_REVIEW as PROMPT_ADVANCED_REVIEW } from "./prompt-engineering/reviews/advanced";
 import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
 import { INTERMEDIATE_REVIEW as PROMPT_INTERMEDIATE_REVIEW } from "./prompt-engineering/reviews/intermediate";
+import { BEGINNER_REVIEW as RAG_BEGINNER_REVIEW } from "./rag/reviews/beginner";
 
 export interface LessonModule {
   default: ComponentType;
@@ -53,6 +54,13 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "advanced/business-logic": () => import("@/content/prompt-engineering/advanced/11-business-logic.mdx"),
     "advanced/support-assistant": () => import("@/content/prompt-engineering/advanced/12-support-assistant.mdx"),
   },
+  rag: {
+    "beginner/rag-pipeline": () => import("@/content/rag/beginner/01-rag-pipeline.mdx"),
+    "beginner/chunking": () => import("@/content/rag/beginner/02-chunking.mdx"),
+    "beginner/embeddings": () => import("@/content/rag/beginner/03-embeddings.mdx"),
+    "beginner/similarity-search": () => import("@/content/rag/beginner/04-similarity-search.mdx"),
+    "beginner/grounding": () => import("@/content/rag/beginner/05-grounding.mdx"),
+  },
 };
 
 /** Which lessons have a file registered, for the tests. */
@@ -67,4 +75,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
+  rag: { beginner: RAG_BEGINNER_REVIEW },
 };

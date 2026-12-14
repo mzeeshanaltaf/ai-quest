@@ -1,6 +1,6 @@
 /** The Prompt Engineering games' logic: replies are composed, examples steer, templates really render. */
 import { describe, expect, it } from "vitest";
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import { renderTemplate, unfilled } from "@/lib/promptTemplate";
 import { MISSIONS, type Mission } from "./brief-the-bot/config";
 import { check, compose, MAX_SCORE as BRIEF_MAX, passes, replyText, wordCount } from "./brief-the-bot/logic";

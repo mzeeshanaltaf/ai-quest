@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 9, [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md). Read the Phase 6 and Phase 8 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
-**Last updated:** 2026-12-14 (Phase 8 done: Prompt Engineering complete)
+**Next up:** Phase 10, [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md). Read the Phase 9 handoff notes first: the corpus shape, the engine's API and the warning that corpus changes can move Beginner results.
+**Last updated:** 2026-12-14 (Phase 9 done: RAG's Beginner level)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -16,7 +16,7 @@
 | 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ✅ Done | 2026-12-13 |
 | 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ✅ Done | 2026-12-13 |
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ✅ Done | 2026-12-14 |
-| 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
+| 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ✅ Done | 2026-12-14 |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
@@ -119,16 +119,16 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 9: RAG, setup & Beginner
-- [ ] Three live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
-- [ ] Acme facts moved to `data/scenarios/acme.ts`
-- [ ] Corpus and question bank (`data/topics/rag/`) + tests (token counts, evidence IDs)
-- [ ] `lib/rag/` core: `vectors`, `toyEmbed`, `chunk`, `search` + tests
-- [ ] `FACTS.embeddings` with `asOf`
-- [ ] Beginner lessons 01–05 (MDX)
-- [ ] Animations: RagFlow, ChunkSlicer, EmbedTwice, CosineCompass, GroundedOrNot
-- [ ] Games: pipeline-detective, chunk-chopper, same-space, top-k-tuner, stay-grounded (verdicts computed, tested)
-- [ ] Beginner review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Three live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
+- [x] Acme facts moved to `data/scenarios/acme.ts`
+- [x] Corpus and question bank (`data/topics/rag/`) + tests (token counts, evidence IDs)
+- [x] `lib/rag/` core: `vectors`, `toyEmbed`, `chunk`, `search` + tests
+- [x] `FACTS.embeddings` with `asOf`
+- [x] Beginner lessons 01–05 (MDX)
+- [x] Animations: RagFlow, ChunkSlicer, EmbedTwice, CosineCompass, GroundedOrNot
+- [x] Games: pipeline-detective, chunk-chopper, same-space, top-k-tuner, stay-grounded (verdicts computed, tested)
+- [x] Beginner review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 10: RAG, Intermediate
 - [ ] `FACTS.vectorStores` and `FACTS.parsingTools`, verified with `asOf`
@@ -726,6 +726,61 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - axe reported low contrast on a button caught mid color transition; wait for transitions to end before auditing.
 - Don't put an `aria-label` on a button that has visible text: axe flags a name that doesn't contain it. Add `sr-only` words instead (Prompt Diet's line toggles).
 
+### Phase 9 (2026-12-14)
+**What exists**
+- Three topics are live. RAG has 15 lessons in `data/topics/rag.ts`; the 5 Beginner ones are `available`, with the Beginner review (`data/topics/rag/reviews/beginner.ts`).
+- Content: `content/rag/beginner/01…05-*.mdx` (10–11 steps each).
+- Animations: RagFlow, ChunkSlicer, EmbedTwice, CosineCompass, GroundedOrNot. Shared chunk drawing: `components/rag/ChunkCard.tsx` (`ChunkCard`, `ChunkText` with evidence marked, `ScoreBar`).
+- `FACTS.embeddings`, shown by `<EmbeddingModelNotes />` in `components/lesson/FactExamples.tsx`.
+- The Acme facts are now `data/scenarios/acme.ts`.
+- Tests: `lib/rag/rag.test.ts`, `data/topics/rag/corpus.test.ts`, `components/games/rag-beginner.test.ts`. 467 tests, 2 skipped (reviews not written yet).
+
+**Beginner inventory** (lesson ID is `rag/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `rag-pipeline` | RagFlow | `pipeline-detective` | 8 | `TRACES`, `orderScore` |
+| 2 | `chunking` | ChunkSlicer | `chunk-chopper` | 9 | `runTest(round, settings)` |
+| 3 | `embeddings` | EmbedTwice | `same-space` | 8 | `scores`, `closest`, `MISTAKES` |
+| 4 | `similarity-search` | CosineCompass | `top-k-tuner` | 10 | `kResult`, `thresholdResult` |
+| 5 | `grounding` | GroundedOrNot | `stay-grounded` | 9 | `CASES`, `chipScore` |
+
+**The corpus** (`data/topics/rag/`)
+- `corpus.ts`: 10 documents, 60 sentences, each with an ID, text, concept weights and o200k token pieces. Exports `CORPUS`, `HELP_PAGES` (public, current, English), `readable(docs, { ocr })`, `docById`, `pickDocs`, `sentenceById`.
+- Metadata per document: `doc_id`, `title`, `format`, `pages`, `updated_at`, `version`, `status`, `access`, `language`. Section and page are on the sections. There is no `url` yet.
+- `questions.ts`: 31 questions (`asker`, `category`, concepts, evidence sentence IDs, grounded `answer`; no evidence means there is no answer this asker may get).
+- `indexes.ts`: `SECTIONS` (the default chunking), `HELP_INDEX`, `STAFF_INDEX`, `STAFF_PAGES`.
+- Concept dimensions, in order: returns, shipping, tents, boots, money, systems, staff, outdoors, care, time.
+
+**The engine so far** (`lib/rag/`)
+- `vectors.ts`: `dot`, `norm`, `normalize`, `cosine`, `mean(vectors, weights?)`.
+- `toyEmbed.ts`: `CONCEPTS`, `embed(concepts)`, `embedChunk(concepts[], weights?, header?)`, `asOtherModel(vector)`, `TOY_EMBEDDING_LABEL`.
+- `chunk.ts`: `chunkDocument(doc, { strategy: "fixed" | "sentences" | "sections", size, overlap?, header? })`, `chunkAll(docs, options)`. A chunk has `parts` (whole or cut sentences), `sentenceIds` (whole ones only), `meta`, `section`, `page`, `vector`.
+- `search.ts`: `search(query, items, { k?, threshold? })` → `{ item, score, rank }[]`; `isRelevant(chunk, evidence)`, `covers(chunks, evidence)`.
+
+**How to change the corpus or add a RAG game**
+- After editing or adding a sentence: `UPDATE_TOKENS=1 npx vitest run data/topics/rag`, then run it again without the variable.
+- Ranks are computed, so a new public, current English document or a changed weight can change a Beginner game or animation. Run `npm test` after any corpus change; `rag-beginner.test.ts` holds the outcomes the games rely on.
+- A RAG game keeps its maximum in `components/games/<gameId>/max.ts`, and the registry imports only that. Its logic and the corpus stay in the lazy chunk.
+
+**For Phase 10**
+- Still to author: the raw extractions, layout boxes and OCR words (`Doc.extraction` is typed and empty), and a help page with a menu and cookie banner. The delivery-note scan's sections already hold the OCR text (`needsOcr`, with the `0rder` error).
+- `chunkDocument`'s `header` option and each document's `titleConcepts` are ready for contextual headers (I7).
+- Pipeline Detective's archived-policy trace points learners to metadata filtering in the Intermediate level.
+- The last Intermediate lesson and the Intermediate review (added to `REVIEWS`) land together, or `topics.test.ts` fails.
+- Copy that says RAG has only its Beginner level: `components/landing/Faq.tsx` and `README.md`.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- All 5 lessons and the review completed at 1280, 375 and 360px. All 5 games reach full score by keyboard at 414px with no lost focus or overflow, keep their best after a reload, and restart with Play again.
+- With progress in three topics, `/progress`, `/learn`, the header and the Continue card agree; export → reset → import restores the same values.
+- Unwritten lessons, review and topics 404; sitemap, share image, Course JSON-LD and the Pathfinder link are there; lesson text is in the server HTML; no lesson page loads the corpus up front.
+- A finished Prompt Engineering hub links to RAG. Regression: `tokens` and `system-instructions` completed; Prompt or Code? played to a result.
+- No axe violations on the lessons, games, hub and arcade; no hydration warnings. Lighthouse 100 in all categories on `/` and two RAG lessons.
+
+**Gotchas**
+- Turbopack copies shared modules into each lazy chunk, so every RAG animation and game carries its own copy of the corpus (about 10 KB gzipped). Lesson pages load none of it until that step.
+- Sentences are tokenized one at a time, so a chunk's token count is "about": joining text can merge tokens.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -838,6 +893,14 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - 2026-12-14 · 8 · Added `FACTS.promptRegistries` and `<ModelVersionNotes />` / `<PromptRegistryNotes />` · the tools and version rules change often.
 - 2026-12-14 · 8 · The game names are now “Ship or Roll Back” and “Build the Assistant” (IDs unchanged) · they are the curriculum's names.
 - 2026-12-14 · 8 · Build the Assistant shows no verdict while the stages are picked; the tickets and a stage-by-stage debrief show it · the point is to see what a choice does downstream.
+- 2026-12-14 · 9 · The Acme facts moved from `data/topics/prompt-engineering/scenario.ts` to `data/scenarios/acme.ts`, as planned (CLAUDE.md updated) · two topics use them.
+- 2026-12-14 · 9 · The toy embedding has 10 concepts, not the proposed 8: `care` and `time` were added · without them, sentences inside one document (return window vs refunds, setup vs pole repair) scored alike.
+- 2026-12-14 · 9 · The corpus stores each sentence's token pieces (generated into `data/topics/rag/tokenPieces.ts`, checked against `tokenize()`), and the count is their number · fixed-size chunking then cuts at real token boundaries.
+- 2026-12-14 · 9 · In a fixed-size chunk a cut sentence counts towards the vector by the share of it that is inside, and never counts as evidence · half a sentence shouldn't answer a question.
+- 2026-12-14 · 9 · Chunk Chopper gives 3 test runs per document and keeps the best · unlimited runs would leave nothing to work out; the curriculum names no limit.
+- 2026-12-14 · 9 · Pipeline Detective's ordering round scores 2 on the first try, 1 later and 0 if shown (as Guard the Pipeline does), and Top-k Tuner's threshold compares against the two-decimal score on screen · one right answer for what the learner sees.
+- 2026-12-14 · 9 · Each RAG game keeps its maximum in `max.ts`, apart from `logic.ts` · the game registry is loaded with every lesson, and the logic imports the corpus.
+- 2026-12-14 · 9 · `Doc.extraction` (raw text, layout boxes, OCR words) is a typed, empty placeholder; the delivery-note scan has `needsOcr` and its sections hold the OCR text · Phase 10 authors the rest with its games.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -857,6 +920,12 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - Phase 7's lessons, game samples and review are written and checked by Claude only.
 - Phase 8's lessons, game scenarios and review are written and checked by Claude only. Worth a human's eye: the rule interactions in Prompt Diet, the right decision in each Ship or Roll Back case, and which ticket each wrong choice breaks in Build the Assistant (authored outcomes, not computed from a model).
 - `FACTS.modelVersions` and `FACTS.promptRegistries` (Phase 8) were read through a fetching agent on 2026-12-14. No OpenAI page was found saying whether an undated model name can move to another snapshot, so the lesson doesn't claim it can.
+
+- `FACTS.embeddings` (Phase 9) was read through fetching agents on 2026-12-14. Hard to confirm:
+  - Google: the `ai.google.dev` pages redirect to `aistudio.google.com/docs`, and the end of the embeddings page was only summarised.
+  - OpenAI: the middle of the embeddings guide was only summarised; "unit length" comes from its FAQ.
+  - Open-weights families: only `voyage-4-nano` was seen on a provider page; BGE, E5, Nomic Embed and EmbeddingGemma are from model knowledge.
+- Phase 9's lessons, corpus, games and review are written and checked by Claude only, the German policy sentences included.
 
 **Not checked**
 - Real phones, Safari and Firefox.

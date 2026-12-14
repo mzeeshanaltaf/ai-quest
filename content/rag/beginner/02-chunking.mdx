@@ -1,0 +1,110 @@
+
+<Step kind="explain" title="Retrieval finds chunks, not documents">
+
+RAG doesn't retrieve whole documents. It retrieves **chunks**: passages a document was cut into. Their size decides a lot.
+
+A chunk that is **too big** covers several topics, so its embedding becomes a blur that matches nothing well, and it wastes room in the prompt. A chunk that is **too small** loses the words that give it meaning: “It must be unused and in its original box” doesn't say what “it” is.
+
+</Step>
+
+<Step kind="explain" title="Index cards">
+
+<Analogy>
+
+Think of cutting a long recipe book into index cards. One card per recipe works. One card per page mixes two recipes. One card per line gives you “add the eggs” with no idea which dish.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="Three ways to cut">
+
+- **Every N tokens** is the simplest, and it cuts anywhere, including the middle of a sentence.
+- **By sentence** packs whole sentences up to a size limit, but can mix two topics in one chunk.
+- **By structure** (also called recursive splitting) cuts at sections first, then paragraphs, then sentences, until each piece fits. Each chunk is about one thing.
+
+Sizes are measured in **tokens**, not characters. Splitting where the topic shifts, called semantic chunking, also exists.
+
+</Step>
+
+<Step kind="animation" title="Watch the knife">
+
+<Animation name="ChunkSlicer" />
+
+</Step>
+
+<Step kind="explain" title="Overlap, and keeping things together">
+
+Let neighbouring chunks **overlap** a little, so a fact cut at a boundary survives whole in one of them. A few hundred tokens with 10–20% overlap is a common starting point. The right values depend on your documents and questions, so test them.
+
+Keep **tables, lists and code blocks whole**: a row without its column headings means little. Keep each chunk linked to its document and section, which becomes its metadata.
+
+<Callout type="remember">
+
+Good chunking and metadata make or break retrieval.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Chop three documents">
+
+<Game id="chunk-chopper" />
+
+</Step>
+
+<Step kind="check" title="A chunk that makes no sense">
+
+<Check
+  type="mcq"
+  question="A retrieved chunk reads “It must be unused and in its original box.” What went wrong?"
+  options={[
+    { text: "The model made it up", why: "It is a chunk from your documents, not the model's writing." },
+    { text: "The chunk is too small, or lost its heading. Splitting along the structure, or overlap, would help", why: "Right. The chunk needs the sentence or heading that says what “it” is." },
+    { text: "The embedding model is too small", why: "No model can recover words that aren't in the chunk." },
+    { text: "The chunk is too big", why: "The problem is missing context, not extra text." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Bigger is safer?">
+
+<Check
+  type="true-false"
+  question="Bigger chunks are always safer, because they contain more."
+  answer={false}
+  why="False. A big chunk that mixes topics gets a blurred embedding and ranks worse, and it spends prompt budget on text nobody asked for."
+/>
+
+</Step>
+
+<Step kind="check" title="Tables">
+
+<Check
+  type="mcq"
+  question="Why keep a table in one chunk?"
+  options={[
+    { text: "So it uses fewer tokens", why: "The token count stays about the same." },
+    { text: "Because split rows lose their column headings and meaning", why: "Right. A row means little on its own." },
+    { text: "Embedding models can't read rows", why: "They can read them. A lone row just says very little." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Chunk", definition: "A passage a document is split into, retrieved on its own." },
+    { term: "Chunk size", definition: "How big a chunk may be, measured in tokens." },
+    { term: "Overlap", definition: "Text repeated at the end of one chunk and the start of the next." },
+    { term: "Structure-aware splitting", definition: "Cutting at sections, paragraphs and sentences instead of anywhere." },
+    { term: "Token", definition: "The unit a model reads text in, and the unit chunk sizes are counted in." },
+  ]}
+/>
+
+</Step>

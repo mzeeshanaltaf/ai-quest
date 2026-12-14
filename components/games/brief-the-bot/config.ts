@@ -2,7 +2,7 @@
  * Brief the Bot's five missions. Nothing here comes from a model: a reply is put together from
  * these pieces by `logic.ts`, according to the chips in the prompt.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 /** A sentence, or the same point in everyday words (`plain`) and in stiff or jargon-heavy ones. */
 export type Wording = string | { plain: string; hard: string };

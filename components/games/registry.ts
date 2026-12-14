@@ -28,6 +28,12 @@ import { MAX_SCORE as LATENCY_MAX } from "./latency-race/model";
 import { MAX_SCORE as LIMIT_MAX } from "./limit-or-not/logic";
 import { MAX_SCORE as MERGE_MAX } from "./merge-master/config";
 import { MAX_SCORE as ROULETTE_MAX } from "./next-token-roulette/logic";
+// The RAG games keep their maximum in `max.ts`: their logic imports the corpus, which must stay lazy.
+import { MAX_SCORE as CHOPPER_MAX } from "./chunk-chopper/max";
+import { MAX_SCORE as DETECTIVE_MAX } from "./pipeline-detective/max";
+import { MAX_SCORE as SPACE_MAX } from "./same-space/max";
+import { MAX_SCORE as GROUNDED_MAX } from "./stay-grounded/max";
+import { MAX_SCORE as TOPK_MAX } from "./top-k-tuner/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -211,5 +217,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Make one choice for each of six stages: 1 point for the best.", "1 more point for each ticket your design handles."],
     max: SUPPORT_MAX,
     Component: lazy(() => import("./support-builder/Game")),
+  },
+  "pipeline-detective": {
+    intro: "A RAG system gave bad answers. Find the stage that broke.",
+    howTo: ["Order the pipeline: up to 2 points.","Then six traces: 1 point for each stage you name."],
+    max: DETECTIVE_MAX,
+    Component: lazy(() => import("./pipeline-detective/Game")),
+  },
+  "chunk-chopper": {
+    intro: "Cut three documents into chunks so each question finds its whole answer.",
+    howTo: ["Choose how to cut, then test. 3 tests for each document.","1 point for each question that passes."],
+    max: CHOPPER_MAX,
+    Component: lazy(() => import("./chunk-chopper/Game")),
+  },
+  "same-space": {
+    intro: "Which chunk lands closest to the question? Then spot three pipeline mistakes.",
+    howTo: ["1 point for each of 5 questions.","1 point for each of 3 mistakes."],
+    max: SPACE_MAX,
+    Component: lazy(() => import("./same-space/Game")),
+  },
+  "top-k-tuner": {
+    intro: "Choose how many chunks to send, and the lowest score worth sending.",
+    howTo: ["Set k for four questions: up to 2 points each.","Then one threshold for five: up to 2 points."],
+    max: TOPK_MAX,
+    Component: lazy(() => import("./top-k-tuner/Game")),
+  },
+  "stay-grounded": {
+    intro: "Pick the answers that stay with their sources, then write the rule that asks for them.",
+    howTo: ["1 point for each of 6 cases.","Up to 3 points for the instruction."],
+    max: GROUNDED_MAX,
+    Component: lazy(() => import("./stay-grounded/Game")),
   },
 };

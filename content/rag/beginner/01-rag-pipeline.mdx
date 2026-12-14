@@ -1,0 +1,129 @@
+
+<Step kind="explain" title="A model that hasn't read your documents">
+
+A model knows what was in its training data, up to a cut-off date, and what is in the prompt. It has never seen your company's returns policy or your product manuals.
+
+**Retrieval-Augmented Generation (RAG)** fixes that at the moment of the question: find the few passages of your documents that matter for this question, put them in the prompt, and ask the model to answer from them.
+
+</Step>
+
+<Step kind="explain" title="The open-book exam">
+
+<Analogy>
+
+The model is a quick, articulate student in an open-book exam. The answers are in the course books, which the student hasn't memorised. A good librarian, **retrieval**, hands over the right pages, and the student answers from them.
+
+</Analogy>
+
+The better the librarian, the better the answer. A brilliant student handed the wrong pages still gets it wrong.
+
+</Step>
+
+<Step kind="explain" title="Two halves, eight stages">
+
+**Ingestion** runs ahead of time, before anyone asks anything:
+
+1. **Documents**: your files and pages.
+2. **Parsing**: get the text out of them.
+3. **Chunking**: split the text into passages.
+4. **Embeddings**: turn each passage into a vector of numbers.
+5. **Vector database**: store the passages and their vectors.
+
+**Querying** runs for every question:
+
+6. **Retrieval**: find the passages closest to the question.
+7. **LLM**: give them to the model, with the question.
+8. **Answer**: the reply, ideally saying which passage it came from.
+
+Lessons on each stage come next. This one is the map.
+
+</Step>
+
+<Step kind="animation" title="Watch a question go through">
+
+<Animation name="RagFlow" />
+
+</Step>
+
+<Step kind="explain" title="Why not paste everything in, or fine-tune?">
+
+**Why not put every document in the prompt?** Most collections are far too big. Even when they fit, you pay for every token on every request, answers get slower, details in the middle get [lost](/learn/llm-fundamentals/beginner/context-window), and you can't keep a user away from documents they shouldn't see. For a handful of short documents, pasting them all in can be the simpler choice: measure both.
+
+**Why not fine-tune the model on your documents?** Fine-tuning mostly teaches style and format and is unreliable for facts. Every edit to a document would need new training, and there is no source to point to.
+
+</Step>
+
+<Step kind="explain" title="What you get, and where it breaks">
+
+With RAG you get answers from **current data** (change a document and re-index it), **sources you can show**, and a way to give each user **only the documents they may see**.
+
+<Callout type="warning">
+
+Every stage can fail, and a bad answer often started long before the model wrote it. When an answer is wrong, walk back through the pipeline: was the text extracted, chunked well, embedded with the same model, and retrieved? Only then ask what the model did with it.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Find the broken stage">
+
+<Game id="pipeline-detective" />
+
+</Step>
+
+<Step kind="check" title="Before anyone asks">
+
+<Check
+  type="mcq"
+  question="Which stages run ahead of time, before anyone asks a question?"
+  options={[
+    { text: "Parsing, chunking, embedding and storing", why: "Right. That is ingestion." },
+    { text: "Retrieval and the model's answer", why: "Those run once for each question." },
+    { text: "Only storing", why: "The text has to be parsed, split and embedded first." },
+    { text: "All eight stages", why: "Retrieval needs a question to search for." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Does it learn?">
+
+<Check
+  type="true-false"
+  question="With RAG, the model learns your documents permanently."
+  answer={false}
+  why="False. The passages are only in that request's prompt. The next request starts from nothing again."
+/>
+
+</Step>
+
+<Step kind="check" title="Where to look">
+
+<Check
+  type="mcq"
+  question="The right passage was retrieved, but the answer contradicts it. Which stage do you look at?"
+  options={[
+    { text: "Chunking", why: "The passage arrived, and it was right." },
+    { text: "The LLM and its instructions", why: "Right. It had the fact and didn't use it." },
+    { text: "Embeddings", why: "Retrieval found the right passage, so the vectors did their job." },
+    { text: "Parsing", why: "The text was extracted and reached the model." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "RAG", definition: "Retrieving relevant passages and giving them to the model to answer from." },
+    { term: "Ingestion", definition: "The work done ahead of time: parse, chunk, embed, store." },
+    { term: "Retrieval", definition: "Finding the passages that matter for a question." },
+    { term: "Generation", definition: "The model writing the answer." },
+    { term: "Knowledge base", definition: "The collection of documents the system answers from." },
+  ]}
+/>
+
+</Step>

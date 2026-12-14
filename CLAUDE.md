@@ -83,7 +83,7 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
 
-The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. Two topics are live: `llm-fundamentals` and `prompt-engineering`. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
+The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. Three topics are live: `llm-fundamentals`, `prompt-engineering` and `rag`. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
 
 **Metadata:** every page sets a `title`, `description` and canonical, and **no `openGraph`**: the layout leaves social titles to be filled from the page's own, and share images come from the `opengraph-image.tsx` files. `sitemap.ts` and the share cards are built from the topic registry.
 
@@ -97,7 +97,9 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 **Data files**
 - `data/types.ts`: the shared types above plus `LessonMeta`, `TopicMeta`.
 - `data/curriculum.ts`: the AI Developer path topics in roadmap order. A topic can set its own `levelTaglines`; read them with `levelTagline(topic, level)`.
-- `data/topics/<topicId>/scenario.ts`: a topic's running example (Prompt Engineering's Acme Outdoor facts). Import them; don't restate them.
+- `data/scenarios/acme.ts`: the Acme Outdoor facts that topics share as their running example. Import them; don't restate them.
+- `data/topics/rag/{corpus,questions,indexes}.ts`: RAG's knowledge base, question bank and searchable chunk sets. Import them only from lazily loaded code (animations, game logic). After editing a sentence, run `UPDATE_TOKENS=1 npx vitest run data/topics/rag`.
+- `lib/rag/`: the retrieval engine (toy embedding, chunking, search). Every rank, score and verdict a learner sees is computed by it, never hand-written.
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
@@ -137,7 +139,7 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 - It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
 - Reuse the kit before writing a control: `BinSorter` (cards into bins), `Choice` (one of many), `PickOne` (one question, one try), `Slider`, `ProgressDots`, `GameButton`.
 - `GameShell` records the result through `recordGame`.
-- Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`.
+- Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`. The registry loads with every lesson, so it must not import data that should stay lazy: a game whose logic imports the corpus keeps `MAX_SCORE` in its own `max.ts`.
 - Games are loaded lazily (`next/dynamic`).
 - Games must work with mouse, touch and keyboard.
 - Mark the button that moves on with `data-focus-next`: `GameShell` sends focus there when the pressed button disappears (`hooks/useKeepFocus.ts`).

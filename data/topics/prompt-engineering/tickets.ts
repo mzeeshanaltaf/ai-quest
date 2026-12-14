@@ -6,7 +6,7 @@
 import type { JsonSchema } from "@/lib/jsonSchema";
 import type { PyModel } from "@/lib/pydanticSim";
 import type { Exhibit } from "../../types";
-import { ACME } from "./scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 export const PRIORITIES = ["low", "medium", "high"] as const;
 

@@ -1,0 +1,116 @@
+import { EmbeddingModelNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="One model, run twice">
+
+[Embeddings](/learn/llm-fundamentals/intermediate/embeddings) turn text into a vector, and cosine similarity says how close two of them are. In RAG the embedding model runs **twice**:
+
+- **At ingestion** it turns every chunk into a vector, which you store.
+- **At query time** it turns the question into a vector, which you compare with the stored ones.
+
+It is a separate, much cheaper model than the chat model that writes the answer.
+
+</Step>
+
+<Step kind="animation" title="The same map, or not">
+
+<Animation name="EmbedTwice" />
+
+</Step>
+
+<Step kind="explain" title="Both sides, one model">
+
+Questions and chunks must use **the same embedding model and version**. Vectors from two models live in different spaces, and distances between them mean nothing. Switching to another model means **re-embedding every chunk**.
+
+A good model puts “How do I send back a tent I don't like?” next to the returns chunk although they share almost no words. A multilingual model also puts a sentence and its translation close together.
+
+Some models want to know which side they are embedding, through a prefix or a setting for “query” and “document”.
+
+</Step>
+
+<Step kind="explain" title="What it costs to store">
+
+A vector is a long list of numbers. A common size is 1,536 numbers, and each takes 4 bytes:
+
+- 1,536 × 4 bytes ≈ **6 KB per chunk**
+- 100,000 chunks ≈ **600 MB**, before any index
+
+Some models can return shorter vectors, which saves space and speeds up search, usually for a little accuracy.
+
+</Step>
+
+<Step kind="explain" title="Which models">
+
+<EmbeddingModelNotes />
+
+</Step>
+
+<Step kind="explain" title="What embeddings are weak at">
+
+- **Exact codes and numbers**, such as `TR-2P` or `E-504`.
+- **Rare names** the model hasn't seen much.
+- **Negation**: “not waterproof” often lands close to “waterproof”.
+
+Hybrid search, in the Advanced level, covers these. Embed **clean text** too: a page embedded with its menu and cookie banner gets a blurred vector.
+
+</Step>
+
+<Step kind="game" title="Same space, or not?">
+
+<Game id="same-space" />
+
+</Step>
+
+<Step kind="check" title="A better model">
+
+<Check
+  type="mcq"
+  question="You switch to a better embedding model. What must happen to the stored chunks?"
+  options={[
+    { text: "Nothing: the old vectors still work", why: "The old vectors belong to the old model's space." },
+    { text: "Re-embed them all with the new model", why: "Right. Questions and chunks must come from the same model." },
+    { text: "Only re-embed the chunks people search for", why: "Then one index holds two spaces." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="One provider?">
+
+<Check
+  type="true-false"
+  question="The embedding model and the chat model must come from the same provider."
+  answer={false}
+  why="False. They only need to be consistent on the retrieval side: the same embedding model for chunks and questions."
+/>
+
+</Step>
+
+<Step kind="check" title="Hardest search">
+
+<Check
+  type="mcq"
+  question="Which search will plain vector search handle worst?"
+  options={[
+    { text: "“How do I send back a tent?”", why: "Meaning is what embeddings are good at." },
+    { text: "An exact error code such as E-504", why: "Right. A code carries little meaning to embed." },
+    { text: "“My parcel hasn't arrived”", why: "A paraphrase is found well by meaning." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Embedding model", definition: "The model that turns text into vectors." },
+    { term: "Vector", definition: "The list of numbers that stands for a text." },
+    { term: "Dimensions", definition: "How many numbers are in a vector." },
+    { term: "Re-embedding", definition: "Embedding every chunk again after changing the model." },
+    { term: "Multilingual embedding", definition: "A model that places translations close together." },
+  ]}
+/>
+
+</Step>

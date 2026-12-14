@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { Check, Dices, UserRound, X } from "lucide-react";
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import AnimFrame from "./AnimFrame";
 
 const AMOUNT = 250;

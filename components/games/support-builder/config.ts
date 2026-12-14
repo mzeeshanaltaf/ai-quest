@@ -2,7 +2,7 @@
  * Build the Assistant: six design choices, then six tickets. A ticket goes wrong only through the
  * choices listed on it, so every outcome can be traced to a stage.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 export type StageId = "system" | "examples" | "output" | "checks" | "refunds" | "release";
 

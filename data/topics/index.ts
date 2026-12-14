@@ -2,10 +2,12 @@
 import type { LessonMeta, LevelId, TopicId } from "../types";
 import { LLM_FUNDAMENTALS } from "./llm-fundamentals";
 import { PROMPT_ENGINEERING } from "./prompt-engineering";
+import { RAG } from "./rag";
 
 export const TOPIC_LESSONS: Record<TopicId, readonly LessonMeta[]> = {
   "llm-fundamentals": LLM_FUNDAMENTALS,
   "prompt-engineering": PROMPT_ENGINEERING,
+  rag: RAG,
 };
 
 export const lessonsFor = (topicId: TopicId): readonly LessonMeta[] => TOPIC_LESSONS[topicId] ?? [];

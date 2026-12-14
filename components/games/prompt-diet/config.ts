@@ -3,7 +3,7 @@
  * context into a budget. Line token counts are real (o200k_base); `prompt.test.ts` holds them to the
  * tokenizer. Round 2's sizes are made up.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 export type RuleId = "role" | "short" | "language" | "handover" | "gift-cards" | "returns" | "shipping-area";
 

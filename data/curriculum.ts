@@ -61,8 +61,14 @@ export const TOPICS: readonly TopicMeta[] = [
       },
       { title: "Answer & check", topics: ["grounding", "citations", "retrieval evaluation"] },
     ],
+    levelTaglines: {
+      beginner: "How does a model answer from my documents?",
+      intermediate: "How do I build retrieval that works on real documents?",
+      advanced: "How do I make answers precise, checkable and measured?",
+    },
     icon: "rag",
-    status: "soon",
+    status: "live",
+    lessonCount: 15,
   },
   {
     id: "ai-agents",

@@ -8,7 +8,7 @@ It is the companion to [Pathfinder AI](https://pathfinder.zeeshanai.cloud): Path
 
 ## What's in it
 
-- **AI Developer path**, with two topics open: **LLM Fundamentals** (15 lessons) and **Prompt Engineering** (12 lessons). Each runs over Beginner, Intermediate and Advanced, every lesson has an animation and a game, and each level ends with a review. The remaining topics are still to come.
+- **AI Developer path**, with three topics open: **LLM Fundamentals** (15 lessons), **Prompt Engineering** (12 lessons) and **Retrieval-Augmented Generation** (its 5 Beginner lessons so far, of 15). Each runs over Beginner, Intermediate and Advanced, every lesson has an animation and a game, and each level ends with a review. The remaining levels and topics are still to come.
 - **Real tokenization** in the browser with the GPT-4o (`o200k_base`) tokenizer. Other simulations use made-up numbers and say so.
 - **Progress** saved in your browser, with export, import and reset. No account, no backend and no calls to any AI model.
 - Works with mouse, touch and keyboard, and respects reduced motion (there is also a setting on the progress page).
@@ -56,8 +56,9 @@ components/
   games/                  kit/ (shell, feedback, controls) and one folder per game
   ui/                     buttons, cards, header, footer
 content/<topic>/<level>/  lessons as MDX
-data/                     curriculum, lesson manifests, reviews, game names, changing facts
-lib/                      progress, sampling, tokenizer and other logic
+data/                     curriculum, lesson manifests, reviews, game names, changing facts,
+                          shared scenarios and the RAG knowledge base
+lib/                      progress, sampling, tokenizer, the retrieval engine (rag/) and other logic
 store/progress.ts         saved progress (zustand, localStorage)
 docs/                     curriculum and build plan
 ```

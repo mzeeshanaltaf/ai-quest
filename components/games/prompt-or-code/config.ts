@@ -1,5 +1,5 @@
 /** Prompt or Code?: ten requirements for the Acme assistant, sorted by who should handle them. */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import type { SortBin, SortCard } from "../kit/sorting";
 
 export type Owner = "prompt" | "code" | "both";

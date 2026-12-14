@@ -36,6 +36,11 @@ export const ANIMATIONS = {
   VersionTimeline: lazy(() => import("./VersionTimeline")),
   RuleSplit: lazy(() => import("./RuleSplit")),
   SupportPipeline: lazy(() => import("./SupportPipeline")),
+  RagFlow: lazy(() => import("./RagFlow")),
+  ChunkSlicer: lazy(() => import("./ChunkSlicer")),
+  EmbedTwice: lazy(() => import("./EmbedTwice")),
+  CosineCompass: lazy(() => import("./CosineCompass")),
+  GroundedOrNot: lazy(() => import("./GroundedOrNot")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

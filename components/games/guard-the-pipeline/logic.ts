@@ -1,4 +1,4 @@
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import { validate } from "@/lib/jsonSchema";
 import { scanJson } from "@/lib/jsonScan";
 import { ARRIVALS, MAX_RETRIES, ORDERS, REFUND_SCHEMA, TODAY, type Arrival } from "./config";

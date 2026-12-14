@@ -3,7 +3,7 @@
  * schema and why not are computed in `logic.ts`.
  */
 import { PRIORITIES } from "@/data/topics/prompt-engineering/tickets";
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import type { JsonSchema } from "@/lib/jsonSchema";
 
 export const SCHEMA: JsonSchema = {

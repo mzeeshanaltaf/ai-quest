@@ -53,6 +53,36 @@ export function ImageTokenNotes() {
   );
 }
 
+export function EmbeddingModelNotes() {
+  const { providers, openFamilies, asOf } = FACTS.embeddings;
+  return (
+    <div className="flex flex-col gap-3">
+      {providers.map((p) => (
+        <div key={p.label}>
+          <p className="font-semibold">{p.label}</p>
+          <dl className="mt-1 flex flex-col gap-2 rounded-control border border-line px-4 py-3 text-base">
+            {[
+              ["Models", p.models],
+              ["Dimensions", p.dimensions],
+              ["Vectors come", p.normalised],
+              ["Questions vs chunks", p.queries],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-wrap gap-x-3">
+                <dt className="w-44 shrink-0 text-soft">{label}</dt>
+                <dd className="min-w-0 flex-1 basis-52 wrap-anywhere">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+      <p className="text-sm text-soft">
+        Open-weights families you can run yourself include {list(openFamilies)}. Examples as of {formatAsOf(asOf)}, from each
+        provider&apos;s docs. Models and sizes change often.
+      </p>
+    </div>
+  );
+}
+
 export function ModelTiers() {
   const { large, mid, small, asOf } = FACTS.modelTiers;
   return (

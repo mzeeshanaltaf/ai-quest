@@ -2,7 +2,7 @@
 import { encode } from "gpt-tokenizer/encoding/o200k_base";
 import { describe, expect, it } from "vitest";
 import { isValid, route, RUNS } from "@/components/anim/pipelineData";
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import { BUDGET, CONTEXT, LINES, TESTS, TOKEN_TARGET, type Handling } from "./prompt-diet/config";
 import { contextScore, contextTokens, MAX_SCORE as DIET_MAX, runPrompt, type Picks } from "./prompt-diet/logic";
 import { BINS, CARDS } from "./prompt-or-code/config";

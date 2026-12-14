@@ -2,7 +2,7 @@
  * Guard the Pipeline: Acme's refund flow. Each case is a raw model reply; which layer catches it and
  * what the pipeline does are computed by `decide` in `logic.ts`.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import type { Question } from "@/data/types";
 import type { JsonSchema } from "@/lib/jsonSchema";
 

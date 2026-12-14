@@ -3,7 +3,7 @@
  * settings that sorts all six correctly, which the tests check.
  */
 import { PRIORITIES } from "@/data/topics/prompt-engineering/tickets";
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 
 export const TYPES = ["string", "number", "integer", "boolean", "array", "object"] as const;
 export type FieldType = (typeof TYPES)[number];

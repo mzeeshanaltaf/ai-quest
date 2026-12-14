@@ -2,7 +2,7 @@
  * The two messages the SupportPipeline animation runs. Its verdicts are computed from these, and
  * `prompt.test.ts` holds them to the validator.
  */
-import { ACME } from "@/data/topics/prompt-engineering/scenario";
+import { ACME } from "@/data/scenarios/acme";
 import { validate, type JsonSchema } from "@/lib/jsonSchema";
 
 export const REPLY_SCHEMA: JsonSchema = {

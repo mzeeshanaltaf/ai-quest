@@ -1,0 +1,105 @@
+
+<Step kind="explain" title="Score everything, keep the best">
+
+To retrieve, compare the question's vector with every chunk's vector, give each chunk a **similarity score**, sort, and keep the top **k**.
+
+Two settings decide what reaches the model: **k**, how many chunks, and an optional **minimum score**.
+
+</Step>
+
+<Step kind="animation" title="Angles and scores">
+
+<Animation name="CosineCompass" />
+
+</Step>
+
+<Step kind="explain" title="What a score means">
+
+A score is only good for **ranking**. 0.82 does not mean “82% relevant”, and a good score for one embedding model is a poor one for another. Choose thresholds by testing on your own questions.
+
+For vectors of length 1, which many embedding models return, cosine similarity, dot product and Euclidean distance give the same ranking. Some tools return a **distance** instead, where smaller means closer.
+
+</Step>
+
+<Step kind="explain" title="Search always returns something">
+
+Ask for 3 chunks and you get 3, even when nothing relevant exists. So something has to handle “no good match”: a **threshold**, the instruction to say when the answer isn't there (the next lesson), or both.
+
+With too few chunks, an answer spread over two passages is missed. With too many, the prompt fills with noise and costs more, which is a matter of [context engineering](/learn/prompt-engineering/advanced/context-engineering).
+
+</Step>
+
+<Step kind="explain" title="Exact search in code">
+
+```python
+def search(question, chunks, k=3, threshold=0.0):
+    q = embed(question)  # the same model as the chunks
+    scored = [(cosine(q, c.vector), c) for c in chunks]
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [(score, c) for score, c in scored[:k] if score >= threshold]
+```
+
+This compares with every vector. That is fine for thousands of chunks. Millions need an index, which comes in the Intermediate level.
+
+</Step>
+
+<Step kind="game" title="Tune k and the threshold">
+
+<Game id="top-k-tuner" />
+
+</Step>
+
+<Step kind="check" title="A score of 0.82">
+
+<Check
+  type="mcq"
+  question="A chunk scores 0.82. What does that tell you?"
+  options={[
+    { text: "It is 82% relevant", why: "Scores aren't percentages." },
+    { text: "It ranks above chunks with lower scores, and nothing more on its own", why: "Right. What counts as high depends on the model and the data." },
+    { text: "The answer is 82% likely to be correct", why: "Retrieval doesn't know whether the answer will be right." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Nothing relevant">
+
+<Check
+  type="true-false"
+  question="If nothing in the documents is relevant, vector search returns no results."
+  answer={false}
+  why="False. It returns the k closest anyway, however far away they are. Only a threshold drops them."
+/>
+
+</Step>
+
+<Step kind="check" title="Split answer">
+
+<Check
+  type="mcq"
+  question="The answer is split across two chunks, and k = 1. What happens?"
+  options={[
+    { text: "Half the answer is missing", why: "Right. Only one of the two chunks reaches the model." },
+    { text: "The model reads the other chunk from the database", why: "The model sees only what you send it." },
+    { text: "Search merges the two chunks", why: "It returns chunks as they were stored." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Similarity search", definition: "Ranking items by how alike their vectors are." },
+    { term: "Cosine similarity", definition: "A score for how closely two vectors point the same way." },
+    { term: "Top-k", definition: "Keeping the k highest-ranked results." },
+    { term: "Threshold", definition: "A minimum score a result must reach." },
+    { term: "Distance", definition: "The reverse of similarity: smaller means closer." },
+  ]}
+/>
+
+</Step>

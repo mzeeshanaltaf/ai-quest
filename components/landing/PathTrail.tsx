@@ -44,8 +44,8 @@ export default function PathTrail() {
     <section aria-labelledby="path" className="border-t border-line bg-mist py-16 sm:py-24">
       <Container>
         <SectionHeading id="path" eyebrow="AI Developer path" title="Seven stops on the trail">
-          The topics come from Pathfinder&apos;s AI Developer roadmap, in order. LLM Fundamentals and Prompt Engineering are
-          open; the rest arrive one at a time.
+          The topics come from Pathfinder&apos;s AI Developer roadmap, in order. LLM Fundamentals, Prompt Engineering and
+          Retrieval-Augmented Generation are open; the rest arrive one at a time.
         </SectionHeading>
         {/* One dashed trail: down the left on phones, down the middle with stops on either side on wide screens. */}
         <ol className="relative mt-12 flex flex-col gap-4 lg:gap-0">

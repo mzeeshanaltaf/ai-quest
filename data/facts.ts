@@ -217,6 +217,41 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /** Examples of open-weights model families and of tools that run them. Not a ranking. */
+  /**
+   * Embedding models, as of 2026-12-14.
+   * OpenAI: https://developers.openai.com/api/docs/guides/embeddings and the embeddings API reference.
+   * Google: https://ai.google.dev/gemini-api/docs/embeddings (now redirects to aistudio.google.com/docs).
+   * Anthropic has none of its own; its page points to Voyage AI:
+   * https://platform.claude.com/docs/en/build-with-claude/embeddings and https://docs.voyageai.com/docs/embeddings
+   */
+  embeddings: {
+    providers: [
+      {
+        label: "OpenAI",
+        models: "text-embedding-3-small, text-embedding-3-large",
+        dimensions: "1,536 (small) or 3,072 (large) by default; the dimensions parameter asks for fewer",
+        normalised: "Length 1",
+        queries: "No query or document setting",
+      },
+      {
+        label: "Google",
+        models: "gemini-embedding-2",
+        dimensions: "3,072 by default; output_dimensionality asks for 128 to 3,072",
+        normalised: "Length 1 at every size",
+        queries: "A text prefix: one form for a query, another for a document",
+      },
+      {
+        label: "Anthropic",
+        models: "None of its own. Its docs point to Voyage AI: voyage-4-large, voyage-4, voyage-4-lite",
+        dimensions: "1,024 by default; output_dimension offers 256, 512 or 2,048",
+        normalised: "Length 1",
+        queries: "input_type: query or document",
+      },
+    ],
+    /** Open-weights families you can run yourself. Only voyage-4-nano was checked against a page. */
+    openFamilies: ["BGE", "E5", "Nomic Embed", "EmbeddingGemma", "voyage-4-nano"],
+    asOf: "2026-12",
+  },
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],
     localRunners: ["Ollama", "LM Studio"],
