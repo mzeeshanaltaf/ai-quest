@@ -41,6 +41,11 @@ export const ANIMATIONS = {
   EmbedTwice: lazy(() => import("./EmbedTwice")),
   CosineCompass: lazy(() => import("./CosineCompass")),
   GroundedOrNot: lazy(() => import("./GroundedOrNot")),
+  ParseLayers: lazy(() => import("./ParseLayers")),
+  ChunkTags: lazy(() => import("./ChunkTags")),
+  VectorRecord: lazy(() => import("./VectorRecord")),
+  GraphHop: lazy(() => import("./GraphHop")),
+  FilterFunnel: lazy(() => import("./FilterFunnel")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

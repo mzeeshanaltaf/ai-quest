@@ -1,0 +1,110 @@
+import { VectorStoreFields } from "@/components/lesson/VectorStoreNotes";
+
+<Step kind="explain" title="Comparing everything gets slow">
+
+[Similarity search](/learn/rag/beginner/similarity-search) compared the question with every chunk. That is **exact search**: it never misses, and for thousands of chunks it is fast enough.
+
+With millions, it isn't. So vector databases build an **approximate nearest-neighbour (ANN)** index, which looks at only a small share of the vectors and is usually right.
+
+</Step>
+
+<Step kind="explain" title="A road network">
+
+The most common kind, **HNSW**, links each vector to some of its nearest neighbours, like towns joined by roads.
+
+<Analogy>
+
+You are looking for an address in a strange city. At each junction you take the road that gets you closer. You never visit most of the city, and now and then you stop in a street that is close, but not the closest.
+
+</Analogy>
+
+A search starts at a fixed entry point and keeps hopping to whichever neighbour is closer to the question, until none is closer. Real HNSW indexes also stack layers: sparse upper layers act as express roads across the map.
+
+</Step>
+
+<Step kind="animation" title="Hop towards the question">
+
+<Animation name="GraphHop" />
+
+</Step>
+
+<Step kind="explain" title="Speed against recall">
+
+**Recall** is the share of the true top results you actually get back. You measure it against exact search.
+
+A **search breadth** setting decides how many promising points the search keeps exploring. Wider means better recall and more distance computations, so slower. Other settings shape the graph when the index is built.
+
+<VectorStoreFields only={["buildSettings", "searchSetting"]} />
+
+</Step>
+
+<Step kind="explain" title="Before you add an index">
+
+- **Start with exact search** while the collection is small. There is nothing to tune and nothing to miss.
+- An index costs **memory** and **build time**.
+- **IVF** is another kind: it groups vectors into clusters and searches only the nearest few. In pgvector it is called IVFFlat.
+- A **filter** that removes most vectors can leave an index search with too few candidates.
+- Measure recall on a sample of real questions, and again when the data grows.
+
+</Step>
+
+<Step kind="game" title="Tune the breadth">
+
+<Game id="graph-hopper" />
+
+</Step>
+
+<Step kind="check" title="The trade">
+
+<Check
+  type="mcq"
+  question="What does an approximate index trade away for speed?"
+  options={[
+    { text: "Some recall: it can miss a true nearest neighbour", why: "Right. It checks only part of the data." },
+    { text: "The text of the chunks", why: "The text is stored either way." },
+    { text: "The ability to filter by metadata", why: "Vector databases support filtered search with indexes." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Do you need one?">
+
+<Check
+  type="true-false"
+  question="For a few thousand chunks you need an approximate index."
+  answer={false}
+  why="False. Exact search is quick at that size, and it never misses."
+/>
+
+</Step>
+
+<Step kind="check" title="Turning the dial">
+
+<Check
+  type="mcq"
+  question="You raise the search breadth. What happens?"
+  options={[
+    { text: "Recall goes down and searches get faster", why: "It is the other way round." },
+    { text: "Recall goes up and searches get slower", why: "Right. More points are measured." },
+    { text: "The index gets rebuilt with more links", why: "Breadth applies at search time. Links are set when the index is built." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Exact search", definition: "Comparing the question with every vector." },
+    { term: "Approximate nearest neighbour (ANN)", definition: "A search that checks a small share of the vectors and is usually right." },
+    { term: "HNSW", definition: "A common ANN index: a layered graph of near neighbours." },
+    { term: "Recall", definition: "The share of the true top results that came back." },
+    { term: "Search breadth", definition: "How widely a graph search looks before it stops." },
+  ]}
+/>
+
+</Step>

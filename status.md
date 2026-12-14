@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 10, [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md). Read the Phase 9 handoff notes first: the corpus shape, the engine's API and the warning that corpus changes can move Beginner results.
-**Last updated:** 2026-12-14 (Phase 9 done: RAG's Beginner level)
+**Next up:** Phase 11, [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md). Read the Phase 10 handoff notes (the new engine modules and what `pipeline.ts` can reuse) and Phase 9's (corpus changes can move game results).
+**Last updated:** 2026-12-14 (Phase 10 done: RAG's Intermediate level)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -17,7 +17,7 @@
 | 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ✅ Done | 2026-12-13 |
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ✅ Done | 2026-12-14 |
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ✅ Done | 2026-12-14 |
-| 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
+| 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ✅ Done | 2026-12-14 |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
@@ -131,14 +131,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 10: RAG, Intermediate
-- [ ] `FACTS.vectorStores` and `FACTS.parsingTools`, verified with `asOf`
-- [ ] Corpus additions (raw extractions, layout boxes, OCR text, full metadata)
-- [ ] `lib/rag/clean.ts`, `ann.ts`, `filter.ts` + tests
-- [ ] Intermediate lessons 06–10 (MDX)
-- [ ] Animations: ParseLayers, ChunkTags, VectorRecord, GraphHop, FilterFunnel
-- [ ] Games: clean-the-extract, tag-the-chunk, index-keeper, graph-hopper, filter-first (verdicts computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.vectorStores` and `FACTS.parsingTools`, verified with `asOf`
+- [x] Corpus additions (raw extractions, layout boxes, OCR text, full metadata)
+- [x] `lib/rag/clean.ts`, `ann.ts`, `filter.ts` + tests
+- [x] Intermediate lessons 06–10 (MDX)
+- [x] Animations: ParseLayers, ChunkTags, VectorRecord, GraphHop, FilterFunnel
+- [x] Games: clean-the-extract, tag-the-chunk, index-keeper, graph-hopper, filter-first (verdicts computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 11: RAG, Advanced & topic finish
 - [ ] Hybrid part of `FACTS.vectorStores`, `FACTS.rerankers`, `FACTS.citations`, verified with `asOf`
@@ -781,6 +781,55 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - Turbopack copies shared modules into each lazy chunk, so every RAG animation and game carries its own copy of the corpus (about 10 KB gzipped). Lesson pages load none of it until that step.
 - Sentences are tokenized one at a time, so a chunk's token count is "about": joining text can merge tokens.
 
+### Phase 10 (2026-12-14)
+**What exists**
+- RAG's Intermediate level: lessons 06–10 are `available` (10 of 15), with the Intermediate review (`data/topics/rag/reviews/intermediate.ts`).
+- Content: `content/rag/intermediate/06…10-*.mdx` (10–11 steps each).
+- Animations: ParseLayers, ChunkTags, VectorRecord, GraphHop, FilterFunnel. The last three keep their inputs in `graphHopData.ts`, `vectorRecordData.ts` and `filterFunnelData.ts`, held to the engine by tests.
+- Shared drawing: `components/rag/GraphMap.tsx` (`GraphMap`, `GraphLegend`) and `components/rag/Extract.tsx` (extracted lines, unsure OCR words marked).
+- Lesson blocks: `components/lesson/VectorStoreNotes.tsx` (`VectorStoreFields` with `only`, `PgvectorSample`, `QdrantSamples`, `ParsingToolNotes`); the code is built in `vectorSamples.ts`.
+- `FACTS.vectorStores` (pgvector, qdrant, elasticsearch, opensearch) and `FACTS.parsingTools`, both with docs URLs.
+- Tests: `lib/rag/intermediate.test.ts`, `components/games/rag-intermediate.test.ts`, `components/lesson/vectorSamples.test.ts`. 525 tests, 1 skipped (the Advanced review).
+
+**Intermediate inventory** (lesson ID is `rag/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 6 | `parsing-ocr` | ParseLayers | `clean-the-extract` | 8 | `evaluate(round, tools)` |
+| 7 | `metadata` | ChunkTags | `tag-the-chunk` | 8 | `meets`, `headerRank` |
+| 8 | `vector-databases` | VectorRecord | `index-keeper` | 9 | `EVENTS`, `situationPoint` |
+| 9 | `vector-search` | GraphHop | `graph-hopper` | 11 | `measure(batch, breadth)` |
+| 10 | `metadata-filtering` | FilterFunnel | `filter-first` | 10 | `runCase(user, setup)` |
+
+**The engine added** (`lib/rag/`)
+- `clean.ts`: `clean(extraction, steps)` → lines. An extraction is `text` (lines with `page` and `element`), `page` (boxes with `x`, `y`, `cell`) or `scan` (OCR words with `confidence`). Steps always run in the order of `CLEAN_STEPS`: `ocr`, `columns`, `tables`, `repeated`, `boilerplate`, `hyphens`. Also `passes(check, lines)`, `idleSteps`, `LOW_CONFIDENCE` (0.8). The raw material is `data/topics/rag/extractions.ts`.
+- `ann.ts`: `makePoints(count, seed, clusters, spread)`, `buildGraph(points, m)`, `searchGraph(graph, query, k, breadth, entry)` → `{ found, measured, hops }`, `exact`, `recall`, `runBatch` → `{ recall, computations }`.
+  - Graph Hopper: 200 points, seed 42, m = 3, k = 5, recall target 0.9, budgets 40/52/70/78 (passing breadths about 3–18, 14–34, 22–32, 28–43). GraphHop: 60 points, seed 19; breadth 1 finds 4 of 5 in 14 computations, breadth 16 all 5 in 27.
+- `filter.ts`: `Filter { access?, status?, language?, doc_id?, updatedSince? }`, `matches`, `filteredSearch(query, chunks, { filter, mode: "pre" | "post", k, threshold })`, `ACCESS` by `Role`, `leaks(hits, role)`.
+
+**For Phase 11**
+- `pipeline.ts` can use `chunkAll` (with `header`), `filteredSearch` and `ACCESS` as they are. Filter First builds an index of every document (scans included) in its `logic.ts`; move it to `indexes.ts` if the pipeline needs the same one.
+- The corpus and question bank were not changed in this phase.
+- Add the hybrid facts to each entry of `FACTS.vectorStores`, and a row to `ROWS` in `VectorStoreNotes.tsx`.
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails. A finished RAG hub then shows "Topic complete".
+- Copy that says RAG has two levels: `components/landing/Faq.tsx` and `README.md`.
+- A game's `max.ts` is all the registry imports, so its logic stays lazy.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 5 lessons and games completed with full scores at 360, 375 and 1280px: no overflow, no axe violations, no console errors.
+- All 5 games reach full score by keyboard in the arcade at 414px, keep their best after a reload and restart with Play again.
+- The review completes and its best score shows on the hub; the hub counts finished lessons. Code blocks scroll inside their boxes at 360px; Graph Hopper's slider and Run button are 44px.
+- Still pictures with reduced motion for the five animations. No hydration warnings on a dev server.
+- Regression: `rag/beginner/chunking`, `llm-fundamentals/beginner/tokens` and `prompt-engineering/beginner/system-instructions` completed.
+- Lighthouse was not run.
+
+**Gotchas**
+- An animation whose parts appear one by one changes height and moves the page. Lay everything out from the first frame and fade it in (`ChunkTags`, `GraphHop`).
+- axe reports low contrast on a game's result card while it is still fading in; audit after a pause or with reduced motion.
+- `flatMap` over a `FACTS` tuple needs an explicit type argument.
+- A feature of a tool can flip between versions (pgvector 1.0 made iterative index scans the default): read the current docs, not only the old section headings.
+- Stopping a background `next start` or `next dev` still leaves the child `node` process on the port: stop it by PID.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -901,6 +950,13 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - 2026-12-14 · 9 · Pipeline Detective's ordering round scores 2 on the first try, 1 later and 0 if shown (as Guard the Pipeline does), and Top-k Tuner's threshold compares against the two-decimal score on screen · one right answer for what the learner sees.
 - 2026-12-14 · 9 · Each RAG game keeps its maximum in `max.ts`, apart from `logic.ts` · the game registry is loaded with every lesson, and the logic imports the corpus.
 - 2026-12-14 · 9 · `Doc.extraction` (raw text, layout boxes, OCR words) is a typed, empty placeholder; the delivery-note scan has `needsOcr` and its sections hold the OCR text · Phase 10 authors the rest with its games.
+- 2026-12-14 · 10 · The raw extractions are in `data/topics/rag/extractions.ts`; the empty `Doc.extraction` placeholder is gone and the layout and OCR types are in `lib/rag/clean.ts` · every RAG animation carries its own copy of the corpus, so the messy text stays out of it.
+- 2026-12-14 · 10 · Clean the Extract adds a computed check, “every tool you ran changed something”, and lets a learner move on (0 points) after 3 failed runs · without it, switching every tool on would pass each page first time.
+- 2026-12-14 · 10 · Tag the Chunk’s round 2 gives each lone sentence weights for its own words only (authored in the game’s `logic.ts`), not its corpus weights · the corpus weights already know which document it came from, so a header would change little.
+- 2026-12-14 · 10 · ChunkTags tags a chunk of the staff expense policy, not of the tent manual · the manual is public in the corpus, so `access: staff` on it would contradict the games.
+- 2026-12-14 · 10 · The graph search returns the best k of everything it measured, and `buildGraph` joins clusters its nearest-neighbour links leave apart. Graph Hopper gives 3 runs per batch and keeps the best, and its round 2 has three choices · a breadth below k would otherwise return fewer than k results; the curriculum names no run limit.
+- 2026-12-14 · 10 · Filter First searches the top 2, gives one run per user, and gives 2 points only if no result is archived or in another language, besides no leak · with the top 2, post-filtering visibly starves a search; the curriculum names only “evidence in, nothing restricted”.
+- 2026-12-14 · 10 · `FACTS.vectorStores` also holds the SQL and client names the samples are built from (`components/lesson/vectorSamples.ts`) · lesson I8 then has no hand-typed operator or call.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -926,17 +982,24 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
   - OpenAI: the middle of the embeddings guide was only summarised; "unit length" comes from its FAQ.
   - Open-weights families: only `voyage-4-nano` was seen on a provider page; BGE, E5, Nomic Embed and EmbeddingGemma are from model knowledge.
 - Phase 9's lessons, corpus, games and review are written and checked by Claude only, the German policy sentences included.
+- `FACTS.vectorStores` (Phase 10) was checked on 2026-12-14. pgvector and OpenSearch were read as raw docs; Qdrant and Elasticsearch partly through a summarising fetch. Hard to confirm:
+  - Qdrant: no maximum vector dimension was found (the table says so), and no sentence says which way a Cosine score runs; “higher is closer” follows from it being a similarity.
+  - Elasticsearch: the default index type depends on the version and licence, so no single one is named.
+- `FACTS.parsingTools` is one line per tool from each project’s page, through a summarising fetch.
+- Phase 10’s lessons, extractions, game scenarios and review are written and checked by Claude only. Worth a human's eye: the right operation in each Index Keeper event, the acceptable choices in Graph Hopper's three situations, and Tag the Chunk's hand-written weights.
 
 **Not checked**
 - Real phones, Safari and Firefox.
 - Lighthouse on most Prompt Engineering pages: in Phase 8 only two Advanced lessons and `/` were run (100 in all categories).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
+- Lighthouse on any Phase 10 page. Phase 11's quality bar covers all 15 RAG lessons.
 
 **Minor**
 - The "Motion settings" link under a still animation is a link inside a sentence, so it is 18–38px tall, not 44. WCAG exempts inline links; it is the one exception to Phase 8's 44px check.
 - axe reports low contrast on the faded chart labels in the multimodal animation (`PatchTokens`). They are part of a picture and left as they are.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
+- ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
 - A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.
 - Nothing remembers that a lesson was rated, so the question is asked again each time its end is reached.
 - With "Reduce motion" chosen on a device that allows motion, an entrance effect can start on first load before the setting applies.

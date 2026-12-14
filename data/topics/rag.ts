@@ -70,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["parsing & OCR"],
     gameId: "clean-the-extract",
     animation: "ParseLayers",
+    available: true,
   },
   {
     slug: "metadata",
@@ -79,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["metadata"],
     gameId: "tag-the-chunk",
     animation: "ChunkTags",
+    available: true,
   },
   {
     slug: "vector-databases",
@@ -88,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["vector databases"],
     gameId: "index-keeper",
     animation: "VectorRecord",
+    available: true,
   },
   {
     slug: "vector-search",
@@ -97,6 +100,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["vector search"],
     gameId: "graph-hopper",
     animation: "GraphHop",
+    available: true,
   },
   {
     slug: "metadata-filtering",
@@ -106,6 +110,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["metadata filtering"],
     gameId: "filter-first",
     animation: "FilterFunnel",
+    available: true,
   },
 ];
 

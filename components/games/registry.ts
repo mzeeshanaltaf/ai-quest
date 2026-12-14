@@ -34,6 +34,11 @@ import { MAX_SCORE as DETECTIVE_MAX } from "./pipeline-detective/max";
 import { MAX_SCORE as SPACE_MAX } from "./same-space/max";
 import { MAX_SCORE as GROUNDED_MAX } from "./stay-grounded/max";
 import { MAX_SCORE as TOPK_MAX } from "./top-k-tuner/max";
+import { MAX_SCORE as CLEAN_MAX } from "./clean-the-extract/max";
+import { MAX_SCORE as FILTER_MAX } from "./filter-first/max";
+import { MAX_SCORE as TAG_MAX } from "./tag-the-chunk/max";
+import { MAX_SCORE as HOPPER_MAX } from "./graph-hopper/max";
+import { MAX_SCORE as KEEPER_MAX } from "./index-keeper/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -247,5 +252,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["1 point for each of 6 cases.","Up to 3 points for the instruction."],
     max: GROUNDED_MAX,
     Component: lazy(() => import("./stay-grounded/Game")),
+  },
+  "clean-the-extract": {
+    intro: "Four documents came out of the parser in a mess. Clean each one up.",
+    howTo: ["Choose the tools, then check the output.", "2 points if it is clean on the first check, 1 if later."],
+    max: CLEAN_MAX,
+    Component: lazy(() => import("./clean-the-extract/Game")),
+  },
+  "tag-the-chunk": {
+    intro: "Give each chunk the facts your assistant will need, then give lonely chunks their context.",
+    howTo: ["1 point for each of 5 requirements.", "1 point for each of 3 headers."],
+    max: TAG_MAX,
+    Component: lazy(() => import("./tag-the-chunk/Game")),
+  },
+  "index-keeper": {
+    intro: "Documents change. Keep the vector index telling the truth, then help three teams pick a store.",
+    howTo: ["1 point for each of 6 events.", "1 point for each team, when store and reason are both right."],
+    max: KEEPER_MAX,
+    Component: lazy(() => import("./index-keeper/Game")),
+  },
+  "graph-hopper": {
+    intro: "Tune how widely a graph index searches, then decide who needs an index at all.",
+    howTo: ["4 batches, 3 runs each: 2 points for good recall within budget.", "Then 3 situations, 1 point each."],
+    max: HOPPER_MAX,
+    Component: lazy(() => import("./graph-hopper/Game")),
+  },
+  "filter-first": {
+    intro: "Five users, one index. Build the filter that gets each of them the right chunks and no others.",
+    howTo: ["Set the filter and when it applies, then run the search once.", "Up to 2 points per user. Any leak scores 0."],
+    max: FILTER_MAX,
+    Component: lazy(() => import("./filter-first/Game")),
   },
 };

@@ -34,34 +34,12 @@ export interface DocMeta {
   language: "en" | "de";
 }
 
-/** A box of text on a page, for reading order (Phase 10). */
-export interface LayoutBox {
-  page: number;
-  x: number;
-  y: number;
-  text: string;
-}
-
-/** A word as OCR read it, with its confidence (Phase 10). */
-export interface OcrWord {
-  text: string;
-  confidence: number;
-}
-
-/** What parsing has to work from. Phase 10 fills these in. */
-export interface Extraction {
-  raw?: readonly string[];
-  layout?: readonly LayoutBox[];
-  ocr?: readonly OcrWord[];
-}
-
 export interface Doc {
   meta: DocMeta;
   /** The title's concepts, for a contextual header. */
   titleConcepts: Concepts;
   /** A scan or photo: it has no text at all until OCR reads it. `sections` hold what OCR reads. */
   needsOcr?: boolean;
-  extraction?: Extraction;
   sections: readonly Section[];
 }
 

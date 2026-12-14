@@ -1,0 +1,111 @@
+import { ParsingToolNotes } from "@/components/lesson/VectorStoreNotes";
+
+<Step kind="explain" title="Retrieval finds only what was extracted">
+
+So far Acme's documents arrived as tidy text. Real ones don't. Before anything can be chunked, ingestion has to **parse** each file: pull out its text, and ideally its structure.
+
+A lot of real RAG quality is lost right here. If the parser drops a table, scrambles a page or returns nothing, no later stage can put it back.
+
+</Step>
+
+<Step kind="explain" title="Each format breaks in its own way">
+
+- **Web pages** come with menus, cookie banners and footers around the text you want.
+- **PDFs** store characters by their position on the page, not in reading order. Two columns can come out interleaved, and a table can flatten into a stream of words and numbers.
+- **Headers and page numbers** repeat on every page, and end up in every chunk.
+- **Scans and photos** contain no text at all until **OCR** (optical character recognition) reads it, and OCR makes mistakes, such as `0rder` for `Order`.
+- **Slides** hide text in speaker notes, and their titles carry much of the meaning.
+
+</Step>
+
+<Step kind="animation" title="Watch a page come apart">
+
+<Animation name="ParseLayers" />
+
+</Step>
+
+<Step kind="explain" title="Aim for clean text that keeps its shape">
+
+Good parser output keeps headings, lists and tables, for example as Markdown. For a table, keep each row together with its column names, so a value never loses its meaning.
+
+Remove repeated boilerplate, but keep the headings and the **page number** of each passage: you will store them with the chunk. Then **look at the extracted text** before you embed anything. Spot-check samples, and parse again when you change the parser.
+
+<Callout type="remember">
+
+OCR tools usually report how sure they are of each word. Send low-confidence text to a person, above all for numbers, names and order IDs.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Tools that help">
+
+You rarely write a parser yourself. Some examples:
+
+<ParsingToolNotes />
+
+A model that [reads page images](/learn/llm-fundamentals/advanced/multimodal) can also handle hard layouts, at a higher cost per page.
+
+</Step>
+
+<Step kind="game" title="Clean four documents">
+
+<Game id="clean-the-extract" />
+
+</Step>
+
+<Step kind="check" title="Steps in a muddle">
+
+<Check
+  type="mcq"
+  question="Answers about the tent manual mix two unrelated steps into one instruction. What most likely happened?"
+  options={[
+    { text: "The model has too high a temperature", why: "That could change the wording, but look at what the model was given first." },
+    { text: "Two columns were read straight across, so their lines interleaved", why: "Right. The chunk itself holds the mixed-up text." },
+    { text: "The embedding model changed", why: "That would retrieve the wrong chunks, not scramble the text inside one." },
+    { text: "The chunk overlap is too small", why: "Overlap repeats text at a boundary. It doesn't mix two columns." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A scanned PDF">
+
+<Check
+  type="true-false"
+  question="A scanned PDF can be chunked and embedded as it is."
+  answer={false}
+  why="False. A scan is a picture of a page. It has no text until OCR reads it."
+/>
+
+</Step>
+
+<Step kind="check" title="Page numbers">
+
+<Check
+  type="mcq"
+  question="Why keep the page number of each passage?"
+  options={[
+    { text: "So the embedding model can put pages in order", why: "An embedding model turns text into a vector. It doesn't order pages." },
+    { text: "So an answer can point to the page, and people can check it", why: "Right. A citation to a 60-page PDF is little use without the page." },
+    { text: "So chunks use fewer tokens", why: "A page number is extra information, not a saving." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Parsing", definition: "Pulling the text and structure out of a file." },
+    { term: "OCR", definition: "Optical character recognition: reading the text in a picture." },
+    { term: "Layout", definition: "Where things sit on a page: columns, tables, headings." },
+    { term: "Boilerplate", definition: "Menus, banners, headers and footers that repeat and add nothing." },
+    { term: "Reading order", definition: "The order a person would read the page in." },
+  ]}
+/>
+
+</Step>

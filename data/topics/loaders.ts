@@ -12,6 +12,7 @@ import { ADVANCED_REVIEW as PROMPT_ADVANCED_REVIEW } from "./prompt-engineering/
 import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
 import { INTERMEDIATE_REVIEW as PROMPT_INTERMEDIATE_REVIEW } from "./prompt-engineering/reviews/intermediate";
 import { BEGINNER_REVIEW as RAG_BEGINNER_REVIEW } from "./rag/reviews/beginner";
+import { INTERMEDIATE_REVIEW as RAG_INTERMEDIATE_REVIEW } from "./rag/reviews/intermediate";
 
 export interface LessonModule {
   default: ComponentType;
@@ -60,6 +61,11 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "beginner/embeddings": () => import("@/content/rag/beginner/03-embeddings.mdx"),
     "beginner/similarity-search": () => import("@/content/rag/beginner/04-similarity-search.mdx"),
     "beginner/grounding": () => import("@/content/rag/beginner/05-grounding.mdx"),
+    "intermediate/parsing-ocr": () => import("@/content/rag/intermediate/06-parsing-ocr.mdx"),
+    "intermediate/metadata": () => import("@/content/rag/intermediate/07-metadata.mdx"),
+    "intermediate/vector-databases": () => import("@/content/rag/intermediate/08-vector-databases.mdx"),
+    "intermediate/vector-search": () => import("@/content/rag/intermediate/09-vector-search.mdx"),
+    "intermediate/metadata-filtering": () => import("@/content/rag/intermediate/10-metadata-filtering.mdx"),
   },
 };
 
@@ -75,5 +81,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
-  rag: { beginner: RAG_BEGINNER_REVIEW },
+  rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW },
 };

@@ -1,0 +1,133 @@
+<Step kind="explain" title="Facts that travel with every chunk">
+
+A chunk's text says what it says. It doesn't say where it came from, how old it is, or who may see it. **Metadata** is that extra information, stored with each chunk: document ID and title, section heading, page, URL, last updated, version or status, language and access group.
+
+It does three jobs:
+
+- **Citations:** show the title and page under an answer.
+- **Filtering:** search only current documents, or only those this user may see.
+- **Maintenance:** find every chunk of a document when it changes or is withdrawn.
+
+</Step>
+
+<Step kind="animation" title="Tag a chunk, then use the tags">
+
+<Animation name="ChunkTags" />
+
+</Step>
+
+<Step kind="explain" title="A chunk record">
+
+In code, a chunk is often a small record. This one is from the tent manual:
+
+```python
+chunk = {
+    "id": "trailhead-2-manual#2",
+    "doc_id": "trailhead-2-manual",
+    "text": "If a pole section splits, slide the repair sleeve over the break and tape both ends.",
+    "metadata": {
+        "title": "Trailhead 2 tent manual",
+        "section": "Replacing a pole",
+        "page": 2,
+        "updated_at": "2025-05-20",
+        "status": "current",
+        "access": "public",
+        "language": "en",
+    },
+}
+```
+
+Build the ID from the document ID and the chunk's position. Then re-ingesting a document replaces its chunks cleanly, instead of adding a second copy.
+
+</Step>
+
+<Step kind="explain" title="Where metadata comes from">
+
+- The **source system**: a file store, CMS or wiki already knows the URL, the date and often the permissions.
+- The **parser**: headings and page numbers.
+- The **person who uploads** a document: who may see it, and whether it replaces an older one.
+- A **model** can tag documents too. [Validate its output](/learn/prompt-engineering/intermediate/output-validation), and never let it decide who has access.
+
+An archived policy still exists, but it shouldn't answer today's questions. A version or status field is what tells the two apart.
+
+</Step>
+
+<Step kind="explain" title="Contextual headers">
+
+A short chunk such as “It must be unused and in its original box” has lost its context. A related trick to metadata: put the **document title and section heading** into the chunk's text before you embed it.
+
+```python
+text = f"{title} · {section}\n{chunk_text}"
+```
+
+It often helps short chunks be found. Whether it helps on your documents is something to test.
+
+<Callout type="remember">
+
+Good chunking and metadata make or break retrieval.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Tag the chunks">
+
+<Game id="tag-the-chunk" />
+
+</Step>
+
+<Step kind="check" title="A withdrawn manual">
+
+<Check
+  type="mcq"
+  question="Which field lets you remove all the chunks of a withdrawn document?"
+  options={[
+    { text: "language", why: "Many documents share a language." },
+    { text: "doc_id", why: "Right. Every chunk carries the ID of its document." },
+    { text: "page", why: "Every document has a page 1." },
+    { text: "access", why: "That would remove everything a group can read." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Only for sources?">
+
+<Check
+  type="true-false"
+  question="Metadata is only useful for showing where an answer came from."
+  answer={false}
+  why="False. It also filters what a search may return, and lets you update or delete a document's chunks."
+/>
+
+</Step>
+
+<Step kind="check" title="A header before embedding">
+
+<Check
+  type="mcq"
+  question="Why add the section heading to a chunk before embedding it?"
+  options={[
+    { text: "So a short chunk carries its context with it", why: "Right. The vector then reflects what the chunk is about." },
+    { text: "So the chunk has fewer tokens", why: "It has a few more." },
+    { text: "So the model can't change the heading", why: "This is about what gets embedded, before any model writes anything." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Metadata", definition: "Facts stored with a chunk, beside its text and vector." },
+    { term: "Doc ID", definition: "The stable ID of the document a chunk came from." },
+    { term: "Access group", definition: "Who may be shown a document." },
+    { term: "Version", definition: "Which edition of a document a chunk belongs to, and whether it is current." },
+    { term: "Contextual header", definition: "The title and section added to a chunk's text before embedding." },
+  ]}
+/>
+
+</Step>

@@ -252,6 +252,126 @@ export const FACTS = {
     openFamilies: ["BGE", "E5", "Nomic Embed", "EmbeddingGemma", "voyage-4-nano"],
     asOf: "2026-12",
   },
+  /**
+   * The vector stores the roadmap names. Checked 2026-12-14 against each project's own docs. Hybrid
+   * search is added in Phase 11.
+   * pgvector 1.0: https://github.com/pgvector/pgvector (README)
+   * Qdrant: https://qdrant.tech/documentation/manage-data/indexing/ , /search/search/ , /manage-data/points/
+   * Elasticsearch: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector ,
+   * /solutions/search/vector/knn/filtered-knn-search and /reference/query-languages/query-dsl/query-dsl-knn-query
+   * OpenSearch: https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/
+   * and /vector-search/filter-search-knn/efficient-knn-filtering/
+   */
+  vectorStores: {
+    pgvector: {
+      label: "PostgreSQL + pgvector",
+      kind: "An extension that adds vector columns and vector indexes to PostgreSQL.",
+      indexTypes: "HNSW and IVFFlat. Without an index, search is exact.",
+      buildSettings: "m (default 16), ef_construction (default 64)",
+      searchSetting: "hnsw.ef_search (default 40)",
+      cosine: "The <=> operator returns cosine distance: smaller is closer.",
+      filtering:
+        "A SQL WHERE clause. Since 1.0, HNSW scans are iterative by default: they carry on past rows the filter rejects.",
+      selective:
+        "For a filter few rows match, an ordinary index on that column can be faster and exact. hnsw.max_scan_tuples caps how far a scan goes.",
+      maxDimensions: "2,000 for an indexed vector column; 4,000 with the half-precision halfvec type.",
+      docs: "https://github.com/pgvector/pgvector",
+      /** Names the lesson's SQL is built from. */
+      code: {
+        columnType: "vector(1536)",
+        cosineOperator: "<=>",
+        indexMethod: "hnsw",
+        cosineOpClass: "vector_cosine_ops",
+        breadthSetting: "hnsw.ef_search",
+      },
+    },
+    qdrant: {
+      label: "Qdrant",
+      kind: "A dedicated vector database, run as its own service.",
+      indexTypes: "HNSW for dense vectors.",
+      buildSettings: "m (default 16), ef_construct (default 100)",
+      searchSetting: "hnsw_ef (by default equal to ef_construct)",
+      cosine: "The Cosine metric returns a similarity score: higher is closer.",
+      filtering: "Payload filters are applied during the HNSW search. Index the payload fields you filter on.",
+      selective: "An ACORN search option, and a switch to a full scan when very few points match.",
+      maxDimensions: null,
+      docs: "https://qdrant.tech/documentation/",
+      /** Names the lesson's Python is built from (the official client). */
+      code: {
+        query: "query_points",
+        filterArgument: "query_filter",
+        breadthParameter: "hnsw_ef",
+        upsert: "upsert",
+        delete: "delete",
+        byFilter: "FilterSelector",
+      },
+    },
+    elasticsearch: {
+      label: "Elasticsearch",
+      kind: "A search engine that stores vectors in dense_vector fields beside its keyword index.",
+      indexTypes: "HNSW, flat and disk-based types, several of them quantized. The default depends on version and licence.",
+      buildSettings: "m (default 16), ef_construction (default 100)",
+      searchSetting: "num_candidates (candidates considered per shard)",
+      cosine: "cosine is the default similarity: a larger score ranks higher.",
+      filtering: "A filter inside the knn clause is applied during the search. A post_filter runs after it and can return fewer results.",
+      selective: "An ACORN filter heuristic, and a fall back to exact search for some restrictive filters.",
+      maxDimensions: "4,096",
+      docs: "https://www.elastic.co/docs/solutions/search/vector/knn",
+    },
+    opensearch: {
+      label: "OpenSearch",
+      kind: "A search engine that stores vectors in knn_vector fields beside its keyword index.",
+      indexTypes: "HNSW and IVF, run by an engine such as Faiss (the default) or Lucene.",
+      buildSettings: "m (default 16), ef_construction (default 100)",
+      searchSetting: "ef_search (default 100, Faiss engine)",
+      cosine: "space_type: cosinesimil selects cosine. The default is l2.",
+      filtering: "A filter inside the knn query is applied during the search (Faiss and Lucene). A post_filter can return fewer results.",
+      selective: "It can switch to exact search over the matching documents.",
+      maxDimensions: "16,000",
+      docs: "https://docs.opensearch.org/latest/vector-search/",
+    },
+    asOf: "2026-12",
+  },
+  /** Examples of document parsing tools, not a ranking. Each project's page was checked 2026-12-14. */
+  parsingTools: {
+    groups: [
+      {
+        label: "Web pages",
+        tools: [{ name: "Trafilatura", does: "Extracts the main text and metadata from web pages.", docs: "https://github.com/adbar/trafilatura" }],
+      },
+      {
+        label: "PDFs with a text layer",
+        tools: [
+          { name: "pypdf", does: "A pure-Python library that reads, splits and merges PDFs.", docs: "https://github.com/py-pdf/pypdf" },
+          { name: "PyMuPDF", does: "Extracts text and renders pages; note its AGPL licence.", docs: "https://github.com/pymupdf/PyMuPDF" },
+          { name: "pdfplumber", does: "Gives the position of every character, and pulls out tables.", docs: "https://github.com/jsvine/pdfplumber" },
+        ],
+      },
+      {
+        label: "Layout-aware parsers",
+        tools: [
+          { name: "Docling", does: "Parses many formats, with an understanding of PDF layout.", docs: "https://github.com/docling-project/docling" },
+          { name: "Unstructured", does: "Open-source components for turning documents into pieces ready for ingestion.", docs: "https://github.com/Unstructured-IO/unstructured" },
+        ],
+      },
+      {
+        label: "OCR engines",
+        tools: [
+          { name: "Tesseract", does: "A long-standing open-source OCR engine.", docs: "https://github.com/tesseract-ocr/tesseract" },
+          { name: "PaddleOCR", does: "Turns images and PDFs into structured data, in 100+ languages.", docs: "https://github.com/PaddlePaddle/PaddleOCR" },
+        ],
+      },
+      {
+        label: "Cloud document services",
+        tools: [
+          { name: "Amazon Textract", does: "Text and document analysis on AWS.", docs: "https://docs.aws.amazon.com/textract/latest/dg/what-is.html" },
+          { name: "Google Document AI", does: "Turns unstructured documents into structured data.", docs: "https://docs.cloud.google.com/document-ai/docs/overview" },
+          { name: "Azure Document Intelligence", does: "OCR and layout extraction on Azure.", docs: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview" },
+        ],
+      },
+    ],
+    asOf: "2026-12",
+  },
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],
     localRunners: ["Ollama", "LM Studio"],

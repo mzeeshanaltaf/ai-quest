@@ -1,0 +1,117 @@
+import { PgvectorSample, QdrantSamples, VectorStoreFields } from "@/components/lesson/VectorStoreNotes";
+
+<Step kind="explain" title="Somewhere to keep the vectors">
+
+For a prototype, a list in memory is enough. Once you have more than a few thousand chunks, you want a **vector database**: it stores each chunk's vector, text and metadata, keeps an **index** for fast nearest-neighbour search, filters by metadata and handles updates.
+
+Each stored item is a **record**: an ID, a vector, the text (or a pointer to it) and the metadata. The vector column has a fixed size, which must match the number of dimensions your embedding model returns.
+
+</Step>
+
+<Step kind="animation" title="One record, four operations">
+
+<Animation name="VectorRecord" />
+
+</Step>
+
+<Step kind="explain" title="Three common routes">
+
+The roadmap names three: **PostgreSQL with pgvector** (vectors next to your app's data, in a database you may already run), **Qdrant** (a dedicated vector database), and **Elasticsearch or OpenSearch** (search engines that do keyword and vector search). Managed vector services exist too.
+
+<VectorStoreFields only={["kind", "indexTypes", "maxDimensions"]} />
+
+Choose by what you already run, your scale and the features you need. The RAG ideas stay the same.
+
+</Step>
+
+<Step kind="explain" title="A search in SQL">
+
+With pgvector, a vector search is an ordinary query: filter with `WHERE`, order by distance, take the first few.
+
+<PgvectorSample />
+
+</Step>
+
+<Step kind="explain" title="Distance or similarity?">
+
+Read your store's numbers carefully. A **distance** is smaller when two things are closer. A **similarity score** is larger.
+
+<VectorStoreFields only={["cosine"]} />
+
+</Step>
+
+<Step kind="explain" title="Keeping the index in step">
+
+The index is a copy of your documents, and a stale copy answers with old rules.
+
+- A document **changed**: delete its chunks by `doc_id`, then insert the new ones.
+- A document **withdrawn**: delete its chunks.
+- Its **access** changed: update the metadata. The text and vectors stay.
+- A **new embedding model**: embed everything again into a new index, and switch over when it is ready.
+
+<QdrantSamples />
+
+Inserting a record, or overwriting one with the same ID, is called an **upsert**.
+
+</Step>
+
+<Step kind="game" title="Keep the index honest">
+
+<Game id="index-keeper" />
+
+</Step>
+
+<Step kind="check" title="The policy changed">
+
+<Check
+  type="mcq"
+  question="The returns policy changed. What keeps the index correct?"
+  options={[
+    { text: "Delete that document's chunks and insert the new ones", why: "Right. No old rule is left to compete." },
+    { text: "Insert the new chunks and keep the old ones", why: "Then both rules can be retrieved." },
+    { text: "Nothing: vector search prefers newer text", why: "Similarity says nothing about age." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Two models, one index">
+
+<Check
+  type="true-false"
+  question="You can mix vectors from two embedding models in one index."
+  answer={false}
+  why="False. Their vectors live in different spaces, so the distances between them mean nothing."
+/>
+
+</Step>
+
+<Step kind="check" title="The vector column">
+
+<Check
+  type="mcq"
+  question="What decides the size of the vector column?"
+  options={[
+    { text: "How long your longest chunk is", why: "Every text, long or short, becomes a vector of the same size." },
+    { text: "The number of dimensions your embedding model returns", why: "Right. Change the model and the size may change with it." },
+    { text: "The number of chunks", why: "That sets the number of rows, not the width of one." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Vector database", definition: "A store for vectors, text and metadata that can search by nearness." },
+    { term: "Record", definition: "One chunk's ID, vector, text and metadata." },
+    { term: "Upsert", definition: "Insert a record, or replace the one with the same ID." },
+    { term: "Index", definition: "A structure that makes searching fast, built beside the data." },
+    { term: "pgvector", definition: "The extension that adds vector search to PostgreSQL." },
+  ]}
+/>
+
+</Step>
