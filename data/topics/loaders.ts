@@ -11,6 +11,7 @@ import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 import { ADVANCED_REVIEW as PROMPT_ADVANCED_REVIEW } from "./prompt-engineering/reviews/advanced";
 import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
 import { INTERMEDIATE_REVIEW as PROMPT_INTERMEDIATE_REVIEW } from "./prompt-engineering/reviews/intermediate";
+import { ADVANCED_REVIEW as RAG_ADVANCED_REVIEW } from "./rag/reviews/advanced";
 import { BEGINNER_REVIEW as RAG_BEGINNER_REVIEW } from "./rag/reviews/beginner";
 import { INTERMEDIATE_REVIEW as RAG_INTERMEDIATE_REVIEW } from "./rag/reviews/intermediate";
 
@@ -66,6 +67,11 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "intermediate/vector-databases": () => import("@/content/rag/intermediate/08-vector-databases.mdx"),
     "intermediate/vector-search": () => import("@/content/rag/intermediate/09-vector-search.mdx"),
     "intermediate/metadata-filtering": () => import("@/content/rag/intermediate/10-metadata-filtering.mdx"),
+    "advanced/hybrid-search": () => import("@/content/rag/advanced/11-hybrid-search.mdx"),
+    "advanced/reranking": () => import("@/content/rag/advanced/12-reranking.mdx"),
+    "advanced/citations": () => import("@/content/rag/advanced/13-citations.mdx"),
+    "advanced/retrieval-evaluation": () => import("@/content/rag/advanced/14-retrieval-evaluation.mdx"),
+    "advanced/knowledge-assistant": () => import("@/content/rag/advanced/15-knowledge-assistant.mdx"),
   },
 };
 
@@ -81,5 +87,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
-  rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW },
+  rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
 };

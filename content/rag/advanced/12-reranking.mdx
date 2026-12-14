@@ -1,0 +1,116 @@
+import { RerankerNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="A second opinion">
+
+The first search has to be fast, so it compares the question's vector with vectors made earlier. Every chunk was squeezed into one vector before anyone asked anything.
+
+A **reranker** is a second, slower model that reads the question and a chunk **together** and scores how well that chunk answers that question.
+
+<Analogy>
+
+A first sift of job applications looks for likely ones. Then someone reads each short-listed application with the job description beside it.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Read, score, reorder">
+
+<Animation name="RerankShuffle" />
+
+</Step>
+
+<Step kind="explain" title="Retrieve many, rerank, keep few">
+
+- **Retrieve** a generous set, for example the top 20 to 50, with hybrid search.
+- **Rerank** those candidates.
+- **Keep** only the best few for the model.
+
+The first stage is for **recall**: don't miss the right chunk. The second is for **precision**: put it first and leave the rest out.
+
+```python
+candidates = hybrid_search(question, k=30)
+ranked = rerank(question, candidates)
+context = ranked[:4]
+```
+
+</Step>
+
+<Step kind="explain" title="Two kinds of model">
+
+An embedding model is a **bi-encoder**: the question and the chunk are turned into vectors separately. A reranker is usually a **cross-encoder**: it reads both at once. That is more accurate, and it costs a model call's worth of time for every pair, so you rerank tens of chunks, never thousands.
+
+<RerankerNotes />
+
+A language model can rerank too, at a higher cost and latency.
+
+</Step>
+
+<Step kind="explain" title="What reranking can't do">
+
+A reranker only **reorders** what it is given. If the right chunk isn't among the candidates, fix retrieval or ingestion first.
+
+Its scores can drive a threshold: if even the best is low, send nothing and say you couldn't find it. And it can make some kinds of question worse, so compare results by category before you keep it.
+
+</Step>
+
+<Step kind="game" title="Race the reranker">
+
+<Game id="rerank-race" />
+
+</Step>
+
+<Step kind="check" title="Why not everything?">
+
+<Check
+  type="mcq"
+  question="Why not rerank all million chunks?"
+  options={[
+    { text: "It would be far too slow and costly", why: "Right. Every pair needs its own model reading." },
+    { text: "Rerankers can't read more than ten chunks", why: "They score pairs one by one, so there is no such limit." },
+    { text: "The order would be random", why: "The order would be fine. The time and cost would not." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="A missing chunk">
+
+<Check
+  type="true-false"
+  question="A reranker can find a chunk that retrieval missed."
+  answer={false}
+  why="False. It only reorders the candidates it is given."
+/>
+
+</Step>
+
+<Step kind="check" title="What it reads">
+
+<Check
+  type="mcq"
+  question="What does a reranker do that an embedding search doesn't?"
+  options={[
+    { text: "Reads the question and the chunk together", why: "Right. An embedding search compares two vectors made separately." },
+    { text: "Stores the chunks in a database", why: "That is the vector database's job." },
+    { text: "Cuts documents into chunks", why: "That is chunking, during ingestion." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Reranker", definition: "A model that reorders candidates by how well each answers the question." },
+    { term: "Cross-encoder", definition: "A model that reads the question and a passage together." },
+    { term: "Bi-encoder", definition: "A model that turns each into a vector separately." },
+    { term: "Candidate set", definition: "The chunks the first search hands to the reranker." },
+    { term: "Precision", definition: "The share of what you send that is relevant." },
+  ]}
+/>
+
+</Step>

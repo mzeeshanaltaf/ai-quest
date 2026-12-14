@@ -1,0 +1,121 @@
+import { VectorStoreFields } from "@/components/lesson/VectorStoreNotes";
+
+<Step kind="explain" title="Meaning isn't everything">
+
+Vector search matches meaning. It is weak with exact strings: a product code like `TR-2P`, an error code like `E-504`, a name, a rare term. An embedding barely notices them.
+
+**Keyword search** is the opposite. It is exact about words and blind to paraphrase. **Hybrid search** runs both and merges the two ranked lists.
+
+<Analogy>
+
+Looking for a book, you can ask a librarian who knows what you mean, or search the catalogue for the exact title. With both, you find more.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Two lists become one">
+
+<Animation name="TwoListsMerge" />
+
+</Step>
+
+<Step kind="explain" title="Keyword search and BM25">
+
+Keyword search is usually ranked with **BM25**. Three ideas do the work:
+
+- a chunk that holds your words scores higher;
+- a **rare** word counts more than a common one;
+- a long chunk doesn't win just by being long.
+
+It needs the same words, though. Synonyms, rephrasing and other languages fail, and “boot” may not match “boots” unless the text is processed for it.
+
+</Step>
+
+<Step kind="explain" title="Merging by rank">
+
+A BM25 score and a cosine score are on different scales, so adding them means little. **Reciprocal Rank Fusion** (RRF) uses only the ranks: in each list a chunk scores 1 / (60 + its rank), and the scores add up.
+
+```python
+def rrf(lists, constant=60):
+    scores = {}
+    for ranked in lists:
+        for rank, chunk_id in enumerate(ranked, start=1):
+            scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (constant + rank)
+    return sorted(scores, key=scores.get, reverse=True)
+```
+
+60 is the usual default. A chunk that both searches rank well rises to the top. The other common way, **weighted fusion**, scales each list's scores to the same range and mixes them with a weight you have to tune.
+
+</Step>
+
+<Step kind="explain" title="Where to run it">
+
+You don't have to build both halves yourself. What each of the roadmap's stores offers:
+
+<VectorStoreFields only={["keyword", "hybrid"]} />
+
+Hybrid search usually helps, but not for every question: a keyword list full of common words can push a good paraphrase match down. Measure it, as [retrieval evaluation](/learn/rag/advanced/retrieval-evaluation) shows.
+
+</Step>
+
+<Step kind="game" title="Which search finds it?">
+
+<Game id="hybrid-blender" />
+
+</Step>
+
+<Step kind="check" title="Exact words">
+
+<Check
+  type="mcq"
+  question="Which query does keyword search handle better than vector search?"
+  options={[
+    { text: "An exact part code such as TR-2P", why: "Right. A code is a string to match, not a meaning to compare." },
+    { text: "“My parcel hasn't turned up”", why: "That is a paraphrase. Vector search handles it better." },
+    { text: "A question asked in another language", why: "Keyword search needs the same words." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Adding scores?">
+
+<Check
+  type="true-false"
+  question="To merge two result lists you have to add their raw scores."
+  answer={false}
+  why="False. RRF uses only the ranks, which avoids comparing scores from different scales."
+/>
+
+</Step>
+
+<Step kind="check" title="Agreement">
+
+<Check
+  type="mcq"
+  question="Why can a chunk ranked #2 by both searches beat one ranked #1 by only one?"
+  options={[
+    { text: "Fusion adds a share from each list, so agreement counts", why: "Right. 1/62 twice is more than 1/61 once." },
+    { text: "Second place always scores more than first place", why: "In any one list, first place scores more." },
+    { text: "The chunk is longer", why: "Length plays no part in RRF." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Keyword search", definition: "Finding text by the words it holds." },
+    { term: "BM25", definition: "The usual way to rank keyword matches: rarer words count more." },
+    { term: "Hybrid search", definition: "Keyword and vector search together, merged into one list." },
+    { term: "Reciprocal Rank Fusion", definition: "Merging lists by adding 1 / (60 + rank) from each." },
+    { term: "Weighted fusion", definition: "Merging by scaled scores, with a weight for each side." },
+  ]}
+/>
+
+</Step>

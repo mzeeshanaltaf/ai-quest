@@ -39,6 +39,11 @@ import { MAX_SCORE as FILTER_MAX } from "./filter-first/max";
 import { MAX_SCORE as TAG_MAX } from "./tag-the-chunk/max";
 import { MAX_SCORE as HOPPER_MAX } from "./graph-hopper/max";
 import { MAX_SCORE as KEEPER_MAX } from "./index-keeper/max";
+import { MAX_SCORE as HYBRID_MAX } from "./hybrid-blender/max";
+import { MAX_SCORE as RERANK_MAX } from "./rerank-race/max";
+import { MAX_SCORE as CITE_MAX } from "./cite-check/max";
+import { MAX_SCORE as LAB_MAX } from "./retrieval-lab/max";
+import { MAX_SCORE as KNOWLEDGE_MAX } from "./knowledge-builder/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -282,5 +287,44 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Set the filter and when it applies, then run the search once.", "Up to 2 points per user. Any leak scores 0."],
     max: FILTER_MAX,
     Component: lazy(() => import("./filter-first/Game")),
+  },
+  "hybrid-blender": {
+    intro: "Predict which kind of search finds each answer, then find a mix that finds them all.",
+    howTo: [
+      "6 questions: pick every search that puts the answer in its top 3. 1 point for exactly the right set.",
+      "Then mix the scores: one weight that passes all 6 is worth 2 points. 4 tries.",
+    ],
+    max: HYBRID_MAX,
+    Component: lazy(() => import("./hybrid-blender/Game")),
+  },
+  "rerank-race": {
+    intro: "Guess what a reranker will put first, then say when reranking can help at all.",
+    howTo: ["4 questions with six candidates each, 1 point each.", "Then 3 failures: is reranking the fix? 1 point each."],
+    max: RERANK_MAX,
+    Component: lazy(() => import("./rerank-race/Game")),
+  },
+  "cite-check": {
+    intro: "Four answers with citations. Check each sentence against the sources it was given.",
+    howTo: [
+      "For each sentence: supported, wrong source, not supported, or an ID that was never sent.",
+      "1 point per sentence, 12 in all.",
+    ],
+    max: CITE_MAX,
+    Component: lazy(() => import("./cite-check/Game")),
+  },
+  "retrieval-lab": {
+    intro: "Read retrieval metrics off real ranked lists, then compare three setups and decide.",
+    howTo: ["3 lists: pick the metric asked for.", "Then 4 decisions from a results table. 1 point each."],
+    max: LAB_MAX,
+    Component: lazy(() => import("./retrieval-lab/Game")),
+  },
+  "knowledge-builder": {
+    intro: "Design Acme's knowledge assistant from end to end, then watch six questions run through it.",
+    howTo: [
+      "Make one choice at each of 6 stages: 1 point for each best choice.",
+      "Then 6 questions run: 1 point for each one handled correctly.",
+    ],
+    max: KNOWLEDGE_MAX,
+    Component: lazy(() => import("./knowledge-builder/Game")),
   },
 };

@@ -126,3 +126,68 @@ export function PromptCachingNotes() {
     />
   );
 }
+
+const link = "inline-flex min-h-11 items-center rounded-sm font-medium underline decoration-brand-dark underline-offset-4";
+
+export function RerankerNotes() {
+  const { hosted, open, asOf } = FACTS.rerankers;
+  const groups = [
+    { label: "Hosted APIs", items: hosted.map((r) => ({ name: r.name, note: r.models, docs: r.docs })) },
+    { label: "Open models you can run", items: open.map((r) => ({ name: r.name, note: `Licence: ${r.licence}`, docs: r.docs })) },
+  ];
+  return (
+    <div>
+      <ul className="flex flex-col gap-3 rounded-control border border-line px-4 py-3">
+        {groups.map((group) => (
+          <li key={group.label}>
+            <p className="font-semibold">{group.label}</p>
+            <ul className="mt-1 flex flex-col gap-1 text-base">
+              {group.items.map((item) => (
+                <li key={item.name} className="min-w-0 wrap-anywhere">
+                  <a href={item.docs} target="_blank" rel="noopener" className={link}>
+                    {item.name}
+                  </a>
+                  <p className="-mt-1.5 text-soft">{item.note}</p>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-soft">
+        Examples as of {formatAsOf(asOf)}, not a ranking or a recommendation. Model names change often.
+      </p>
+    </div>
+  );
+}
+
+export function CitationNotes() {
+  const { providers, asOf } = FACTS.citations;
+  return (
+    <div className="flex flex-col gap-3">
+      {providers.map((p) => (
+        <div key={p.label} className="min-w-0 rounded-control border border-line px-4 py-3">
+          <p className="font-semibold">{p.label}</p>
+          <dl className="mt-1 flex flex-col gap-2 text-base">
+            {[
+              ["Turn it on", p.how],
+              ["You get", p.returns],
+              ["Note", p.note],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-wrap gap-x-3">
+                <dt className="w-44 shrink-0 text-soft">{label}</dt>
+                <dd className="min-w-0 flex-1 basis-52 wrap-anywhere">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-sm">
+            <a href={p.docs} target="_blank" rel="noopener" className={link}>
+              {p.label} docs
+            </a>
+          </p>
+        </div>
+      ))}
+      <p className="text-sm text-soft">From each provider&apos;s docs, as of {formatAsOf(asOf)}. These features change often.</p>
+    </div>
+  );
+}

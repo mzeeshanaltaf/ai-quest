@@ -1,0 +1,118 @@
+import { CitationNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="Show where it came from">
+
+A RAG answer should show which source each claim came from. People can then check it, and trust it when it is right.
+
+Give every chunk an ID in the prompt, ask the model to cite the IDs after each claim, and turn each ID into a link using the chunk's [metadata](/learn/rag/intermediate/metadata).
+
+<Callout>Always show citations so people can trust the answer.</Callout>
+
+</Step>
+
+<Step kind="animation" title="Follow the trail">
+
+<Animation name="CiteTrail" />
+
+</Step>
+
+<Step kind="explain" title="The shape of a citation">
+
+Inline markers like `[1]`, footnotes or quoted spans all work. For code to use them, ask for [structured output](/learn/prompt-engineering/intermediate/structured-outputs):
+
+```json
+{
+  "answer": "You have 30 days from delivery. [2]",
+  "citations": [{ "id": 2, "quote": "within 30 days of delivery" }]
+}
+```
+
+Show the quoted words when someone taps a marker, with the title and page under them.
+
+</Step>
+
+<Step kind="explain" title="What code can check">
+
+```python
+def check(citations, sources):
+    for c in citations:
+        if c["id"] not in sources:
+            yield c, "this ID was never sent"
+        elif c["quote"] not in sources[c["id"]]:
+            yield c, "the quote isn't in that source"
+```
+
+Both checks are exact and cheap. Whether the source really **supports** the claim is harder: that takes a person, an LLM judge or a trained checker (AI Evaluation & Security).
+
+A sentence that cites nothing should be flagged or dropped. A citation that points to a real chunk saying something else is worse than none, because it looks trustworthy.
+
+</Step>
+
+<Step kind="explain" title="Built into some APIs">
+
+Some providers return citations for documents you give them, so you don't have to parse markers yourself:
+
+<CitationNotes />
+
+</Step>
+
+<Step kind="game" title="Check the citations">
+
+<Game id="cite-check" />
+
+</Step>
+
+<Step kind="check" title="No model needed">
+
+<Check
+  type="mcq"
+  question="What can code check about a citation without a model?"
+  options={[
+    { text: "The ID was sent, and a quote appears word for word", why: "Right. Both are exact comparisons." },
+    { text: "The source supports the claim", why: "That takes reading and judging the meaning." },
+    { text: "The answer is true", why: "No check on a citation can promise that." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Any citation?">
+
+<Check
+  type="true-false"
+  question="Any citation is better than none."
+  answer={false}
+  why="False. A citation that doesn't support its claim looks trustworthy and misleads."
+/>
+
+</Step>
+
+<Step kind="check" title="A fourth source">
+
+<Check
+  type="mcq"
+  question="The answer cites [4], but only three sources were sent. What do you do?"
+  options={[
+    { text: "Treat the citation as invalid: flag it, retry or drop the claim", why: "Right. The model made the ID up." },
+    { text: "Link it to the closest source", why: "That would invent support the model never had." },
+    { text: "Show it as it is", why: "The reader can't check a source that doesn't exist." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Citation", definition: "A pointer from a claim to the source it came from." },
+    { term: "Source ID", definition: "The label you give a chunk in the prompt." },
+    { term: "Quote check", definition: "Looking for quoted words in the cited source." },
+    { term: "Supported claim", definition: "A claim the cited source really says." },
+    { term: "Provenance", definition: "The record of where information came from." },
+  ]}
+/>
+
+</Step>

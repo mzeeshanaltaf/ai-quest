@@ -62,6 +62,10 @@ export const QUESTIONS: readonly BankQuestion[] = [
   q("timeout-advice", "What should a customer do after a payment timeout?", "staff", "troubleshooting", { systems: 0.6, money: 0.9, time: 0.5 }, ["rb-wait"], "Wait two minutes before trying again, so they are not charged twice."),
   q("e311", "What does error E-311 mean?", "staff", "troubleshooting", { systems: 1, shipping: 0.6 }, ["rb-311"], "The delivery address failed the address check."),
   q("checkout-stuck", "A customer can't get through checkout. Where do I start?", "staff", "troubleshooting", { systems: 1, staff: 0.4, money: 0.2 }, ["rb-step"], "Ask which step fails and what message they see."),
+  // Questions that hinge on an exact code (lessons A11 and A14)
+  q("tr2p-delivery", "Can I have TR-2P delivered?", "customer", "product", { shipping: 1, tents: 0.2 }, ["tm-order"], "TR-2P is the replacement pole set for the Trailhead 2 tent. You can order it with that part code."),
+  q("e504-refund", "Should I refund a customer who hit E-504?", "staff", "troubleshooting", { returns: 0.8, money: 1, staff: 0.5 }, ["rb-504", "rb-wait"], "E-504 means the payment provider didn't answer in time. Ask them to wait two minutes before trying again, so they aren't charged twice."),
+  q("e311-what", "A customer sees E-311. What now?", "staff", "troubleshooting", { systems: 1, staff: 0.4 }, ["rb-311", "rb-postcode"], "The delivery address failed the check. Ask them to correct the postcode and submit the order again."),
   // Staff rules
   q("taxi-receipt", "Do I need a receipt for a $30 taxi?", "staff", "staff-rules", { money: 1, staff: 0.7 }, ["ex-receipt"], "Yes. Any claim over $25 needs a receipt."),
   q("dinner-claim", "What do I need to claim a $60 dinner on a work trip?", "staff", "staff-rules", { money: 1, staff: 0.8 }, ["ex-meals", "ex-receipt"], "Meals are paid back up to $40 a day, so you can claim up to $40, and you need a receipt."),

@@ -12,6 +12,8 @@ const ROWS = [
   ["filtering", "Filtering"],
   ["selective", "Very selective filters"],
   ["maxDimensions", "Most dimensions"],
+  ["keyword", "Keyword search"],
+  ["hybrid", "Hybrid search"],
 ] as const;
 
 type Row = (typeof ROWS)[number][0];

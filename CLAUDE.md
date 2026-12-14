@@ -98,8 +98,8 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - `data/types.ts`: the shared types above plus `LessonMeta`, `TopicMeta`.
 - `data/curriculum.ts`: the AI Developer path topics in roadmap order. A topic can set its own `levelTaglines`; read them with `levelTagline(topic, level)`.
 - `data/scenarios/acme.ts`: the Acme Outdoor facts that topics share as their running example. Import them; don't restate them.
-- `data/topics/rag/{corpus,questions,indexes,extractions}.ts`: RAG's knowledge base, question bank, searchable chunk sets and messy raw extractions. Import them only from lazily loaded code (animations, game logic). After editing a sentence, run `UPDATE_TOKENS=1 npx vitest run data/topics/rag`.
-- `lib/rag/`: the retrieval engine (toy embedding, chunking, search, text cleaning, a graph index, metadata filters). Every rank, score and verdict a learner sees is computed by it, never hand-written.
+- `data/topics/rag/{corpus,questions,indexes,extractions,evaluation}.ts`: RAG's knowledge base, question bank, searchable chunk sets, messy raw extractions and the retrieval test set with its configurations. Import them only from lazily loaded code (animations, game logic). After editing a sentence, run `UPDATE_TOKENS=1 npx vitest run data/topics/rag`.
+- `lib/rag/`: the retrieval engine (toy embedding, chunking, vector and BM25 keyword search, fusion, a toy reranker, metrics, `pipeline.ts` for a whole configuration, text cleaning, a graph index, metadata filters). Every rank, score and verdict a learner sees is computed by it, never hand-written.
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.

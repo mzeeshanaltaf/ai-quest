@@ -253,14 +253,20 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /**
-   * The vector stores the roadmap names. Checked 2026-12-14 against each project's own docs. Hybrid
-   * search is added in Phase 11.
+   * The vector stores the roadmap names. Checked 2026-12-14 against each project's own docs.
    * pgvector 1.0: https://github.com/pgvector/pgvector (README)
    * Qdrant: https://qdrant.tech/documentation/manage-data/indexing/ , /search/search/ , /manage-data/points/
    * Elasticsearch: https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector ,
    * /solutions/search/vector/knn/filtered-knn-search and /reference/query-languages/query-dsl/query-dsl-knn-query
    * OpenSearch: https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/
    * and /vector-search/filter-search-knn/efficient-knn-filtering/
+   * Hybrid search (`keyword`, `hybrid`):
+   * pgvector README "Hybrid Search"; https://www.postgresql.org/docs/current/textsearch-controls.html
+   * https://qdrant.tech/documentation/search/hybrid-queries/ and /manage-data/indexing/
+   * https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity and
+   * /rest-apis/reciprocal-rank-fusion; the licence from x-pack/plugin/rank-rrf/.../RRFRankPlugin.java
+   * https://docs.opensearch.org/latest/im-plugin/similarity/, /vector-search/ai-search/hybrid-search/
+   * and /search-plugins/search-pipelines/score-ranker-processor/
    */
   vectorStores: {
     pgvector: {
@@ -275,6 +281,8 @@ export const FACTS = {
       selective:
         "For a filter few rows match, an ordinary index on that column can be faster and exact. hnsw.max_scan_tuples caps how far a scan goes.",
       maxDimensions: "2,000 for an indexed vector column; 4,000 with the half-precision halfvec type.",
+      keyword: "PostgreSQL's own full-text search. Its ts_rank and ts_rank_cd ranking is not BM25.",
+      hybrid: "Run the two queries and merge them in your code, for example with RRF or a cross-encoder.",
       docs: "https://github.com/pgvector/pgvector",
       /** Names the lesson's SQL is built from. */
       code: {
@@ -295,6 +303,8 @@ export const FACTS = {
       filtering: "Payload filters are applied during the HNSW search. Index the payload fields you filter on.",
       selective: "An ACORN search option, and a switch to a full scan when very few points match.",
       maxDimensions: null,
+      keyword: "Sparse vectors with an IDF modifier, or BM25 scoring on a full-text index (from 1.20).",
+      hybrid: "One query with two prefetches, merged by RRF or DBSF. Its RRF constant is 2 unless you set k.",
       docs: "https://qdrant.tech/documentation/",
       /** Names the lesson's Python is built from (the official client). */
       code: {
@@ -316,6 +326,8 @@ export const FACTS = {
       filtering: "A filter inside the knn clause is applied during the search. A post_filter runs after it and can return fewer results.",
       selective: "An ACORN filter heuristic, and a fall back to exact search for some restrictive filters.",
       maxDimensions: "4,096",
+      keyword: "BM25, the default for text fields.",
+      hybrid: "An RRF retriever (rank_constant 60). RRF needs an Enterprise licence.",
       docs: "https://www.elastic.co/docs/solutions/search/vector/knn",
     },
     opensearch: {
@@ -328,6 +340,8 @@ export const FACTS = {
       filtering: "A filter inside the knn query is applied during the search (Faiss and Lucene). A post_filter can return fewer results.",
       selective: "It can switch to exact search over the matching documents.",
       maxDimensions: "16,000",
+      keyword: "BM25, the default similarity.",
+      hybrid: "A hybrid query, merged by score normalisation or by RRF (rank_constant 60, from 2.19).",
       docs: "https://docs.opensearch.org/latest/vector-search/",
     },
     asOf: "2026-12",
@@ -368,6 +382,66 @@ export const FACTS = {
           { name: "Google Document AI", does: "Turns unstructured documents into structured data.", docs: "https://docs.cloud.google.com/document-ai/docs/overview" },
           { name: "Azure Document Intelligence", does: "OCR and layout extraction on Azure.", docs: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview" },
         ],
+      },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * Examples of rerankers, not a ranking. Each page was read 2026-12-14.
+   */
+  rerankers: {
+    hosted: [
+      {
+        name: "Cohere Rerank",
+        models: "rerank-v5.0-pro and rerank-v5.0-fast",
+        docs: "https://docs.cohere.com/docs/rerank-overview",
+      },
+      { name: "Voyage AI rerankers", models: "rerank-3 and rerank-3-lite", docs: "https://docs.voyageai.com/docs/reranker" },
+      {
+        name: "Google ranking API",
+        models: "semantic-ranker-default and semantic-ranker-fast",
+        docs: "https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking",
+      },
+    ],
+    open: [
+      { name: "BAAI/bge-reranker-v2-m3", licence: "Apache 2.0", docs: "https://huggingface.co/BAAI/bge-reranker-v2-m3" },
+      {
+        name: "cross-encoder/ms-marco-MiniLM-L6-v2",
+        licence: "Apache 2.0",
+        docs: "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+      },
+      { name: "mixedbread-ai/mxbai-rerank-base-v2", licence: "Apache 2.0", docs: "https://huggingface.co/mixedbread-ai/mxbai-rerank-base-v2" },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * Built-in citation features for your own documents. Read 2026-12-14.
+   * https://platform.claude.com/docs/en/build-with-claude/citations and /search-results
+   * https://developers.openai.com/api/docs/guides/tools-file-search
+   * https://ai.google.dev/gemini-api/docs/file-search (redirects to aistudio.google.com/docs)
+   */
+  citations: {
+    providers: [
+      {
+        label: "Anthropic (Claude)",
+        how: "Set citations.enabled on the document or search result blocks you send.",
+        returns: "Each text block lists its citations: the quoted cited_text and where in your source it came from.",
+        note: "Can't be combined with structured outputs.",
+        docs: "https://platform.claude.com/docs/en/build-with-claude/citations",
+      },
+      {
+        label: "OpenAI",
+        how: "Add the hosted file_search tool over a vector store of your files, in the Responses API.",
+        returns: "file_citation annotations on the answer's text, with the file's ID and name.",
+        note: "The retrieved passages aren't returned unless you ask for them.",
+        docs: "https://developers.openai.com/api/docs/guides/tools-file-search",
+      },
+      {
+        label: "Google (Gemini)",
+        how: "Add the file_search tool over a File Search store.",
+        returns: "file_citation annotations on the answer's text, with the file name and source.",
+        note: "Features and limits differ by model.",
+        docs: "https://ai.google.dev/gemini-api/docs/file-search",
       },
     ],
     asOf: "2026-12",

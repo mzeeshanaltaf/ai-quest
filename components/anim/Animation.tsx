@@ -46,6 +46,11 @@ export const ANIMATIONS = {
   VectorRecord: lazy(() => import("./VectorRecord")),
   GraphHop: lazy(() => import("./GraphHop")),
   FilterFunnel: lazy(() => import("./FilterFunnel")),
+  TwoListsMerge: lazy(() => import("./TwoListsMerge")),
+  RerankShuffle: lazy(() => import("./RerankShuffle")),
+  CiteTrail: lazy(() => import("./CiteTrail")),
+  RecallMeter: lazy(() => import("./RecallMeter")),
+  KnowledgePipeline: lazy(() => import("./KnowledgePipeline")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

@@ -123,6 +123,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["hybrid search"],
     gameId: "hybrid-blender",
     animation: "TwoListsMerge",
+    available: true,
   },
   {
     slug: "reranking",
@@ -132,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["reranking"],
     gameId: "rerank-race",
     animation: "RerankShuffle",
+    available: true,
   },
   {
     slug: "citations",
@@ -141,6 +143,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["citations"],
     gameId: "cite-check",
     animation: "CiteTrail",
+    available: true,
   },
   {
     slug: "retrieval-evaluation",
@@ -150,6 +153,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["retrieval evaluation"],
     gameId: "retrieval-lab",
     animation: "RecallMeter",
+    available: true,
   },
   {
     slug: "knowledge-assistant",
@@ -159,6 +163,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["Company Knowledge Assistant"],
     gameId: "knowledge-builder",
     animation: "KnowledgePipeline",
+    available: true,
   },
 ];
 

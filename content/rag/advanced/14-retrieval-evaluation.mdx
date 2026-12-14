@@ -1,0 +1,115 @@
+<Step kind="explain" title="Measure the search">
+
+You can't improve retrieval you don't measure. Build a **test set**: real questions, each labelled with the passages that hold its answer. Run retrieval for every question and score the ranked results.
+
+Measure retrieval **on its own**, apart from the final answer. If the right chunk never arrives, no prompt can fix the answer.
+
+<Analogy>
+
+A spelling test with an answer key: you can see at once which words are wrong, and whether practice helped.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Count what came back">
+
+<Animation name="RecallMeter" />
+
+</Step>
+
+<Step kind="explain" title="Four numbers">
+
+For one question and its top **k** results:
+
+- **Hit rate@k:** did at least one right chunk make it?
+- **Recall@k:** what share of the right chunks made it?
+- **Precision@k:** what share of the top k is right?
+- **Reciprocal rank:** 1 divided by the rank of the first right one.
+
+Average them over the test set. The average reciprocal rank is called **MRR**.
+
+</Step>
+
+<Step kind="explain" title="One list, worked out">
+
+Three chunks are right. The top five come back like this: **no, yes, no, yes, no**.
+
+- Hit rate@5 is 1.
+- Recall@5 is 2 of 3, or 0.67.
+- Precision@5 is 2 of 5, or 0.4.
+- The reciprocal rank is 1/2: the first right one is second.
+
+</Step>
+
+<Step kind="explain" title="Building the set">
+
+- Take questions from users, logs and support tickets, labelled by someone who knows the documents.
+- Label the **evidence text**, not chunk IDs: the IDs change when you re-chunk.
+- Include several kinds: codes, paraphrases, staff rules, and questions with no answer.
+- A model can write questions from your chunks for a quick start. Read them: they tend to reuse the chunk's own words.
+
+Start with a few dozen. Re-run them after every change to parsing, chunking, embeddings, filters or reranking, and compare by category, as with [prompt versions](/learn/prompt-engineering/advanced/prompt-versioning). Judging the answers themselves belongs to AI Evaluation & Security.
+
+</Step>
+
+<Step kind="game" title="Read the numbers, then decide">
+
+<Game id="retrieval-lab" />
+
+</Step>
+
+<Step kind="check" title="Third place">
+
+<Check
+  type="mcq"
+  question="The right chunk is at rank 3, and it is the only right one. What is the reciprocal rank?"
+  options={[
+    { text: "1/3", why: "Right. 1 divided by the rank of the first right result." },
+    { text: "3", why: "The reciprocal is 1 divided by the rank." },
+    { text: "1", why: "That would be first place." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Good answers?">
+
+<Check
+  type="true-false"
+  question="If the final answers look good, retrieval doesn't need its own tests."
+  answer={false}
+  why="False. A few good-looking answers can hide questions where the right chunk never arrives."
+/>
+
+</Step>
+
+<Step kind="check" title="What to label">
+
+<Check
+  type="mcq"
+  question="Why label the evidence text rather than chunk IDs?"
+  options={[
+    { text: "Chunk IDs change when you re-chunk", why: "Right. The text that answers the question stays the same." },
+    { text: "IDs are too long to type", why: "Length isn't the problem." },
+    { text: "Models can't read IDs", why: "This is about your test set, not the model." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Test set", definition: "Questions with the evidence that answers them, run after every change." },
+    { term: "Hit rate@k", definition: "The share of questions with a right chunk in the top k." },
+    { term: "Recall@k", definition: "The share of the right chunks that made the top k." },
+    { term: "Precision@k", definition: "The share of the top k that is right." },
+    { term: "MRR", definition: "The average of 1 / rank of the first right result." },
+  ]}
+/>
+
+</Step>

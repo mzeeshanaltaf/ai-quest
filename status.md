@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 11, [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md). Read the Phase 10 handoff notes (the new engine modules and what `pipeline.ts` can reuse) and Phase 9's (corpus changes can move game results).
-**Last updated:** 2026-12-14 (Phase 10 done: RAG's Intermediate level)
+**Next up:** Phase 12, [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md). Read the Phase 11 handoff notes (the finished `lib/rag/` API and what later topics can reuse) and Phase 6's (adding a live topic).
+**Last updated:** 2026-12-14 (Phase 11 done: RAG is complete)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -18,7 +18,7 @@
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ✅ Done | 2026-12-14 |
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ✅ Done | 2026-12-14 |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ✅ Done | 2026-12-14 |
-| 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
+| 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ✅ Done | 2026-12-14 |
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
@@ -141,15 +141,15 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 11: RAG, Advanced & topic finish
-- [ ] Hybrid part of `FACTS.vectorStores`, `FACTS.rerankers`, `FACTS.citations`, verified with `asOf`
-- [ ] `lib/rag/bm25.ts`, `fusion.ts`, `rerank.ts`, `metrics.ts`, `pipeline.ts` + tests
-- [ ] Advanced lessons 11–15 (MDX), lesson 15 the capstone
-- [ ] Animations: TwoListsMerge, RerankShuffle, CiteTrail, RecallMeter, KnowledgePipeline
-- [ ] Games: hybrid-blender, rerank-race, cite-check, retrieval-lab, knowledge-builder
-- [ ] Advanced review; "Topic complete" with AI Agents up next
-- [ ] Quality bar for a new topic, over all 15 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Hybrid part of `FACTS.vectorStores`, `FACTS.rerankers`, `FACTS.citations`, verified with `asOf`
+- [x] `lib/rag/bm25.ts`, `fusion.ts`, `rerank.ts`, `metrics.ts`, `pipeline.ts` + tests
+- [x] Advanced lessons 11–15 (MDX), lesson 15 the capstone
+- [x] Animations: TwoListsMerge, RerankShuffle, CiteTrail, RecallMeter, KnowledgePipeline
+- [x] Games: hybrid-blender, rerank-race, cite-check, retrieval-lab, knowledge-builder
+- [x] Advanced review; "Topic complete" with AI Agents up next
+- [x] Quality bar for a new topic, over all 15 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 12: AI Agents, setup & Beginner
 - [ ] Four live topics: manifest (16 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 5]`
@@ -830,6 +830,77 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - A feature of a tool can flip between versions (pgvector 1.0 made iterative index scans the default): read the current docs, not only the old section headings.
 - Stopping a background `next start` or `next dev` still leaves the child `node` process on the port: stop it by PID.
 
+### Phase 11 (2026-12-14)
+**What exists**
+- RAG is complete: all 15 lessons are `available`, with 3 reviews. Its hub shows "Topic complete" with AI Agents "coming soon". Three of the seven topics are finished.
+- Content: `content/rag/advanced/11…15-*.mdx` (10 steps each). Review: `data/topics/rag/reviews/advanced.ts` (two capstone questions tagged `knowledge-assistant`).
+- Animations: TwoListsMerge, RerankShuffle, CiteTrail, RecallMeter, KnowledgePipeline, each with its inputs in a data file (`mergeData.ts`, `shuffleData.ts`, `citeData.ts`, `recallData.ts`, `knowledgeData.ts`).
+- `FACTS.vectorStores` entries gained `keyword` and `hybrid`; new `FACTS.rerankers` and `FACTS.citations`, shown by `<RerankerNotes />` and `<CitationNotes />` in `components/lesson/FactExamples.tsx`.
+- `data/topics/rag/evaluation.ts`: the 12-question `TEST_SET` (4 categories), the 3 `CONFIGURATIONS` and `runConfiguration`, shared by Retrieval Lab and RecallMeter.
+- Tests: `lib/rag/advanced.test.ts`, `components/games/rag-advanced.test.ts`, `components/anim/ragAdvanced.test.ts`. 569 tests, none skipped.
+
+**The whole topic** (lesson ID is `rag/<level>/<slug>`)
+
+| # | Level | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|---|
+| 1 | beginner | `rag-pipeline` | RagFlow | `pipeline-detective` | 8 | `TRACES`, `orderScore` |
+| 2 | beginner | `chunking` | ChunkSlicer | `chunk-chopper` | 9 | `runTest(round, settings)` |
+| 3 | beginner | `embeddings` | EmbedTwice | `same-space` | 8 | `scores`, `closest`, `MISTAKES` |
+| 4 | beginner | `similarity-search` | CosineCompass | `top-k-tuner` | 10 | `kResult`, `thresholdResult` |
+| 5 | beginner | `grounding` | GroundedOrNot | `stay-grounded` | 9 | `CASES`, `chipScore` |
+| 6 | intermediate | `parsing-ocr` | ParseLayers | `clean-the-extract` | 8 | `evaluate(round, tools)` |
+| 7 | intermediate | `metadata` | ChunkTags | `tag-the-chunk` | 8 | `meets`, `headerRank` |
+| 8 | intermediate | `vector-databases` | VectorRecord | `index-keeper` | 9 | `EVENTS`, `situationPoint` |
+| 9 | intermediate | `vector-search` | GraphHop | `graph-hopper` | 11 | `measure(batch, breadth)` |
+| 10 | intermediate | `metadata-filtering` | FilterFunnel | `filter-first` | 10 | `runCase(user, setup)` |
+| 11 | advanced | `hybrid-search` | TwoListsMerge | `hybrid-blender` | 8 | `winners(query)`, `blend(weight)` |
+| 12 | advanced | `reranking` | RerankShuffle | `rerank-race` | 7 | `race(item)`, `FAILURES` |
+| 13 | advanced | `citations` | CiteTrail | `cite-check` | 12 | `verdict(claim, sources)` |
+| 14 | advanced | `retrieval-evaluation` | RecallMeter | `retrieval-lab` | 7 | `exercises()`, `table()`, `decisions(rows)` |
+| 15 | advanced | `knowledge-assistant` | KnowledgePipeline | `knowledge-builder` | 12 | `runTask(design, task)`, `culprits`, `score` |
+
+**The finished `lib/rag/` API** (all pure; none of it imports data)
+
+| Module | Exports |
+|---|---|
+| `vectors` | `dot`, `norm`, `normalize`, `cosine`, `mean(vectors, weights?)` |
+| `toyEmbed` | `CONCEPTS`, `embed(concepts)`, `embedChunk(concepts[], weights?, header?)`, `asOtherModel`, `TOY_EMBEDDING_LABEL` |
+| `chunk` | `chunkDocument(doc, { strategy, size, overlap?, header? })`, `chunkAll(docs, options)` |
+| `search` | `search(vector, items, { k?, threshold? })` → `Hit[]`, `isRelevant`, `covers` |
+| `filter` | `Filter`, `Role`, `ACCESS`, `matches`, `filteredSearch`, `leaks` |
+| `clean`, `ann` | as in the Phase 10 notes |
+| `bm25` | `terms(text)`, `buildBm25(items)`, `idf`, `bm25Score`, `bm25Search(index, query, { k?, allow? })` |
+| `fusion` | `RRF_CONSTANT`, `reciprocal(rank)`, `rrf(lists, { constant?, k? })`, `weighted(keyword, vector, weight, { k? })`; hits carry their `ranks` |
+| `rerank` | `rerank({ text, vector }, hits, { k?, threshold? })` → hits with `before`, `best`, `matched`; `rerankScore`, `TERM_BONUS`, `CODE_BONUS`, `TOY_RERANKER_LABEL` |
+| `metrics` | `hitAt`, `recallAt`, `precisionAt`, `reciprocalRank`, `average` |
+| `pipeline` | `buildIndex(docs, chunking)`, `firstStage`, `retrieve(index, query, config)` with `config = { search, filter?, filterMode?, rerank?, candidates?, k }`, `evaluate(index, questions, config)` → `{ results, overall, byCategory }`, `judgeResults`, `summarize` |
+
+A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
+
+**For Phase 12 and later**
+- Four live topics: add `ai-agents` to `SIZES` in `topics.test.ts`; the RAG hub's "Up next" links to it by itself once it is `live`.
+- Copy that names the live topics: `components/landing/Faq.tsx` (two answers), `components/landing/PathTrail.tsx`, `README.md`.
+- AI Agents' `search_help` and the Phase 14 RAG worker can call `retrieve` on `HELP_INDEX`'s documents. Keyword search needs only the query's text; vector search and reranking need hand-written `concepts` for every query, so agent queries have to be scripted.
+- The staff index (`STAFF_INDEX`) holds current English documents without the managers' ones or the unread scan.
+
+**Changing the corpus or the question bank**
+- Every Advanced result is computed, so a new sentence, weight or question can move one. `rag-advanced.test.ts` holds the outcomes the games rely on: who finds each Hybrid Blender answer, the passing weights (only 0.55–0.65), the Retrieval Lab table, and that every wrong capstone pick breaks a question.
+- A new error or part code question belongs in the bank with its evidence; give the chunk that holds the code a test.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- From a clean browser at 360px: all 15 lessons and 3 reviews completed, ending in "Topic complete" with "Up next: AI Agents (coming soon)". The reviews were answered at random; only that they finish and save was checked.
+- The five new games reach full score in their lessons at 360 and 1280px, and by keyboard in the arcade at 414px with no lost focus. All 15 RAG games reach a result in the arcade and keep a best after reload (the 10 older ones by random clicking).
+- All 15 lessons with every step shown: no overflow, no axe violations, no button under 44px, description and canonical present. `/progress` and the three arcades cover all three topics.
+- The capstone with every pick wrong names the stages for each failure; with only the access filter wrong, the pay question leaks.
+- Still pictures for the five new animations under both motion settings; no page loads the corpus before its animation or game step.
+- Lighthouse 100 in all categories on `/`, `hybrid-search` and `knowledge-assistant`.
+- Regression: one lesson from each level of the two earlier topics (games opened and skipped), and `rag/intermediate/metadata-filtering`.
+- No console messages on a dev server over `/`, `/learn`, `/progress`, the RAG hub, arcade, reviews, all 15 lessons and the five new games.
+
+**Gotchas**
+- A button name with an `sr-only` suffix reads as `Pick this one : Tracking` to Playwright: match with a pattern.
+- A small toy index makes one failure look large: two paraphrases that hybrid search misses took RecallMeter's B to 0% there. Choose an animation's sample questions with that in mind.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -958,6 +1029,15 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - 2026-12-14 · 10 · Filter First searches the top 2, gives one run per user, and gives 2 points only if no result is archived or in another language, besides no leak · with the top 2, post-filtering visibly starves a search; the curriculum names only “evidence in, nothing restricted”.
 - 2026-12-14 · 10 · `FACTS.vectorStores` also holds the SQL and client names the samples are built from (`components/lesson/vectorSamples.ts`) · lesson I8 then has no hand-typed operator or call.
 
+- 2026-12-14 · 11 · The toy reranker gives a term with a digit in it (a code) a bonus of 0.3, against 0.05 for a word · with one small bonus it pushed the right chunk down for code questions, which would teach that real rerankers can't see codes.
+- 2026-12-14 · 11 · BM25 drops Lucene's classic English stop words, does no stemming, and keeps a hyphenated term with a digit whole · the usual defaults, and lesson A11 says words must match.
+- 2026-12-14 · 11 · In `pipeline.ts`, recall counts the evidence sentences found, not chunks · the number stays comparable when the chunking changes, which is why lesson A14 labels evidence text.
+- 2026-12-14 · 11 · Three questions joined the bank (`tr2p-delivery`, `e504-refund`, `e311-what`). Hybrid Blender accepts either chunk that names TR-2P, and it and Rerank Race search the staff index (the screen says so).
+- 2026-12-14 · 11 · Hybrid Blender's round 2 gives 4 tries on a 0.05-step slider; only 0.55–0.65 passes all six · the curriculum names no limit, and live ticks would give the points away.
+- 2026-12-14 · 11 · Retrieval Lab's “codes matter most” answer is B, not C · computed: the reranked C still misses one code question, so the best overall setup is not the best for the category asked about.
+- 2026-12-14 · 11 · The capstone keeps room for 110 tokens of sources and reranks 8 candidates, words its TR-2P and dinner questions itself, and reads two columns across as a third parsing option · so every wrong pick breaks a question through the engine alone. The stage to blame is computed; the model's wrong replies are authored.
+- 2026-12-14 · 11 · TwoListsMerge asks “E-504 error when paying” (the E-504 chunk is #2 by vector), not “E-504 at checkout” (#6 in the curriculum), and RerankShuffle's first candidate drops to #5, not #6 · “at checkout” tied the two chunks after merging, and both ranks are computed.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -988,11 +1068,16 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - `FACTS.parsingTools` is one line per tool from each project’s page, through a summarising fetch.
 - Phase 10’s lessons, extractions, game scenarios and review are written and checked by Claude only. Worth a human's eye: the right operation in each Index Keeper event, the acceptable choices in Graph Hopper's three situations, and Tag the Chunk's hand-written weights.
 
+- Phase 11's lessons, game scenarios and review are written and checked by Claude only. Worth a human's eye: the Cite Check verdicts, Rerank Race's three failures, the capstone's authored wrong answers, and whether the toy reranker's code bonus and the Retrieval Lab result (hybrid without reranking wins on codes) teach the right lesson.
+- Phase 11 facts, checked 2026-12-14 through fetching agents. Hard to confirm:
+  - Elasticsearch's Enterprise licence for RRF was read from the source on the main branch; the subscriptions page's tier marks didn't come through.
+  - The reranker pages' model names are what each page listed; some change often.
+  - Google's File Search page redirects and its limits were only summarised, so the lesson says only that features differ by model.
+
 **Not checked**
 - Real phones, Safari and Firefox.
-- Lighthouse on most Prompt Engineering pages: in Phase 8 only two Advanced lessons and `/` were run (100 in all categories).
+- Lighthouse on most Prompt Engineering and RAG pages: in Phase 8 two Advanced lessons and `/`, in Phase 11 two Advanced RAG lessons and `/` (all 100).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
-- Lighthouse on any Phase 10 page. Phase 11's quality bar covers all 15 RAG lessons.
 
 **Minor**
 - The "Motion settings" link under a still animation is a link inside a sentence, so it is 18–38px tall, not 44. WCAG exempts inline links; it is the one exception to Phase 8's 44px check.
@@ -1000,6 +1085,7 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
 - ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
+- When the capstone leaks, the reply shown is the first restricted sentence sent, which may not be about the question asked.
 - A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.
 - Nothing remembers that a lesson was rated, so the question is asked again each time its end is reached.
 - With "Reduce motion" chosen on a device that allows motion, an entrance effect can start on first load before the setting applies.

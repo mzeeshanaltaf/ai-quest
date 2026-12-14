@@ -48,6 +48,8 @@ export interface ChunkPart {
   sentenceId: string;
   text: string;
   tokens: number;
+  /** The sentence's concept weights, for the reranker, which reads sentences one at a time. */
+  concepts: Concepts;
   /** False when a cut fell inside the sentence. */
   whole: boolean;
 }

@@ -42,6 +42,7 @@ const whole = ({ sentence }: Placed): ChunkPart => ({
   sentenceId: sentence.id,
   text: sentence.text,
   tokens: sentence.pieces.length,
+  concepts: sentence.concepts,
   whole: true,
 });
 
@@ -90,6 +91,7 @@ function slice(items: readonly Placed[], size: number, overlap: number): Draft[]
         sentenceId: item.sentence.id,
         text: pieces.join("").trim(),
         tokens: pieces.length,
+        concepts: item.sentence.concepts,
         whole: pieces.length === item.sentence.pieces.length,
       });
       from = to;

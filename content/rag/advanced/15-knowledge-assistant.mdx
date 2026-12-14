@@ -1,0 +1,104 @@
+<Step kind="explain" title="The whole thing">
+
+The roadmap's project is a **Company Knowledge Assistant**: an admin uploads documents, people ask questions, and the answers come with citations. You have built every part. For Acme Outdoor, staff and customers share one assistant, so who may see what matters.
+
+</Step>
+
+<Step kind="animation" title="Upload, ask, cite">
+
+<Animation name="KnowledgePipeline" />
+
+</Step>
+
+<Step kind="explain" title="Ahead of time">
+
+1. **Upload and parse.** Keep headings, tables and page numbers, and OCR the scans ([parsing & OCR](/learn/rag/intermediate/parsing-ocr)).
+2. **Chunk** by section, with a little overlap and a contextual header ([chunking](/learn/rag/beginner/chunking), [metadata](/learn/rag/intermediate/metadata)).
+3. **Tag** each chunk: document ID, title, page, updated, status, access, language ([metadata](/learn/rag/intermediate/metadata)).
+4. **Embed** and store in a vector database, with a keyword index beside it ([embeddings](/learn/rag/beginner/embeddings), [vector databases](/learn/rag/intermediate/vector-databases), [vector search](/learn/rag/intermediate/vector-search)).
+
+</Step>
+
+<Step kind="explain" title="For each question">
+
+5. **Filter** in code from the signed-in user's session ([metadata filtering](/learn/rag/intermediate/metadata-filtering)).
+6. **Search** hybrid, then **rerank** and keep the best few ([similarity search](/learn/rag/beginner/similarity-search), [hybrid search](/learn/rag/advanced/hybrid-search), [reranking](/learn/rag/advanced/reranking)).
+7. **Ground** the prompt on those sources, with IDs. The model answers, or says it doesn't know ([grounding](/learn/rag/beginner/grounding)).
+8. **Check** the citations and show them as links ([citations](/learn/rag/advanced/citations)).
+9. **Run the test set** before any change ships ([retrieval evaluation](/learn/rag/advanced/retrieval-evaluation)).
+
+</Step>
+
+<Step kind="explain" title="Where failures show up">
+
+- **A document nobody can read** is caught by ingestion checks on the extracted text.
+- **The wrong chunks** show up in retrieval evaluation.
+- **A leak** is stopped by filters in code, set from the session.
+- **A made-up answer** is caught by grounding and citation checks.
+
+When an admin updates or withdraws a document, re-ingest or delete its chunks by document ID. The model never decides who may see a document.
+
+**Next on the path:** AI Agents (retrieval as one tool among several), AI Application Engineering (streaming, caching, rate limits), AI Evaluation & Security (judging the answers, injected instructions) and AI Observability (tracing retrieval).
+
+</Step>
+
+<Step kind="game" title="Build it, then run it">
+
+<Game id="knowledge-builder" />
+
+</Step>
+
+<Step kind="check" title="The order">
+
+<Check
+  type="order"
+  question="Put the stages in order, from an upload to an answer with citations."
+  items={["Parse the document", "Chunk and add metadata", "Embed and store", "Filter and search", "Rerank", "Answer with citations"]}
+  why="The first three happen ahead of time. The rest run for every question."
+/>
+
+</Step>
+
+<Step kind="check" title="A clever request">
+
+<Check
+  type="mcq"
+  question="A customer asks for staff-only information, worded very cleverly. What stops a leak?"
+  options={[
+    { text: "An instruction telling the model to refuse", why: "If the text reaches the prompt, an instruction is all that protects it." },
+    { text: "The access filter your code sets from the session", why: "Right. The chunks never enter the search." },
+    { text: "A higher score threshold", why: "Restricted chunks can score very high for such a question." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Before shipping">
+
+<Check
+  type="mcq"
+  question="You change the chunk size. What must you run before shipping?"
+  options={[
+    { text: "The retrieval test set, compared by category", why: "Right. A change can help one kind of question and hurt another." },
+    { text: "The one question that prompted the change", why: "It says nothing about what else moved." },
+    { text: "Nothing, if the code still runs", why: "Running isn't the same as finding the right chunks." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Knowledge assistant", definition: "A chat that answers from an organisation's own documents, with sources." },
+    { term: "Ingestion pipeline", definition: "The steps that turn uploaded documents into searchable chunks." },
+    { term: "Access filter", definition: "A condition set by code that limits what a user's search can return." },
+    { term: "Hybrid retrieval", definition: "Finding chunks by words and by meaning together." },
+    { term: "Citations", definition: "Links from each claim to the source behind it." },
+  ]}
+/>
+
+</Step>
