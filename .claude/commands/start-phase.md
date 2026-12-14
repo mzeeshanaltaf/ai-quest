@@ -27,4 +27,4 @@ You are starting a new implementation session for **AI Quest**. Each phase runs 
 - Implement only this phase's scope.
 - Any deviation from the plan or a CLAUDE.md contract goes in status.md's Decisions log right away.
 - Follow the curriculum doc for lesson content.
-- Commits, pushes and anything outward-facing need the user's approval.
+- Commits, pushes and anything outward-facing need the user's approval. The exception is `/end-phase`, which always commits and pushes to `main`.

@@ -1,0 +1,118 @@
+<Step kind="explain" title="Never trust it blindly">
+
+Treat what a model returns the way you treat input from a stranger on the internet. It is usually fine. Your code must be ready for when it isn't.
+
+"Usually fine" is the trap: an app that acts on every reply works in the demo, then refunds an order that doesn't exist.
+
+</Step>
+
+<Step kind="explain" title="Four layers">
+
+Check in this order. Each layer assumes the one before it passed.
+
+1. **Parse:** is it valid JSON at all?
+2. **Schema:** right fields, right types, allowed values?
+3. **Values:** does it make sense against your data? Does the order exist and belong to this customer, and is the date in the future?
+4. **Safe to use:** can it go where it is going? Text with HTML in it must not be shown as HTML.
+
+A schema can't tell you that order `A-10999` was never placed. Only your database can.
+
+</Step>
+
+<Step kind="animation" title="Four sieves">
+
+<Animation name="ValidationLayers" />
+
+</Step>
+
+<Step kind="explain" title="Retry, then fall back">
+
+When a check fails, send the error back with the original request, so the model can fix that one thing. This is a **repair loop**. Limit it to one or two retries, then use a **fallback**: a safe default, a "we'll get back to you" reply or a person.
+
+```python
+for attempt in range(3):  # one try, then two retries
+    reply = ask_model(prompt)
+    try:
+        refund = Refund.model_validate_json(reply)  # parse and schema
+        check_values(refund)  # against your own data
+        break
+    except ValueError as error:  # ValidationError is a ValueError
+        prompt = with_error(prompt, reply, error)
+else:
+    send_to_human(ticket)
+```
+
+</Step>
+
+<Step kind="explain" title="Output is never a command">
+
+Model output that becomes HTML, SQL, a shell command or a link is a way in for an attacker: someone can write text that steers what the model says. Escape it, use parameters in queries, and never run it as code. The AI Evaluation & Security topic goes into the attacks.
+
+<Callout type="tip">
+
+Log every failure and count them by layer. A jump after you change a prompt is a sign that the change broke something.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Guard the pipeline">
+
+<Game id="guard-the-pipeline" />
+
+</Step>
+
+<Step kind="check" title="In what order?">
+
+<Check
+  type="order"
+  question="Put the four checks in the order a reply should go through them."
+  items={["Parse the text", "Check it against the schema", "Check the values against your data", "Make it safe for where it is going"]}
+  why="You can't check fields you haven't parsed, or look up a value of the wrong type."
+/>
+
+</Step>
+
+<Step kind="check" title="An order that isn't there">
+
+<Check
+  type="mcq"
+  question="A reply fits the schema and names an order that doesn't exist. Which layer should catch it?"
+  options={[
+    { text: "Parse", why: "It parsed: the JSON is fine." },
+    { text: "Schema", why: "The schema knows the shape of an ID, not which orders you have." },
+    { text: "Values", why: "Right. That is a lookup in your own data." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="check" title="Still wrong">
+
+<Check
+  type="mcq"
+  question="The reply still fails after two retries. What should happen?"
+  options={[
+    { text: "Keep retrying until it passes", why: "That can loop for a long time and cost money on every turn." },
+    { text: "Use the last reply anyway", why: "It failed your checks. Acting on it is what the checks prevent." },
+    { text: "Fall back to a safe default or a person", why: "Right. Decide the fallback before you need it." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Validation", definition: "Checking output before your code acts on it." },
+    { term: "Retry", definition: "Asking again, a limited number of times." },
+    { term: "Repair loop", definition: "Sending the error back so the model can fix its answer." },
+    { term: "Fallback", definition: "The safe thing to do when the checks keep failing." },
+    { term: "Untrusted output", definition: "Model output, treated like input from a stranger." },
+  ]}
+/>
+
+</Step>

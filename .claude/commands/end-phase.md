@@ -17,5 +17,8 @@ Wrap up the current AI Quest phase so a fresh session can pick up without this c
    - Update **Known issues**.
    - Set **Next up** to the next phase plan, and update **Last updated**.
 3. **Update `CLAUDE.md`** only if a project-wide contract or convention changed (e.g. the step-index mechanism, store action names). Don't edit the phase plan files; deviations go in the decisions log.
-4. **Commit:** show `git status`, propose a commit message (`Phase N: <summary>`), and ask the user before committing. Don't push unless asked.
-5. **Close:** give a short summary for the user: what was built, what is left over, and which phase to start next with `/start-phase` in a new session.
+4. **Commit and push:** always do both, without asking. The user has approved this for every `/end-phase` run.
+   - Show `git status`. The repo is public, so leave out secrets and local files such as `.env.local`.
+   - Commit everything else from the phase on `main` with the message `Phase N: <summary>`.
+   - Push to `origin main`. If the push is rejected, don't force it: report it to the user.
+5. **Close:** give a short summary for the user: what was built, what is left over, the commit that was pushed, and which phase to start next with `/start-phase` in a new session.

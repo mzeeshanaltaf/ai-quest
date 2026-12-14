@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import Feedback from "@/components/games/kit/Feedback";
 import GameButton, { type ChoiceState } from "@/components/games/kit/GameButton";
 import Button from "@/components/ui/Button";
+import CodeBlock from "@/components/ui/CodeBlock";
 import type { Question } from "@/data/types";
 import { useKeepFocus } from "@/hooks/useKeepFocus";
 import { announce } from "@/lib/announce";
@@ -61,6 +62,13 @@ export default function QuestionCard({ question, mode, solved = false, onFirstAn
       className="rounded-card border border-line bg-white p-4 shadow-soft focus-visible:outline-none sm:p-5"
     >
       <p className="text-lg leading-snug font-semibold">{prompt}</p>
+      {question.exhibits && (
+        <div className={`mt-3 grid gap-3 ${question.exhibits.length > 1 ? "sm:grid-cols-2" : ""}`}>
+          {question.exhibits.map((exhibit) => (
+            <CodeBlock key={exhibit.label} label={exhibit.label} code={exhibit.code} />
+          ))}
+        </div>
+      )}
       <div className="mt-4">
         {question.type === "mcq" && <Mcq question={question} {...part} />}
         {question.type === "true-false" && <TrueFalse question={question} {...part} />}

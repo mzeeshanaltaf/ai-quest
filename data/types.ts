@@ -60,15 +60,22 @@ export interface LessonMeta {
   available: boolean;
 }
 
+/** A block of code or data a question is about, shown under it; two sit side by side. */
+export interface Exhibit {
+  label: string;
+  code: string;
+}
+
 /** A check in a lesson, or a question in a level review. */
-export type Question =
+export type Question = { exhibits?: Exhibit[] } & (
   | { type: "mcq"; question: string; options: { text: string; why: string }[]; answer: number }
   | { type: "true-false"; question: string; answer: boolean; why: string }
   /** `items` are in the correct order; they are scrambled on screen. */
   | { type: "order"; question: string; items: string[]; why: string }
   | { type: "match"; question: string; pairs: { left: string; right: string }[]; why: string }
   /** A number guess, correct within `answer ± tolerance`. */
-  | { type: "estimate"; question: string; answer: number; tolerance: number; min: number; max: number; why: string };
+  | { type: "estimate"; question: string; answer: number; tolerance: number; min: number; max: number; why: string }
+);
 
 export type ReviewQuestion = Question & {
   id: string;

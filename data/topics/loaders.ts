@@ -9,6 +9,7 @@ import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
 import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
+import { INTERMEDIATE_REVIEW as PROMPT_INTERMEDIATE_REVIEW } from "./prompt-engineering/reviews/intermediate";
 
 export interface LessonModule {
   default: ComponentType;
@@ -42,6 +43,10 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "beginner/system-instructions": () => import("@/content/prompt-engineering/beginner/02-system-instructions.mdx"),
     "beginner/few-shot-prompting": () => import("@/content/prompt-engineering/beginner/03-few-shot-prompting.mdx"),
     "beginner/prompt-templates": () => import("@/content/prompt-engineering/beginner/04-prompt-templates.mdx"),
+    "intermediate/structured-outputs": () => import("@/content/prompt-engineering/intermediate/05-structured-outputs.mdx"),
+    "intermediate/json-schema": () => import("@/content/prompt-engineering/intermediate/06-json-schema.mdx"),
+    "intermediate/pydantic": () => import("@/content/prompt-engineering/intermediate/07-pydantic.mdx"),
+    "intermediate/output-validation": () => import("@/content/prompt-engineering/intermediate/08-output-validation.mdx"),
   },
 };
 
@@ -56,5 +61,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
-  "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW },
+  "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW },
 };

@@ -108,6 +108,75 @@ export const FACTS = {
     ],
     asOf: "2026-12",
   },
+  /**
+   * Getting JSON that follows a schema. Checked 2026-12-13.
+   * OpenAI: https://developers.openai.com/api/docs/guides/structured-outputs
+   * Anthropic: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+   * Google: https://ai.google.dev/gemini-api/docs/structured-output?generate-content=true (generateContent)
+   */
+  structuredOutputs: {
+    openai: {
+      feature: "Structured Outputs",
+      request: 'text.format = { type: "json_schema", name, schema, strict: true }',
+      jsonOnly: 'JSON mode: text.format = { type: "json_object" }. Valid JSON, not your fields.',
+      schemaRules:
+        "Every property must be listed in required, and every object needs additionalProperties: false. For an optional value, allow null.",
+      refusal: 'A content part with type "refusal" instead of your JSON.',
+      pydantic: "client.responses.parse(..., text_format=Ticket)",
+      zod: 'zodTextFormat(Ticket, "ticket") from openai/helpers/zod',
+      docs: "https://developers.openai.com/api/docs/guides/structured-outputs",
+    },
+    anthropic: {
+      feature: "JSON outputs (structured outputs)",
+      request: 'output_config.format = { type: "json_schema", schema }',
+      jsonOnly: "No schema-free JSON mode is documented.",
+      schemaRules:
+        "Objects need additionalProperties: false, and properties you leave out of required are optional. The API doesn't enforce minimum or maximum, so the SDK checks them afterwards.",
+      refusal: 'stop_reason: "refusal". The reply may not match the schema.',
+      pydantic: "client.messages.parse(..., output_format=Ticket)",
+      zod: "zodOutputFormat(Ticket) from @anthropic-ai/sdk/helpers/zod",
+      docs: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    },
+    google: {
+      feature: "Structured outputs",
+      request: 'response_mime_type = "application/json", response_json_schema = schema',
+      jsonOnly: "The guide only shows the JSON type together with a schema.",
+      schemaRules: "A subset of JSON Schema. The model ignores properties it doesn't support, so validate what you care about.",
+      refusal: "Not in the guide. A blocked reply ends with a finishReason such as SAFETY.",
+      pydantic: "Send Ticket.model_json_schema(), then Ticket.model_validate_json(response.text)",
+      zod: "Send z.toJSONSchema(Ticket) as responseJsonSchema",
+      docs: "https://ai.google.dev/gemini-api/docs/structured-output?generate-content=true",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * The Pydantic the lessons follow. The messages are what Pydantic 2.14.4 printed for JSON input
+   * (`model_validate_json`), checked 2026-12-13; `{…}` is filled in by `lib/pydanticSim.ts`.
+   * https://docs.pydantic.dev/latest/errors/validation_errors/
+   */
+  pydantic: {
+    version: "v2",
+    checkedWith: "2.14.4",
+    messages: {
+      missing: "Field required",
+      string_type: "Input should be a valid string",
+      string_pattern_mismatch: "String should match pattern '{pattern}'",
+      int_type: "Input should be a valid integer",
+      int_parsing: "Input should be a valid integer, unable to parse string as an integer",
+      int_from_float: "Input should be a valid integer, got a number with a fractional part",
+      float_type: "Input should be a valid number",
+      float_parsing: "Input should be a valid number, unable to parse string as a number",
+      bool_type: "Input should be a valid boolean",
+      bool_parsing: "Input should be a valid boolean, unable to interpret input",
+      literal_error: "Input should be {expected}",
+      list_type: "Input should be a valid array",
+      greater_than_equal: "Input should be greater than or equal to {limit}",
+      less_than_equal: "Input should be less than or equal to {limit}",
+      model_type: "Input should be an object",
+      json_invalid: "Invalid JSON: {detail}",
+    },
+    asOf: "2026-12",
+  },
   /** Examples of open-weights model families and of tools that run them. Not a ranking. */
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],

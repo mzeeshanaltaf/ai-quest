@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 7, [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md). Read the Phase 6 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
-**Last updated:** 2026-12-13 (Phase 6 done)
+**Next up:** Phase 8, [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md). Read the Phase 6 and Phase 7 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
+**Last updated:** 2026-12-13 (Phase 7 done)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -14,7 +14,7 @@
 | 4 | [Advanced level, progress dashboard & arcade](docs/plan/phase-4-advanced-level-and-progress.md) | ✅ Done | 2026-12-13 |
 | 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ✅ Done | 2026-12-13 |
 | 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ✅ Done | 2026-12-13 |
-| 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ⬜ Not started | |
+| 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ✅ Done | 2026-12-13 |
 | 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ⬜ Not started | |
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
@@ -101,13 +101,13 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 7: Prompt Engineering, Intermediate
-- [ ] `FACTS.structuredOutputs` and `FACTS.pydantic`, verified with `asOf`
-- [ ] `lib/jsonSchema.ts` (subset validator) and `lib/pydanticSim.ts` + tests
-- [ ] Intermediate lessons 05–08 (MDX)
-- [ ] Animations: ConstrainedDecode, SchemaCheck, ValidateGate, ValidationLayers
-- [ ] Games: parse-or-fail, schema-smith, validation-station, guard-the-pipeline (verdicts computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.structuredOutputs` and `FACTS.pydantic`, verified with `asOf`
+- [x] `lib/jsonSchema.ts` (subset validator) and `lib/pydanticSim.ts` + tests
+- [x] Intermediate lessons 05–08 (MDX)
+- [x] Animations: ConstrainedDecode, SchemaCheck, ValidateGate, ValidationLayers
+- [x] Games: parse-or-fail, schema-smith, validation-station, guard-the-pipeline (verdicts computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 8: Prompt Engineering, Advanced & topic finish
 - [ ] Advanced lessons 09–12 (MDX), lesson 12 the capstone
@@ -624,6 +624,55 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - A background `next start` needs a moment: wait for it (`curl --retry-connrefused`) before running browser scripts.
 - A saved Playwright `storageState` is tied to its port.
 
+### Phase 7 (2026-12-13)
+**What exists**
+- Content: `content/prompt-engineering/intermediate/05…08-*.mdx` (10–11 steps each). Review: `data/topics/prompt-engineering/reviews/intermediate.ts`. 8 of the topic's 12 lessons are `available`.
+- Engines: `lib/jsonSchema.ts`, `lib/pydanticSim.ts`, `lib/jsonScan.ts` (where a string stops being JSON).
+- Shared data: `data/topics/prompt-engineering/tickets.ts` (`PRIORITIES`, `TICKET_SCHEMA`, `TICKET_MODEL`, and the question exhibits).
+- `FACTS.structuredOutputs` per provider (`feature`, `request`, `jsonOnly`, `schemaRules`, `refusal`, `pydantic`, `zod`, `docs`), shown by `components/lesson/StructuredOutputFields.tsx` (`only` picks the rows). `FACTS.pydantic` (`version`, `checkedWith`, `messages`).
+- Tests: `lib/jsonSchema.test.ts`, `lib/pydanticSim.test.ts`, `components/games/structured.test.ts`, `data/topics/prompt-engineering/questions.test.ts`. 366 tests, 1 skipped (the Advanced review).
+
+**Intermediate inventory** (lesson ID is `prompt-engineering/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 5 | `structured-outputs` | ConstrainedDecode | `parse-or-fail` | 12 | `judge(raw, schema)` |
+| 6 | `json-schema` | SchemaCheck | `schema-smith` | 9 | `buildSchema`, `runRound` |
+| 7 | `pydantic` | ValidateGate | `validation-station` | 11 | `verdict(raw)` |
+| 8 | `output-validation` | ValidationLayers | `guard-the-pipeline` | 10 | `decide(reply, attempt)`, `orderScore` |
+
+**The validator** (`validate(schema, value)` → `{ valid, errors: { path, keyword, message }[] }`)
+- Keywords: `type` (also a list with `null`), `properties`, `required`, `enum`, `items`, `additionalProperties` (boolean only), `minimum`, `maximum`; `title` and `description` are ignored. Anything else throws.
+- To add one (Phase 12 uses the validator for tool arguments, Phase 15 for API contracts): add it to `KEYWORDS`, `JsonSchema`, `Keyword` and `visit`, with tests.
+
+**The simulator** (`validateModel(model, raw, { strict })`; `toPython`, `toJsonSchema`, `formatErrors`, `formatInstance`)
+- A model is `{ name, fields: { name, type, required?, description?, constraints? }[] }`; `required: false` means `Optional[...] = None`.
+- Types: `str`, `int`, `float`, `bool`, `{ literal: string[] }`, `list[str]`. Constraints: `ge`, `le`, `pattern`. Extra keys are dropped, as Pydantic does by default.
+- Not covered: nested models, `Enum`, validators, per-field or model-wide strict, `extra="forbid"`, a required field that allows `None`, non-string literals.
+- To add a type or rule: change the simulator, add the case to `lib/pydanticSim.fixture.py`, then regenerate the fixture with real Pydantic (`pip install pydantic==2.14.4`, `python lib/pydanticSim.fixture.py` from the repo root). A newer version also changes `FACTS.pydantic.checkedWith`.
+
+**Added for reuse**
+- `Question.exhibits?: { label, code }[]`: code blocks under a check or review question; two sit side by side from the `sm` breakpoint. Keep the strings in a `.ts` file, import them into the MDX, and test them against the objects they show.
+- `components/ui/CodeBlock.tsx` (`label`, `code` or marked-up `children`, `wrap`).
+
+**For Phase 8**
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails.
+- The FAQ's "Which topics come next?" answer and `README.md` say Advanced is still to come.
+- Animations that show verdicts keep their inputs in a data file, and a test runs them through the code (`constrainedData.ts`, `layersData.ts`).
+- `questions.test.ts` reads the code fences in lessons I5–I7, so editing that code can fail a test on purpose.
+
+**Verification done** (production build at 360, 375 and 1280px, plus the four lessons on the user's dev server for hydration warnings; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 4 lessons, games and checks completed at all three widths; the review completed, scored 10/10 and saved its best; the hub shows the level done.
+- All four games by keyboard in the arcade with no lost focus; Play again and best-after-reload; no axe violations on the games, the completed lessons (all steps shown, reduced motion) or the review's first question.
+- Code blocks scroll inside their box at 360px, with no page overflow.
+- Regression: `prompt-templates` and `llm-apis` completed. No console errors or hydration warnings.
+
+**Gotchas**
+- `JSON.parse` can't tell `3.0` from `3`; `scanJson` reports which numbers were written as floats.
+- A `next start` child process left from before a rebuild serves broken chunks: the browser checks then report 500s and wild overflow. Check the port and stop it by PID.
+- The user's dev server, started before this phase, answered 404 to the first request for the new review page, then 200.
+- A long unbroken name in a grid item widens the page: give the item `min-w-0` and the text `wrap-anywhere`.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -719,6 +768,16 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - 2026-12-13 · 6 · Brief the Bot measures word limits and bullet counts on the composed reply, and each mission can be skipped for 0 · code decides what code can decide, and no mission can trap a learner.
 - 2026-12-13 · 6 · Example Picker's 8 ticket tests cover four of the five categories (no bug report), and an odd-format example affects messages of its own kind · three examples can't cover five labels, so with all five a 3-point answer wouldn't exist.
 - 2026-12-13 · 6 · The topic hub's "On Pathfinder" link is `components/ui/PathfinderLink.tsx`, shared with the lesson header, and the island name left the hub's small header line · the hub never had the link this phase's acceptance criteria ask for, on either topic.
+- 2026-12-13 · 7 · The Pydantic messages and conversion rules come from running Pydantic 2.14.4, not only from its docs, and `lib/pydanticSim.test.ts` holds the simulator to 1,654 recorded cases (`pydanticSim.fixture.json`, regenerated with `pydanticSim.fixture.py`) · the docs print few of the messages, and a docs summary was wrong on some (a bad list says “valid array”, not “valid list”).
+- 2026-12-13 · 7 · Added `lib/jsonScan.ts`, which finds where a string stops being JSON, beside the two planned libraries · `JSON.parse` messages differ between browsers; Parse or Fail highlights the spot, the simulator words the error as Pydantic does, and strict mode needs to tell `3.0` from `3`.
+- 2026-12-13 · 7 · `Question` gained an optional `exhibits` (labelled code blocks under the question), with `components/ui/CodeBlock.tsx` · the curriculum's “does this validate?” and lax-or-strict questions need real code blocks.
+- 2026-12-13 · 7 · The JSON Schema validator also allows `title` and `description` (ignored), and each error carries the `keyword` that failed · the taught schemas use descriptions, and games name the cause.
+- 2026-12-13 · 7 · Parse or Fail groups “preamble or fence” into one cause and “bad syntax” into another; Guard the Pipeline treats a `<script>` reply as “send to a human” only, and a refusal as caught at Parse · one right answer per case.
+- 2026-12-13 · 7 · Schema Smith's six triage replies don't test the type of `summary` · six replies can't expose every switch; the enum, required and extra-field switches matter more.
+- 2026-12-13 · 7 · Schema Smith's one `additionalProperties` switch applies to every object, list items included · one switch, as the curriculum asks.
+- 2026-12-13 · 7 · SchemaCheck shows each field with its rule in one column, not a schema on the left and an object on the right · two columns of code don't fit a phone.
+- 2026-12-13 · 7 · Guard the Pipeline's ordering round scores 2 on the first try, 1 on any later try and 0 if the answer is shown · the same rule as Attention Beams; the curriculum names only the first two tries.
+- 2026-12-13 · 7 · ValidationLayers takes its four replies from `components/anim/layersData.ts`, tested against Guard the Pipeline's `decide` · its verdicts would otherwise have been the only ones written by hand.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -731,6 +790,11 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - The open-weights family list (`FACTS.openModels`) is from the roadmap and model knowledge. Attention weights, trade-off meters and model archetypes are made up and labelled as such.
 - Phase 6's lessons, game scenarios and review (Prompt Engineering, Beginner) are in the same position: written and checked by Claude only.
 - `FACTS.promptCaching` was read from the three official docs through a fetching agent. Google's page announces a write charge for Gemini 4 caching from **2027-01-12**, which the lesson doesn't mention: re-check after that date.
+- `FACTS.structuredOutputs` (Phase 7) was read from the three official docs through a fetching agent, partly as summaries. Hard to confirm:
+  - Google: the guide shows the JSON MIME type only with a schema, so whether JSON-only mode exists isn't stated, and it says nothing about refusals or the token limit. Its default page now shows the Interactions API; the facts follow the `generateContent` page.
+  - Anthropic: the supported-keyword limits and the refusal signal came from a summary of the page.
+- The Pydantic simulator gives Pydantic's wording for invalid JSON only for the cases recorded in its fixture; other broken input may be worded differently by real Pydantic.
+- Phase 7's lessons, game samples and review are written and checked by Claude only.
 
 **Not checked**
 - Real phones, Safari and Firefox.

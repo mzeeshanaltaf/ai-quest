@@ -17,7 +17,7 @@ const QUESTIONS = [
   },
   {
     q: "Which topics come next?",
-    a: "LLM Fundamentals is complete and Prompt Engineering has started with its Beginner level. Its other levels come next, then Retrieval-Augmented Generation, AI Agents and the rest of the AI Developer path, one at a time.",
+    a: "LLM Fundamentals is complete and Prompt Engineering has its Beginner and Intermediate levels. Its Advanced level comes next, then Retrieval-Augmented Generation, AI Agents and the rest of the AI Developer path, one at a time.",
   },
 ];
 

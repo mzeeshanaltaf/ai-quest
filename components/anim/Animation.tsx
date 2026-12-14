@@ -28,6 +28,10 @@ export const ANIMATIONS = {
   SystemPin: lazy(() => import("./SystemPin")),
   ShotsToPattern: lazy(() => import("./ShotsToPattern")),
   TemplateFill: lazy(() => import("./TemplateFill")),
+  ConstrainedDecode: lazy(() => import("./ConstrainedDecode")),
+  SchemaCheck: lazy(() => import("./SchemaCheck")),
+  ValidateGate: lazy(() => import("./ValidateGate")),
+  ValidationLayers: lazy(() => import("./ValidationLayers")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

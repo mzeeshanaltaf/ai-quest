@@ -9,6 +9,10 @@ import { MAX_SCORE as BRIEF_MAX } from "./brief-the-bot/logic";
 import { MAX_SCORE as EXAMPLE_MAX } from "./example-picker/logic";
 import { MAX_SCORE as ROLE_MAX } from "./system-or-user/logic";
 import { MAX_SCORE as TEMPLATE_MAX } from "./template-doctor/logic";
+import { MAX_SCORE as GUARD_MAX } from "./guard-the-pipeline/logic";
+import { MAX_SCORE as PARSE_MAX } from "./parse-or-fail/logic";
+import { MAX_SCORE as SMITH_MAX } from "./schema-smith/logic";
+import { MAX_SCORE as STATION_MAX } from "./validation-station/logic";
 import { MAX_SCORE as HOSTING_MAX } from "./host-or-hosted/logic";
 import { MAX_SCORE as MODALITY_MAX } from "./modality-match/logic";
 import { MAX_SCORE as MATCHMAKER_MAX } from "./model-matchmaker/logic";
@@ -155,5 +159,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["1 point for finding the line, 1 for the fix.", "You get one try at each."],
     max: TEMPLATE_MAX,
     Component: lazy(() => import("./template-doctor/Game")),
+  },
+  "parse-or-fail": {
+    intro: "Models were asked for a support ticket as JSON. Which replies can your code use?",
+    howTo: ["Round 1: judge eight replies, and name the cause.", "Round 2: pick the cheapest fix for four failures. 1 point each."],
+    max: PARSE_MAX,
+    Component: lazy(() => import("./parse-or-fail/Game")),
+  },
+  "schema-smith": {
+    intro: "Write a schema with switches, then see which replies it lets through.",
+    howTo: ["Set each field's type and rules, then run six replies.", "3 points a round, minus 1 for each reply handled wrong."],
+    max: SMITH_MAX,
+    Component: lazy(() => import("./schema-smith/Game")),
+  },
+  "validation-station": {
+    intro: "Predict what a Pydantic model does with each reply, then plug three leaks.",
+    howTo: ["Round 1: passes, converts or fails? For a failure, name the field.", "Round 2: pick the better declaration. 1 point each."],
+    max: STATION_MAX,
+    Component: lazy(() => import("./validation-station/Game")),
+  },
+  "guard-the-pipeline": {
+    intro: "You run Acme's refund flow. Decide what happens to each model reply.",
+    howTo: ["Order the four check layers: up to 2 points.", "Then handle eight replies: 1 point for the right action and layer."],
+    max: GUARD_MAX,
+    Component: lazy(() => import("./guard-the-pipeline/Game")),
   },
 };

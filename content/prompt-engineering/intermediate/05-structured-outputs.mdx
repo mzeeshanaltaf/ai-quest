@@ -1,0 +1,133 @@
+import StructuredOutputFields from "@/components/lesson/StructuredOutputFields";
+
+<Step kind="explain" title="Prose for people, fields for code">
+
+A paragraph is fine for a person to read. Your code needs a fixed shape, so that it can take `category` and `priority` straight from the answer and not guess from the wording.
+
+A **structured output** is an answer in a machine-readable shape, usually **JSON**: text with named fields that any programming language can parse.
+
+```json
+{ "category": "shipping", "priority": "high", "summary": "Parcel is a week late" }
+```
+
+With that, code can route the ticket, store it or show it in a screen.
+
+</Step>
+
+<Step kind="explain" title="Three levels of reliability">
+
+1. **Ask in the prompt:** "Reply with JSON only." It usually works, but nothing guarantees it.
+2. **JSON mode**, where offered: the output is valid JSON, but the fields can be anything.
+3. **Structured outputs with a schema:** you send a **schema**, a description of the fields and types you want, and the provider holds the model to it, within its documented limits.
+
+Each level removes a kind of failure. None of them checks whether the values are true.
+
+</Step>
+
+<Step kind="animation" title="Ruling tokens out">
+
+A model writes one token at a time, picking from a list of probabilities (see [top-p](/learn/llm-fundamentals/intermediate/top-p)). With a schema, the provider can cross out every token that would break it, so the model only picks from what is left. This is called **constrained decoding**.
+
+<Animation name="ConstrainedDecode" />
+
+</Step>
+
+<Step kind="explain" title="What goes wrong when you only ask">
+
+The same failures come up again and again:
+
+- A chatty opening: "Sure! Here's the JSON:"
+- A Markdown code fence around the JSON.
+- Single quotes or a trailing comma, which JSON doesn't allow.
+- A missing key, an extra one, or a value of the wrong type.
+
+<Callout type="tip">
+
+Keep schemas small and flat. A lower temperature can make answers steadier, where the model supports it.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Asking your provider">
+
+Each provider has its own name and fields for this. Some can also return structured arguments through **tool calling**, which the AI Agents topic covers.
+
+<StructuredOutputFields only={["request", "jsonOnly"]} />
+
+</Step>
+
+<Step kind="explain" title="You still have to check">
+
+A schema makes the shape right. Three things can still go wrong:
+
+- **A wrong value:** the JSON is perfect and the order number is made up.
+- **A refusal:** the model declines, and you get no usable JSON.
+- **A cut-off:** the answer hits the output limit and stops halfway, as in [LLM APIs](/learn/llm-fundamentals/intermediate/llm-apis).
+
+So read the finish reason, then parse, then check.
+
+<StructuredOutputFields only={["refusal"]} />
+
+</Step>
+
+<Step kind="game" title="Parse or fail">
+
+<Game id="parse-or-fail" />
+
+</Step>
+
+<Step kind="check" title="What JSON mode promises">
+
+<Check
+  type="mcq"
+  question="What does JSON mode guarantee?"
+  options={[
+    { text: "Valid JSON, but not your fields", why: "Right. It can parse and still have the wrong keys or types." },
+    { text: "JSON with exactly the fields you asked for", why: "That takes a schema. JSON mode doesn't know your fields." },
+    { text: "That the values are correct", why: "No setting checks the facts for you." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Can you skip the check?">
+
+<Check
+  type="true-false"
+  question="With schema-constrained output, you never need to validate the answer."
+  answer={false}
+  why="False. A value can be wrong while the shape is right, and a refusal or a cut-off can leave you without usable JSON."
+/>
+
+</Step>
+
+<Step kind="check" title="Half an object">
+
+<Check
+  type="mcq"
+  question="The JSON stops in the middle of an object and the finish reason is the token limit. What happened?"
+  options={[
+    { text: "The schema was too strict", why: "A strict schema shapes the answer. It doesn't cut it short." },
+    { text: "The answer reached the maximum output tokens", why: "Right. Allow more output tokens or ask for less, then try again." },
+    { text: "The model refused", why: "A refusal is signalled differently from a length cut-off." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Structured output", definition: "A reply in a fixed, machine-readable shape." },
+    { term: "JSON mode", definition: "A setting that makes the output valid JSON, with any fields." },
+    { term: "Schema", definition: "A description of the fields and types you expect." },
+    { term: "Constrained decoding", definition: "Ruling out tokens that would break the schema as the model writes." },
+    { term: "Refusal", definition: "The model declines to answer, so the usual shape may be missing." },
+  ]}
+/>
+
+</Step>

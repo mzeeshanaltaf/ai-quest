@@ -60,6 +60,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["structured outputs"],
     gameId: "parse-or-fail",
     animation: "ConstrainedDecode",
+    available: true,
   },
   {
     slug: "json-schema",
@@ -69,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["JSON Schema"],
     gameId: "schema-smith",
     animation: "SchemaCheck",
+    available: true,
   },
   {
     slug: "pydantic",
@@ -78,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["Pydantic"],
     gameId: "validation-station",
     animation: "ValidateGate",
+    available: true,
   },
   {
     slug: "output-validation",
@@ -87,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["trusting LLM output without validation"],
     gameId: "guard-the-pipeline",
     animation: "ValidationLayers",
+    available: true,
   },
 ];
 

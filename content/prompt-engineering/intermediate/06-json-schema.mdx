@@ -1,0 +1,147 @@
+import StructuredOutputFields from "@/components/lesson/StructuredOutputFields";
+import { SCHEMA_CHECK_EXHIBITS } from "@/data/topics/prompt-engineering/tickets";
+
+<Step kind="explain" title="JSON that describes JSON">
+
+**JSON Schema** is a standard way to write down the shape you expect: which fields an object has, what type each one is and which ones must be there. A schema is itself JSON.
+
+A **validator** is code that checks a piece of data against a schema and lists what doesn't fit. Many LLM APIs also accept a schema, to hold the model to that shape.
+
+</Step>
+
+<Step kind="explain" title="The keywords you will use">
+
+- `properties`: the fields of an object, each with its own rules.
+- `type`: `string`, `number`, `integer`, `boolean`, `array`, `object` or `null`.
+- `required`: the keys that must be present.
+- `enum`: a fixed list of allowed values.
+- `items`: the rule for every element of an array.
+- `additionalProperties`: set to `false`, it forbids keys you didn't list.
+- `minimum` and `maximum`: limits on a number.
+- `description`: an explanation, for people and for the model.
+
+</Step>
+
+<Step kind="explain" title="A support ticket">
+
+Acme Outdoor's assistant sorts each message into a ticket. This schema describes one:
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "category": { "type": "string",
+      "enum": ["billing", "shipping", "returns", "product-question", "bug"] },
+    "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+    "order_id": { "type": ["string", "null"], "description": "Like A-10234, or null" },
+    "summary": { "type": "string", "description": "One sentence for the agent" }
+  },
+  "required": ["category", "priority", "order_id", "summary"],
+  "additionalProperties": false
+}
+```
+
+And this object fits it:
+
+```json
+{ "category": "shipping", "priority": "high", "order_id": "A-10234", "summary": "Parcel is late" }
+```
+
+</Step>
+
+<Step kind="animation" title="Checking field by field">
+
+<Animation name="SchemaCheck" />
+
+</Step>
+
+<Step kind="explain" title="When a value is unknown">
+
+Some messages have no order number. You can say so in two ways:
+
+- Leave the field out of `required`, so the key may be absent.
+- Keep it required and allow `null`, with `"type": ["string", "null"]`.
+
+Strict modes can require every field, and then `null` is how the model says "unknown". The rules differ:
+
+<StructuredOutputFields only={["schemaRules"]} />
+
+</Step>
+
+<Step kind="explain" title="Designing a good schema">
+
+- Use `enum` for categories. Free text gives you "Shipping", "delivery" and "where's my stuff".
+- Keep it flat. Deeply nested objects are harder for the model and for you.
+- Name fields clearly, and write each `description` as a short instruction.
+- The order of the fields is the order the model writes them. Some teams put a short `reason` field before a decision. It can help, costs extra tokens, and is worth testing before you keep it.
+
+</Step>
+
+<Step kind="game" title="Schema smith">
+
+<Game id="schema-smith" />
+
+</Step>
+
+<Step kind="check" title="Keywords and meanings">
+
+<Check
+  type="match"
+  question="Match each keyword to what it does."
+  pairs={[
+    { left: "required", right: "Keys that must be there" },
+    { left: "enum", right: "The only values allowed" },
+    { left: "additionalProperties", right: "Whether extra keys are allowed" },
+    { left: "items", right: "The rule for each array element" },
+  ]}
+  why="required lists keys, enum lists values, additionalProperties is about keys you didn't name, and items is about what is inside an array."
+/>
+
+</Step>
+
+<Step kind="check" title="Does it validate?">
+
+<Check
+  type="mcq"
+  question="Does this object validate against this schema?"
+  exhibits={SCHEMA_CHECK_EXHIBITS}
+  options={[
+    { text: "No: order_id is missing", why: "order_id is described, but it isn't listed in required, so it may be left out." },
+    { text: "Yes: everything required is there and nothing extra", why: "Right. Only category is required, and billing is in its enum." },
+    { text: "No: category has no type", why: "A rule doesn't need a type. The enum already limits the value." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Unknown, but required">
+
+<Check
+  type="mcq"
+  question="A strict schema requires every field. How do you let the model say it doesn't know a value?"
+  options={[
+    { text: "Let it leave the field out", why: "A required field can't be left out." },
+    { text: "Allow null as well as the value's type", why: "Right. The key is always there, and null means unknown." },
+    { text: "Ask it to write “unknown” in a number field", why: "That breaks the type, so the answer would fail validation." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "JSON Schema", definition: "A standard, written in JSON, for describing the shape of JSON." },
+    { term: "Property", definition: "A named field of an object." },
+    { term: "Type", definition: "The kind of value a field holds, such as string or integer." },
+    { term: "Required", definition: "The list of keys that must be present." },
+    { term: "Enum", definition: "A fixed list of allowed values." },
+    { term: "additionalProperties", definition: "Whether keys that aren't listed are allowed." },
+    { term: "Validator", definition: "Code that checks data against a schema and reports what fails." },
+  ]}
+/>
+
+</Step>

@@ -13,7 +13,7 @@ The project is built in phases, **one phase per Claude Code session**.
 
 1. **Start of session:** run `/start-phase`, or do its steps by hand: read [status.md](status.md), then the current phase's plan in [docs/plan/](docs/plan/) and every file its "Read first" list names. Skim the handoff notes of earlier phases.
 2. **During the session:** implement only that phase's scope. If you must deviate from the plan or the contracts below, record it under "Decisions log" in status.md.
-3. **End of session:** run `/end-phase`. It verifies the work, updates status.md (checklist, status, handoff notes, known issues, next up) and proposes a commit, which needs the user's go-ahead. Update this file only if a project-wide convention or contract changed. The phase plan files are not edited after the fact; deviations go in the decisions log.
+3. **End of session:** run `/end-phase`. It verifies the work, updates status.md (checklist, status, handoff notes, known issues, next up) then commits and pushes to `main` without asking. Update this file only if a project-wide convention or contract changed. The phase plan files are not edited after the fact; deviations go in the decisions log.
 
 | Phase | Plan file |
 |---|---|
@@ -70,7 +70,7 @@ The project is built in phases, **one phase per Claude Code session**.
 - Env vars are all optional: the two Umami ones, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_FEEDBACK_EMAIL` (the footer's feedback link). `.env.example` is committed to a public repo, so its values stay blank; real values go in `.env.local`.
 - **Cache Components stays off** (`next.config.ts`): pages are statically generated and `/learn/[topic]` relies on `dynamicParams = false`.
 - Scripts: `npm run lint`, `npm run typecheck` (runs `next typegen` first), `npm test`, `npm run build`. Tests run in node; a test that needs the DOM starts with `// @vitest-environment jsdom`.
-- UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `PathfinderLink`, `Logo`, `Header`, `Footer`).
+- UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `PathfinderLink`, `CodeBlock`, `Logo`, `Header`, `Footer`).
 
 ## Routes
 | Route | Purpose | Phase |
@@ -101,7 +101,7 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
-- `data/topics/<topicId>/reviews/<level>.ts`: review questions: `ReviewQuestion` = `Question` (in `data/types.ts`: `mcq`, `true-false`, `order`, `match`, `estimate`) plus `id` and the `lesson` slug.
+- `data/topics/<topicId>/reviews/<level>.ts`: review questions: `ReviewQuestion` = `Question` (in `data/types.ts`: `mcq`, `true-false`, `order`, `match`, `estimate`) plus `id` and the `lesson` slug. Any `Question` may carry `exhibits: { label, code }[]`, shown as code blocks under it.
 - `data/games.ts`: every `GameId` with its display name.
 - `data/facts.ts`: figures that change quickly (context sizes, prices, model names) with an `asOf` date. Lessons read these values instead of hard-coding them.
 

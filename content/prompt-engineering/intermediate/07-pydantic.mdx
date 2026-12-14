@@ -1,0 +1,167 @@
+import StructuredOutputFields from "@/components/lesson/StructuredOutputFields";
+
+<Step kind="explain" title="Your shape, as a class">
+
+**Pydantic** is a Python library that checks data against a model you write as a class. Each attribute has a **type hint**, such as `str` or `int`, and Pydantic enforces it when data comes in.
+
+A class that inherits from `BaseModel` is the whole description: what the fields are, what type each one is and which ones have defaults.
+
+`Literal[...]` (or an `Enum`) limits a field to a list of values, and `Field(ge=1, le=5)` keeps a number in a range.
+
+</Step>
+
+<Step kind="explain" title="Parse and validate in one step">
+
+`model_validate_json` takes the model's raw reply. It returns a typed object, or raises a `ValidationError`. For a dict you have already parsed, use `model_validate`.
+
+```python
+from typing import Literal, Optional
+from pydantic import BaseModel, Field, ValidationError
+
+class Ticket(BaseModel):
+    category: Literal["billing", "shipping", "returns", "product-question", "bug"]
+    priority: Literal["low", "medium", "high"]
+    order_id: Optional[str] = None
+    summary: str = Field(description="One sentence for the agent")
+
+good = '{"category": "shipping", "priority": "low", "summary": "Parcel is late"}'
+bad = '{"category": "delivery", "priority": "high"}'
+print(Ticket.model_validate_json(good))
+try:
+    Ticket.model_validate_json(bad)
+except ValidationError as error: print(error)
+```
+
+It prints this, with a help link under each error left out here:
+
+```text
+category='shipping' priority='low' order_id=None summary='Parcel is late'
+2 validation errors for Ticket
+category
+  Input should be 'billing', 'shipping', 'returns', 'product-question' or 'bug' [type=literal_error, input_value='delivery', input_type=str]
+summary
+  Field required [type=missing, input_value={'category': 'delivery', 'priority': 'high'}, input_type=dict]
+```
+
+Every problem is listed, each with where it is, what was wrong and a `type` your code can test.
+
+</Step>
+
+<Step kind="explain" title="Lax or strict">
+
+By default Pydantic is **lax**: it converts some values that almost fit.
+
+- `"3"` becomes `3` for an `int` field.
+- `"yes"` becomes `True` for a `bool` field.
+- A number is **not** turned into a `str`, and `3.5` is not rounded to an `int`.
+
+**Strict mode** rejects those conversions. Turn it on for one call with `strict=True`, or for a field or a whole model.
+
+One more default to know: keys your model doesn't declare are dropped without an error.
+
+</Step>
+
+<Step kind="animation" title="The gate">
+
+<Animation name="ValidateGate" />
+
+</Step>
+
+<Step kind="explain" title="Checks of your own">
+
+A type can't say "this looks like one of our order IDs". A `@field_validator` can.
+
+```python
+import re
+from pydantic import BaseModel, field_validator
+
+class Ticket(BaseModel):
+    order_id: str
+
+    @field_validator("order_id")
+    @classmethod
+    def looks_like_an_order(cls, value: str) -> str:
+        if not re.fullmatch(r"A-\d{5}", value):
+            raise ValueError("expected an ID like A-10234")
+        return value
+```
+
+<Callout type="remember">
+
+Check the **shape** of a value here. Rules the business owns, such as who gets a refund, belong in your own code after validation.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="One source of truth">
+
+`Ticket.model_json_schema()` turns the same class into a JSON Schema you can send to the API. Request and check can't drift apart, because both come from one class.
+
+Several SDKs take the model directly. In TypeScript, **Zod** plays Pydantic's role.
+
+<StructuredOutputFields only={["pydantic", "zod"]} />
+
+</Step>
+
+<Step kind="game" title="Validation station">
+
+<Game id="validation-station" />
+
+</Step>
+
+<Step kind="check" title="What comes back">
+
+<Check
+  type="mcq"
+  question="The data is valid. What does model_validate_json return?"
+  options={[
+    { text: "True", why: "It does more than answer yes or no." },
+    { text: "An instance of your model, with typed fields", why: "Right. Your code uses ticket.category, not string lookups." },
+    { text: "The same JSON string", why: "It parses the string into an object." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A number in quotes">
+
+<Check
+  type="true-false"
+  question='By default, Pydantic accepts "42" for an int field.'
+  answer={true}
+  why="True. Lax mode converts a numeric string to an int. Strict mode would reject it."
+/>
+
+</Step>
+
+<Step kind="check" title="Why generate the schema?">
+
+<Check
+  type="mcq"
+  question="Why generate the JSON Schema from your Pydantic model instead of writing both by hand?"
+  options={[
+    { text: "Generated schemas use fewer tokens", why: "They often use more, with titles and defaults." },
+    { text: "There is one source of truth, so the request and the check can't disagree", why: "Right. Change the class and both change." },
+    { text: "The API then skips its own checks", why: "Generating a schema doesn't change what the API does." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Pydantic", definition: "A Python library that validates data against classes you write." },
+    { term: "BaseModel", definition: "The class your data models inherit from." },
+    { term: "Type hint", definition: "The type written beside an attribute, which Pydantic enforces." },
+    { term: "Validation error", definition: "The list of everything that didn't fit, and where." },
+    { term: "Lax and strict mode", definition: "Whether near-misses are converted or rejected." },
+    { term: "Zod", definition: "A TypeScript library that does the same job." },
+  ]}
+/>
+
+</Step>
