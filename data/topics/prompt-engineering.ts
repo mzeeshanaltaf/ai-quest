@@ -103,6 +103,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["context engineering", "endlessly making prompts longer"],
     gameId: "prompt-diet",
     animation: "PromptBloat",
+    available: true,
   },
   {
     slug: "prompt-versioning",
@@ -112,6 +113,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["prompt versioning"],
     gameId: "ship-or-rollback",
     animation: "VersionTimeline",
+    available: true,
   },
   {
     slug: "business-logic",
@@ -121,6 +123,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["putting business logic entirely inside prompts"],
     gameId: "prompt-or-code",
     animation: "RuleSplit",
+    available: true,
   },
   {
     slug: "support-assistant",
@@ -130,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["AI Customer Support Assistant"],
     gameId: "support-builder",
     animation: "SupportPipeline",
+    available: true,
   },
 ];
 

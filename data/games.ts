@@ -27,7 +27,7 @@ export const GAME_TITLES: Record<string, string> = {
   "validation-station": "Validation Station",
   "guard-the-pipeline": "Guard the Pipeline",
   "prompt-diet": "Prompt Diet",
-  "ship-or-rollback": "Ship or Rollback",
+  "ship-or-rollback": "Ship or Roll Back",
   "prompt-or-code": "Prompt or Code?",
-  "support-builder": "Support Builder",
+  "support-builder": "Build the Assistant",
 };

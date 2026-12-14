@@ -67,6 +67,26 @@ export function ModelTiers() {
   );
 }
 
+export function ModelVersionNotes() {
+  const { providers, asOf } = FACTS.modelVersions;
+  return (
+    <Rows
+      rows={providers.map((p) => [p.label, p.note])}
+      note={`From each provider's docs, as of ${formatAsOf(asOf)}. Even a fixed version can be retired, so plan to test the next one.`}
+    />
+  );
+}
+
+export function PromptRegistryNotes() {
+  const { tools, asOf } = FACTS.promptRegistries;
+  return (
+    <Rows
+      rows={tools.map((t) => [t.name, t.how])}
+      note={`Two examples as of ${formatAsOf(asOf)}, not a recommendation. Files in git are a good start.`}
+    />
+  );
+}
+
 export function PromptCachingNotes() {
   const { providers, asOf } = FACTS.promptCaching;
   return (

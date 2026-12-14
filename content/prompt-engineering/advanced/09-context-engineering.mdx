@@ -1,0 +1,121 @@
+<Step kind="explain" title="Only what's in the window">
+
+For each request, the model sees only what is in its [context window](/learn/llm-fundamentals/beginner/context-window). Instructions, examples, documents, chat history, tool results: if it isn't in there, the model doesn't have it.
+
+**Context engineering** is deciding what goes in, what gets summarised and what stays out.
+
+</Step>
+
+<Step kind="explain" title="More is not better">
+
+Text that doesn't help makes it harder to find what does. Details in the middle of a very long context can be overlooked, and every token costs money and time.
+
+The trap is **rule sprawl**. Each time the model gets something wrong, someone adds another line. Months later the prompt is thousands of words of patches: duplicates, outdated offers and rules that contradict each other.
+
+<Analogy>
+
+It is like a whiteboard in a busy kitchen where notes are only ever added. "No nuts today" from March is still up there, next to "extra nuts on the salad".
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="A prompt that grew">
+
+<Animation name="PromptBloat" />
+
+</Step>
+
+<Step kind="explain" title="Give each piece a budget">
+
+- **Instructions:** short, current, no duplicates.
+- **Examples:** a few that cover the tricky cases.
+- **Documents:** the ones this question needs, not all of them. The RAG topic is about finding them.
+- **History:** keep the last few turns, summarise the older ones and **pin** key facts such as the order ID.
+- **Tool results:** trim them to the fields that matter.
+
+```python
+def build_history(turns, pinned):
+    recent = turns[-4:]  # the last few turns, word for word
+    older = turns[:-4]
+    summary = summarise(older) if older else ""
+    facts = "\n".join(f"{name}: {value}" for name, value in pinned.items())
+    return f"<facts>\n{facts}\n</facts>\n<summary>\n{summary}\n</summary>", recent
+```
+
+</Step>
+
+<Step kind="explain" title="Order, then measure">
+
+Put the text that never changes first, so it can be cached, and the request with its data last.
+
+When the model gets a case wrong, find out why before adding words. Was the fact missing? Buried? Contradicted by another line? Fix that.
+
+<Callout type="tip">
+
+Removing or changing a section is a change to your app's behaviour. Run your test cases after it, as the next lesson shows.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Prompt diet">
+
+<Game id="prompt-diet" />
+
+</Step>
+
+<Step kind="check" title="The same case, wrong again">
+
+<Check
+  type="mcq"
+  question="The bot keeps getting one kind of question wrong. What should you try first?"
+  options={[
+    { text: "Add “IMPORTANT: get this right” to the prompt", why: "It doesn't say what was missing, and it is how prompts bloat." },
+    { text: "Find the cause, fix what is in the context, then test", why: "Right. A missing fact, a buried one or a contradiction each need a different fix." },
+    { text: "Put every document you have into the context", why: "That buries the useful text and costs more." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Longer and safer?">
+
+<Check
+  type="true-false"
+  question="A longer prompt is a more reliable prompt."
+  answer={false}
+  why="False. Length adds room for contradictions and outdated rules, and buries what matters."
+/>
+
+</Step>
+
+<Step kind="check" title="Too long to fit">
+
+<Check
+  type="mcq"
+  question="A support chat has grown too long for the budget. What is a good default?"
+  options={[
+    { text: "Drop everything except the last message", why: "The order ID and the problem may have been mentioned at the start." },
+    { text: "Keep recent turns, summarise older ones and pin the key facts", why: "Right. It stays small without losing what the answer depends on." },
+    { text: "Send it all to a bigger model", why: "That costs more on every turn and doesn't remove the clutter." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Context engineering", definition: "Choosing what goes into the context window for each request." },
+    { term: "Context budget", definition: "How much room each piece of the context gets." },
+    { term: "Rule sprawl", definition: "A prompt grown from patches that repeat and contradict each other." },
+    { term: "Summarisation", definition: "Replacing older text with a shorter version of it." },
+    { term: "Pinned facts", definition: "Details kept word for word however long the chat gets." },
+  ]}
+/>
+
+</Step>

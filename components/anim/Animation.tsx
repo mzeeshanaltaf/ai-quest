@@ -32,6 +32,10 @@ export const ANIMATIONS = {
   SchemaCheck: lazy(() => import("./SchemaCheck")),
   ValidateGate: lazy(() => import("./ValidateGate")),
   ValidationLayers: lazy(() => import("./ValidationLayers")),
+  PromptBloat: lazy(() => import("./PromptBloat")),
+  VersionTimeline: lazy(() => import("./VersionTimeline")),
+  RuleSplit: lazy(() => import("./RuleSplit")),
+  SupportPipeline: lazy(() => import("./SupportPipeline")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

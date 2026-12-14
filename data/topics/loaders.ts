@@ -8,6 +8,7 @@ import type { LevelId, ReviewQuestion, TopicId } from "../types";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
+import { ADVANCED_REVIEW as PROMPT_ADVANCED_REVIEW } from "./prompt-engineering/reviews/advanced";
 import { BEGINNER_REVIEW as PROMPT_BEGINNER_REVIEW } from "./prompt-engineering/reviews/beginner";
 import { INTERMEDIATE_REVIEW as PROMPT_INTERMEDIATE_REVIEW } from "./prompt-engineering/reviews/intermediate";
 
@@ -47,6 +48,10 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "intermediate/json-schema": () => import("@/content/prompt-engineering/intermediate/06-json-schema.mdx"),
     "intermediate/pydantic": () => import("@/content/prompt-engineering/intermediate/07-pydantic.mdx"),
     "intermediate/output-validation": () => import("@/content/prompt-engineering/intermediate/08-output-validation.mdx"),
+    "advanced/context-engineering": () => import("@/content/prompt-engineering/advanced/09-context-engineering.mdx"),
+    "advanced/prompt-versioning": () => import("@/content/prompt-engineering/advanced/10-prompt-versioning.mdx"),
+    "advanced/business-logic": () => import("@/content/prompt-engineering/advanced/11-business-logic.mdx"),
+    "advanced/support-assistant": () => import("@/content/prompt-engineering/advanced/12-support-assistant.mdx"),
   },
 };
 
@@ -61,5 +66,5 @@ export async function loadLesson(topicId: TopicId, level: LevelId, slug: string)
 
 export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>> = {
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
-  "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW },
+  "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
 };

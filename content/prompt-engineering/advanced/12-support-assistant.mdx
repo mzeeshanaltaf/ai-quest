@@ -1,0 +1,131 @@
+<Step kind="explain" title="Put it all together">
+
+The roadmap's project for this topic is an **AI Customer Support Assistant**, drawn as one pipeline:
+
+**User → LLM → Structured Response → Business Logic → Response**
+
+A customer writes to Acme Outdoor. The model turns the message into fields, your code decides what happens, and the model words the answer. Every stage is something you have already learnt.
+
+</Step>
+
+<Step kind="animation" title="Two messages, one pipeline">
+
+<Animation name="SupportPipeline" />
+
+</Step>
+
+<Step kind="explain" title="Before the model answers">
+
+1. A [system instruction](/learn/prompt-engineering/beginner/system-instructions) sets the role, the tone and when to hand over.
+2. A [template](/learn/prompt-engineering/beginner/prompt-templates) fills in the message, the order data and a short history, each in its own tags.
+3. [Few-shot examples](/learn/prompt-engineering/beginner/few-shot-prompting) pin down the tricky cases.
+
+What goes in, and how much of it, is [context engineering](/learn/prompt-engineering/advanced/context-engineering).
+
+</Step>
+
+<Step kind="explain" title="After the model answers">
+
+4. The model returns a [structured result](/learn/prompt-engineering/intermediate/structured-outputs), such as intent, order ID, amount, mood and a draft reply, that fits a [schema](/learn/prompt-engineering/intermediate/json-schema).
+5. [Pydantic](/learn/prompt-engineering/intermediate/pydantic) validates it, with one retry and then a person: the [layers of checking](/learn/prompt-engineering/intermediate/output-validation).
+6. [Business logic](/learn/prompt-engineering/advanced/business-logic) decides: refund, hand over or answer.
+7. The model words the final reply from that decision.
+
+</Step>
+
+<Step kind="explain" title="The whole thing in code">
+
+```python
+def handle(message, customer):
+    prompt = TEMPLATE.format(message=message, order=last_order(customer))
+    for attempt in range(2):  # one try, one retry
+        raw = ask_model(SYSTEM + EXAMPLES, prompt, schema=Ticket)
+        try:
+            ticket = Ticket.model_validate_json(raw)
+            break
+        except ValidationError as error:
+            prompt = with_error(prompt, raw, error)
+    else:
+        return send_to_human(message)
+    decision = decide(ticket, customer)  # business rules, in code
+    return word_reply(SYSTEM, ticket, decision)
+```
+
+</Step>
+
+<Step kind="explain" title="Releasing it, and what comes next">
+
+The prompt, model and schema are [versioned](/learn/prompt-engineering/advanced/prompt-versioning) together and run against an evaluation set before each change ships.
+
+Each kind of failure has a place to be caught: a wrong **format** by validation, a wrong **decision** by business logic, poor **wording** by your evaluations. The model never decides about money, permissions or data access on its own.
+
+Later topics on the path extend this assistant: **RAG** answers from Acme's help pages, **AI Agents** let it take actions, and **AI Evaluation & Security** defends it against attacks such as prompt injection.
+
+</Step>
+
+<Step kind="game" title="Build the assistant">
+
+<Game id="support-builder" />
+
+</Step>
+
+<Step kind="check" title="From message to reply">
+
+<Check
+  type="order"
+  question="Put the stages of the assistant in order, from the customer's message to the reply."
+  items={[
+    "Fill the template with the message",
+    "The model returns a structured result",
+    "Validate the result",
+    "Business logic decides",
+    "The model words the reply",
+  ]}
+  why="Nothing is decided until the facts have been checked, and nothing is said until it has been decided."
+/>
+
+</Step>
+
+<Step kind="check" title="A $400 refund">
+
+<Check
+  type="mcq"
+  question={'A customer asks for a $400 refund, and the model\'s JSON says "intent": "refund". What decides whether it is approved?'}
+  options={[
+    { text: "The model's intent field", why: "That says what the customer wants, not what they get." },
+    { text: "Business logic in code", why: "Right. The code sees an amount over the limit and sends it to a person." },
+    { text: "The system instruction", why: "It can tell the model about the rule. It can't enforce it." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A better score?">
+
+<Check
+  type="mcq"
+  question="A new prompt version scores higher overall but worse on refunds. What do you do?"
+  options={[
+    { text: "Ship it: the total is what counts", why: "The total hides that the costly category got worse." },
+    { text: "Don't ship it, and fix the regression first", why: "Right. Fix refunds, run the cases again, then decide." },
+    { text: "Ship it and add a refund patch in production", why: "That is an untested change on top of a known regression." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Pipeline", definition: "A series of stages, each doing one job on the way from message to reply." },
+    { term: "Structured response", definition: "The model's answer as named fields." },
+    { term: "Business logic", definition: "Your rules, in code, deciding what happens." },
+    { term: "Evaluation set", definition: "The cases every change is tested against." },
+    { term: "Escalation", definition: "Handing a case to a person." },
+  ]}
+/>
+
+</Step>

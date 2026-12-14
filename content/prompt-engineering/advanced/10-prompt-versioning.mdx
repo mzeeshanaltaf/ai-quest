@@ -1,0 +1,110 @@
+import { ModelVersionNotes, PromptRegistryNotes } from "@/components/lesson/FactExamples";
+
+<Step kind="explain" title="A prompt change is a code change">
+
+Changing one line of a prompt changes how your app behaves for every user. So treat prompts the way you treat code: keep them in **version control**, give each version an ID and be able to go back.
+
+A **version** is more than the wording. It is the prompt, the model, its settings and the output schema together. Change any one of them and the behaviour can change.
+
+</Step>
+
+<Step kind="animation" title="Three versions">
+
+<Animation name="VersionTimeline" />
+
+</Step>
+
+<Step kind="explain" title="Test before you ship">
+
+Keep an **evaluation set**: real example inputs, each with the result you expect. Run the current version and the new one on the same cases, and group the scores by category.
+
+```python
+def run_evals(version, cases):
+    scores = {}  # category: (passed, total)
+    for case in cases:
+        reply = ask_model(version, case.input)
+        passed, total = scores.get(case.category, (0, 0))
+        scores[case.category] = (passed + case.check(reply), total + 1)
+    return scores
+```
+
+A better total can hide a **regression**: tone improves, refunds get worse. The categories show it. The AI Evaluation & Security topic goes much further into testing.
+
+</Step>
+
+<Step kind="explain" title="Ship, watch, roll back">
+
+- **Roll out** to a small share of traffic first, if your setup allows it.
+- **Log** the prompt version and the model with every response, so a bad reply can be traced to what produced it.
+- **Roll back** to the last good version when something goes wrong. Fix it afterwards, not in production.
+
+Tools called **prompt registries** store versions and say which one is live:
+
+<PromptRegistryNotes />
+
+</Step>
+
+<Step kind="explain" title="The model can change too">
+
+Your prompt can stay the same while the model behind a name changes. Use an ID that names one exact version where the provider offers it, and run your evaluation set before moving to a new one.
+
+<ModelVersionNotes />
+
+</Step>
+
+<Step kind="game" title="Ship or roll back">
+
+<Game id="ship-or-rollback" />
+
+</Step>
+
+<Step kind="check" title="What to log">
+
+<Check
+  type="mcq"
+  question="What should be logged with every response, so that a problem can be traced?"
+  options={[
+    { text: "The time it was sent, and nothing else", why: "You couldn't tell which prompt or model produced it." },
+    { text: "The prompt version and the model", why: "Right. Together they say what produced the reply." },
+    { text: "The name of whoever last edited the prompt", why: "Version control already records that." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Nothing changed?">
+
+<Check
+  type="true-false"
+  question="If the prompt didn't change, the app's behaviour can't change."
+  answer={false}
+  why="False. The model behind it can change, and so can the settings, the schema and the data that fills the template."
+/>
+
+</Step>
+
+<Step kind="check" title="In what order?">
+
+<Check
+  type="order"
+  question="Put the steps of a prompt change in order."
+  items={["Change the prompt", "Run the evaluation set", "Compare the results by category", "Roll it out", "Watch how it does in production"]}
+  why="Test before customers see it, and keep watching after they do."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Prompt versioning", definition: "Tracking prompt changes like code, so they can be compared and undone." },
+    { term: "Evaluation set", definition: "Example inputs with expected results, run against every version." },
+    { term: "Regression", definition: "Something that worked before and doesn't now." },
+    { term: "Rollback", definition: "Returning to the last version that was good." },
+    { term: "Prompt registry", definition: "A tool that stores prompt versions and says which one is in use." },
+  ]}
+/>
+
+</Step>

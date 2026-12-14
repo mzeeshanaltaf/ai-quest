@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 8, [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md). Read the Phase 6 and Phase 7 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned too, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
-**Last updated:** 2026-12-13 (Phase 7 done)
+**Next up:** Phase 9, [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md). Read the Phase 6 and Phase 8 handoff notes first. RAG (Phases 9–11), AI Agents (Phases 12–14), AI Application Engineering (Phases 15–17), AI Evaluation & Security (Phases 18–20) and AI Observability (Phases 21–23) are planned, so each topic's last phase hands straight on to the next topic's first. Every topic of the AI Developer path is now planned; Phase 23 numbers the deployment phase.
+**Last updated:** 2026-12-14 (Phase 8 done: Prompt Engineering complete)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -15,7 +15,7 @@
 | 5 | [Polish & feedback hooks](docs/plan/phase-5-polish.md) | ✅ Done | 2026-12-13 |
 | 6 | [Prompt Engineering: setup & Beginner](docs/plan/phase-6-prompt-engineering-beginner.md) | ✅ Done | 2026-12-13 |
 | 7 | [Prompt Engineering: Intermediate](docs/plan/phase-7-prompt-engineering-intermediate.md) | ✅ Done | 2026-12-13 |
-| 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ⬜ Not started | |
+| 8 | [Prompt Engineering: Advanced & topic finish](docs/plan/phase-8-prompt-engineering-advanced.md) | ✅ Done | 2026-12-14 |
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ⬜ Not started | |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ⬜ Not started | |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ⬜ Not started | |
@@ -110,13 +110,13 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 8: Prompt Engineering, Advanced & topic finish
-- [ ] Advanced lessons 09–12 (MDX), lesson 12 the capstone
-- [ ] Animations: PromptBloat, VersionTimeline, RuleSplit, SupportPipeline
-- [ ] Games: prompt-diet, ship-or-rollback, prompt-or-code, support-builder
-- [ ] Advanced review; "Topic complete" with RAG up next
-- [ ] Quality bar for a new topic, over all 12 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Advanced lessons 09–12 (MDX), lesson 12 the capstone
+- [x] Animations: PromptBloat, VersionTimeline, RuleSplit, SupportPipeline
+- [x] Games: prompt-diet, ship-or-rollback, prompt-or-code, support-builder
+- [x] Advanced review; "Topic complete" with RAG up next
+- [x] Quality bar for a new topic, over all 12 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 9: RAG, setup & Beginner
 - [ ] Three live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
@@ -673,6 +673,59 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - The user's dev server, started before this phase, answered 404 to the first request for the new review page, then 200.
 - A long unbroken name in a grid item widens the page: give the item `min-w-0` and the text `wrap-anywhere`.
 
+### Phase 8 (2026-12-14)
+**What exists**
+- Prompt Engineering is complete: all 12 lessons are `available`, with 3 reviews. Its hub shows "Topic complete" with RAG "coming soon".
+- Content: `content/prompt-engineering/advanced/09…12-*.mdx` (10–11 steps each). Review: `data/topics/prompt-engineering/reviews/advanced.ts` (two capstone questions tagged `support-assistant`).
+- Animations: PromptBloat, VersionTimeline, RuleSplit, SupportPipeline. SupportPipeline's verdicts come from `components/anim/pipelineData.ts`, run through the validator.
+- `FACTS.modelVersions` and `FACTS.promptRegistries`, shown by `<ModelVersionNotes />` and `<PromptRegistryNotes />` in `components/lesson/FactExamples.tsx`.
+- Tests: `components/games/prompt-advanced.test.ts` (searches every answer of both Prompt Diet rounds). 400 tests, none skipped.
+- The FAQ and README say two topics are complete; `CONTENT_UPDATED` is 2026-12-14.
+
+**Advanced inventory** (lesson ID is `prompt-engineering/advanced/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 9 | `context-engineering` | PromptBloat | `prompt-diet` | 12 | `runPrompt(struck)`, `checkContext(picks)` |
+| 10 | `prompt-versioning` | VersionTimeline | `ship-or-rollback` | 10 | `points(scenario, decision, reason)` |
+| 11 | `business-logic` | RuleSplit | `prompt-or-code` | 10 | kit `BinSorter`, `sortScore` |
+| 12 | `support-assistant` | SupportPipeline | `support-builder` | 12 | `runTicket(design, ticket)`, `score(design)` |
+
+**The whole topic**, for later cross-links and the arcade (lessons 1–4 are in the Phase 6 notes, 5–8 in Phase 7)
+
+| # | Level | Slug | Animation | GameId | Max |
+|---|---|---|---|---|---|
+| 1 | beginner | `user-prompts` | PromptSharpen | `brief-the-bot` | 10 |
+| 2 | beginner | `system-instructions` | SystemPin | `system-or-user` | 12 |
+| 3 | beginner | `few-shot-prompting` | ShotsToPattern | `example-picker` | 9 |
+| 4 | beginner | `prompt-templates` | TemplateFill | `template-doctor` | 10 |
+| 5 | intermediate | `structured-outputs` | ConstrainedDecode | `parse-or-fail` | 12 |
+| 6 | intermediate | `json-schema` | SchemaCheck | `schema-smith` | 9 |
+| 7 | intermediate | `pydantic` | ValidateGate | `validation-station` | 11 |
+| 8 | intermediate | `output-validation` | ValidationLayers | `guard-the-pipeline` | 10 |
+| 9 | advanced | `context-engineering` | PromptBloat | `prompt-diet` | 12 |
+| 10 | advanced | `prompt-versioning` | VersionTimeline | `ship-or-rollback` | 10 |
+| 11 | advanced | `business-logic` | RuleSplit | `prompt-or-code` | 10 |
+| 12 | advanced | `support-assistant` | SupportPipeline | `support-builder` | 12 |
+
+**For Phase 9**
+- The Advanced games and animations import `ACME` from `data/topics/prompt-engineering/scenario.ts` too (`prompt-diet`, `prompt-or-code`, `support-builder`, `pipelineData.ts`, `RuleSplit`, and `prompt-advanced.test.ts`). Moving it to `data/scenarios/acme.ts` updates those imports.
+- Prompt Engineering's "Topic complete" links to RAG by itself once RAG is `live`.
+- Copy that names the live topics: `components/landing/Faq.tsx` (two answers), `components/landing/PathTrail.tsx`, `README.md`.
+- A game whose answers are finite can be searched in a test (`subsets`, `allPicks` in `prompt-advanced.test.ts`): it proves a full score exists and that doing everything or nothing doesn't earn it.
+
+**Verification done** (production build, plus a hydration pass on a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- All 12 lessons and 3 reviews completed at 360px (reduced motion) and 1280px, ending in "Topic complete"; the four new games reach full score in their lessons and by keyboard in the arcade.
+- All 12 games played to a result by keyboard at 414px with no lost focus, each with a best score after reload. All 12 lessons and 3 reviews: every step shown, no axe violations, no overflow, title, description, canonical and share image.
+- Capstone with poor picks: each failed ticket names its stage.
+- Lighthouse 100 in all categories on two Advanced lessons and `/`. No hydration warnings. One LLM Fundamentals lesson per level completed; `/progress` shows both topics.
+- Provider claims: the new ones were checked today; those from Phases 6–7 were not fetched again (checked 2026-12-13).
+
+**Gotchas**
+- Stopping a background `next start` or `next dev` still leaves the child `node` process on the port: stop it by PID.
+- axe reported low contrast on a button caught mid color transition; wait for transitions to end before auditing.
+- Don't put an `aria-label` on a button that has visible text: axe flags a name that doesn't contain it. Add `sr-only` words instead (Prompt Diet's line toggles).
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -779,6 +832,13 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
 - 2026-12-13 · 7 · Guard the Pipeline's ordering round scores 2 on the first try, 1 on any later try and 0 if the answer is shown · the same rule as Attention Beams; the curriculum names only the first two tries.
 - 2026-12-13 · 7 · ValidationLayers takes its four replies from `components/anim/layersData.ts`, tested against Guard the Pipeline's `decide` · its verdicts would otherwise have been the only ones written by hand.
 
+- 2026-12-14 · 8 · Prompt Diet's round 1 gives three test runs, and its 2 token-target points count only when at most one test fails · unlimited runs leave nothing to think about, and deleting the whole prompt would otherwise earn the bonus.
+- 2026-12-14 · 8 · Prompt Diet's round 2 offers six pieces (turns 1–6, turns 7–8, three documents, one 40-field tool result), not every turn and field · a tap per turn and field would not fit a 1–3 minute game. Its sizes are made up; round 1's line token counts are real o200k and tested.
+- 2026-12-14 · 8 · Lesson A10 says to use an ID that names one exact version “where the provider offers it”, with each provider's rule in `FACTS.modelVersions`, instead of “pin a dated model version” · Anthropic's current IDs are fixed versions without dates, Google's `latest` aliases move, and OpenAI lists dated snapshots for some models only.
+- 2026-12-14 · 8 · Added `FACTS.promptRegistries` and `<ModelVersionNotes />` / `<PromptRegistryNotes />` · the tools and version rules change often.
+- 2026-12-14 · 8 · The game names are now “Ship or Roll Back” and “Build the Assistant” (IDs unchanged) · they are the curriculum's names.
+- 2026-12-14 · 8 · Build the Assistant shows no verdict while the stages are picked; the tickets and a stage-by-stage debrief show it · the point is to see what a choice does downstream.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -795,13 +855,16 @@ Tests: `components/games/prompt.test.ts`, two-topic cases in `lib/dashboard.test
   - Anthropic: the supported-keyword limits and the refusal signal came from a summary of the page.
 - The Pydantic simulator gives Pydantic's wording for invalid JSON only for the cases recorded in its fixture; other broken input may be worded differently by real Pydantic.
 - Phase 7's lessons, game samples and review are written and checked by Claude only.
+- Phase 8's lessons, game scenarios and review are written and checked by Claude only. Worth a human's eye: the rule interactions in Prompt Diet, the right decision in each Ship or Roll Back case, and which ticket each wrong choice breaks in Build the Assistant (authored outcomes, not computed from a model).
+- `FACTS.modelVersions` and `FACTS.promptRegistries` (Phase 8) were read through a fetching agent on 2026-12-14. No OpenAI page was found saying whether an undated model name can move to another snapshot, so the lesson doesn't claim it can.
 
 **Not checked**
 - Real phones, Safari and Firefox.
-- Lighthouse since Phase 6 (Phase 8's quality pass covers the new topic).
+- Lighthouse on most Prompt Engineering pages: in Phase 8 only two Advanced lessons and `/` were run (100 in all categories).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
 
 **Minor**
+- The "Motion settings" link under a still animation is a link inside a sentence, so it is 18–38px tall, not 44. WCAG exempts inline links; it is the one exception to Phase 8's 44px check.
 - axe reports low contrast on the faded chart labels in the multimodal animation (`PatchTokens`). They are part of a picture and left as they are.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.

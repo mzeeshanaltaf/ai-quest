@@ -1,0 +1,119 @@
+<Step kind="explain" title="Rules that must always hold">
+
+Refund limits, prices, who is eligible, who may see which data: these have to be right every time. Code is **deterministic**: the same input gives the same result, and you can test it and show what it did.
+
+A model is **probabilistic**. It follows a rule in its prompt most of the time, not every time, and a persistent user can argue it out of it.
+
+</Step>
+
+<Step kind="explain" title="The assistant and the till">
+
+<Analogy>
+
+A friendly shop assistant can listen to your problem and explain the returns policy. The till still won't open for a refund over the limit without a manager's key, however good your story is.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Two ways to handle a refund">
+
+<Animation name="RuleSplit" />
+
+</Step>
+
+<Step kind="explain" title="The model proposes, the code decides">
+
+Let the model do what it is good at: understanding the message and pulling out the facts as a [structured reply](/learn/prompt-engineering/intermediate/structured-outputs). After validating it, your code applies the rules.
+
+```python
+REFUND_LIMIT = 100  # from config, not from the prompt
+
+def decide(request, order, user):  # request: the model's validated reply
+    if order is None or order.customer_id != user.id:
+        return "ask_for_order"
+    if order.is_gift_card:
+        return "refuse"
+    if request.amount > REFUND_LIMIT:
+        return "send_to_human"
+    return "refund"
+```
+
+Calculations belong here too: a model can get [arithmetic wrong](/learn/llm-fundamentals/intermediate/model-limitations).
+
+</Step>
+
+<Step kind="explain" title="What stays in the prompt">
+
+The prompt keeps what is about language: the tone, the wording and how to explain a decision your code has already made.
+
+Limits and prices live in **config**. Changing the refund limit is then a one-line change, with no prompt to rewrite and test.
+
+<Callout type="warning">
+
+Permissions are never a prompt rule. Don't hand the model another customer's order and ask it not to mention it. Don't fetch it.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Prompt or code?">
+
+<Game id="prompt-or-code" />
+
+</Step>
+
+<Step kind="check" title="Where does the rule live?">
+
+<Check
+  type="mcq"
+  question="“Refunds over $100 need approval.” Where should that rule live?"
+  options={[
+    { text: "In the system prompt, stated firmly", why: "It would be followed most of the time. Money needs every time." },
+    { text: "In code, using the amount the model extracted", why: "Right. The model reads the message; an if statement applies the limit." },
+    { text: "In the few-shot examples", why: "Examples shape the output. They don't enforce anything." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Firm enough?">
+
+<Check
+  type="true-false"
+  question="A firmly worded prompt rule is as reliable as an if statement."
+  answer={false}
+  why="False. Stronger wording raises the odds. It doesn't turn a likely behaviour into a certain one."
+/>
+
+</Step>
+
+<Step kind="check" title="The model's job">
+
+<Check
+  type="mcq"
+  question="In the support pipeline, what is the model's job?"
+  options={[
+    { text: "Decide who gets a refund", why: "That is a business rule, so it belongs in code." },
+    { text: "Understand the message, return structured facts, then word the reply", why: "Right. Language in, facts out, and a clear answer at the end." },
+    { text: "Look up orders and change the database itself", why: "Your code does that, after checking what is allowed." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Business logic", definition: "The rules of your business, written as code." },
+    { term: "Deterministic", definition: "Giving the same result for the same input, every time." },
+    { term: "Structured response", definition: "A reply in fixed fields that code can act on." },
+    { term: "Config", definition: "Settings such as limits and prices, kept outside code and prompts." },
+    { term: "Model proposes, code decides", definition: "The model reads and suggests; your rules have the last word." },
+  ]}
+/>
+
+</Step>

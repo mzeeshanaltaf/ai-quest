@@ -177,6 +177,45 @@ export const FACTS = {
     },
     asOf: "2026-12",
   },
+  /**
+   * Whether a model name can start pointing at a different model. Checked 2026-12-14.
+   * Anthropic: https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
+   * OpenAI: https://developers.openai.com/api/docs/deprecations (dated snapshots are listed there;
+   * no page was found saying whether an undated name can move)
+   * Google: https://ai.google.dev/gemini-api/docs/models
+   */
+  modelVersions: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI",
+        note: "Some models have dated snapshot IDs you can pin. Others are listed under an undated name only.",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic",
+        note: "Each model ID is a fixed version. Some older models also have a shorter alias that follows the newest snapshot.",
+      },
+      {
+        id: "google",
+        label: "Google",
+        note: "A “latest” alias is switched to each new release, with two weeks' notice. Stable IDs usually don't change.",
+      },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * Examples of tools that store prompt versions. Not a ranking. Checked 2026-12-14.
+   * https://langfuse.com/docs/prompt-management/overview
+   * https://docs.langchain.com/langsmith/manage-prompts
+   */
+  promptRegistries: {
+    tools: [
+      { name: "Langfuse", how: "Stores prompt versions, with labels to say which one each environment uses." },
+      { name: "LangSmith", how: "Keeps a commit history for each prompt, with tags that point to a commit." },
+    ],
+    asOf: "2026-12",
+  },
   /** Examples of open-weights model families and of tools that run them. Not a ranking. */
   openModels: {
     families: ["Llama", "Mistral", "Qwen", "Gemma", "DeepSeek"],

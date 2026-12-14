@@ -9,6 +9,10 @@ import { MAX_SCORE as BRIEF_MAX } from "./brief-the-bot/logic";
 import { MAX_SCORE as EXAMPLE_MAX } from "./example-picker/logic";
 import { MAX_SCORE as ROLE_MAX } from "./system-or-user/logic";
 import { MAX_SCORE as TEMPLATE_MAX } from "./template-doctor/logic";
+import { MAX_SCORE as DIET_MAX } from "./prompt-diet/logic";
+import { MAX_SCORE as SHIP_MAX } from "./ship-or-rollback/logic";
+import { MAX_SCORE as OWNER_MAX } from "./prompt-or-code/logic";
+import { MAX_SCORE as SUPPORT_MAX } from "./support-builder/logic";
 import { MAX_SCORE as GUARD_MAX } from "./guard-the-pipeline/logic";
 import { MAX_SCORE as PARSE_MAX } from "./parse-or-fail/logic";
 import { MAX_SCORE as SMITH_MAX } from "./schema-smith/logic";
@@ -183,5 +187,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["Order the four check layers: up to 2 points.", "Then handle eight replies: 1 point for the right action and layer."],
     max: GUARD_MAX,
     Component: lazy(() => import("./guard-the-pipeline/Game")),
+  },
+  "prompt-diet": {
+    intro: "A system prompt has grown out of control. Cut it down without breaking it, then budget one request.",
+    howTo: ["Round 1: strike out lines and run the tests. Up to 8 points.", "Round 2: keep, summarise or drop each piece of context. Up to 4."],
+    max: DIET_MAX,
+    Component: lazy(() => import("./prompt-diet/Game")),
+  },
+  "ship-or-rollback": {
+    intro: "Five prompt changes and their test results. What happens to each?",
+    howTo: ["Decide, then say why. 1 point each.", "Read every category, not only the total."],
+    max: SHIP_MAX,
+    Component: lazy(() => import("./ship-or-rollback/Game")),
+  },
+  "prompt-or-code": {
+    intro: "Ten requirements for a support assistant. Which belong in the prompt, and which in code?",
+    howTo: ["Tap the bin the card belongs in, or drag it there.", "You can pick the cards in any order. 1 point per card."],
+    max: OWNER_MAX,
+    Component: lazy(() => import("./prompt-or-code/Game")),
+  },
+  "support-builder": {
+    intro: "Design Acme's support assistant, then watch it handle six customers.",
+    howTo: ["Make one choice for each of six stages: 1 point for the best.", "1 more point for each ticket your design handles."],
+    max: SUPPORT_MAX,
+    Component: lazy(() => import("./support-builder/Game")),
   },
 };
