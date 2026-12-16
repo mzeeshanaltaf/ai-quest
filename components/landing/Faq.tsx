@@ -17,7 +17,7 @@ const QUESTIONS = [
   },
   {
     q: "Which topics come next?",
-    a: "LLM Fundamentals, Prompt Engineering and Retrieval-Augmented Generation are complete, and AI Agents has its Beginner and Intermediate levels. Its Advanced level comes next, then the rest of the AI Developer path, one at a time.",
+    a: "LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation and AI Agents are complete. The rest of the AI Developer path comes next, one topic at a time, starting with AI Application Engineering.",
   },
 ];
 

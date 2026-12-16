@@ -1,0 +1,115 @@
+import { AgentsSdkNotes, FrameworkSample, OtherFrameworks } from "@/components/lesson/FrameworkNotes";
+
+<Step kind="explain" title="Less to draw">
+
+The **OpenAI Agents SDK** takes a lighter approach than [LangGraph](/learn/ai-agents/advanced/langgraph). You define **agents**, each with instructions, a model and tools. A **runner** runs the loop: call the model, run the tools it asks for, repeat until there is a final output.
+
+There is less to write, and less explicit control.
+
+</Step>
+
+<Step kind="animation" title="Passing the baton">
+
+<Animation name="HandoffRelay" />
+
+</Step>
+
+<Step kind="explain" title="Agents, tools and a handoff">
+
+A decorator turns a Python function into a tool: its signature and docstring become the [JSON Schema](/learn/ai-agents/beginner/function-calling).
+
+<FrameworkSample name="agents" />
+
+A **handoff** lets one agent pass the conversation to another. It is [routing](/learn/ai-agents/intermediate/routing) decided by the model, which reads each agent's handoff description.
+
+</Step>
+
+<Step kind="explain" title="Handoff or tool?">
+
+- **Handoff:** the other agent takes over the conversation. A returns specialist chats with the customer from here.
+- **Agent as a tool:** the other agent does one job and returns the result. The first agent carries on. A planner uses workers this way.
+
+</Step>
+
+<Step kind="explain" title="Guardrails">
+
+A **guardrail** checks the input or the output, and can stop the run.
+
+<FrameworkSample name="guardrail" />
+
+By default an input guardrail runs **beside** the agent, so the first model call may already be on its way. If the text must never reach a model, make the guardrail run first.
+
+</Step>
+
+<Step kind="explain" title="The rest of the kit">
+
+The runner stops at a turn limit, sessions keep the history, and every step is traced. A tool can also ask for [approval](/learn/ai-agents/intermediate/human-approval).
+
+<AgentsSdkNotes />
+
+A plain loop, this SDK or LangGraph? The ideas carry over, so pick by how much control you need. There are other frameworks too:
+
+<OtherFrameworks />
+
+</Step>
+
+<Step kind="game" title="Run the front desk">
+
+<Game id="handoff-hub" />
+
+</Step>
+
+<Step kind="check" title="The runner">
+
+<Check
+  type="mcq"
+  question="What does the runner do?"
+  options={[
+    { text: "Runs the loop: model, tools, repeat, until a final output or a limit", why: "Right. It is the agent loop, written for you." },
+    { text: "Draws the graph of the agents", why: "There is no graph to draw in this SDK." },
+    { text: "Trains the model on your tools", why: "Nothing is trained. The tools are described in each request." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Two different things">
+
+<Check
+  type="true-false"
+  question="A handoff and an agent used as a tool are the same thing."
+  answer={false}
+  why="False. After a handoff the other agent holds the conversation. A tool returns its result and the first agent carries on."
+/>
+
+</Step>
+
+<Step kind="check" title="It trips">
+
+<Check
+  type="mcq"
+  question="What happens when an input guardrail trips?"
+  options={[
+    { text: "The model is told to be careful and carries on", why: "A tripped guardrail is more than a note to the model." },
+    { text: "The run stops", why: "Right. An error is raised, and your code decides what to tell the user." },
+    { text: "The request is rewritten and sent again", why: "Nothing is rewritten for you." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Agent", definition: "Instructions, a model and tools under one name." },
+    { term: "Runner", definition: "What runs an agent's loop until there is a final output." },
+    { term: "Handoff", definition: "Passing the conversation to another agent." },
+    { term: "Guardrail", definition: "A check on the input or output that can stop the run." },
+    { term: "Function tool", definition: "A function of yours, described to the model from its code." },
+  ]}
+/>
+
+</Step>

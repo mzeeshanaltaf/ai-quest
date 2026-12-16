@@ -133,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["LangGraph"],
     gameId: "graph-wire",
     animation: "GraphRun",
+    available: true,
   },
   {
     slug: "openai-agents-sdk",
@@ -142,6 +143,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["OpenAI Agents SDK"],
     gameId: "handoff-hub",
     animation: "HandoffRelay",
+    available: true,
   },
   {
     slug: "mcp",
@@ -151,6 +153,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["MCP"],
     gameId: "mcp-connect",
     animation: "McpPlug",
+    available: true,
   },
   {
     slug: "mcp-primitives",
@@ -160,6 +163,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["MCP primitives"],
     gameId: "primitive-sort",
     animation: "PrimitiveTrio",
+    available: true,
   },
   {
     slug: "research-agent",
@@ -169,6 +173,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["AI Research Agent"],
     gameId: "research-builder",
     animation: "ResearchPipeline",
+    available: true,
   },
 ];
 

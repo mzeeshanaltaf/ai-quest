@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 14, [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md). Read the Phase 12 and 13 handoff notes and the Phase 5 quality bar.
-**Last updated:** 2026-12-16 (Phase 13 done: AI Agents has its Beginner and Intermediate levels)
+**Next up:** Phase 15, [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md). Read the Phase 14 handoff notes and the Phase 5 quality bar.
+**Last updated:** 2026-12-16 (Phase 14 done: AI Agents is complete)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -21,7 +21,7 @@
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ✅ Done | 2026-12-14 |
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ✅ Done | 2026-12-16 |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ✅ Done | 2026-12-16 |
-| 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
+| 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ✅ Done | 2026-12-16 |
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
@@ -173,16 +173,16 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 14: AI Agents, Advanced & topic finish
-- [ ] `FACTS.frameworks` and `FACTS.mcp`, verified with `asOf`
-- [ ] Simulated web (`web.ts`), `web_search` and `fetch_page`
-- [ ] `lib/agents/graph.ts`, `handoffs.ts`, `mcp.ts`, `research.ts` + tests
-- [ ] Advanced lessons 12–16 (MDX), lesson 16 the capstone
-- [ ] Animations: GraphRun, HandoffRelay, McpPlug, PrimitiveTrio, ResearchPipeline
-- [ ] Games: graph-wire, handoff-hub, mcp-connect, primitive-sort, research-builder
-- [ ] Advanced review; "Topic complete" with AI Application Engineering up next
-- [ ] Quality bar for a new topic, over all 16 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.frameworks` and `FACTS.mcp`, verified with `asOf`
+- [x] Simulated web (`web.ts`), `web_search` and `fetch_page`
+- [x] `lib/agents/graph.ts`, `handoffs.ts`, `mcp.ts`, `research.ts` + tests
+- [x] Advanced lessons 12–16 (MDX), lesson 16 the capstone
+- [x] Animations: GraphRun, HandoffRelay, McpPlug, PrimitiveTrio, ResearchPipeline
+- [x] Games: graph-wire, handoff-hub, mcp-connect, primitive-sort, research-builder
+- [x] Advanced review; "Topic complete" with AI Application Engineering up next
+- [x] Quality bar for a new topic, over all 16 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 15: AI Application Engineering, setup & Beginner
 - [ ] Five live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
@@ -1030,6 +1030,71 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - An animation that adds or swaps text changes height and moves the page. Put every frame in one grid cell (`[grid-area:1/1]`, `invisible` when not current), as MemoryShelves and RouterSwitch do.
 - The retry scenario (seed, deadline, rates) is tuned so the three targets are reachable and none is free. With capped doubling, late attempts fall past the deadline and stop helping. After changing it, run `lib/agents/intermediate.test.ts`.
 
+### Phase 14 (2026-12-16)
+**What exists**
+- AI Agents is complete: all 16 lessons are `available`, with 3 reviews. Its hub shows "Topic complete" with AI Application Engineering "coming soon". Four of the seven topics are finished.
+- Content: `content/ai-agents/advanced/12…16-*.mdx` (10–11 steps each). Review: `data/topics/ai-agents/reviews/advanced.ts` (two capstone questions tagged `research-agent`).
+- Animations: GraphRun, HandoffRelay, McpPlug, PrimitiveTrio, ResearchPipeline. All run the engine.
+- New data, all under `data/topics/ai-agents/` and lazy only: `graphs.ts`, `team.ts`, `mcpServer.ts`, `web.ts`, `research.ts`.
+- `FACTS.frameworks` and `FACTS.mcp`. Lesson blocks are in `components/lesson/FrameworkNotes.tsx` (`FrameworkSample name=…`, `LangGraphNotes`, `AgentsSdkNotes`, `OtherFrameworks`, `McpNotes only=…`); the code samples are built from `FACTS` in `frameworkSamples.ts`.
+- Tests: `lib/agents/advanced.test.ts`, `components/games/agents-advanced.test.ts` (searches all 729 capstone designs). 772 tests, none skipped.
+
+**The whole topic** (lesson ID is `ai-agents/<level>/<slug>`)
+
+| # | Level | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|---|
+| 1 | beginner | `tool-calling` | ToolHandshake | `tool-or-talk` | 11 | `runPick`, `PAIRS`, `runCall` |
+| 2 | beginner | `function-calling` | CallRoundTrip | `call-builder` | 8 | `verdictFor`, `sentBack` |
+| 3 | beginner | `agent-loops` | LoopOrbit | `loop-runner` | 9 | `nextEvent`, `runBatch(settings)` |
+| 4 | beginner | `react` | ThinkActObserve | `next-move` | 11 | `decisions()`, `consequence`, `FLAWS` |
+| 5 | beginner | `state` | StateLedger | `state-keeper` | 8 | `options`, `resumeAfter`, `ledgerTotal` |
+| 6 | intermediate | `planning` | PlanBoard | `plan-it` | 8 | `checkWiring`, `planScore`, `surpriseRounds` |
+| 7 | intermediate | `memory` | MemoryShelves | `remember-this` | 11 | `sortScore`, `tryStrategy` |
+| 8 | intermediate | `workflow-patterns` | FlowShapes | `pattern-picker` | 8 | `shapeRounds`, `designRounds`, `best` |
+| 9 | intermediate | `routing` | RouterSwitch | `switchboard` | 10 | `handRounds`, `tryThreshold` |
+| 10 | intermediate | `retries` | BackoffClock | `retry-tuner` | 9 | `failureRounds`, `runLoad`, `targetsMet` |
+| 11 | intermediate | `human-approval` | ApprovalGate | `approval-desk` | 8 | `proposalRounds`, `runPolicy` |
+| 12 | advanced | `langgraph` | GraphRun | `graph-wire` | 8 | `connect`, `passing`, `matchScore` |
+| 13 | advanced | `openai-agents-sdk` | HandoffRelay | `handoff-hub` | 9 | `routeAll(picks)`, `scenarioRounds()` |
+| 14 | advanced | `mcp` | McpPlug | `mcp-connect` | 10 | `sessionItems()`, `verdictOf`, `logRounds` |
+| 15 | advanced | `mcp-primitives` | PrimitiveTrio | `primitive-sort` | 11 | `CARDS`, `CONTROL_ROUNDS` |
+| 16 | advanced | `research-agent` | ResearchPipeline | `research-builder` | 12 | `runAll(design)`, `culprits`, `score` |
+
+**The finished `lib/agents/` API** (all pure; none of it imports world data, and only `tokens.ts` and `mcp.ts` read `data/facts.ts`)
+
+| Module | Exports |
+|---|---|
+| `types`, `tools`, `runtime`, `state`, `tokens` | as in the Phase 12 and 13 notes |
+| `plan`, `memory`, `workflow`, `router`, `retry`, `approval` | as in the Phase 13 notes |
+| `graph` | `START`, `END`, `runGraph(def, edges, input, { recursionLimit })`, `resumeGraph(def, edges, saved, answer)`, `runWithAnswer`, `nextNode`, `applyUpdate`; `def` is `{ nodes, conditions, reducers?, interrupts? }` |
+| `handoffs` | `runTeam(team, input, world, { maxTurns })` → `{ status, events, agent, output, turns, world }`, `chooseHandoff(request, candidates)` (BM25), `agentsThatSaw(run, text)`; agents have scripted `policy` or pick a handoff; guardrails can be `blocking` |
+| `mcp` | `createServer(def)` (`handle`, `change`), `createClient(server)` (`discover`, `listTools`, `callTool`, `listResources`, `readResource`, `listPrompts`, `getPrompt`, `listen`, `log`), `wire(log)`, `checkMessage(message, { tools, sent })`, `primitiveFor(capability)` |
+| `research` | `runResearch(question, design, { web, docs })` → `{ workers, report, outcome, approved, calls, seconds, secondsInTurn }`, `BEST_DESIGN`, `planFor`, `searchSources`, `searchDocs`, `fetchOutcome`, `CALL_BUDGET`, `RUNAWAY` |
+
+**Changing the simulated web, the team or the graphs**
+- Outcomes are computed, and search is BM25 over page text, so a new page or an edited sentence can change which page a query finds first. `lib/agents/advanced.test.ts` and `agents-advanced.test.ts` hold the outcomes the games and animations rely on.
+- Handoff routing depends on the words the descriptions and requests share; the test checks every one of the 27 combinations.
+
+**For Phase 15 and later**
+- A fifth live topic: add it to `SIZES` in `topics.test.ts`. The AI Agents hub's "Up next" links to it by itself once it is `live`.
+- Copy that names the live topics: `components/landing/Faq.tsx` (two answers), `components/landing/PathTrail.tsx`, `README.md`.
+- MCP is now stateless (specification 2026-07-28). Later curricula that mention MCP (Phase 19's security guidance) should start from `FACTS.mcp`, not from the handshake.
+- `retry.ts`, which the Phase 15–17 plans reuse, did not change.
+
+**Verification done** (final production build and a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- From a clean browser at 360px: all 16 lessons and 3 reviews completed, ending in "Topic complete". The 11 earlier lessons' games were skipped there and the reviews answered by trial; all 16 games reach a result in the arcade and record a best (the 11 earlier ones by random clicking).
+- The five new lessons with full score in their games at 360, 375 and 1280px; the five new games by keyboard only in the arcade at 414 and 360px with no lost focus, a best kept after reload. Play again was checked on Primitive Sort.
+- All 16 lessons with every step shown: no overflow or button under 44px at 360 and 414px, no axe violations at 360px, still pictures with the motion setting on, title, description, canonical and share image; sitemap lists all 16. No agent data in any lesson's first-load scripts.
+- `/progress` and the four arcades cover all four topics. Regression: one lesson from each RAG level and one from each earlier topic. No console messages or hydration warnings on a dev server over the 16 lessons, 3 reviews, hub and arcade.
+- Lighthouse 100 in all categories on `langgraph` and `research-agent` (run before three small last edits to engine, fact and animation text).
+- Graph Wire's mouse drag was checked for one edge; touch was checked with Chrome's emulation on the wiring, research and handoff games.
+
+**Gotchas**
+- Vitest fails every test file with "failed to find the runner" when the working directory has a lowercase drive letter (`e:\…`). Run it from `E:\…`.
+- Port 3000 on this machine was serving another project's dev server, so a hydration pass needs its own `next dev` on another port. Check what answers first.
+- A state card that fills in frame by frame changes height: GraphRun stacks every frame's rows in one grid cell.
+- A summarising fetch of a long docs page sometimes invented an old version number; the verbatim text of the page is the one to trust.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1183,6 +1248,16 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-16 · 13 · Approval Desk offers “Edit to $A / $B” for refunds and “Edit the wording” for emails, and its policy round is one run. “Dangerous” means over the limit or an outside recipient. The over-refund case is $240 on a $24 bottle.
 - 2026-12-16 · 13 · PlanBoard runs its stock check on a copy of the world with TR-2 sold out · the world has tents in stock, and the curriculum's animation needs none.
 - 2026-12-16 · 13 · Added `PickRounds` to the game kit (a run of one-try questions) · five rounds across the six games have that shape.
+- 2026-12-16 · 14 · MCP is taught from specification 2026-07-28, which removed the `initialize` handshake. Lesson A14, McpPlug and MCP Connect use `server/discover`, `tools/list` and `tools/call`, each carrying its version in `_meta`; the old handshake is mentioned as what earlier versions did · the curriculum and plan describe a protocol that is no longer current.
+- 2026-12-16 · 14 · Primitive Sort's second control question is about elicitation, not sampling, and lesson A15 says sampling and roots are deprecated · the current specification deprecates both.
+- 2026-12-16 · 14 · Lesson A12 names `create_agent` (`create_react_agent` is deprecated) and says to set your own recursion limit · the current Python default is 10,007 super-steps.
+- 2026-12-16 · 14 · `web_search` and `fetch_page` are `WEB_TOOLS` in `web.ts`, not part of `TOOLS`, and the research engine searches and fetches through the same functions they wrap · adding them to `TOOLS` would have moved the Beginner token counts and the approval specs.
+- 2026-12-16 · 14 · Graph Wire also fails an input that asks a person to approve a call that didn't need it, gives 3 runs per graph and keeps the best, and `graph.ts` pauses before a node instead of inside it · otherwise sending every call to approval would score full marks.
+- 2026-12-16 · 14 · The capstone has one outcome the curriculum doesn't list, “an old figure presented as current”. A report without citations fails only the question whose draft states something no source says · the lesson covers the first, and the second is what the citation check would have caught.
+- 2026-12-16 · 14 · The capstone's RAG worker runs the RAG pipeline in keyword mode, one document per support ticket · vector search needs hand-written weights for every query.
+- 2026-12-16 · 14 · MCP Connect's log round shows the valid message and four of the five problems · five messages can't hold six kinds, and there must be a case where “Valid” is right.
+- 2026-12-16 · 14 · Lesson A13, the guardrail sample and Handoff Hub say an input guardrail runs beside the agent by default, and use a blocking one for card numbers · a parallel guardrail lets the first model call happen.
+- 2026-12-16 · 14 · Graph Wire's matching round is four rows of buttons, not the `match` question type · a one-to-one match can't have exactly one wrong pair, which the curriculum scores 1 point.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -1231,6 +1306,12 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - OpenAI and Anthropic: parts of the long `_base_client.py` files were read only as summaries; the retry counts and status codes are quoted from the README and docs.
 - Phase 13's lessons, game scenarios and review are written and checked by Claude only. Worth a human's eye: the four surprise decisions, Plan It's “best” plans, Switchboard's lane labels and Approval Desk's decisions. The retry simulation's numbers are tuned so the three targets are reachable.
 
+- Phase 14's lessons, simulated web, game scenarios and review are written and checked by Claude only. Worth a human's eye: Handoff Hub's descriptions (the right ones are also the longest and echo the requests), Graph Wire's failing rules, and the capstone's three options per stage.
+- `FACTS.frameworks` and `FACTS.mcp` (Phase 14), checked 2026-12-16 through fetching agents. Hard to confirm:
+  - LangGraph's JavaScript version (the npm page refused the fetch), so no JS version is stated. The 10,007 and 25 recursion defaults are quoted from the docs.
+  - Agents SDK: the default of `max_turns` wasn't found, so none is stated. The blocking decorator form was read from the SDK source on main, not the docs.
+  - MCP: `lib/agents/mcp.ts` implements only what the lessons show; the parameter shape of its `subscriptions/listen` is our reading of the spec, and no learner sees it. The Python SDK pages disagree on the minimum Python version, so none is stated.
+
 **Not checked**
 - Real phones, Safari and Firefox.
 - Lighthouse on most Prompt Engineering and RAG pages: in Phase 8 two Advanced lessons and `/`, in Phase 11 two Advanced RAG lessons and `/` (all 100).
@@ -1241,6 +1322,7 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - axe reports low contrast on the faded chart labels in the multimodal animation (`PatchTokens`). They are part of a picture and left as they are.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
+- The research animation is about 950px tall on a 360px phone.
 - ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
 - When the capstone leaks, the reply shown is the first restricted sentence sent, which may not be about the question asked.
 - A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.

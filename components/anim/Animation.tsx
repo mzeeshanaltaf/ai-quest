@@ -62,6 +62,11 @@ export const ANIMATIONS = {
   RouterSwitch: lazy(() => import("./RouterSwitch")),
   BackoffClock: lazy(() => import("./BackoffClock")),
   ApprovalGate: lazy(() => import("./ApprovalGate")),
+  GraphRun: lazy(() => import("./GraphRun")),
+  HandoffRelay: lazy(() => import("./HandoffRelay")),
+  McpPlug: lazy(() => import("./McpPlug")),
+  PrimitiveTrio: lazy(() => import("./PrimitiveTrio")),
+  ResearchPipeline: lazy(() => import("./ResearchPipeline")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

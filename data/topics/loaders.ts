@@ -5,6 +5,7 @@
 import type { ComponentType } from "react";
 import type { StepInfo } from "@/lib/lessonFlow";
 import type { LevelId, ReviewQuestion, TopicId } from "../types";
+import { ADVANCED_REVIEW as AGENTS_ADVANCED_REVIEW } from "./ai-agents/reviews/advanced";
 import { BEGINNER_REVIEW as AGENTS_BEGINNER_REVIEW } from "./ai-agents/reviews/beginner";
 import { INTERMEDIATE_REVIEW as AGENTS_INTERMEDIATE_REVIEW } from "./ai-agents/reviews/intermediate";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
@@ -87,6 +88,11 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "intermediate/routing": () => import("@/content/ai-agents/intermediate/09-routing.mdx"),
     "intermediate/retries": () => import("@/content/ai-agents/intermediate/10-retries.mdx"),
     "intermediate/human-approval": () => import("@/content/ai-agents/intermediate/11-human-approval.mdx"),
+    "advanced/langgraph": () => import("@/content/ai-agents/advanced/12-langgraph.mdx"),
+    "advanced/openai-agents-sdk": () => import("@/content/ai-agents/advanced/13-openai-agents-sdk.mdx"),
+    "advanced/mcp": () => import("@/content/ai-agents/advanced/14-mcp.mdx"),
+    "advanced/mcp-primitives": () => import("@/content/ai-agents/advanced/15-mcp-primitives.mdx"),
+    "advanced/research-agent": () => import("@/content/ai-agents/advanced/16-research-agent.mdx"),
   },
 };
 
@@ -103,5 +109,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
   rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
-  "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW },
+  "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW, advanced: AGENTS_ADVANCED_REVIEW },
 };

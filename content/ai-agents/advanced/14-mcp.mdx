@@ -1,0 +1,118 @@
+import { FrameworkSample, McpNotes } from "@/components/lesson/FrameworkNotes";
+
+<Step kind="explain" title="One plug">
+
+Every AI app used to wire up every tool in its own way. The **Model Context Protocol (MCP)** gives them one plug. An **MCP server** offers tools and data once, and any app that speaks MCP can find and use them.
+
+With 5 apps and 8 services, that is up to 40 custom integrations without a standard, and 13 pieces with one.
+
+</Step>
+
+<Step kind="explain" title="Who is who">
+
+- The **host** is the AI app: a desktop assistant, a code editor, your own agent.
+- Inside it, an **MCP client** holds one connection to each server.
+- The **server** offers the tools and data.
+
+Messages are JSON-RPC 2.0. A **request** has an `id`, and its response carries the same one. A **notification** has no `id` and gets no response.
+
+</Step>
+
+<Step kind="animation" title="Plugging in">
+
+<Animation name="McpPlug" />
+
+</Step>
+
+<Step kind="explain" title="A conversation with a server">
+
+The client may first ask what the server supports. Then it lists the tools, passes their definitions to the model, and sends the model's [function calls](/learn/ai-agents/beginner/function-calling) back to the server.
+
+Each request stands on its own: it says which protocol version it speaks and what the client can do.
+
+<McpNotes only="messages" />
+
+</Step>
+
+<Step kind="explain" title="Local or remote">
+
+A server runs on your machine, or somewhere on the network. That decides the **transport**.
+
+<McpNotes only="transports" />
+
+</Step>
+
+<Step kind="explain" title="A server in a few lines">
+
+<FrameworkSample name="server" />
+
+<McpNotes only="standard" />
+
+<Callout type="warning">
+
+A local server runs with your permissions, so install only servers you trust. A tool's description is text the model reads, so it can carry injected instructions. Give each server the least access that does its job.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Read the wire">
+
+<Game id="mcp-connect" />
+
+</Step>
+
+<Step kind="check" title="Who offers">
+
+<Check
+  type="mcq"
+  question="In MCP, which side exposes tools?"
+  options={[
+    { text: "The server", why: "Right. The client discovers them and calls them." },
+    { text: "The client", why: "The client finds and calls tools. It doesn't offer them." },
+    { text: "The model", why: "The model only asks for a call. It isn't part of the protocol." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="No id">
+
+<Check
+  type="true-false"
+  question="A notification gets a response with the same id."
+  answer={false}
+  why="False. A notification has no id, and nothing answers it."
+/>
+
+</Step>
+
+<Step kind="check" title="Why bother">
+
+<Check
+  type="mcq"
+  question="Why is MCP useful when you have many apps and many tools?"
+  options={[
+    { text: "It makes the model better at choosing tools", why: "The model sees tool definitions either way." },
+    { text: "Each tool is built once, as a server, and works in every MCP app", why: "Right. N plus M pieces instead of N times M." },
+    { text: "It removes the need to check permissions", why: "Permissions still have to be checked, on the server and in your app." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "MCP", definition: "An open standard for connecting AI apps to tools and data." },
+    { term: "Host", definition: "The AI app the user works in." },
+    { term: "MCP client", definition: "The part of the host that talks to one server." },
+    { term: "MCP server", definition: "A program that offers tools and data through MCP." },
+    { term: "Transport", definition: "How messages travel: stdio or Streamable HTTP." },
+  ]}
+/>
+
+</Step>

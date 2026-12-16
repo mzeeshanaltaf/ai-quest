@@ -1,0 +1,122 @@
+import { FrameworkSample, LangGraphNotes } from "@/components/lesson/FrameworkNotes";
+
+<Step kind="explain" title="An agent as a graph">
+
+**LangGraph**, from the LangChain team, draws an agent as a graph:
+
+- **State:** a typed object every step shares.
+- **Nodes:** functions that read the state and return updates. A model call, a tool call or plain code.
+- **Edges:** what runs next. A **conditional edge** picks the next node from the state.
+
+That gives you [the agent loop](/learn/ai-agents/beginner/agent-loops) with every part visible and under your control.
+
+</Step>
+
+<Step kind="animation" title="A dot goes round">
+
+<Animation name="GraphRun" />
+
+</Step>
+
+<Step kind="explain" title="State and reducers">
+
+The [state](/learn/ai-agents/beginner/state) is a schema. A **reducer** says how an update to a field combines with what is there: append a message, or replace a value.
+
+<FrameworkSample name="state" />
+
+</Step>
+
+<Step kind="explain" title="Wiring the loop">
+
+A model node and a tools node, joined by a conditional edge: tool calls go to the tools, anything else ends the run.
+
+<FrameworkSample name="graph" />
+
+A **step limit** stops a graph that goes round for ever. Set it yourself: don't rely on the default.
+
+</Step>
+
+<Step kind="explain" title="Saving and pausing">
+
+A **checkpointer** saves the state after every step, under a **thread ID**. That lets a run resume after a crash, carry a conversation across requests, or pause for [a person's approval](/learn/ai-agents/intermediate/human-approval) with an **interrupt**.
+
+<FrameworkSample name="interrupt" />
+
+<Callout type="warning">
+
+On resume, the interrupted node runs again from its start. Put anything that must happen once after the interrupt, or in another node.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="What you know, in LangGraph's words">
+
+[State](/learn/ai-agents/beginner/state) is the schema, [workflows](/learn/ai-agents/intermediate/workflow-patterns) are graph shapes, [memory](/learn/ai-agents/intermediate/memory) is a checkpointer plus a store, and [retries](/learn/ai-agents/intermediate/retries) are a setting on a node.
+
+It fits when you want explicit control, saved runs and people in the loop. The price is more concepts than a plain loop.
+
+<LangGraphNotes />
+
+</Step>
+
+<Step kind="game" title="Wire it yourself">
+
+<Game id="graph-wire" />
+
+</Step>
+
+<Step kind="check" title="Making a loop">
+
+<Check
+  type="mcq"
+  question="What makes a LangGraph agent loop?"
+  options={[
+    { text: "A conditional edge to the tools, and an edge from the tools back to the model", why: "Right. The run goes round until the condition sends it to the end." },
+    { text: "A node that calls itself in Python", why: "That hides the loop from the graph, its checkpoints and its limit." },
+    { text: "A bigger step limit", why: "A limit stops a loop. It doesn't make one." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Waiting for a person">
+
+<Check
+  type="mcq"
+  question="Which piece pauses a run for human approval?"
+  options={[
+    { text: "A reducer", why: "A reducer combines updates to the state." },
+    { text: "An interrupt, with a checkpointer to hold the run", why: "Right. The run stops, is saved and resumes with the answer." },
+    { text: "A conditional edge on its own", why: "It can choose a node, but it can't wait." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Later">
+
+<Check
+  type="true-false"
+  question="A checkpointer lets a paused run continue later from where it stopped."
+  answer={true}
+  why="True. The state is saved under the thread ID, so the answer can come much later."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Graph", definition: "An agent drawn as steps and the paths between them." },
+    { term: "Node", definition: "A function that reads the state and returns updates." },
+    { term: "Edge", definition: "What runs after a node." },
+    { term: "Conditional edge", definition: "An edge that chooses the next node from the state." },
+    { term: "Checkpointer", definition: "What saves the state after every step, so a run can resume." },
+  ]}
+/>
+
+</Step>

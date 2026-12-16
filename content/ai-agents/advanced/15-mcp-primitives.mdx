@@ -1,0 +1,110 @@
+import { FrameworkSample, McpNotes } from "@/components/lesson/FrameworkNotes";
+
+<Step kind="explain" title="Three things a server can offer">
+
+- **Tools** are actions with a schema for their inputs.
+- **Resources** are data with an address, a URI such as `acme://policies/returns`.
+- **Prompts** are reusable templates with arguments.
+
+The big difference between them is **who decides to use them**.
+
+</Step>
+
+<Step kind="animation" title="Three drawers">
+
+<Animation name="PrimitiveTrio" />
+
+</Step>
+
+<Step kind="explain" title="Who decides">
+
+- The **model** chooses to call a tool.
+- The **app** chooses to read a resource into the context, often because the user picked it.
+- The **user** picks a prompt, often as a slash command.
+
+To choose between them: does it act, or compute from inputs? A tool. Is it data with a stable address? A resource. Is it a task a person starts? A prompt.
+
+</Step>
+
+<Step kind="explain" title="Listing and using">
+
+Each kind has a method to list it and one to use it. Servers can also tell clients when a list or a resource changes.
+
+<McpNotes only="primitives" />
+
+</Step>
+
+<Step kind="explain" title="One server, all three">
+
+<FrameworkSample name="primitives" />
+
+</Step>
+
+<Step kind="explain" title="Hints are not promises">
+
+A tool can be **annotated** as read-only or destructive. Those are hints from the server, not guarantees. Your app still applies its own [approval rules](/learn/ai-agents/intermediate/human-approval), above all for servers it doesn't fully trust.
+
+A failed call comes back as a result marked as an error, so the model can read it and [correct itself](/learn/ai-agents/beginner/function-calling).
+
+</Step>
+
+<Step kind="game" title="Design Acme's server">
+
+<Game id="primitive-sort" />
+
+</Step>
+
+<Step kind="check" title="Reading data">
+
+<Check
+  type="mcq"
+  question="Who decides when a resource is put into the context?"
+  options={[
+    { text: "The server", why: "The server offers it. It can't push it into your context." },
+    { text: "The app, often from the user's pick", why: "Right. Resources are application-driven." },
+    { text: "The model, by calling it", why: "That would be a tool." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Can you trust a hint?">
+
+<Check
+  type="true-false"
+  question="If a server marks a tool as read-only, the client can trust it fully."
+  answer={false}
+  why="False. An annotation is a hint. A server can be mistaken, or lying."
+/>
+
+</Step>
+
+<Step kind="check" title="A slash command">
+
+<Check
+  type="mcq"
+  question="A reusable template the user starts with a slash command is which primitive?"
+  options={[
+    { text: "A tool", why: "A tool is chosen by the model." },
+    { text: "A resource", why: "A resource is data to read." },
+    { text: "A prompt", why: "Right. A person picks it." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "MCP tool", definition: "An action the model can ask to call." },
+    { term: "MCP resource", definition: "Data with an address that the app can read." },
+    { term: "MCP prompt", definition: "A reusable template the user picks." },
+    { term: "URI", definition: "An address that names one piece of data." },
+    { term: "Tool annotation", definition: "A server's hint about what a tool does. Not a guarantee." },
+  ]}
+/>
+
+</Step>

@@ -8,7 +8,7 @@ It is the companion to [Pathfinder AI](https://pathfinder.zeeshanai.cloud): Path
 
 ## What's in it
 
-- **AI Developer path**, with three topics complete: **LLM Fundamentals** (15 lessons), **Prompt Engineering** (12 lessons) and **Retrieval-Augmented Generation** (15 lessons). Each runs over Beginner, Intermediate and Advanced, every lesson has an animation and a game, and each level ends with a review. **AI Agents** is open with its Beginner and Intermediate levels (11 of 16 lessons). The remaining topics are still to come.
+- **AI Developer path**, with four topics complete: **LLM Fundamentals** (15 lessons), **Prompt Engineering** (12 lessons), **Retrieval-Augmented Generation** (15 lessons) and **AI Agents** (16 lessons). Each runs over Beginner, Intermediate and Advanced, every lesson has an animation and a game, and each level ends with a review. The remaining topics are still to come.
 - **Real tokenization** in the browser with the GPT-4o (`o200k_base`) tokenizer. Other simulations use made-up numbers and say so.
 - **Progress** saved in your browser, with export, import and reset. No account, no backend and no calls to any AI model.
 - Works with mouse, touch and keyboard, and respects reduced motion (there is also a setting on the progress page).

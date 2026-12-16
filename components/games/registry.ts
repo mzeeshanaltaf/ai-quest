@@ -56,6 +56,11 @@ import { MAX_SCORE as PATTERN_MAX } from "./pattern-picker/max";
 import { MAX_SCORE as SWITCH_MAX } from "./switchboard/max";
 import { MAX_SCORE as RETRY_MAX } from "./retry-tuner/max";
 import { MAX_SCORE as APPROVAL_MAX } from "./approval-desk/max";
+import { MAX_SCORE as GRAPH_MAX } from "./graph-wire/max";
+import { MAX_SCORE as HANDOFF_MAX } from "./handoff-hub/max";
+import { MAX_SCORE as MCP_MAX } from "./mcp-connect/max";
+import { MAX_SCORE as PRIMITIVE_MAX } from "./primitive-sort/max";
+import { MAX_SCORE as RESEARCH_MAX } from "./research-builder/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -419,5 +424,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["6 proposed actions with their evidence. 1 point each.", "Then pick the rules for a day's log: up to 2 points."],
     max: APPROVAL_MAX,
     Component: lazy(() => import("./approval-desk/Game")),
+  },
+  "graph-wire": {
+    intro: "Wire two agent graphs from nodes and edges, then run them.",
+    howTo: ["Pick a kind of edge, then tap where it starts and where it goes.", "1 point for each input that runs right, 3 runs per graph. Then up to 2 for matching."],
+    max: GRAPH_MAX,
+    Component: lazy(() => import("./graph-wire/Game")),
+  },
+  "handoff-hub": {
+    intro: "Write the triage agent's choices for it: describe each specialist, then pick the right piece.",
+    howTo: ["Pick a handoff description for each agent: 1 point per request routed right.", "Then 3 scenarios, 1 point each."],
+    max: HANDOFF_MAX,
+    Component: lazy(() => import("./handoff-hub/Game")),
+  },
+  "mcp-connect": {
+    intro: "Follow an MCP session: the order of its messages, what is wrong in a log, and which transport to use.",
+    howTo: ["Order 6 messages (2 points), judge 5 messages, then pick 3 transports."],
+    max: MCP_MAX,
+    Component: lazy(() => import("./mcp-connect/Game")),
+  },
+  "primitive-sort": {
+    intro: "Design Acme's MCP server: what is a tool, what is a resource and what is a prompt?",
+    howTo: ["Sort 8 capabilities into 3 bins. 1 point each.", "Then 3 questions about who is in control."],
+    max: PRIMITIVE_MAX,
+    Component: lazy(() => import("./primitive-sort/Game")),
+  },
+  "research-builder": {
+    intro: "Design the AI Research Agent stage by stage, then watch six real questions go through it.",
+    howTo: ["6 stage picks: 1 point for each best one.", "6 questions: 1 point for each your design handles."],
+    max: RESEARCH_MAX,
+    Component: lazy(() => import("./research-builder/Game")),
   },
 };
