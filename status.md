@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 15, [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md). Read the Phase 14 handoff notes and the Phase 5 quality bar.
-**Last updated:** 2026-12-16 (Phase 14 done: AI Agents is complete)
+**Next up:** Phase 16, [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md). Read the Phase 15 handoff notes.
+**Last updated:** 2026-12-16 (Phase 15 done: AI Application Engineering is live with its Beginner level)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -22,7 +22,7 @@
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ✅ Done | 2026-12-16 |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ✅ Done | 2026-12-16 |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ✅ Done | 2026-12-16 |
-| 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
+| 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ✅ Done | 2026-12-16 |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
@@ -185,16 +185,16 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 15: AI Application Engineering, setup & Beginner
-- [ ] Five live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
-- [ ] Latency model moved to `lib/latency.ts`; Latency Race reads it
-- [ ] Acme Assist product data (`data/topics/ai-app-engineering/product.ts`) + tests (fixed "now", schemas, one tenant per user)
-- [ ] `lib/appeng/` core: `types`, `api`, `sse`, `errors`, `auth`, `authz` + tests
-- [ ] `FACTS.streaming`, `providerErrors`, `auth` and `webStack` with `asOf`
-- [ ] Beginner lessons 01–05 (MDX)
-- [ ] Animations: EndpointBlueprint, StreamRace, FallbackLadder, BadgeCheckpoint, PermissionGate
-- [ ] Games: contract-check, stream-stitcher, fail-gracefully, badge-check, who-can (verdicts computed, tested)
-- [ ] Beginner review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Five live topics: manifest (15 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 5, 5]`
+- [x] Latency model moved to `lib/latency.ts`; Latency Race reads it
+- [x] Acme Assist product data (`data/topics/ai-app-engineering/product.ts`) + tests (fixed "now", schemas, one tenant per user)
+- [x] `lib/appeng/` core: `types`, `api`, `sse`, `errors`, `auth`, `authz` + tests
+- [x] `FACTS.streaming`, `providerErrors`, `auth` and `webStack` with `asOf`
+- [x] Beginner lessons 01–05 (MDX)
+- [x] Animations: EndpointBlueprint, StreamRace, FallbackLadder, BadgeCheckpoint, PermissionGate
+- [x] Games: contract-check, stream-stitcher, fail-gracefully, badge-check, who-can (verdicts computed, tested)
+- [x] Beginner review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 16: AI Application Engineering, Intermediate
 - [ ] `FACTS.queues`, `batchApis`, `redis` and `rateLimits`, verified with `asOf`; `webStack` async clients re-checked
@@ -1095,6 +1095,70 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - A state card that fills in frame by frame changes height: GraphRun stacks every frame's rows in one grid cell.
 - A summarising fetch of a long docs page sometimes invented an old version number; the verbatim text of the page is the one to trust.
 
+### Phase 15 (2026-12-16)
+**What exists**
+- Five topics are live. AI Application Engineering has 15 lessons in `data/topics/ai-app-engineering.ts`; the 5 Beginner ones are `available`, with the Beginner review (`data/topics/ai-app-engineering/reviews/beginner.ts`).
+- Content: `content/ai-app-engineering/beginner/01…05-*.mdx` (10–11 steps each).
+- Animations: EndpointBlueprint, StreamRace, FallbackLadder, BadgeCheckpoint, PermissionGate. All run the engine.
+- Lesson blocks: `components/lesson/AppNotes.tsx` (`<AppSample name="endpoint|stream|fallback|auth|permission" />`, `<StreamingNotes />`, `<ProviderErrorNotes />`, `<AuthNotes />`); the code samples are built from `FACTS` in `appSamples.ts`.
+- `FACTS.streaming`, `providerErrors`, `auth` and `webStack`.
+- All 15 GameIds are in `data/games.ts`; only the 5 Beginner games are registered.
+- Tests: `lib/appeng/appeng.test.ts`, `data/topics/ai-app-engineering/product.test.ts`, `components/games/appeng-beginner.test.ts`. 836 tests, 2 skipped (reviews not written yet).
+
+**Beginner inventory** (lesson ID is `ai-app-engineering/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `api-design` | EndpointBlueprint | `contract-check` | 11 | `runRequest`, `verdictFor`, `changesFor`, `breaks` |
+| 2 | `streaming-responses` | StreamRace | `stream-stitcher` | 10 | `rightScreen`, `brokenScreen`, `droppedScreen` |
+| 3 | `error-handling` | FallbackLadder | `fail-gracefully` | 9 | `verdictFor`, `BODY_CASES` |
+| 4 | `authentication` | BadgeCheckpoint | `badge-check` | 10 | `verdictFor`, `shown` |
+| 5 | `authorization` | PermissionGate | `who-can` | 11 | `decide`, `verdictFor` |
+
+**The product** (`data/topics/ai-app-engineering/`, lazy only)
+- `product.ts`: `NOW = "2026-11-20T10:00:00Z"` (and `NOW_SECONDS`); `PLANS` (Illustrative: Free 10 requests a minute, 20,000 tokens a day, $5 a month; Pro 120, 1M, $200; Enterprise 600, 10M, $2,000, EU only); `TENANTS` (`t-acme`, `t-bikes`, `t-books`, `t-gear`); `USERS` (`u-101` agent, `u-103` viewer, `u-202` admin at Acme; `u-104`, `u-105` at the bookshop; `u-106` at the bike shop; `u-107`, `u-108` at the retailer); `POLICY`; `CONVERSATIONS` (`c-12` and `c-77` Acme's, `c-31` the bookshop's); `ENDPOINTS` (6, each with schemas); `ERROR_SCHEMA`; `TOKEN_SECRET`, `ACCESS_TOKEN_SECONDS` (900).
+- `server.ts`: `AUTH`, `identityOf`, `sessionFor`, `tokenFor(userId, { secondsAgo, sid })`, `callReplies(request)` (the whole pipeline with a canned reply).
+- `outages.ts`: `RETRY_POLICY`, `CHAIN_OPTIONS`, `DAYS` (Provider A's and B's large models and the help article).
+- `demos.ts`: what the animations play.
+- Not written yet: `traffic.ts` and `cacheQuestions.ts` (Phase 16); tenancy tables, the eval set, incident days and cost profiles (Phase 17). No small models or per-model prices or speeds exist yet.
+
+**The engine so far** (`lib/appeng/`, pure; none of it imports product data)
+
+| Module | Exports |
+|---|---|
+| `types` | `Plan`, `Tenant`, `User`, `Role`, `Permission`, `Grant`, `Policy`, `Endpoint`, `Identity`, `ApiRequest`, `ApiResponse`, `Verdict` |
+| `api` | `PIPELINE`, `runPipeline(endpoint, request, deps, requestId)` → `{ response, stoppedAt, passed, errors, identity }`, `describeError`, `diffContracts(before, after)`, `isBreaking` |
+| `sse` | `encodeEvent`, `deltaEvent`, `doneEvent`, `errorEvent`, `createParser()` (`push`, `pending`), `splitAt`, `toBytes`, `applyEvents`, `screenAfter`, `streamReply({ pieces, inputTokens, stopAt?, abortUpstream? })` |
+| `errors` | `TAXONOMY`, `ACTION_LABELS`, `actionFor(kind, situation)`, `errorResponse(report)`, `logLine`, `runChain(rungs, options)` |
+| `auth` | `signToken`, `decodeToken`, `tamper`, `verifyToken`, `checkLights`, `accessToken`, `refresh`, `hashKey`, `keyRecord`, `verifyApiKey`, `authenticate`, `TOY_SIGNATURE_LABEL` |
+| `authz` | `authorize(policy, actor, permission, resource?)`, `authorizeToolCall(policy, toolPermissions, actingFor, tool, resource?)` |
+
+- `lib/latency.ts`: `RATES` (0.3 s overhead, 5,000 input and 50 output tokens a second), `Workload { input, output }`, `timing(workload)` → `{ firstToken, total }`. Latency Race reads it.
+- `lib/jsonSchema.ts` now also has `minLength` and `maxLength`.
+
+**For Phase 16**
+- The pipeline already has a `limits` stage: `deps.overLimit(identity)` returns seconds to wait or `null`, and becomes a 429 with `retry_after`. `ApiResponse` has no `headers`, so `ratelimit.ts` needs them added for `Retry-After` and the limit headers.
+- `errors.ts` already uses `callWithRetries` from `lib/agents/retry.ts`.
+- A product game keeps its maximum in `max.ts`, and the registry imports only that. Put `concurrency-lab` and the rest in the same way.
+- The last Intermediate lesson and the Intermediate review (added to `REVIEWS`) land together, or `topics.test.ts` fails.
+- Copy that says the topic has only its Beginner level: `components/landing/Faq.tsx` and `README.md`.
+- `FACTS.webStack.asyncClients` is there for lesson I6, to be re-checked.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 5 lessons completed at 360, 375 and 1280px with full score in every game: no overflow, no button under 44px, no console errors. With every step shown at 360px: no axe violations; title, description, canonical and share image present.
+- All 5 games reach full score in the arcade and keep their best after a reload, with Play again on each; by keyboard only at 414px with no lost focus and no axe violations.
+- The review completes and its best score shows on the hub; the hub lists 10 lessons as coming later and has the Pathfinder link. The AI Agents "Topic complete" card links to the new topic.
+- With progress in five topics, `/progress`, `/learn`, the header badge and the Continue card agree; export → reset → import restores lessons, games and the review.
+- No product data or engine in the first-load scripts of the 5 lesson pages; lesson text is in the server HTML; sitemap, topic share image and Course JSON-LD cover the topic; unwritten lessons, the Intermediate review and the next topic 404.
+- Regression: one lesson from each earlier topic (games skipped), Latency Race to a score. No console messages or hydration warnings on a dev server over the new pages, `/`, `/learn` and `/progress`.
+- The five animations were looked at as still and moving pictures at 360px, and their height holds steady while they play.
+- Lighthouse was not run.
+
+**Gotchas**
+- `… | Select-Object -First n` on `npm run build` in PowerShell ends the pipeline early and reports exit code 255, though the build is fine.
+- Browser scripts: `order` and `match` checks can't be solved by clicking around (pick regression lessons without them); a review moves on with "Next question" / "See my score"; reset needs the word "reset" typed.
+- To play the games to a full score from a script, an answer key was written out by a temporary Vitest file that imports each game's logic, then deleted.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1259,6 +1323,16 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-16 · 14 · Lesson A13, the guardrail sample and Handoff Hub say an input guardrail runs beside the agent by default, and use a blocking one for card numbers · a parallel guardrail lets the first model call happen.
 - 2026-12-16 · 14 · Graph Wire's matching round is four rows of buttons, not the `match` question type · a one-to-one match can't have exactly one wrong pair, which the curriculum scores 1 point.
 
+- 2026-12-16 · 15 · `lib/jsonSchema.ts` gained `minLength` and `maxLength`, counted in characters (its test now uses `format` as the unsupported example) · the API contracts need a message length limit.
+- 2026-12-16 · 15 · Besides `product.ts`, the topic has `server.ts` (Acme Assist wired to the engine), `demos.ts` (what the animations play) and `outages.ts` (the providers' failure schedules) · the product file stays plain data, and games and animations share one wiring.
+- 2026-12-16 · 15 · `types.ts` has no `SimResult` yet · the simulator is Phase 16's, and its result shape belongs with it.
+- 2026-12-16 · 15 · Ownership is shown on drafts (`draft:edit`: an agent's own only, any for an admin); conversations are read across the tenant · the curriculum's Who Can cases need tenant-wide reading, and none of them turns on ownership.
+- 2026-12-16 · 15 · `u-202` is Acme's admin, and the other users are `u-101`, `u-103`–`u-108` · Badge Check's body claims to be someone with more rights.
+- 2026-12-16 · 15 · The client may ask for a model tier, `"small"` or `"large"`; anything else is a 422 · the curriculum wants an allowed list, without a free choice of model.
+- 2026-12-16 · 15 · Every provider-side failure, bad model output included, ends as a 503 for the caller · one status for "our side, try later".
+- 2026-12-16 · 15 · The toy tokens name their algorithm `toy-hs`, not a real one · the signature isn't HS256, and shouldn't claim to be.
+- 2026-12-16 · 15 · Lesson code is in `components/lesson/appSamples.ts`, with FastAPI class names from `FACTS`; `model`, `db` and `log` stand for the reader's own clients · as in AI Agents, no provider SDK names are typed into a lesson.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1312,7 +1386,15 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - Agents SDK: the default of `max_turns` wasn't found, so none is stated. The blocking decorator form was read from the SDK source on main, not the docs.
   - MCP: `lib/agents/mcp.ts` implements only what the lessons show; the parameter shape of its `subscriptions/listen` is our reading of the spec, and no learner sees it. The Python SDK pages disagree on the minimum Python version, so none is stated.
 
+- Phase 15's lessons, product data, game scenarios and review are written and checked by Claude only. Worth a human's eye: the right action in each Fail Gracefully case, the three flawed error bodies, and the role policy (viewer, agent, admin).
+- `FACTS.streaming`, `providerErrors`, `auth` and `webStack` (Phase 15), checked 2026-12-16 through fetching agents. Hard to confirm:
+  - OpenAI: usage on `response.completed` was confirmed from the SDK's typed events, not the reference page (too long to reach). Its error page prints no error type for 401, 429 or 500, so only the statuses are stated.
+  - Google: `generateContent` streaming documents no mid-stream error, and no request ID is documented. Error codes appear in two styles on its pages; the snake_case table is followed. The guides lead with the Interactions API, and `ai.google.dev` redirects to `aistudio.google.com`.
+  - Anthropic: the end of the streaming page was only summarised.
+  - Next.js's list of auth libraries came from a summary. No newer RFC than 8725 was seen, but the RFC index wasn't checked.
+
 **Not checked**
+- Lighthouse on the AI Application Engineering pages.
 - Real phones, Safari and Firefox.
 - Lighthouse on most Prompt Engineering and RAG pages: in Phase 8 two Advanced lessons and `/`, in Phase 11 two Advanced RAG lessons and `/` (all 100).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
@@ -1323,6 +1405,8 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
 - The research animation is about 950px tall on a 360px phone.
+- FallbackLadder's still picture (reduced motion) shows all three days and is about 1,650px tall on a phone.
+- The JSON Schema validator is in every lesson page's first-load scripts, because the game registry imports Parse or Fail's maximum from its logic (since Phase 7). Moving that maximum to a `max.ts` would fix it.
 - ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
 - When the capstone leaks, the reply shown is the first restricted sentence sent, which may not be about the question asked.
 - A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.

@@ -1,18 +1,9 @@
-/** An illustrative timing and cost model for one request. */
+/** Latency Race's judging. The timing model itself is shared: `lib/latency.ts`. */
 import { exampleCost } from "@/data/facts";
-import { MATCHES, RATES, type Match, type Metric, type Request } from "./config";
+import { timing } from "@/lib/latency";
+import { MATCHES, type Match, type Metric, type Request } from "./config";
 
-export interface Timing {
-  /** Seconds until the first output token. */
-  firstToken: number;
-  /** Seconds until the last one. */
-  total: number;
-}
-
-export function timing({ input, output }: Request): Timing {
-  const firstToken = RATES.overhead + input / RATES.prefill + 1 / RATES.decode;
-  return { firstToken, total: firstToken + Math.max(0, output - 1) / RATES.decode };
-}
+export { timing, type Timing } from "@/lib/latency";
 
 export const cost = ({ input, output }: Request) => exampleCost(input, output);
 

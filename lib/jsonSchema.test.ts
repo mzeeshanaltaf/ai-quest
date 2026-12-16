@@ -49,6 +49,14 @@ describe("validate", () => {
     expect(validate({ maximum: 5 }, 6).errors[0].message).toBe("6 is above the maximum of 5.");
   });
 
+  it("checks a string's length in characters", () => {
+    const schema: JsonSchema = { type: "string", minLength: 1, maxLength: 3 };
+    expect(validate(schema, "").errors[0].keyword).toBe("minLength");
+    expect(validate(schema, "abcd").errors[0].message).toBe("Too long: 4 characters, at most 3 allowed.");
+    // An emoji is one character, though JavaScript stores it as two units.
+    expect(validate(schema, "ab😀").valid).toBe(true);
+  });
+
   it("requires null in an enum before null can pass", () => {
     expect(validate({ type: ["string", "null"], enum: ["a"] }, null).valid).toBe(false);
     expect(validate({ type: ["string", "null"], enum: ["a", null] }, null).valid).toBe(true);
@@ -61,7 +69,7 @@ describe("validate", () => {
 
   it("throws on anything outside the subset, wherever it sits", () => {
     for (const schema of [
-      { minLength: 1 },
+      { format: "email" },
       { anyOf: [] },
       { type: "date" },
       { additionalProperties: { type: "string" } },

@@ -1,0 +1,110 @@
+import { AppSample, AuthNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Who is asking?">
+
+Before your API spends money on a model call, it has to know who is asking. **Authentication** proves identity.
+
+A person signs in, with a password, an emailed link or "Sign in with Google" (OpenID Connect). After that, every request carries proof: a **session** cookie the server looks up, or a signed **token**, often a JWT. The server checks it each time: is the signature right, has it expired, has it been revoked?
+
+</Step>
+
+<Step kind="explain" title="Sessions and tokens">
+
+With a **session**, the server keeps the state, so ending it is easy. With a signed **token**, the server only checks a signature, so revoking needs a short life or a deny list. That is why access tokens are short-lived and a **refresh token** gets new ones.
+
+A JWT is `header.payload.signature`. The payload is **encoded, not encrypted**: anyone can read it, so never put secrets in it. Accept only the algorithms you name, never `none`.
+
+Keep the browser's token in an `HttpOnly`, `Secure`, `SameSite` cookie, not in `localStorage`, where any injected script can read it.
+
+</Step>
+
+<Step kind="animation" title="The checkpoint">
+
+<Animation name="BadgeCheckpoint" />
+
+</Step>
+
+<Step kind="explain" title="Passwords and keys">
+
+Store passwords with a slow **password hash**, and ask admins for a second factor.
+
+Programs that call your API use **API keys**: long random secrets with a visible prefix such as `aa_live_`, shown once, stored only as a hash, scoped and revocable.
+
+Keep two keys apart. The **provider key** is your server's secret and never leaves it. Your **customers' keys** are how they prove who they are to you.
+
+Use a well-tested library or service for all of this.
+
+<AuthNotes />
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+With Next.js handling sign-in, the FastAPI side only verifies the token on every call. The identity, and the tenant, come from the verified token, never from a field in the request body.
+
+<AppSample name="auth" />
+
+`401` means "we don't know who you are". `403` means "we know, and you may not", which is the next lesson.
+
+</Step>
+
+<Step kind="game" title="Be the checkpoint">
+
+<Game id="badge-check" />
+
+</Step>
+
+<Step kind="check" title="Reading a token">
+
+<Check
+  type="mcq"
+  question="What can anyone do with a JWT's payload?"
+  options={[
+    { text: "Read it", why: "Right. It is encoded, not encrypted." },
+    { text: "Nothing, it is encrypted", why: "A normal JWT is signed, not encrypted." },
+    { text: "Change it and keep it valid", why: "A change breaks the signature, so the server rejects it." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Who it is">
+
+<Check
+  type="true-false"
+  question="If the user is signed in, the server should trust the user_id in the request body."
+  answer={false}
+  why="False. Anyone can write any user_id. Use the identity from the verified token."
+/>
+
+</Step>
+
+<Step kind="check" title="An old token">
+
+<Check
+  type="mcq"
+  question="A signed-in user's token has expired. What does the server return?"
+  options={[
+    { text: "401", why: "Right. The proof no longer holds, so sign in or refresh." },
+    { text: "403", why: "403 means we know who you are and you may not. Here we can't be sure." },
+    { text: "200, since they were signed in earlier", why: "An expired token proves nothing now." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Authentication", definition: "Proving who is making a request." },
+    { term: "Session", definition: "A sign-in the server remembers, found by a cookie." },
+    { term: "JWT", definition: "A signed token carrying claims anyone can read." },
+    { term: "API key", definition: "A long secret a program uses to prove who it is." },
+    { term: "Password hashing", definition: "Storing a slow, one-way digest instead of the password." },
+  ]}
+/>
+
+</Step>

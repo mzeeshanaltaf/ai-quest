@@ -110,8 +110,14 @@ export const TOPICS: readonly TopicMeta[] = [
       { title: "Model layer", topics: ["model routing", "LLM gateways", "cost optimization"] },
       { title: "Robust APIs", topics: ["API design", "error handling"] },
     ],
+    levelTaglines: {
+      beginner: "How do I put an AI feature behind a real API?",
+      intermediate: "How do I keep it fast and affordable under load?",
+      advanced: "How do I run it for many customers and many models?",
+    },
     icon: "app",
-    status: "soon",
+    status: "live",
+    lessonCount: 15,
   },
   {
     id: "ai-eval-security",

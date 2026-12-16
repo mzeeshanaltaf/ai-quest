@@ -1,0 +1,106 @@
+import { AppSample, ProviderErrorNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="More ways to fail">
+
+AI features fail in more ways than ordinary code. The provider can time out, be overloaded or rate-limit you. The model can return JSON that doesn't validate, stop at its token limit or refuse. Your own key can expire.
+
+Handle each kind on purpose. The goal is **graceful degradation**: when something breaks, the product does less, but it still works.
+
+</Step>
+
+<Step kind="explain" title="Whose fault is it?">
+
+Put a **timeout** on every model call: shorter for someone waiting than for background work. A timeout with no plan is just a slower failure.
+
+Then ask whose fault it is. The caller's input or permissions are a `4xx`, with a message they can act on. Your side, your providers included, is a `5xx`. Retry only what can succeed next time ([retries](/learn/ai-agents/intermediate/retries)). A rejected provider key is your fault: stop, alert, and answer `503`.
+
+</Step>
+
+<Step kind="animation" title="Down the ladder">
+
+<Animation name="FallbackLadder" />
+
+</Step>
+
+<Step kind="explain" title="The fallback chain">
+
+The chain runs: primary model, a retry, another model or provider, a cached or non-AI answer, and at last a clear error.
+
+After many failures in a row, a **circuit breaker** stops calling a provider for a short while and goes straight to the fallback.
+
+Each provider signals trouble in its own way:
+
+<ProviderErrorNotes />
+
+</Step>
+
+<Step kind="explain" title="What the user hears">
+
+One shape for every error: `code`, a `message` that is safe to show, a `request_id`, and `retry_after` when it matters.
+
+Never send a stack trace, the provider's raw text, a prompt or part of a key. Keep those in your log under the same **request ID**, so a user's report can be matched to what happened. Logs and traces are the subject of AI Observability, later on the path.
+
+<AppSample name="fallback" />
+
+</Step>
+
+<Step kind="game" title="Fail well">
+
+<Game id="fail-gracefully" />
+
+</Step>
+
+<Step kind="check" title="A rejected key">
+
+<Check
+  type="mcq"
+  question="The provider rejects your API key. What status should your user see?"
+  options={[
+    { text: "401, because the key was unauthorized", why: "The user's own login is fine. A 401 would send them to sign in again." },
+    { text: "503, because the fault is on your side", why: "Right. They can't fix it, and they did nothing wrong." },
+    { text: "400, because the request failed", why: "400 says their request was wrong. It wasn't." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Raw errors">
+
+<Check
+  type="true-false"
+  question="Showing the provider's raw error message helps users fix the problem."
+  answer={false}
+  why="False. They can't fix your provider, and the text can reveal internals. Log it, and show a safe message."
+/>
+
+</Step>
+
+<Step kind="check" title="Why an ID">
+
+<Check
+  type="mcq"
+  question="What is a request ID for?"
+  options={[
+    { text: "Charging the user for the request", why: "Billing counts usage. The ID identifies one request." },
+    { text: "Matching a user's report to your server's log", why: "Right. They quote it, and you find the whole story." },
+    { text: "Making the model's answer repeatable", why: "An ID doesn't change what the model writes." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Timeout", definition: "The longest you wait before giving up on a call." },
+    { term: "Fallback", definition: "Another way to answer when the first one fails." },
+    { term: "Graceful degradation", definition: "Doing less, but still working, when something breaks." },
+    { term: "Error response", definition: "The safe, consistent body a caller gets when a request fails." },
+    { term: "Request ID", definition: "A label that links one request to everything logged about it." },
+  ]}
+/>
+
+</Step>

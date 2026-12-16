@@ -67,6 +67,11 @@ export const ANIMATIONS = {
   McpPlug: lazy(() => import("./McpPlug")),
   PrimitiveTrio: lazy(() => import("./PrimitiveTrio")),
   ResearchPipeline: lazy(() => import("./ResearchPipeline")),
+  EndpointBlueprint: lazy(() => import("./EndpointBlueprint")),
+  StreamRace: lazy(() => import("./StreamRace")),
+  FallbackLadder: lazy(() => import("./FallbackLadder")),
+  BadgeCheckpoint: lazy(() => import("./BadgeCheckpoint")),
+  PermissionGate: lazy(() => import("./PermissionGate")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

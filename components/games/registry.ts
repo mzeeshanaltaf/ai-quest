@@ -61,6 +61,12 @@ import { MAX_SCORE as HANDOFF_MAX } from "./handoff-hub/max";
 import { MAX_SCORE as MCP_MAX } from "./mcp-connect/max";
 import { MAX_SCORE as PRIMITIVE_MAX } from "./primitive-sort/max";
 import { MAX_SCORE as RESEARCH_MAX } from "./research-builder/max";
+// And the product games: their logic imports Acme Assist.
+import { MAX_SCORE as CONTRACT_MAX } from "./contract-check/max";
+import { MAX_SCORE as STITCH_MAX } from "./stream-stitcher/max";
+import { MAX_SCORE as FAIL_MAX } from "./fail-gracefully/max";
+import { MAX_SCORE as BADGE_MAX } from "./badge-check/max";
+import { MAX_SCORE as ACCESS_MAX } from "./who-can/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -454,5 +460,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["6 stage picks: 1 point for each best one.", "6 questions: 1 point for each your design handles."],
     max: RESEARCH_MAX,
     Component: lazy(() => import("./research-builder/Game")),
+  },
+  "contract-check": {
+    intro: "Be the API: decide what each request gets back, then spot the changes that would break the apps already calling you.",
+    howTo: ["6 requests: 1 point each.", "5 changes, safe or breaking: 1 point each."],
+    max: CONTRACT_MAX,
+    Component: lazy(() => import("./contract-check/Game")),
+  },
+  "stream-stitcher": {
+    intro: "Be the browser: put a reply back together from network chunks cut in awkward places.",
+    howTo: ["5 chunks: pick what the screen should show after each, 1 point each.", "5 situations, stream or not: 1 point each."],
+    max: STITCH_MAX,
+    Component: lazy(() => import("./stream-stitcher/Game")),
+  },
+  "fail-gracefully": {
+    intro: "The model call failed. Choose what your code does next, and what the user is told.",
+    howTo: ["6 failures: 1 point each.", "3 error bodies: 1 point for each good one."],
+    max: FAIL_MAX,
+    Component: lazy(() => import("./fail-gracefully/Game")),
+  },
+  "badge-check": {
+    intro: "Be the checkpoint: decide who gets in, then where each secret lives.",
+    howTo: ["6 requests: 1 point each.", "4 secrets: 1 point each."],
+    max: BADGE_MAX,
+    Component: lazy(() => import("./badge-check/Game")),
+  },
+  "who-can": {
+    intro: "Apply Acme Assist's rules to real requests, then put each check in the right place.",
+    howTo: ["8 requests: allow, 403 or 404, 1 point each.", "3 rules: 1 point each."],
+    max: ACCESS_MAX,
+    Component: lazy(() => import("./who-can/Game")),
   },
 };

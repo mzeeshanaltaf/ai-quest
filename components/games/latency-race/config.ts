@@ -1,17 +1,8 @@
-/** Made-up but realistic speeds, for one model on an ordinary day. */
-export const RATES = {
-  /** Network and queueing before anything happens, in seconds. */
-  overhead: 0.3,
-  /** Input tokens read per second: processed in parallel, so fast. */
-  prefill: 5000,
-  /** Output tokens written per second: one at a time, so slow. */
-  decode: 50,
-} as const;
+import type { Workload } from "@/lib/latency";
 
-export interface Request {
-  input: number;
-  output: number;
-}
+export { RATES } from "@/lib/latency";
+
+export type Request = Workload;
 
 /** What the learner is asked to predict. */
 export type Metric = "total" | "cost" | "first";

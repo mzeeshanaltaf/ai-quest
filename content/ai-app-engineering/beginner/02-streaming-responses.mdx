@@ -1,0 +1,110 @@
+import { AppSample, StreamingNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Show it as it is written">
+
+A model writes its reply one token at a time ([inference](/learn/llm-fundamentals/intermediate/inference)). Without streaming, the user watches a spinner until the last token is done.
+
+With streaming, the first words appear after the **time to first token** and the rest flow in. The total time is the same. The wait the user feels is much shorter.
+
+</Step>
+
+<Step kind="animation" title="Same time, different wait">
+
+<Animation name="StreamRace" />
+
+</Step>
+
+<Step kind="explain" title="Server-sent events">
+
+You ask the provider for a stream and forward each piece to the browser, usually as **server-sent events** (SSE): one long HTTP response of type `text/event-stream`, made of small messages.
+
+Each event is one or more `data:` lines ending with a blank line, with an optional `event:` name. Acme Assist sends `delta` (a piece of text), `done` (finish reason and usage) and `error`.
+
+</Step>
+
+<Step kind="explain" title="Providers name things differently">
+
+Each provider streams with its own event names, and puts usage and the finish reason near the end. Your API **translates** them into your own events, so your frontend doesn't depend on one provider.
+
+<StreamingNotes />
+
+</Step>
+
+<Step kind="explain" title="What goes wrong">
+
+- A network **chunk** can end in the middle of an event. The client must buffer and read only whole events.
+- After the first byte the status `200` has been sent. A later failure is an `error` event, and the screen says "Reply interrupted" with a retry button.
+- When the user leaves, **abort the call** to the provider. Tokens already written are billed; the rest aren't.
+- Stream to people, not to code. JSON that code acts on must be whole and [validated](/learn/prompt-engineering/intermediate/output-validation) first.
+- A proxy can hold a stream back until it finishes. A response header turns that off, and FastAPI's event stream sets it for you.
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+The server yields one event per piece and stops when the client has gone. In a Next.js route handler, return a `ReadableStream` in the response.
+
+<AppSample name="stream" />
+
+</Step>
+
+<Step kind="game" title="Stitch it back together">
+
+<Game id="stream-stitcher" />
+
+</Step>
+
+<Step kind="check" title="What streaming improves">
+
+<Check
+  type="mcq"
+  question="What does streaming improve?"
+  options={[
+    { text: "The total time to write the reply", why: "The model writes at the same speed either way." },
+    { text: "The time until the user sees the first words", why: "Right. The wait feels short because reading starts early." },
+    { text: "The price of the reply", why: "You pay for the same tokens, streamed or not." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="An error halfway">
+
+<Check
+  type="true-false"
+  question="Once a stream has started, an error can still be sent with a 500 status."
+  answer={false}
+  why="False. The status is already sent. Use an error event inside the stream."
+/>
+
+</Step>
+
+<Step kind="check" title="The closed tab">
+
+<Check
+  type="mcq"
+  question="The user closes the tab mid-reply. What should the server do?"
+  options={[
+    { text: "Finish the reply, so it is ready next time", why: "Nobody asked for it, and you pay for every token." },
+    { text: "Abort the call to the model", why: "Right. That stops the tokens you would otherwise pay for." },
+    { text: "Send an error event to the closed tab", why: "There is nobody left to receive it." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Streaming", definition: "Sending a reply piece by piece as it is written." },
+    { term: "Server-sent events", definition: "A long HTTP response made of small data messages." },
+    { term: "Time to first token", definition: "The wait before the first piece of the reply." },
+    { term: "Chunk", definition: "What arrives from the network at once, which can cut an event in half." },
+    { term: "Cancellation", definition: "Stopping the model call when nobody needs the rest." },
+  ]}
+/>
+
+</Step>

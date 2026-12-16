@@ -712,6 +712,148 @@ export const FACTS = {
     small: ["Claude Haiku 5.5", "GPT-6 Luna", "Gemini 3.5 Flash-Lite"],
     asOf: "2026-12",
   },
+  /**
+   * How each provider streams a reply, and how a web stack passes it on. Checked 2026-12-16.
+   * OpenAI: https://developers.openai.com/api/docs/guides/streaming-responses (usage on
+   * `response.completed` is from the SDK's typed events in https://github.com/openai/openai-python)
+   * Anthropic: https://platform.claude.com/docs/en/build-with-claude/streaming
+   * Google: https://ai.google.dev/api/generate-content and https://ai.google.dev/gemini-api/docs/streaming
+   * (both redirect to aistudio.google.com)
+   * FastAPI: https://fastapi.tiangolo.com/tutorial/server-sent-events/
+   * Next.js: https://nextjs.org/docs/app/api-reference/file-conventions/route
+   * nginx: https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+   */
+  streaming: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI (Responses API)",
+        request: "stream: true",
+        delta: "response.output_text.delta events",
+        end: "response.completed, or response.incomplete or response.failed",
+        usage: "response.usage on response.completed",
+        error: "An error event, or response.failed",
+        docs: "https://developers.openai.com/api/docs/guides/streaming-responses",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic (Messages API)",
+        request: "stream: true",
+        delta: "content_block_delta events holding a text_delta",
+        end: "message_delta carries the stop_reason, then message_stop",
+        usage: "usage on message_start and message_delta (cumulative)",
+        error: "An error event, such as overloaded_error",
+        docs: "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      },
+      {
+        id: "google",
+        label: "Google (Gemini generateContent)",
+        request: "call streamGenerateContent with ?alt=sse",
+        delta: "chunks with candidates[].content.parts[].text",
+        end: "candidates[].finishReason",
+        usage: "usageMetadata",
+        error: "Not documented for this method",
+        docs: "https://ai.google.dev/api/generate-content",
+      },
+    ],
+    googleNote: "Google's newer guides stream through its Interactions API, which names its events differently.",
+    fastapi: {
+      response: "EventSourceResponse",
+      event: "ServerSentEvent",
+      importLine: "from fastapi.sse import EventSourceResponse, ServerSentEvent",
+      since: "0.135.0",
+    },
+    nextjs: "return new Response(stream), where stream is a ReadableStream",
+    /** FastAPI's `EventSourceResponse` sets it for you; nginx obeys it. */
+    proxyHeader: "X-Accel-Buffering: no",
+    asOf: "2026-12",
+  },
+  /**
+   * What each provider returns when something goes wrong. Checked 2026-12-16.
+   * OpenAI: https://developers.openai.com/api/docs/guides/error-codes and
+   * https://developers.openai.com/api/reference/overview
+   * Anthropic: https://platform.claude.com/docs/en/api/errors
+   * Google: https://ai.google.dev/gemini-api/docs/troubleshooting and its api-errors page
+   * (both redirect to aistudio.google.com)
+   */
+  providerErrors: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI",
+        rateLimit: "429",
+        overloaded: "503 server_is_overloaded",
+        server: "500",
+        badKey: "401",
+        requestId: "x-request-id header",
+        docs: "https://developers.openai.com/api/docs/guides/error-codes",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic",
+        rateLimit: "429 rate_limit_error",
+        overloaded: "529 overloaded_error",
+        server: "500 api_error",
+        badKey: "401 authentication_error",
+        requestId: "request-id header",
+        docs: "https://platform.claude.com/docs/en/api/errors",
+      },
+      {
+        id: "google",
+        label: "Google",
+        rateLimit: "429 rate_limit_exceeded or quota_exceeded",
+        overloaded: "503 service_unavailable",
+        server: "500 api_error",
+        badKey: "401 authentication",
+        requestId: "None documented",
+        docs: "https://ai.google.dev/gemini-api/docs/troubleshooting",
+      },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * Checked 2026-12-16.
+   * Passwords: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+   * JWT: https://www.rfc-editor.org/rfc/rfc8725
+   * OpenID Connect: https://openid.net/developers/how-connect-works/
+   * Libraries: https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/ and
+   * https://nextjs.org/docs/app/guides/authentication
+   * Sessions: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+   * Access control: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+   */
+  auth: {
+    password: {
+      first: "Argon2id",
+      minimum: "19 MiB of memory, 2 iterations, 1 degree of parallelism",
+      others: "scrypt if Argon2id isn't available, bcrypt for old systems, PBKDF2 where FIPS-140 is required",
+    },
+    jwt: { standard: "RFC 7519", practices: "RFC 8725" },
+    oidc: "OpenID Connect, a sign-in protocol built on OAuth 2.0",
+    /** Examples from Next.js's guide and FastAPI's tutorial, not recommendations. */
+    libraries: {
+      next: ["Auth.js (NextAuth.js)", "Better Auth", "Clerk", "Auth0"],
+      tokens: "PyJWT",
+      passwords: "pwdlib",
+    },
+    accessControl: "OWASP Top 10:2025, A01 Broken Access Control",
+    asOf: "2026-12",
+  },
+  /**
+   * The versions and client names the code samples follow. Checked 2026-12-16.
+   * https://pypi.org/pypi/fastapi/json, https://registry.npmjs.org/next/latest,
+   * https://github.com/openai/openai-python, https://platform.claude.com/docs/en/api/sdks/python,
+   * https://github.com/googleapis/python-genai
+   */
+  webStack: {
+    fastapi: "0.168",
+    next: "16.5",
+    asyncClients: {
+      openai: "AsyncOpenAI",
+      anthropic: "AsyncAnthropic",
+      google: "genai.Client().aio",
+    },
+    asOf: "2026-12",
+  },
 } as const;
 
 export type ProviderId = "openai" | "anthropic" | "google";

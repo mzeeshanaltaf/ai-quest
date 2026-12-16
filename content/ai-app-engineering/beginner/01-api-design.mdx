@@ -1,0 +1,116 @@
+import { AppSample } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Your API sits in between">
+
+The browser should never call a model provider directly. Your [API key would be visible](/learn/llm-fundamentals/intermediate/llm-apis) to anyone, and so would your prompts and your bill.
+
+So your own API sits in between. The frontend calls an endpoint such as `POST /v1/replies`. Your server checks who is calling, builds the prompt, calls the model, checks the output and answers with a **defined shape**, not raw model text.
+
+<Analogy>
+
+A restaurant counter. You order from a menu with fixed choices. You don't walk into the kitchen, pick the knives or set the oven. The menu is the contract, and the kitchen can change its recipes as long as the dishes stay the same.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="What goes in">
+
+The **request schema** lists what a client may send: `message`, `conversation_id`, `stream`, with limits such as a maximum length. Check it with [JSON Schema](/learn/prompt-engineering/intermediate/json-schema), and refuse extra fields.
+
+What the client may **not** send: the system prompt, a free choice of model, a price, or a user or tenant ID. The client says *what the user wants*. The server decides *how*.
+
+</Step>
+
+<Step kind="explain" title="What comes out">
+
+The **response schema** gives the reply, plus the fields code needs: `reply_id`, `finish_reason`, `usage` and `citations`. Because it is [structured](/learn/prompt-engineering/intermediate/structured-outputs), the frontend never has to read prose to find anything.
+
+Every endpoint fails in one shape: `code`, `message`, `request_id`.
+
+</Step>
+
+<Step kind="animation" title="Through the stations">
+
+<Animation name="EndpointBlueprint" />
+
+</Step>
+
+<Step kind="explain" title="Versions and breaking changes">
+
+Put a version in the path, `/v1/`, so you can change things later without breaking apps that already call you.
+
+Adding an **optional** field is safe. Renaming or removing a field, making an optional one required, or changing a type is a **breaking change**: it needs `/v2/` or a deprecation period. Even a new value in a response list can break a strict client, so tell clients to ignore values they don't know.
+
+AI features bring some shapes of their own. Long work returns `202 Accepted` with a job ID. Replies can stream. A `POST` that costs money can take an [idempotency key](/learn/ai-agents/intermediate/retries).
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+The request and response are models, so the framework checks them for you. See [Pydantic](/learn/prompt-engineering/intermediate/pydantic). In a Next.js route handler, the same contract is a Zod schema parsed at the top of the function.
+
+<AppSample name="endpoint" />
+
+</Step>
+
+<Step kind="game" title="Be the API">
+
+<Game id="contract-check" />
+
+</Step>
+
+<Step kind="check" title="Why in between">
+
+<Check
+  type="mcq"
+  question="Why does the browser call your API instead of the model provider?"
+  options={[
+    { text: "Providers only accept calls from servers", why: "The reason is safety and control, not what a provider accepts." },
+    { text: "The key, the prompt and the limits stay on your server", why: "Right. Anything sent to the browser can be read and changed." },
+    { text: "It makes the model answer faster", why: "An extra hop doesn't make the model faster." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Optional fields">
+
+<Check
+  type="true-false"
+  question="Adding an optional field to a request is a breaking change."
+  answer={false}
+  why="False. Old clients don't send it and don't need to, so nothing changes for them."
+/>
+
+</Step>
+
+<Step kind="check" title="Server only">
+
+<Check
+  type="mcq"
+  question="Which of these should the client never choose freely?"
+  options={[
+    { text: "The message to send", why: "The message is the whole point of the request." },
+    { text: "Whether to stream the reply", why: "That is a harmless choice for the client." },
+    { text: "The system prompt", why: "Right. It holds your rules, and whoever writes it controls the assistant." },
+  ]}
+  answer={2}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Endpoint", definition: "A URL and method your API answers, such as POST /v1/replies." },
+    { term: "Request schema", definition: "What a client may send, and its limits." },
+    { term: "Response schema", definition: "The shape of what comes back." },
+    { term: "API versioning", definition: "Numbering the contract, such as /v1/, so it can change safely." },
+    { term: "Breaking change", definition: "A change that stops apps built on the old contract working." },
+  ]}
+/>
+
+</Step>

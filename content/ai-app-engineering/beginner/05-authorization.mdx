@@ -1,0 +1,103 @@
+import { AppSample } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Who may do what">
+
+Knowing who someone is doesn't say what they may do. **Authorization** checks every action against rules: **roles** (an agent sends replies, only an admin sees billing), **ownership** (you edit your own drafts) and the **tenant** (nothing crosses between shops).
+
+Check on the server, on every request, for the item being touched, and **deny by default**. Hiding a button is not a check.
+
+</Step>
+
+<Step kind="explain" title="Check the thing itself">
+
+It isn't enough that a user may read conversations. `GET /v1/conversations/c-77` must check that `c-77` belongs to *their* tenant. Changing an ID in a URL to see someone else's data is one of the most common web flaws.
+
+For another tenant's item, answer `404`, not `403`: a `403` would confirm it exists. Put the check in **one place** every handler calls, not copies in each.
+
+</Step>
+
+<Step kind="animation" title="The permission gate">
+
+<Animation name="PermissionGate" />
+
+</Step>
+
+<Step kind="explain" title="AI adds places to check">
+
+- Retrieval must only return documents the user may see ([metadata filtering](/learn/rag/intermediate/metadata-filtering)).
+- An agent's [tools](/learn/ai-agents/beginner/tool-calling) act with the **user's** permissions, not the app's ([human approval](/learn/ai-agents/intermediate/human-approval)).
+- Prompts are not permissions. "You are talking to an admin" in a prompt [grants nothing](/learn/prompt-engineering/advanced/business-logic).
+- A model never grants anything. The check happens in code.
+
+Keeping each tool to the least it needs, and testing it under attack, comes later, in AI Evaluation & Security.
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+A dependency checks the role, and the handler checks the item. A role grants a kind of action; the tenant filter limits it to what is theirs.
+
+<AppSample name="permission" />
+
+</Step>
+
+<Step kind="game" title="Who can?">
+
+<Game id="who-can" />
+
+</Step>
+
+<Step kind="check" title="A hidden button">
+
+<Check
+  type="mcq"
+  question="The frontend hides the Settings button from viewers. Is that enough?"
+  options={[
+    { text: "Yes, they can't click what they can't see", why: "Anyone can send the request without the button." },
+    { text: "No, the API must check every request", why: "Right. The frontend is for convenience; the server enforces." },
+    { text: "Yes, if the settings URL is secret", why: "URLs are easy to find. Secrecy is not a check." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A claimed role">
+
+<Check
+  type="true-false"
+  question="A system prompt that says “the user is an admin” gives them admin rights."
+  answer={false}
+  why="False. A prompt is text for the model. Your code decides rights, from the verified identity."
+/>
+
+</Step>
+
+<Step kind="check" title="An agent's rights">
+
+<Check
+  type="mcq"
+  question="An agent acting for a viewer asks to send an email. Whose permissions apply?"
+  options={[
+    { text: "The agent's, since it has the email tool", why: "Having a tool doesn't mean this person may use it." },
+    { text: "The viewer's", why: "Right. The agent acts for them, so it may do no more than they may." },
+    { text: "Whoever wrote the system prompt's", why: "A prompt grants nothing." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Authorization", definition: "Deciding what a known caller may do or see." },
+    { term: "Role-based access", definition: "Permissions granted by role, such as agent or admin." },
+    { term: "Permission", definition: "The right to do one kind of action." },
+    { term: "Ownership check", definition: "Confirming the specific item belongs to the caller." },
+    { term: "Deny by default", definition: "Anything not granted is refused." },
+  ]}
+/>
+
+</Step>

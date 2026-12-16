@@ -8,6 +8,7 @@ import type { LevelId, ReviewQuestion, TopicId } from "../types";
 import { ADVANCED_REVIEW as AGENTS_ADVANCED_REVIEW } from "./ai-agents/reviews/advanced";
 import { BEGINNER_REVIEW as AGENTS_BEGINNER_REVIEW } from "./ai-agents/reviews/beginner";
 import { INTERMEDIATE_REVIEW as AGENTS_INTERMEDIATE_REVIEW } from "./ai-agents/reviews/intermediate";
+import { BEGINNER_REVIEW as APP_BEGINNER_REVIEW } from "./ai-app-engineering/reviews/beginner";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -94,6 +95,13 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "advanced/mcp-primitives": () => import("@/content/ai-agents/advanced/15-mcp-primitives.mdx"),
     "advanced/research-agent": () => import("@/content/ai-agents/advanced/16-research-agent.mdx"),
   },
+  "ai-app-engineering": {
+    "beginner/api-design": () => import("@/content/ai-app-engineering/beginner/01-api-design.mdx"),
+    "beginner/streaming-responses": () => import("@/content/ai-app-engineering/beginner/02-streaming-responses.mdx"),
+    "beginner/error-handling": () => import("@/content/ai-app-engineering/beginner/03-error-handling.mdx"),
+    "beginner/authentication": () => import("@/content/ai-app-engineering/beginner/04-authentication.mdx"),
+    "beginner/authorization": () => import("@/content/ai-app-engineering/beginner/05-authorization.mdx"),
+  },
 };
 
 /** Which lessons have a file registered, for the tests. */
@@ -110,4 +118,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
   rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
   "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW, advanced: AGENTS_ADVANCED_REVIEW },
+  "ai-app-engineering": { beginner: APP_BEGINNER_REVIEW },
 };
