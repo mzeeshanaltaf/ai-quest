@@ -1406,7 +1406,6 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
 - The research animation is about 950px tall on a 360px phone.
 - FallbackLadder's still picture (reduced motion) shows all three days and is about 1,650px tall on a phone.
-- The JSON Schema validator is in every lesson page's first-load scripts, because the game registry imports Parse or Fail's maximum from its logic (since Phase 7). Moving that maximum to a `max.ts` would fix it.
 - ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
 - When the capstone leaks, the reply shown is the first restricted sentence sent, which may not be about the question asked.
 - A rating without a reason is sent on `pagehide`, so it is lost if a phone discards the tab without firing that.

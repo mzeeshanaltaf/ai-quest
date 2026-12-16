@@ -144,7 +144,7 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 - It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
 - Reuse the kit before writing a control: `BinSorter` (cards into bins), `Choice` (one of many), `PickOne` (one question, one try), `PickRounds` (a run of those, 1 point each), `Slider`, `ProgressDots`, `GameButton`.
 - `GameShell` records the result through `recordGame`.
-- Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`. The registry loads with every lesson, so it must not import data that should stay lazy: a game whose logic imports the corpus keeps `MAX_SCORE` in its own `max.ts`.
+- Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`. The registry loads with every lesson, so it must not import code or data that should stay lazy: a game whose logic imports `lib/` or `data/` keeps `MAX_SCORE` in its own `max.ts`, and the registry imports only that.
 - Games are loaded lazily (`next/dynamic`).
 - Games must work with mouse, touch and keyboard.
 - Mark the button that moves on with `data-focus-next`: `GameShell` sends focus there when the pressed button disappears (`hooks/useKeepFocus.ts`).

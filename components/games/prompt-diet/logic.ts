@@ -15,9 +15,8 @@ import {
 /** Points for coming in under the token target, and how many tests may fail and still earn them. */
 export const LEAN_POINTS = 2;
 const LEAN_FAILS = 1;
-const CONTEXT_POINTS = 4;
 
-export const MAX_SCORE = TESTS.length + LEAN_POINTS + CONTEXT_POINTS;
+export { MAX_SCORE } from "./max";
 
 const lineNumber = (id: string) => LINES.findIndex((l) => l.id === id) + 1;
 

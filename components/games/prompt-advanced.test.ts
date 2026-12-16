@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { isValid, route, RUNS } from "@/components/anim/pipelineData";
 import { ACME } from "@/data/scenarios/acme";
 import { BUDGET, CONTEXT, LINES, TESTS, TOKEN_TARGET, type Handling } from "./prompt-diet/config";
-import { contextScore, contextTokens, MAX_SCORE as DIET_MAX, runPrompt, type Picks } from "./prompt-diet/logic";
+import { checkContext, contextScore, contextTokens, LEAN_POINTS, MAX_SCORE as DIET_MAX, runPrompt, type Picks } from "./prompt-diet/logic";
 import { BINS, CARDS } from "./prompt-or-code/config";
 import { MAX_SCORE as OWNER_MAX, sortScore } from "./prompt-or-code/logic";
 import { SCENARIOS } from "./ship-or-rollback/config";
@@ -26,6 +26,7 @@ describe("Prompt Diet", () => {
     expect(LINES).toHaveLength(14);
     expect(TESTS).toHaveLength(6);
     expect(DIET_MAX).toBe(12);
+    expect(DIET_MAX).toBe(TESTS.length + LEAN_POINTS + checkContext({}).length);
   });
 
   it("quotes real o200k token counts", () => {
@@ -113,6 +114,7 @@ describe("Prompt or Code?", () => {
   it("has 10 cards over the three bins", () => {
     expect(CARDS).toHaveLength(10);
     expect(OWNER_MAX).toBe(10);
+    expect(OWNER_MAX).toBe(CARDS.length);
     for (const bin of BINS) expect(CARDS.filter((c) => c.bin === bin.id).length).toBeGreaterThanOrEqual(3);
     expect(sortScore(Object.fromEntries(CARDS.map((c) => [c.id, c.bin])))).toBe(10);
     expect(CARDS.find((c) => c.id === "handover")!.text).toContain(`$${ACME.refundApprovalLimit}`);
@@ -126,6 +128,7 @@ describe("Build the Assistant", () => {
     expect(STAGES).toHaveLength(6);
     expect(TICKETS).toHaveLength(6);
     expect(SUPPORT_MAX).toBe(12);
+    expect(SUPPORT_MAX).toBe(STAGES.length + TICKETS.length);
     for (const stage of STAGES) {
       expect(stage.options).toHaveLength(3);
       expect(stage.options.filter((o) => o.best)).toHaveLength(1);

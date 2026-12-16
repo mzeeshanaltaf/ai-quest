@@ -23,6 +23,7 @@ describe("Brief the Bot", () => {
   it("has 5 missions of 3 or 4 criteria and 6 to 8 chips, worth 10", () => {
     expect(MISSIONS).toHaveLength(5);
     expect(BRIEF_MAX).toBe(10);
+    expect(BRIEF_MAX).toBe(MISSIONS.length * 2);
     for (const m of MISSIONS) {
       expect([3, 4]).toContain(m.criteria.length);
       expect(chipIds(m).length).toBeGreaterThanOrEqual(6);
@@ -93,6 +94,7 @@ describe("System or User?", () => {
     expect(CARDS.filter((c) => c.bin === "system")).toHaveLength(4);
     expect(CONVERSATIONS).toHaveLength(4);
     expect(ROLE_MAX).toBe(12);
+    expect(ROLE_MAX).toBe(CARDS.length + CONVERSATIONS.length);
     for (const c of CONVERSATIONS) expect(c.options[c.answer]).toBeDefined();
   });
 
@@ -113,6 +115,7 @@ describe("Example Picker", () => {
 
   it("has 3 rounds, worth 9, each with a pool of 8 or 9 and 8 tests", () => {
     expect(EXAMPLE_MAX).toBe(9);
+    expect(EXAMPLE_MAX).toBe(ROUNDS.length * 3);
     expect(ROUNDS.map((r) => r.pick)).toEqual([3, 3, 4]);
     for (const round of ROUNDS) {
       expect([8, 9]).toContain(round.pool.length);
@@ -200,6 +203,7 @@ describe("Template Doctor", () => {
   it("has 5 cases, worth 10", () => {
     expect(CASES).toHaveLength(5);
     expect(TEMPLATE_MAX).toBe(10);
+    expect(TEMPLATE_MAX).toBe(CASES.length * 2);
   });
 
   it.each(CASES.map((c) => [c.id, c] as const))("%s: the renderer produces one bug, and only the right fix removes it", (_, item) => {

@@ -1,8 +1,7 @@
 import { renderTemplate, unfilled, type RenderedLine, type TemplateData } from "@/lib/promptTemplate";
-import { CASES, type BugKind, type Case } from "./config";
+import { type BugKind, type Case } from "./config";
 
-/** 1 point for finding the bug line, 1 for the fix. */
-export const MAX_SCORE = CASES.length * 2;
+export { MAX_SCORE } from "./max";
 
 const TAG_OPEN = /^<[a-z_]+>$/;
 const TAG_CLOSE = /^<\/[a-z_]+>$/;

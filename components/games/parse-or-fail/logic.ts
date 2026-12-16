@@ -1,9 +1,8 @@
 import { validate, type JsonSchema, type Keyword } from "@/lib/jsonSchema";
 import { scanJson } from "@/lib/jsonScan";
-import { FAILURES, SAMPLES, SCHEMA } from "./config";
+import { SCHEMA } from "./config";
 
-/** 1 point for each output's verdict and cause, 1 for each failure's fix. */
-export const MAX_SCORE = SAMPLES.length + FAILURES.length;
+export { MAX_SCORE } from "./max";
 
 export type Verdict = "fits" | "wrong-shape" | "no-parse";
 export type Cause = "wrapper" | "syntax" | "missing" | "type" | "extra" | "enum";

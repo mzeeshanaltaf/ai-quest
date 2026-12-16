@@ -1,5 +1,5 @@
 /** Puts a simulated reply together from the chips in the prompt, then checks it. */
-import { MISSIONS, type Mission, type Wording } from "./config";
+import { type Mission, type Wording } from "./config";
 
 export interface Reply {
   bullets: boolean;
@@ -72,4 +72,4 @@ export const passes = (checks: readonly Check[]) => checks.every((c) => c.met);
 /** 2 for every criterion met on the first run, 1 on a later run. */
 export const missionScore = (run: number) => (run === 1 ? 2 : 1);
 
-export const MAX_SCORE = MISSIONS.length * 2;
+export { MAX_SCORE } from "./max";

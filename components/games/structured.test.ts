@@ -30,6 +30,7 @@ describe("Parse or Fail", () => {
     expect(SAMPLES.map((s) => s.id)).toEqual(Object.keys(expected));
     expect(FAILURES).toHaveLength(4);
     expect(PARSE_MAX).toBe(12);
+    expect(PARSE_MAX).toBe(SAMPLES.length + FAILURES.length);
   });
 
   it.each(SAMPLES)("$id is judged as written", ({ id, raw }) => {
@@ -84,6 +85,7 @@ describe("Schema Smith", () => {
   it("has 3 rounds of 6 replies, worth 9", () => {
     expect(ROUNDS).toHaveLength(3);
     expect(SMITH_MAX).toBe(9);
+    expect(SMITH_MAX).toBe(ROUNDS.length * 3);
     for (const round of ROUNDS) {
       expect(round.samples).toHaveLength(6);
       expect(round.samples.filter((s) => s.good).length).toBeGreaterThanOrEqual(2);
@@ -147,6 +149,7 @@ describe("Validation Station", () => {
     expect(ARRIVALS.map((a) => a.id)).toEqual(Object.keys(expected));
     expect(SLIPS).toHaveLength(3);
     expect(STATION_MAX).toBe(11);
+    expect(STATION_MAX).toBe(ARRIVALS.length + SLIPS.length);
   });
 
   it.each(ARRIVALS)("$id is judged as written", ({ id, raw }) => {
@@ -179,6 +182,7 @@ describe("Guard the Pipeline", () => {
   it("has 8 replies, worth 10 with the ordering round", () => {
     expect(REFUNDS.map((r) => r.id)).toEqual(Object.keys(expected));
     expect(GUARD_MAX).toBe(10);
+    expect(GUARD_MAX).toBe(2 + REFUNDS.length);
     expect(ORDER_QUESTION.type === "order" && ORDER_QUESTION.items).toEqual(["Parse", "Schema", "Values", "Safe to use"]);
     expect([orderScore(0, false), orderScore(1, false), orderScore(1, true)]).toEqual([2, 1, 0]);
   });

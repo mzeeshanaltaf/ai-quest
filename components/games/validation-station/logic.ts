@@ -1,8 +1,7 @@
 import { validateModel, type ModelResult, type PyModel } from "@/lib/pydanticSim";
-import { ARRIVALS, MODEL, SLIPS } from "./config";
+import { MODEL } from "./config";
 
-/** 1 point for each prediction, with the right field for a failure, and 1 for each slip fixed. */
-export const MAX_SCORE = ARRIVALS.length + SLIPS.length;
+export { MAX_SCORE } from "./max";
 
 export type Outcome = "passes" | "converts" | "fails";
 

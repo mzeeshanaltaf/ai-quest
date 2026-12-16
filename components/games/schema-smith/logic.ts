@@ -1,8 +1,8 @@
 import { validate, type JsonSchema } from "@/lib/jsonSchema";
-import { ROUNDS, type Round, type Setting, type Settings } from "./config";
+import { type Round, type Setting, type Settings } from "./config";
 
 const PER_ROUND = 3;
-export const MAX_SCORE = ROUNDS.length * PER_ROUND;
+export { MAX_SCORE } from "./max";
 
 /** Nothing decided yet: any type, optional, no extra rules. */
 export const blank = (round: Round): Settings => ({

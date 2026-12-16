@@ -1,7 +1,6 @@
 import { STAGES, TICKETS, type Outcome, type Problem, type StageId, type Ticket } from "./config";
 
-/** 1 point for each best stage pick and each ticket handled. */
-export const MAX_SCORE = STAGES.length + TICKETS.length;
+export { MAX_SCORE } from "./max";
 
 /** One option per stage. */
 export type Design = Record<StageId, string>;

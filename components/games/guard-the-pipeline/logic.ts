@@ -1,11 +1,11 @@
 import { ACME } from "@/data/scenarios/acme";
 import { validate } from "@/lib/jsonSchema";
 import { scanJson } from "@/lib/jsonScan";
-import { ARRIVALS, MAX_RETRIES, ORDERS, REFUND_SCHEMA, TODAY, type Arrival } from "./config";
+import { MAX_RETRIES, ORDERS, REFUND_SCHEMA, TODAY, type Arrival } from "./config";
 
 /** 2 points for the order of the layers, 1 for each reply handled and placed right. */
 const ORDER_POINTS = 2;
-export const MAX_SCORE = ORDER_POINTS + ARRIVALS.length;
+export { MAX_SCORE } from "./max";
 
 export type Action = "accept" | "retry" | "human";
 export type Layer = "parse" | "schema" | "values" | "safe";

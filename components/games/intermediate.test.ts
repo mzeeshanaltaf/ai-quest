@@ -47,6 +47,7 @@ describe("Latency Race model", () => {
 
   it("has 6 match-ups with a clear winner each", () => {
     expect(LATENCY_MAX).toBe(6);
+    expect(LATENCY_MAX).toBe(MATCHES.length);
     for (const match of MATCHES) {
       const values = [measure(match.metric, match.a), measure(match.metric, match.b)];
       expect(Math.max(...values) / Math.min(...values)).toBeGreaterThan(1.15);

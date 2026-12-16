@@ -1,5 +1,5 @@
 /** A toy model of how examples steer output. Deterministic, and it follows `TOY_RULES`. */
-import { ROUNDS, type Example, type Round, type TestInput } from "./config";
+import { type Example, type Round, type TestInput } from "./config";
 
 export interface Prediction {
   test: TestInput;
@@ -51,4 +51,4 @@ export const predict = (round: Round, chosen: readonly Example[]): Prediction[] 
 /** Out of 8 tests: 7 or more earns 3 points, 5 or more earns 2, 3 or more earns 1. */
 export const roundScore = (correct: number) => (correct >= 7 ? 3 : correct >= 5 ? 2 : correct >= 3 ? 1 : 0);
 
-export const MAX_SCORE = ROUNDS.length * 3;
+export { MAX_SCORE } from "./max";
