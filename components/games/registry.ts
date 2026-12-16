@@ -50,6 +50,12 @@ import { MAX_SCORE as CALL_MAX } from "./call-builder/max";
 import { MAX_SCORE as LOOP_MAX } from "./loop-runner/max";
 import { MAX_SCORE as MOVE_MAX } from "./next-move/max";
 import { MAX_SCORE as STATE_MAX } from "./state-keeper/max";
+import { MAX_SCORE as PLAN_MAX } from "./plan-it/max";
+import { MAX_SCORE as REMEMBER_MAX } from "./remember-this/max";
+import { MAX_SCORE as PATTERN_MAX } from "./pattern-picker/max";
+import { MAX_SCORE as SWITCH_MAX } from "./switchboard/max";
+import { MAX_SCORE as RETRY_MAX } from "./retry-tuner/max";
+import { MAX_SCORE as APPROVAL_MAX } from "./approval-desk/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -377,5 +383,41 @@ export const GAMES: Record<string, GameDefinition> = {
     ],
     max: STATE_MAX,
     Component: lazy(() => import("./state-keeper/Game")),
+  },
+  "plan-it": {
+    intro: "Wire a plan the checker will accept, then decide what to do when the facts change.",
+    howTo: ["2 plans: add the steps and say what each waits for. Up to 2 points each.", "Then 4 surprises: 1 point each."],
+    max: PLAN_MAX,
+    Component: lazy(() => import("./plan-it/Game")),
+  },
+  "remember-this": {
+    intro: "Decide what an agent should remember, then trim a long chat without losing what matters.",
+    howTo: ["Sort 8 things customers said. 1 point each.", "Pick one way to trim a chat: 1 point for each fact that survives."],
+    max: REMEMBER_MAX,
+    Component: lazy(() => import("./remember-this/Game")),
+  },
+  "pattern-picker": {
+    intro: "Choose the simplest shape that does each job, then the fastest design that still works.",
+    howTo: ["6 tasks: pick the shape. 1 point each.", "Then 2 designs on a simulated clock. 1 point each."],
+    max: PATTERN_MAX,
+    Component: lazy(() => import("./pattern-picker/Game")),
+  },
+  switchboard: {
+    intro: "Send each request down the right lane, then decide how sure a classifier has to be.",
+    howTo: ["8 requests: pick the lane. 1 point each.", "Then set one threshold for 12 requests: up to 2 points."],
+    max: SWITCH_MAX,
+    Component: lazy(() => import("./switchboard/Game")),
+  },
+  "retry-tuner": {
+    intro: "Choose what to retry, then tune a crowd of clients so they don't flatten a struggling service.",
+    howTo: ["6 failures: pick what your code does. 1 point each.", "Then set the retries: 1 point for each of 3 targets. 3 runs."],
+    max: RETRY_MAX,
+    Component: lazy(() => import("./retry-tuner/Game")),
+  },
+  "approval-desk": {
+    intro: "Approve, edit or reject what an agent wants to do, then write the rule for what reaches your desk.",
+    howTo: ["6 proposed actions with their evidence. 1 point each.", "Then pick the rules for a day's log: up to 2 points."],
+    max: APPROVAL_MAX,
+    Component: lazy(() => import("./approval-desk/Game")),
   },
 };

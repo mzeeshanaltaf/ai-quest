@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 13, [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md). Read the Phase 12 handoff notes (the world, the policy format, the `lib/agents/` API and what Phase 13 has to change).
-**Last updated:** 2026-12-16 (Phase 12 done: AI Agents is live with its Beginner level)
+**Next up:** Phase 14, [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md). Read the Phase 12 and 13 handoff notes and the Phase 5 quality bar.
+**Last updated:** 2026-12-16 (Phase 13 done: AI Agents has its Beginner and Intermediate levels)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -20,7 +20,7 @@
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ✅ Done | 2026-12-14 |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ✅ Done | 2026-12-14 |
 | 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ✅ Done | 2026-12-16 |
-| 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
+| 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ✅ Done | 2026-12-16 |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
@@ -163,14 +163,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 13: AI Agents, Intermediate
-- [ ] `FACTS.sdkRetries`, verified with `asOf`
-- [ ] World and task additions (failure schedule, routing labels, memory snippets, logged proposals)
-- [ ] `lib/agents/plan.ts`, `memory.ts`, `workflow.ts`, `router.ts`, `retry.ts`, `approval.ts` + tests
-- [ ] Intermediate lessons 06–11 (MDX)
-- [ ] Animations: PlanBoard, MemoryShelves, FlowShapes, RouterSwitch, BackoffClock, ApprovalGate
-- [ ] Games: plan-it, remember-this, pattern-picker, switchboard, retry-tuner, approval-desk (verdicts computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.sdkRetries`, verified with `asOf`
+- [x] World and task additions (failure schedule, routing labels, memory snippets, logged proposals)
+- [x] `lib/agents/plan.ts`, `memory.ts`, `workflow.ts`, `router.ts`, `retry.ts`, `approval.ts` + tests
+- [x] Intermediate lessons 06–11 (MDX)
+- [x] Animations: PlanBoard, MemoryShelves, FlowShapes, RouterSwitch, BackoffClock, ApprovalGate
+- [x] Games: plan-it, remember-this, pattern-picker, switchboard, retry-tuner, approval-desk (verdicts computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 14: AI Agents, Advanced & topic finish
 - [ ] `FACTS.frameworks` and `FACTS.mcp`, verified with `asOf`
@@ -970,6 +970,66 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - The arcade page has its own `p.text-lg`: browser scripts should scope to the game card.
 - Stopping a background `next start` or `next dev` still leaves the child `node` process on the port: stop it by PID.
 
+### Phase 13 (2026-12-16)
+**What exists**
+- AI Agents' Intermediate level: lessons 06–11 are `available` (11 of 16), with the Intermediate review (`data/topics/ai-agents/reviews/intermediate.ts`).
+- Content: `content/ai-agents/intermediate/06…11-*.mdx` (10–11 steps each).
+- Animations: PlanBoard, MemoryShelves, FlowShapes, RouterSwitch, BackoffClock, ApprovalGate. They run the engine on the data files below.
+- New data, beside `world.ts`, `tools.ts` and `tasks.ts` in `data/topics/ai-agents/`: `plans.ts`, `chats.ts`, `flows.ts`, `routes.ts`, `failures.ts`, `approvals.ts`. Import them only from lazily loaded code.
+- `FACTS.sdkRetries`, shown by `<SdkRetryNotes />` in `components/lesson/ToolCallFields.tsx`.
+- Tests: `lib/agents/intermediate.test.ts` (engine on the real data; helpers in `lib/agents/testing.ts`), `components/games/agents-intermediate.test.ts`. 711 tests, 1 skipped (the Advanced review).
+
+**Intermediate inventory** (lesson ID is `ai-agents/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 6 | `planning` | PlanBoard | `plan-it` | 8 | `checkWiring`, `planScore`, `surpriseRounds` |
+| 7 | `memory` | MemoryShelves | `remember-this` | 11 | `sortScore`, `tryStrategy` |
+| 8 | `workflow-patterns` | FlowShapes | `pattern-picker` | 8 | `shapeRounds`, `designRounds`, `best` |
+| 9 | `routing` | RouterSwitch | `switchboard` | 10 | `handRounds`, `tryThreshold` |
+| 10 | `retries` | BackoffClock | `retry-tuner` | 9 | `failureRounds`, `runLoad`, `targetsMet` |
+| 11 | `human-approval` | ApprovalGate | `approval-desk` | 8 | `proposalRounds`, `runPolicy` |
+
+**The engine added** (`lib/agents/`, pure; none of it imports world data)
+
+| Module | Exports |
+|---|---|
+| `plan` | `checkPlan(plan, { tools, given, wants })` → `{ problems, groups, unneeded, valid }`, `ancestors`, `parallelGroups`, `replan(plan, done, { remove, add })`, `afterSurprise` |
+| `memory` | `trim(conversation, strategy)`, `survives`, `sensitive(text)`, `remember` / `recall` / `forget` (scoped by `Session`), `MemoryStore` |
+| `workflow` | `runFlow(flow, input)` → `{ spans, seconds, cost, early, gaveUp }`, `step`, `sequence`, `parallel`, `simplestShape(features)` |
+| `router` | `route(text, classified, { rules, threshold })`, `evaluateRouter(requests, router)` |
+| `retry` | `RETRYABLE`, `advise`, `backoff(retry, policy, rng, retryAfter?)`, `callWithRetries`, `runOnce(store, key, run)`, `simulate(settings, scenario)` |
+| `approval` | `matchesRule`, `needsApproval`, `isDangerous`, `queue`, `policyScore`, `pausedAt(trace)`, `resume(spec, limits, paused, decision)` |
+
+**Changed in Phase 12's code**
+- `AgentSpec.approval?: { needs(call, world), decide?(call) }`. Without `decide`, a reply with a gated call ends the run as `awaiting-approval` with `trace.pending`, and nothing in that reply runs. With `decide`, it carries straight on.
+- `Decision` is `approve`, `edit { args, note }` or `reject { note }`. `runtime.ts` exports `executeStep(tools, step, world, decisionFor)`; `modelCalls` counts a waiting reply.
+- `tools.ts` exports `refundable(order, world)`, which `issue_refund` uses. `World.memory` is now a `MemoryStore` (still empty in `WORLD`).
+- The Beginner tasks, tool list and token counts are unchanged.
+
+**Added for reuse**
+- `components/games/kit/PickRounds.tsx`: a run of one-try questions, one at a time, 1 point each. `PickRounds({ rounds: { id, prompt, question, options: { text, why }[], answer, reveal? }[], label, heading, doneLabel, onDone(score) })`.
+
+**For Phase 14**
+- `graph.ts`: an interrupt can follow the runtime's pattern (stop before running, save plain data, `resume` with a `Decision`). `executeStep` runs an approved, edited or rejected call.
+- `handoffs.ts`: `route` with `rules` and a threshold is a ready router; the Agents SDK's guardrails have no counterpart yet.
+- `research.ts`: `runFlow` with `parallel` gives worker time (slowest) and cost (sum); `callWithRetries` covers the flaky fetch; `checkPlan` covers the planner's plan.
+- Adding `web_search` and `fetch_page` to `TOOLS` still changes Beginner token counts (see the Phase 12 notes), and now ApprovalGate's and the approval specs, which send all of `TOOLS`. Give those a fixed list with `toolsNamed` first.
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails.
+- Copy that says AI Agents has two levels: `components/landing/Faq.tsx` and `README.md`.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 6 lessons completed at 360, 375 and 1280px with full score in every game: no overflow, no button under 44px, no console errors, no axe violations on the completed lessons.
+- All 6 games in the arcade: full score by keyboard at 414 and 360px with no lost focus and a best after reload; played to a result by touch taps at 360px (Chrome's emulation), Retry Tuner's sliders included. Plan It's mouse drag was checked once.
+- The review completes and its best shows on the hub. No script on first load of the 6 lesson pages holds world data.
+- Regression: `agent-loops`, `tool-calling` and one lesson from each earlier topic (games skipped); the 5 Beginner agent games reach a result. No hydration warnings on a dev server.
+- Animations: each looked at as a still picture at 360px, and their height holds steady while they play.
+- Lighthouse was not run.
+
+**Gotchas**
+- An animation that adds or swaps text changes height and moves the page. Put every frame in one grid cell (`[grid-area:1/1]`, `invisible` when not current), as MemoryShelves and RouterSwitch do.
+- The retry scenario (seed, deadline, rates) is tuned so the three targets are reachable and none is free. With capped doubling, late attempts fall past the deadline and stop helping. After changing it, run `lib/agents/intermediate.test.ts`.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1115,6 +1175,14 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-16 · 12 · State Keeper's trap is the model writing “Refund done!” beside a call that fails; the run is 5 tool steps and a final answer.
 - 2026-12-16 · 12 · Lesson code is provider-neutral Python (`model.generate`, `reply.calls`), with field names shown by `<ToolCallFields />` and `<ReasoningNotes />` · no SDK names typed into a lesson.
 - 2026-12-16 · 12 · Tool or Talk's and Next Move's model choices, wrong moves included, are authored; every tool result they show is run.
+- 2026-12-16 · 13 · The runtime gained an `awaiting-approval` stop reason, `AgentSpec.approval`, `Trace.pending` and `executeStep`. A reply with any gated call pauses before any of its calls run · Phase 12's runtime had no way to wait for a person.
+- 2026-12-16 · 13 · Intermediate data is in new files beside `world`, `tools` and `tasks`: `plans`, `chats`, `flows`, `routes`, `failures`, `approvals` · the Beginner task bank and token counts stay untouched, and no tool was added.
+- 2026-12-16 · 13 · The courier's failure schedule is a load scenario in `failures.ts`; `world.courier` stays down. Retry Tuner's service “books a collection and pays the refund”, so duplicate refunds make sense; max attempts runs 2–6, with 3 runs and the best kept.
+- 2026-12-16 · 13 · Retry Tuner's first round has four answers, not three: “send the error back to the model” was added · the curriculum's schema-failure case needs it.
+- 2026-12-16 · 13 · Plan It: the learner adds cards from six and says what each waits for, with 3 checks per plan. Remember This gives one try at the trimming strategy, 1 point per surviving fact.
+- 2026-12-16 · 13 · Approval Desk offers “Edit to $A / $B” for refunds and “Edit the wording” for emails, and its policy round is one run. “Dangerous” means over the limit or an outside recipient. The over-refund case is $240 on a $24 bottle.
+- 2026-12-16 · 13 · PlanBoard runs its stock check on a copy of the world with TR-2 sold out · the world has tents in stock, and the curriculum's animation needs none.
+- 2026-12-16 · 13 · Added `PickRounds` to the game kit (a run of one-try questions) · five rounds across the six games have that shape.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -1157,6 +1225,11 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - OpenAI: `reasoning.summary` and the `parallel_tool_calls` default came from summaries. No default for `strict` on a function tool was found, so none is stated.
   - Anthropic: the parallel tool use and thinking pages were partly summaries.
   - Google: no page says which `finishReason` a normal function call ends with, whether parallel calls can be turned off, or shows the REST `toolConfig` path. Two pages disagree on the default mode, so none is stated.
+
+- `FACTS.sdkRetries` (Phase 13), checked 2026-12-16. Hard to confirm:
+  - Google: no docs page states the default, so it follows the `google-genai` source on main (`retry_args`: one attempt when no retry options are set). Re-check against a released version.
+  - OpenAI and Anthropic: parts of the long `_base_client.py` files were read only as summaries; the retry counts and status codes are quoted from the README and docs.
+- Phase 13's lessons, game scenarios and review are written and checked by Claude only. Worth a human's eye: the four surprise decisions, Plan It's “best” plans, Switchboard's lane labels and Approval Desk's decisions. The retry simulation's numbers are tuned so the three targets are reachable.
 
 **Not checked**
 - Real phones, Safari and Firefox.

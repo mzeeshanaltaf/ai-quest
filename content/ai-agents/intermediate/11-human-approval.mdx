@@ -1,0 +1,124 @@
+<Step kind="explain" title="Some things can't be undone">
+
+Money paid out, an email sent to a customer, a record deleted. Before an agent does one, it should **pause**, show a person exactly what it is about to do, and continue only when they **approve**, **edit** or **reject** it.
+
+This is **human-in-the-loop**.
+
+</Step>
+
+<Step kind="animation" title="The gate">
+
+<Animation name="ApprovalGate" />
+
+</Step>
+
+<Step kind="explain" title="Which actions wait">
+
+Give each tool a **risk level**:
+
+- **Read:** no approval.
+- **A write you can undo:** log it.
+- **Irreversible, costly or external:** ask a person.
+
+The rule lives **in code**, not in the prompt ([business logic in code](/learn/prompt-engineering/advanced/business-logic)). Acme's "refunds over $100 need a human" is checked on the validated arguments, before the tool runs.
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+```python
+def run_call(call):
+    check_arguments(call)                       # schema first
+    if needs_approval(call):                    # amount over 100, or external
+        save(state, pending=call)
+        return PAUSED                           # nothing has run
+    return execute(call)
+
+# Later, when the person answers:
+resume(state, decision)                         # approve, edit or reject
+```
+
+The [state is saved](/learn/ai-agents/beginner/state) while it waits, so the answer can come minutes or days later.
+
+</Step>
+
+<Step kind="explain" title="Make it easy to judge">
+
+Show the action, its arguments, the evidence (the order and what was paid) and the agent's reason. An edit or a rejection note goes back to the agent as the tool's result.
+
+If nobody answers in time, **don't act**. Decide who may approve, and record every decision.
+
+</Step>
+
+<Step kind="explain" title="Ask sparingly">
+
+Ask too often and people approve without reading: **approval fatigue**. Batch similar requests, and raise thresholds only with evidence.
+
+<Callout type="remember">
+
+Approval also protects you when an agent has been tricked by instructions hidden in a ticket or a web page.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Sit at the desk">
+
+<Game id="approval-desk" />
+
+</Step>
+
+<Step kind="check" title="Where the rule lives">
+
+<Check
+  type="mcq"
+  question="Where should the “refunds over $100 need approval” rule live?"
+  options={[
+    { text: "In the system prompt", why: "A model can miss or be talked out of a sentence." },
+    { text: "In code, checked before the tool runs", why: "Right. It holds whatever the model says." },
+    { text: "In the training data", why: "You don't control that, and rules change." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Nobody answers">
+
+<Check
+  type="true-false"
+  question="If nobody answers an approval request, the agent should go ahead after a timeout."
+  answer={false}
+  why="False. Silence isn't consent. Don't act, and tell someone."
+/>
+
+</Step>
+
+<Step kind="check" title="What to show">
+
+<Check
+  type="mcq"
+  question="What should the approver see?"
+  options={[
+    { text: "Only that the agent wants to continue", why: "That invites a rubber stamp." },
+    { text: "The exact action, its arguments, the evidence and the reason", why: "Right. Enough to judge it quickly." },
+    { text: "The model's whole chain of thought", why: "Long, and not a record of why it really acted." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Human approval", definition: "A person's yes before a risky action runs." },
+    { term: "Human-in-the-loop", definition: "A design where people decide at set points." },
+    { term: "Risk level", definition: "How much harm a tool can do, which sets how it is handled." },
+    { term: "Pause and resume", definition: "Saving the run while it waits, then carrying on." },
+    { term: "Approval fatigue", definition: "Approving without reading because there is too much to read." },
+  ]}
+/>
+
+</Step>

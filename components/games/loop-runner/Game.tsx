@@ -125,6 +125,7 @@ const STOPPED: Record<StopReason, string> = {
   "max-steps": "Stopped: step limit",
   "token-budget": "Stopped: token budget",
   "repeated-call": "Stopped: repeated call",
+  "awaiting-approval": "Paused: waiting for a person",
 };
 
 const number = (n: number) => n.toLocaleString("en-US");

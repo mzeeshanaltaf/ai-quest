@@ -1,0 +1,120 @@
+<Step kind="explain" title="Different requests, different handling">
+
+A billing question needs the billing prompt and tools. "Thanks!" needs only a small, cheap model. A legal threat needs a person.
+
+A **router** looks at each request and sends it down the right path. A route can pick a prompt, a set of tools, a [model size](/learn/llm-fundamentals/advanced/model-selection), a sub-agent, or a person.
+
+</Step>
+
+<Step kind="explain" title="Three ways to route">
+
+- **Rules** in code: keywords, the page the user is on, the customer's plan.
+- **An LLM classifier** that returns one label from a fixed list ([structured output](/learn/prompt-engineering/intermediate/structured-outputs)).
+- **Similarity** to example requests, by [embeddings](/learn/rag/beginner/similarity-search).
+
+A common, cheap mix is rules first, and a classifier for the rest.
+
+</Step>
+
+<Step kind="animation" title="The switch">
+
+<Animation name="RouterSwitch" />
+
+</Step>
+
+<Step kind="explain" title="Routers make mistakes">
+
+Give the classifier an **unsure** option, and act on its confidence only after you've tested it. Always have a safe **fallback**: a default path, or a clarifying question.
+
+```python
+def route(request):
+    if "lawyer" in request.lower():
+        return "person"                 # a rule
+    label, confidence = classify(request)
+    if confidence < 0.7:
+        return "ask"                    # the fallback
+    return label
+```
+
+</Step>
+
+<Step kind="explain" title="Measure it">
+
+Test the router on requests you've already labelled ([an evaluation set](/learn/prompt-engineering/advanced/prompt-versioning)), and count the **misroutes** and the **fallbacks**.
+
+Misroutes don't cost the same. An angry customer sent to a bot is worse than a simple question sent to a person.
+
+</Step>
+
+<Step kind="explain" title="What a route must not do">
+
+Routing between agents is how multi-agent systems begin, as handoffs and planners.
+
+<Callout type="warning">
+
+Routing never decides **permissions**. Who may do what is checked in code, whichever path a request took.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Work the switchboard">
+
+<Game id="switchboard" />
+
+</Step>
+
+<Step kind="check" title="Not sure">
+
+<Check
+  type="mcq"
+  question="The classifier isn't sure about a request. What should happen?"
+  options={[
+    { text: "Take its best guess anyway", why: "A wrong path can be worse than a short question." },
+    { text: "Use a fallback path or ask a clarifying question", why: "Right. Don't guess when you can ask." },
+    { text: "Drop the request", why: "The customer still needs an answer." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Routing as a gate">
+
+<Check
+  type="true-false"
+  question="Routing a request to the admin sub-agent is a safe way to grant admin rights."
+  answer={false}
+  why="False. A request can be misrouted or written to be. Permissions are checked in code."
+/>
+
+</Step>
+
+<Step kind="check" title="Thanks!">
+
+<Check
+  type="mcq"
+  question="Why send “thanks!” to a smaller model?"
+  options={[
+    { text: "Cost and speed: it needs no tools or reasoning", why: "Right. Spend where it changes the answer." },
+    { text: "Small models are politer", why: "Politeness isn't a property of size." },
+    { text: "Large models can't read short messages", why: "They can. It is only wasteful." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Router", definition: "What sends each request down the right path." },
+    { term: "Classifier", definition: "A model or rule that names a request's category." },
+    { term: "Label", definition: "The category, from a fixed list." },
+    { term: "Confidence threshold", definition: "The score below which the label isn't trusted." },
+    { term: "Fallback", definition: "The safe path for unsure or failed cases." },
+  ]}
+/>
+
+</Step>

@@ -1,0 +1,126 @@
+<Step kind="explain" title="One step ahead isn't enough">
+
+An agent that only thinks one step ahead can lose the thread on a task with many parts. **Planning** means breaking the goal into steps the agent works through: a list, often with **dependencies** that say what has to finish first.
+
+It is a [loop](/learn/ai-agents/beginner/agent-loops) with a map.
+
+</Step>
+
+<Step kind="explain" title="Two shapes of planning">
+
+- **Plan-then-execute** writes the whole plan first, then runs it. It is cheap and easy to review, but brittle when something unexpected happens.
+- **Interleaved** planning plans a little, acts, reads the result and revises, as in ReAct.
+
+Robust agents often combine them: a plan up front, and **replanning** when a step fails or a result changes the picture.
+
+</Step>
+
+<Step kind="animation" title="Plan, tick, replan">
+
+<Animation name="PlanBoard" />
+
+</Step>
+
+<Step kind="explain" title="A plan is data">
+
+Keep the plan in [state](/learn/ai-agents/beginner/state) as a to-do list. Then code can show progress, a person can read it before anything runs, and the agent can resume where it left off.
+
+```python
+plan = [
+    {"id": "lookup", "tool": "get_order",   "after": []},
+    {"id": "rules",  "tool": "search_help", "after": []},
+    {"id": "stock",  "tool": "check_stock", "after": ["lookup"]},
+    {"id": "draft",  "tool": "draft",       "after": ["stock", "rules"]},
+]
+ready = [s for s in plan if set(s["after"]) <= done]   # can run now
+```
+
+Steps that don't wait for each other can run at the same time.
+
+</Step>
+
+<Step kind="explain" title="Check it before you run it">
+
+A model can write a plan with a hole in it, so code checks it first:
+
+- a tool that doesn't exist,
+- a step that needs a fact nothing provides,
+- a step that runs **before** the step it depends on,
+- two steps that wait for each other.
+
+The planner and the executor can differ: a stronger model writes the plan, and a [cheaper model](/learn/llm-fundamentals/advanced/model-selection) or plain code runs the steps. Showing the plan to a person first is a cheap form of approval.
+
+</Step>
+
+<Step kind="explain" title="When to replan, and when to ask">
+
+Replan after a failed step, a surprising result or new information from the user. If you can't tell what the user wants, **ask**.
+
+<Callout type="warning">
+
+Don't over-plan. A trivial task needs no plan, and a very detailed one goes stale as soon as a result differs.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Wire the plan, then handle the surprises">
+
+<Game id="plan-it" />
+
+</Step>
+
+<Step kind="check" title="A poor fit">
+
+<Check
+  type="mcq"
+  question="When is plan-then-execute a poor fit?"
+  options={[
+    { text: "When results are likely to change what should happen next", why: "Right. A fixed plan can't react to what it learns." },
+    { text: "When the steps are known and stable", why: "That is where writing the plan once works well." },
+    { text: "When a person wants to see the plan first", why: "Planning first makes review easy." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Set in stone?">
+
+<Check
+  type="true-false"
+  question="Once an agent has a plan, it should never change it."
+  answer={false}
+  why="False. A failed step or a surprising result is a good reason to replan."
+/>
+
+</Step>
+
+<Step kind="check" title="Two independent steps">
+
+<Check
+  type="mcq"
+  question="Two steps don't depend on each other. What can you do?"
+  options={[
+    { text: "Run them in parallel", why: "Right. The wait is then as long as the slower one." },
+    { text: "Delete one", why: "Both may be needed. Independence isn't redundancy." },
+    { text: "Make one depend on the other to be safe", why: "That only adds waiting." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Plan", definition: "The steps meant to reach a goal, kept as data." },
+    { term: "Plan-then-execute", definition: "Write the whole plan, then run it." },
+    { term: "Replanning", definition: "Changing the plan when the facts change." },
+    { term: "Dependency", definition: "A step that must finish before another starts." },
+    { term: "To-do list", definition: "The plan's steps in state, ticked off as they finish." },
+  ]}
+/>
+
+</Step>

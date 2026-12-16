@@ -70,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["planning"],
     gameId: "plan-it",
     animation: "PlanBoard",
+    available: true,
   },
   {
     slug: "memory",
@@ -79,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["memory"],
     gameId: "remember-this",
     animation: "MemoryShelves",
+    available: true,
   },
   {
     slug: "workflow-patterns",
@@ -88,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["workflow patterns"],
     gameId: "pattern-picker",
     animation: "FlowShapes",
+    available: true,
   },
   {
     slug: "routing",
@@ -97,6 +100,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["routing"],
     gameId: "switchboard",
     animation: "RouterSwitch",
+    available: true,
   },
   {
     slug: "retries",
@@ -106,6 +110,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["retries"],
     gameId: "retry-tuner",
     animation: "BackoffClock",
+    available: true,
   },
   {
     slug: "human-approval",
@@ -115,6 +120,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["human approval"],
     gameId: "approval-desk",
     animation: "ApprovalGate",
+    available: true,
   },
 ];
 

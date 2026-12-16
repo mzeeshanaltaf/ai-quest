@@ -100,8 +100,8 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - `data/scenarios/acme.ts`: the Acme Outdoor facts that topics share as their running example. Import them; don't restate them.
 - `data/topics/rag/{corpus,questions,indexes,extractions,evaluation}.ts`: RAG's knowledge base, question bank, searchable chunk sets, messy raw extractions and the retrieval test set with its configurations. Import them only from lazily loaded code (animations, game logic). After editing a sentence, run `UPDATE_TOKENS=1 npx vitest run data/topics/rag`.
 - `lib/rag/`: the retrieval engine (toy embedding, chunking, vector and BM25 keyword search, fusion, a toy reranker, metrics, `pipeline.ts` for a whole configuration, text cleaning, a graph index, metadata filters). Every rank, score and verdict a learner sees is computed by it, never hand-written.
-- `data/topics/ai-agents/{world,tools,tasks}.ts`: the Acme ops world (fixed "today", never the real clock), the agent's tools, and the task bank with its scripted policies (format at the top of `tasks.ts`). Import them only from lazily loaded code.
-- `lib/agents/`: the agent engine (tool calls and argument checks, the loop and its stop rules, structured state, checkpoints, token estimates). Every tool result, verdict and stop reason a learner sees is computed by it.
+- `data/topics/ai-agents/{world,tools,tasks}.ts`: the Acme ops world (fixed "today", never the real clock), the agent's tools, and the task bank with its scripted policies (format at the top of `tasks.ts`). `{plans,chats,flows,routes,failures,approvals}.ts` hold the Intermediate level's authored material. Import them all only from lazily loaded code.
+- `lib/agents/`: the agent engine (tool calls and argument checks, the loop and its stop rules, structured state, checkpoints, token estimates, plans, memory, workflows, routing, retries, and approval with pause and resume). Every tool result, verdict and stop reason a learner sees is computed by it.
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
@@ -139,7 +139,7 @@ settings: { reducedMotion: 'system' | 'on' | 'off'; sound: boolean }
 **Game contract** (`components/games/kit`)
 - Every game is a client component typed `GameProps { onComplete(result: { score: number; max: number }): void; mode: 'lesson' | 'arcade' }`.
 - It is wrapped in `GameShell`, which provides the intro, the how-to, the result screen, the best score and Play again.
-- Reuse the kit before writing a control: `BinSorter` (cards into bins), `Choice` (one of many), `PickOne` (one question, one try), `Slider`, `ProgressDots`, `GameButton`.
+- Reuse the kit before writing a control: `BinSorter` (cards into bins), `Choice` (one of many), `PickOne` (one question, one try), `PickRounds` (a run of those, 1 point each), `Slider`, `ProgressDots`, `GameButton`.
 - `GameShell` records the result through `recordGame`.
 - Each game is registered in `components/games/registry.ts` as a `GameDefinition { intro, howTo, max, Component, AfterPlay? }`; its pure logic and `config.ts` live in `components/games/<gameId>/`. The registry loads with every lesson, so it must not import data that should stay lazy: a game whose logic imports the corpus keeps `MAX_SCORE` in its own `max.ts`.
 - Games are loaded lazily (`next/dynamic`).

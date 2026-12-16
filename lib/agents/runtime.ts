@@ -6,7 +6,21 @@
 import { initialState, reduceStep } from "./state";
 import { replyTokens, requestTokens } from "./tokens";
 import { executeCall } from "./tools";
-import type { Action, AgentSpec, Checkpoint, Limits, Policy, PolicyView, Step, StopReason, ToolCall, ToolRequest, Trace } from "./types";
+import type {
+  Action,
+  AgentSpec,
+  Checkpoint,
+  Decision,
+  Limits,
+  Policy,
+  PolicyView,
+  Step,
+  StopReason,
+  ToolCall,
+  ToolDef,
+  ToolRequest,
+  Trace,
+} from "./types";
 
 /** JSON with sorted keys, so two calls with the same arguments compare equal. */
 function stable(value: unknown): string {
@@ -37,20 +51,53 @@ export const startOf = <W>(spec: AgentSpec<W>): Checkpoint<W> => ({
   world: spec.world,
 });
 
-/** How many times the model was asked, the refused reply included. */
-export const modelCalls = <W>(trace: Trace<W>) => trace.steps.length + (trace.refused ? 1 : 0);
+/** How many times the model was asked, a refused or waiting reply included. */
+export const modelCalls = <W>(trace: Trace<W>) => trace.steps.length + (trace.refused || trace.pending ? 1 : 0);
+
+/**
+ * Runs a reply's calls. `decisionFor` gives a person's answer for a call that needed one: a rejected
+ * call never runs, and an edited one runs with the person's arguments.
+ */
+export function executeStep<W>(
+  tools: readonly ToolDef<W>[],
+  step: Step,
+  world: W,
+  decisionFor: (call: ToolCall) => Decision | undefined = () => undefined,
+): { step: Step; world: W } {
+  const calls: ToolCall[] = [];
+  const results: Step["results"] = [];
+  let next = world;
+  for (const call of step.calls) {
+    const decision = decisionFor(call);
+    if (decision?.type === "reject") {
+      calls.push(call);
+      results.push({ callId: call.id, name: call.name, ok: false, content: `A person rejected this: ${decision.note}` });
+      continue;
+    }
+    const ran = decision?.type === "edit" ? { ...call, args: decision.args } : call;
+    const outcome = executeCall(tools, ran, next, { approved: decision !== undefined });
+    next = outcome.world;
+    calls.push(ran);
+    results.push(
+      decision?.type === "edit" && outcome.result.ok
+        ? { ...outcome.result, content: `A person changed this before it ran: ${decision.note} ${outcome.result.content}` }
+        : outcome.result,
+    );
+  }
+  return { step: { ...step, calls, results }, world: next };
+}
 
 export function run<W>(spec: AgentSpec<W>, limits: Limits, from: Checkpoint<W> = startOf(spec)): Trace<W> {
   const steps = [...from.steps];
   let { state, world } = from;
   let spent = steps.reduce((sum, s) => sum + s.inputTokens + s.outputTokens, 0);
   const checkpoints: Checkpoint<W>[] = [];
-  const end = (stopReason: StopReason, refused?: Step): Trace<W> => ({
+  const end = (stopReason: StopReason, unrun: Pick<Trace<W>, "refused" | "pending"> = {}): Trace<W> => ({
     steps,
     state,
     world,
     stopReason,
-    refused,
+    ...unrun,
     tokens: spent,
     checkpoints,
   });
@@ -68,15 +115,16 @@ export function run<W>(spec: AgentSpec<W>, limits: Limits, from: Checkpoint<W> =
 
     const made = steps.reduce((sum, s) => sum + s.calls.length, 0);
     const calls: ToolCall[] = action.type === "tools" ? action.calls.map((c, i) => ({ ...c, id: `call_${made + i + 1}` })) : [];
-    const step: Step = { thought: action.thought, calls, results: [], inputTokens, outputTokens };
-    if (action.type === "answer") step.answer = action.text;
-    else if (limits.stopOnRepeat && repeats(steps, calls)) return end("repeated-call", step);
+    const asked: Step = { thought: action.thought, calls, results: [], inputTokens, outputTokens };
+    if (action.type === "answer") asked.answer = action.text;
+    else if (limits.stopOnRepeat && repeats(steps, calls)) return end("repeated-call", { refused: asked });
 
-    for (const call of calls) {
-      const outcome = executeCall(spec.tools, call, world);
-      world = outcome.world;
-      step.results.push(outcome.result);
-    }
+    const gated = new Set(calls.filter((c) => spec.approval?.needs(c, world)).map((c) => c.id));
+    if (gated.size && !spec.approval!.decide) return end("awaiting-approval", { pending: asked });
+
+    const ran = executeStep(spec.tools, asked, world, (call) => (gated.has(call.id) ? spec.approval!.decide!(call) : undefined));
+    world = ran.world;
+    const step = ran.step;
     state = reduceStep(state, step, spec);
     steps.push(step);
     checkpoints.push({ steps: [...steps], state, world });

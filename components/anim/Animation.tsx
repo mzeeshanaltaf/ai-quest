@@ -56,6 +56,12 @@ export const ANIMATIONS = {
   LoopOrbit: lazy(() => import("./LoopOrbit")),
   ThinkActObserve: lazy(() => import("./ThinkActObserve")),
   StateLedger: lazy(() => import("./StateLedger")),
+  PlanBoard: lazy(() => import("./PlanBoard")),
+  MemoryShelves: lazy(() => import("./MemoryShelves")),
+  FlowShapes: lazy(() => import("./FlowShapes")),
+  RouterSwitch: lazy(() => import("./RouterSwitch")),
+  BackoffClock: lazy(() => import("./BackoffClock")),
+  ApprovalGate: lazy(() => import("./ApprovalGate")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

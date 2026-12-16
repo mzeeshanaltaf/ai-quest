@@ -66,7 +66,20 @@ export interface Step {
   outputTokens: number;
 }
 
-export type StopReason = "final-answer" | "max-steps" | "token-budget" | "repeated-call";
+export type StopReason = "final-answer" | "max-steps" | "token-budget" | "repeated-call" | "awaiting-approval";
+
+/** A person's answer to a call that needed approval (lesson I11). An edit or a note goes back to the model. */
+export type Decision =
+  | { type: "approve" }
+  | { type: "edit"; args: Record<string, unknown>; note: string }
+  | { type: "reject"; note: string };
+
+/** Which calls wait for a person. The rule lives in code, not in the prompt. */
+export interface Approval<W> {
+  needs: (call: ToolRequest, world: W) => boolean;
+  /** Answers straight away. Leave it out and the run pauses. */
+  decide?: (call: ToolCall) => Decision;
+}
 
 export interface Todo {
   id: string;
@@ -128,6 +141,7 @@ export interface AgentSpec<W> {
   /** For the state's `eligible` field. */
   returnWindowDays: number;
   todo?: readonly Omit<Todo, "done">[];
+  approval?: Approval<W>;
 }
 
 /** Everything needed to carry a run on. Plain data, so it can be saved as JSON. */
@@ -141,6 +155,8 @@ export interface Trace<W> extends Checkpoint<W> {
   stopReason: StopReason;
   /** The call the repeat guard refused to run. */
   refused?: Step;
+  /** The reply waiting for a person. Nothing in it has run. */
+  pending?: Step;
   /** Tokens read and written in the whole run, about. */
   tokens: number;
   /** The state and world after each step. `checkpoints[i]` is after `steps[i]`. */

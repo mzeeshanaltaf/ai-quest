@@ -4,6 +4,8 @@
  * game logic). Tools never write into it: they return a changed copy.
  */
 
+import type { MemoryStore } from "@/lib/agents/memory";
+
 /** The world's date. Day counts use this, never the real clock. */
 export const TODAY = "2026-11-20";
 
@@ -50,9 +52,9 @@ export interface World {
   refunds: readonly { id: string; order_id: string; amount: number; reason: string }[];
   outbox: readonly { customer_id: string; subject: string; body: string }[];
   escalations: readonly { id: string; summary: string }[];
-  /** Long-term memory by customer ID. Empty until the Intermediate level. */
-  memory: Readonly<Record<string, readonly string[]>>;
-  /** The courier's tracking service. Phase 13 gives it a failure schedule. */
+  /** Long-term memory by customer ID (lesson I7). */
+  memory: MemoryStore;
+  /** The courier's tracking service. Its flaky returns service, with a failure schedule, is in `failures.ts`. */
   courier: { up: boolean };
 }
 

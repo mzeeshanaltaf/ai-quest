@@ -1,0 +1,122 @@
+import { SdkRetryNotes } from "@/components/lesson/ToolCallFields";
+
+<Step kind="explain" title="Things fail">
+
+Tools time out, APIs answer "too many requests", and models sometimes return arguments that don't validate. Many of these failures are temporary, so **trying again** often works.
+
+Retry with care. Retry only what can succeed next time: timeouts, rate limits, server errors (HTTP 429 and most 5xx). Don't retry bad input or a missing permission (400, 401, 403, 404): it will fail the same way.
+
+</Step>
+
+<Step kind="animation" title="Wait, and wait longer">
+
+<Animation name="BackoffClock" />
+
+</Step>
+
+<Step kind="explain" title="Backoff and jitter">
+
+Wait longer after each failure (**exponential backoff**), add randomness (**jitter**) so many clients don't retry at the same moment, and cap the attempts and the total time. If the server says `Retry-After`, wait that long.
+
+```python
+for attempt in range(MAX_ATTEMPTS):
+    try:
+        return call_tool(args)
+    except Temporary as error:            # timeout, 429, 5xx
+        delay = min(CAP, BASE * 2 ** attempt)
+        sleep(error.retry_after or delay + random.random() * delay)
+raise GiveUp("tell the user, hand over, log it")
+```
+
+</Step>
+
+<Step kind="explain" title="Writes need an idempotency key">
+
+A timeout doesn't say whether the action happened. A refund may have gone out with only the reply lost.
+
+Before repeating anything that changes something, make it safe: send an **idempotency key**, and the service returns the first result instead of acting again. Without one, check whether the first attempt went through.
+
+</Step>
+
+<Step kind="explain" title="Model errors and layers">
+
+When a model's arguments fail validation, send the [error back](/learn/prompt-engineering/intermediate/output-validation) and let it try again, or switch to another model.
+
+<Callout type="warning">
+
+Retry in **one** layer. Three layers that each try 3 times can make 27 calls.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Your SDK may already retry">
+
+Know what yours does before you add your own on top:
+
+<SdkRetryNotes />
+
+Mentor's advice: "Add retries and human approval before anything risky."
+
+</Step>
+
+<Step kind="game" title="Tune the retries">
+
+<Game id="retry-tuner" />
+
+</Step>
+
+<Step kind="check" title="Which to retry">
+
+<Check
+  type="mcq"
+  question="Which error is worth retrying?"
+  options={[
+    { text: "403 Forbidden", why: "Permission won't appear by asking again." },
+    { text: "A timeout, or 429 Too Many Requests", why: "Right. Both can pass on a later try." },
+    { text: "400 Bad Request", why: "The same bad input fails the same way." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Paying again">
+
+<Check
+  type="true-false"
+  question="Retrying a payment is always safe."
+  answer={false}
+  why="False. It may have gone through already. Use an idempotency key, or check first."
+/>
+
+</Step>
+
+<Step kind="check" title="Why jitter">
+
+<Check
+  type="mcq"
+  question="Why add jitter to the wait?"
+  options={[
+    { text: "So many clients don't all retry at the same moment", why: "Right. A crowd that retries together knocks the service over again." },
+    { text: "So the first try is faster", why: "Jitter only affects the waits after a failure." },
+    { text: "So errors are logged", why: "Logging is separate." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Retry", definition: "Trying a failed step again, within limits." },
+    { term: "Exponential backoff", definition: "Waiting longer after each failure." },
+    { term: "Jitter", definition: "Randomness added to a wait, to spread clients out." },
+    { term: "Idempotency key", definition: "A label that lets a service do an action only once." },
+    { term: "Retryable error", definition: "A failure that may succeed next time." },
+  ]}
+/>
+
+</Step>

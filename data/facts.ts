@@ -225,6 +225,40 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /**
+   * What each official Python SDK retries without being asked. Checked 2026-12-16.
+   * OpenAI: the README's "Retries" section and `_base_client.py`, https://github.com/openai/openai-python
+   * Anthropic: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python
+   * Google: `_api_client.py` and `types.py` in https://github.com/googleapis/python-genai (no docs page
+   * states the default, so this follows the code).
+   */
+  sdkRetries: {
+    openai: {
+      sdk: "openai",
+      byDefault: "2 retries, so 3 attempts",
+      errors: "Connection errors, timeouts, 408, 409, 429 and 5xx",
+      wait: "Short exponential backoff. Follows Retry-After, and gives up if it asks for more than 2 minutes.",
+      change: "OpenAI(max_retries=0), or client.with_options(max_retries=5) for one request",
+      docs: "https://github.com/openai/openai-python#retries",
+    },
+    anthropic: {
+      sdk: "anthropic",
+      byDefault: "2 retries, so 3 attempts",
+      errors: "Connection errors, timeouts, 408, 409, 429 and 5xx",
+      wait: "Short exponential backoff, or as long as Retry-After says",
+      change: "Anthropic(max_retries=0), or client.with_options(max_retries=5) for one request",
+      docs: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python",
+    },
+    google: {
+      sdk: "google-genai",
+      byDefault: "None unless you pass retry options. The async client with aiohttp retries a dropped connection once.",
+      errors: "With retry options: timeouts, connection errors, 408, 429, 500, 502, 503, 504 and 529",
+      wait: "With retry options: exponential backoff with jitter. No Retry-After handling.",
+      change: "genai.Client(http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=3)))",
+      docs: "https://github.com/googleapis/python-genai",
+    },
+    asOf: "2026-12",
+  },
+  /**
    * The Pydantic the lessons follow. The messages are what Pydantic 2.14.4 printed for JSON input
    * (`model_validate_json`), checked 2026-12-13; `{…}` is filled in by `lib/pydanticSim.ts`.
    * https://docs.pydantic.dev/latest/errors/validation_errors/

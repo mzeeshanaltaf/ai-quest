@@ -6,6 +6,7 @@ import type { ComponentType } from "react";
 import type { StepInfo } from "@/lib/lessonFlow";
 import type { LevelId, ReviewQuestion, TopicId } from "../types";
 import { BEGINNER_REVIEW as AGENTS_BEGINNER_REVIEW } from "./ai-agents/reviews/beginner";
+import { INTERMEDIATE_REVIEW as AGENTS_INTERMEDIATE_REVIEW } from "./ai-agents/reviews/intermediate";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -80,6 +81,12 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "beginner/agent-loops": () => import("@/content/ai-agents/beginner/03-agent-loops.mdx"),
     "beginner/react": () => import("@/content/ai-agents/beginner/04-react.mdx"),
     "beginner/state": () => import("@/content/ai-agents/beginner/05-state.mdx"),
+    "intermediate/planning": () => import("@/content/ai-agents/intermediate/06-planning.mdx"),
+    "intermediate/memory": () => import("@/content/ai-agents/intermediate/07-memory.mdx"),
+    "intermediate/workflow-patterns": () => import("@/content/ai-agents/intermediate/08-workflow-patterns.mdx"),
+    "intermediate/routing": () => import("@/content/ai-agents/intermediate/09-routing.mdx"),
+    "intermediate/retries": () => import("@/content/ai-agents/intermediate/10-retries.mdx"),
+    "intermediate/human-approval": () => import("@/content/ai-agents/intermediate/11-human-approval.mdx"),
   },
 };
 
@@ -96,5 +103,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
   rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
-  "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW },
+  "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW },
 };

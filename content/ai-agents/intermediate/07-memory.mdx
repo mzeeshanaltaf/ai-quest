@@ -1,0 +1,126 @@
+<Step kind="explain" title="The model remembers nothing">
+
+A model keeps nothing between requests. Everything it seems to remember is something **your code put into the prompt**.
+
+**Short-term memory** is this conversation and the task's state. It lives in the [context window](/learn/llm-fundamentals/beginner/context-window). **Long-term memory** is stored outside the model, in a database, and recalled into the prompt when it is relevant.
+
+</Step>
+
+<Step kind="animation" title="The window and the shelf">
+
+<Animation name="MemoryShelves" />
+
+</Step>
+
+<Step kind="explain" title="When the conversation is too long">
+
+Three ways to trim, often used together ([context engineering](/learn/prompt-engineering/advanced/context-engineering)):
+
+- **Keep the last few turns.** Simple, and anything older is gone.
+- **Summarise older turns.** Shorter, but **lossy**: a summary can drop an exact order number.
+- **Pin key facts** in structured state, so no trimming can lose them.
+
+<Analogy>
+
+Meeting notes. A summary tells you what was discussed. The action items written in their own box are what you can still act on a week later.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="What to write down">
+
+Writing to long-term memory is a decision. Store stable, useful facts: preferences, facts about the customer, outcomes of past tasks. Don't store every message.
+
+Good moments to write are the end of a task, an explicit "remember this", or a memory the model **proposes and code checks**. Recall it by customer ID, or by [similarity search](/learn/rag/beginner/similarity-search). You will also see **episodic** memory (past events) and **semantic** memory (facts).
+
+</Step>
+
+<Step kind="explain" title="Whose memory, and what never">
+
+The scope comes from the logged-in session, in code, **never from the model or the message** (the same rule as [permission filters](/learn/rag/intermediate/metadata-filtering)).
+
+```python
+def remember(session, fact, today):
+    if looks_sensitive(fact):          # card numbers, passwords
+        return "not stored"
+    key = session.customer_id          # never chosen by the model
+    store[key][fact.topic] = (fact.text, today)
+```
+
+Keep the date, so a stale memory can be replaced or checked before you act on it.
+
+</Step>
+
+<Step kind="explain" title="People can see and delete it">
+
+Let users view and delete what is stored about them, and keep sensitive data out.
+
+<Callout type="remember">
+
+Memory is data you hold about people. Retention rules and access control apply to it like any other store.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Keep, forget or never">
+
+<Game id="remember-this" />
+
+</Step>
+
+<Step kind="check" title="Where it lives">
+
+<Check
+  type="mcq"
+  question="Where does a model's long-term memory actually live?"
+  options={[
+    { text: "Inside the model's weights", why: "Chatting doesn't change the weights." },
+    { text: "In your storage, recalled into the prompt", why: "Right. Your code saves it and your code brings it back." },
+    { text: "In the provider's API, automatically", why: "A plain API call is stateless." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A faithful summary?">
+
+<Check
+  type="true-false"
+  question="Summarising older turns keeps every detail."
+  answer={false}
+  why="False. It is lossy. Pin the facts you can't afford to lose."
+/>
+
+</Step>
+
+<Step kind="check" title="Keeping people apart">
+
+<Check
+  type="mcq"
+  question="What stops one customer's memories from reaching another customer's chat?"
+  options={[
+    { text: "A line in the system prompt asking the model to be careful", why: "A prompt is a request, not a wall." },
+    { text: "A scope set in code from the session", why: "Right. Code only reads the store that belongs to this login." },
+    { text: "A larger context window", why: "Size has nothing to do with whose data is read." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Short-term memory", definition: "This conversation and task state, inside the context window." },
+    { term: "Long-term memory", definition: "Facts stored outside the model and recalled later." },
+    { term: "Summarisation", definition: "Folding older turns into a shorter, lossy note." },
+    { term: "Recall", definition: "Fetching stored memories into the prompt." },
+    { term: "Memory scope", definition: "Whose memory may be read or written, set in code." },
+  ]}
+/>
+
+</Step>

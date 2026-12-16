@@ -43,6 +43,13 @@ const fail = (error: string): ToolOutcome<World> => ({ ok: false, error });
 
 const noOrder = (id: string) => `No order "${id}". Order IDs are "A-" and 5 digits, like ${ACME.orderIdExample}.`;
 
+/** What can still be paid back on a delivered order: once something has come back, only what came back. */
+export function refundable(order: Order, world: World): number {
+  const returned = order.items.filter((i) => i.returned);
+  const covered = returned.length ? returned.reduce((sum, i) => sum + i.price, 0) : orderTotal(order);
+  return covered - world.refunds.filter((r) => r.order_id === order.id).reduce((sum, r) => sum + r.amount, 0);
+}
+
 const getOrder: OpsTool = {
   name: "get_order",
   description: `Look up one order by its ID (like ${ACME.orderIdExample}): status, delivery date, items and price paid. Use it for questions about a specific order.`,
@@ -155,13 +162,11 @@ const issueRefund: OpsTool = {
     if (days > ACME.returnWindowDays) {
       return fail(`${order.id} was delivered ${days} days ago, outside the ${ACME.returnWindowDays}-day return window.`);
     }
-    // Once something has come back, only what came back can be refunded.
     const returned = order.items.filter((i) => i.returned);
-    const covered = returned.length ? returned.reduce((sum, i) => sum + i.price, 0) : orderTotal(order);
-    const paid = world.refunds.filter((r) => r.order_id === order.id).reduce((sum, r) => sum + r.amount, 0);
-    if (value > covered - paid) {
+    const left = refundable(order, world);
+    if (value > left) {
       return fail(
-        `Only $${covered - paid} of ${order.id} can be refunded${returned.length ? `: only the ${returned.map((i) => i.name.toLowerCase()).join(" and ")} has been returned` : ""}.`,
+        `Only $${left} of ${order.id} can be refunded${returned.length ? `: only the ${returned.map((i) => i.name.toLowerCase()).join(" and ")} has been returned` : ""}.`,
       );
     }
     if (value > ACME.refundApprovalLimit && !approved) {

@@ -1,0 +1,113 @@
+<Step kind="explain" title="Not everything needs an agent">
+
+Often you know the steps in advance. Wiring them in code, as a **workflow**, is cheaper, faster, easier to test and easier to debug than letting a model choose each step.
+
+The difference between a workflow and an agent is **who decides the next step**: your code, or the model. Use the simplest thing that works.
+
+</Step>
+
+<Step kind="animation" title="Five shapes and a cloud">
+
+<Animation name="FlowShapes" />
+
+</Step>
+
+<Step kind="explain" title="Sequential and parallel">
+
+- **Sequential:** a chain, where each step uses the last one's output. Translate a reply, then check its tone.
+- **Parallel:** independent steps at the same time, with the results combined. Check three warehouses at once.
+
+In parallel, the **time** is the slowest branch, and the **cost** is all of them added up.
+
+```python
+translated = translate(reply)          # sequential
+checked    = check_tone(translated)
+
+stock = await gather(check("north"), check("south"), check("eu-hub"))  # parallel
+```
+
+</Step>
+
+<Step kind="explain" title="Branches, loops and triggers">
+
+- **Conditional:** a result picks the path. Damaged items go to the claims queue.
+- **Loop:** repeat until a check passes, with a maximum: draft, review, revise.
+- **Event-driven:** something happening starts it: a new ticket, an upload, a schedule.
+
+```python
+for attempt in range(3):               # a loop needs an exit and a maximum
+    text = rewrite(text)
+    if passes_style_check(text):
+        break
+```
+
+</Step>
+
+<Step kind="explain" title="Mix them">
+
+A workflow with **one agentic step** inside it is common, and often the right answer: the outer path is fixed, and only the open-ended part gets a loop.
+
+Event-driven steps run outside the request, on webhooks, queues or schedules. A branch on a model's label is **routing**, the next lesson.
+
+</Step>
+
+<Step kind="game" title="Pick the simplest shape">
+
+<Game id="pattern-picker" />
+
+</Step>
+
+<Step kind="check" title="Who decides">
+
+<Check
+  type="mcq"
+  question="What separates a workflow from an agent?"
+  options={[
+    { text: "Whether it uses a language model", why: "Workflows often call models too." },
+    { text: "Who decides the next step: your code or the model", why: "Right. That is the whole difference." },
+    { text: "Whether it has more than three steps", why: "Length has nothing to do with it." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Cheaper in parallel?">
+
+<Check
+  type="true-false"
+  question="Running three independent steps in parallel lowers the total cost."
+  answer={false}
+  why="False. It lowers the time you wait. You still pay for all three."
+/>
+
+</Step>
+
+<Step kind="check" title="Known steps">
+
+<Check
+  type="mcq"
+  question="You know every step in advance. What is usually the best choice?"
+  options={[
+    { text: "An agent loop, for flexibility", why: "Flexibility you don't need costs money and predictability." },
+    { text: "A workflow", why: "Right. Cheaper, faster and easier to test." },
+    { text: "A bigger model", why: "A bigger model doesn't make a known path any clearer." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Workflow", definition: "Steps wired in code, with code deciding what comes next." },
+    { term: "Sequential", definition: "One step after another, each using the last result." },
+    { term: "Parallel", definition: "Independent steps at the same time." },
+    { term: "Conditional branch", definition: "A result picks which path runs." },
+    { term: "Event-driven", definition: "A step that starts when something happens." },
+  ]}
+/>
+
+</Step>
