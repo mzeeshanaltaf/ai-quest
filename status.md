@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 12, [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md). Read the Phase 11 handoff notes (the finished `lib/rag/` API and what later topics can reuse) and Phase 6's (adding a live topic).
-**Last updated:** 2026-12-14 (Phase 11 done: RAG is complete)
+**Next up:** Phase 13, [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md). Read the Phase 12 handoff notes (the world, the policy format, the `lib/agents/` API and what Phase 13 has to change).
+**Last updated:** 2026-12-16 (Phase 12 done: AI Agents is live with its Beginner level)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -19,7 +19,7 @@
 | 9 | [RAG: setup & Beginner](docs/plan/phase-9-rag-beginner.md) | ✅ Done | 2026-12-14 |
 | 10 | [RAG: Intermediate](docs/plan/phase-10-rag-intermediate.md) | ✅ Done | 2026-12-14 |
 | 11 | [RAG: Advanced & topic finish](docs/plan/phase-11-rag-advanced.md) | ✅ Done | 2026-12-14 |
-| 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ⬜ Not started | |
+| 12 | [AI Agents: setup & Beginner](docs/plan/phase-12-ai-agents-beginner.md) | ✅ Done | 2026-12-16 |
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ⬜ Not started | |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ⬜ Not started | |
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ⬜ Not started | |
@@ -152,15 +152,15 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 12: AI Agents, setup & Beginner
-- [ ] Four live topics: manifest (16 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 5]`
-- [ ] World, tools and task bank (`data/topics/ai-agents/`) + tests (fixed "today", schemas, expected outcomes)
-- [ ] `lib/agents/` core: `types`, `tools`, `runtime`, `state`, `tokens` + tests
-- [ ] `FACTS.toolCalling` and `FACTS.reasoning` with `asOf`; `ToolCallFields`
-- [ ] Beginner lessons 01–05 (MDX)
-- [ ] Animations: ToolHandshake, CallRoundTrip, LoopOrbit, ThinkActObserve, StateLedger
-- [ ] Games: tool-or-talk, call-builder, loop-runner, next-move, state-keeper (runs computed, tested)
-- [ ] Beginner review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Four live topics: manifest (16 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 5]`
+- [x] World, tools and task bank (`data/topics/ai-agents/`) + tests (fixed "today", schemas, expected outcomes)
+- [x] `lib/agents/` core: `types`, `tools`, `runtime`, `state`, `tokens` + tests
+- [x] `FACTS.toolCalling` and `FACTS.reasoning` with `asOf`; `ToolCallFields`
+- [x] Beginner lessons 01–05 (MDX)
+- [x] Animations: ToolHandshake, CallRoundTrip, LoopOrbit, ThinkActObserve, StateLedger
+- [x] Games: tool-or-talk, call-builder, loop-runner, next-move, state-keeper (runs computed, tested)
+- [x] Beginner review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 13: AI Agents, Intermediate
 - [ ] `FACTS.sdkRetries`, verified with `asOf`
@@ -901,6 +901,75 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - A button name with an `sr-only` suffix reads as `Pick this one : Tracking` to Playwright: match with a pattern.
 - A small toy index makes one failure look large: two paraphrases that hybrid search misses took RecallMeter's B to 0% there. Choose an animation's sample questions with that in mind.
 
+### Phase 12 (2026-12-16)
+**What exists**
+- Four topics are live. AI Agents has 16 lessons in `data/topics/ai-agents.ts`; the 5 Beginner ones are `available`, with the Beginner review (`data/topics/ai-agents/reviews/beginner.ts`).
+- Content: `content/ai-agents/beginner/01…05-*.mdx` (10–11 steps each).
+- Animations: ToolHandshake, CallRoundTrip, LoopOrbit, ThinkActObserve, StateLedger. All take their data from real runs.
+- Shared drawing in `components/agents/`: `TraceView.tsx` (`TraceRow`, default `StepRows`, `TraceList`: thought, action, observation and answer, each with an icon and a label), `StateCard.tsx`, and `describe.ts` (`callText`, `resultText`).
+- `FACTS.toolCalling` and `FACTS.reasoning`, shown by `<ToolCallFields only={[…]} />` and `<ReasoningNotes />` (`components/lesson/ToolCallFields.tsx`).
+- All 16 GameIds are in `data/games.ts`; only the 5 Beginner games are registered.
+- Tests: `lib/agents/agents.test.ts`, `data/topics/ai-agents/world.test.ts`, `components/games/agents-beginner.test.ts`. 662 tests, 2 skipped (reviews not written yet).
+
+**Beginner inventory** (lesson ID is `ai-agents/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `tool-calling` | ToolHandshake | `tool-or-talk` | 11 | `runPick(request, pick)`, `PAIRS`, `runCall` |
+| 2 | `function-calling` | CallRoundTrip | `call-builder` | 8 | `verdictFor`, `sentBack`, `signature` |
+| 3 | `agent-loops` | LoopOrbit | `loop-runner` | 9 | `nextEvent`, `runBatch(settings)` |
+| 4 | `react` | ThinkActObserve | `next-move` | 11 | `decisions()`, `consequence`, `FLAWS` |
+| 5 | `state` | StateLedger | `state-keeper` | 8 | `options`, `resumeAfter`, `ledgerTotal` |
+
+**The world** (`data/topics/ai-agents/`)
+- `world.ts`: `TODAY = "2026-11-20"` (also `world.today`). `WORLD` holds 6 orders (A-10234, A-10377, A-10412, A-10458, A-10501, A-10533), 6 products (`TR-2` is the tent; warehouses `north`, `south`, `eu-hub`), 20 tickets (T-301…T-320), empty `refunds`, `outbox`, `escalations` and `memory` (by customer ID), and `courier: { up: false }`. Helpers: `orderById`, `orderTotal`, `customerIds`.
+- A-10533 has a returned sleeping mat ($58) and a kept stove ($39), so only $58 is refundable. A-10877, which the RAG delivery note names, is not an order here.
+- `tools.ts`: `TOOLS` (`get_order`, `check_stock`, `search_help`, `search_tickets`, `calculate`, `issue_refund`, `send_email`, `escalate_to_human`), `toolByName`, `toolsNamed`, types `OrderData`, `HelpHit`. The hard refund rules are inside `issue_refund`.
+- `calculate.ts`: `+ - * / %`, brackets and date minus date (returns `unit: "days"`). No `eval`.
+- `tasks.ts`: `SYSTEM_PROMPT`, `specFor(task)`, `runTask(task, limits)`, `TASKS` (10: the five loop tasks, a stock question, the mat refund and three flawed runs).
+
+**Policy format** (documented at the top of `tasks.ts`)
+- A policy is an ordered list of rules `{ when(view), then(view) }`; the first match decides. The view is `{ goal, steps, last, state }`, so a rule sees only what a model would.
+- A rule returns `{ type: "tools", thought?, calls: [{ name, args }] }` or `{ type: "answer", thought?, text }`.
+- Every task records `expected: { stopReason, steps }`, and a test holds it to the engine.
+
+**The engine** (`lib/agents/`, pure; only `tokens.ts` reads `data/facts.ts`)
+
+| Module | Exports |
+|---|---|
+| `types` | `ToolDef<W>`, `ToolContext`, `ToolCall`, `ToolResult`, `Action`, `Step`, `StopReason`, `TaskState`, `Todo`, `Policy`, `Limits`, `AgentSpec<W>`, `Checkpoint<W>`, `Trace<W>`, `SIMULATED_LABEL` |
+| `tools` | `checkCall(tools, request)`, `executeCall(tools, call, world, context?)` → `{ result, world }` (never throws), `triage(tools, calls, stated)` → `Verdict` |
+| `runtime` | `run(spec, limits, from?)` → `Trace`, `startOf(spec)`, `decide`, `sameCall`, `modelCalls(trace)` |
+| `state` | `initialState`, `applyResult`, `reduceStep`, `diffState`, `STATE_FIELDS` |
+| `tokens` | `estimateTokens`, `requestTokens`, `replyTokens`, `historyText`, `toolDefinition` |
+
+- `Limits` is `{ maxSteps, tokenBudget?, stopOnRepeat? }`. A step is one model call. `trace.checkpoints[i]` is the plain-data state after `steps[i]`; pass it to `run` to resume.
+
+**What Phase 13 has to change**
+- `run` calls `executeCall` with no context, so nothing in a run can be `approved` yet. The approval gate needs the runtime (or `approval.ts`) to pass it, and a way to say "waiting for a person" (there is no such `StopReason`).
+- `issue_refund` already refuses over $100 without `approved`. Acme's limit is `ACME.refundApprovalLimit`.
+- The courier is a flag, not a schedule. The Beginner courier runs (`COURIER`, Loop Runner, LoopOrbit, `REPEATED`) need it to fail every time, so give the failure schedule its own field or keep theirs down.
+- `world.memory` is empty and no tool reads or writes it.
+- Phase 14 still adds the simulated web (`web.ts`), `web_search` and `fetch_page`.
+
+**Adding a tool changes numbers.** Token counts include every tool's definition, and `specFor` sends all of `TOOLS`. A new tool, or a longer description, moves Loop Runner's passing token budgets (now 7,250–7,750) and the counts in LoopOrbit and StateLedger. Give the Beginner tasks a fixed list with `toolsNamed` before adding tools, and run `agents-beginner.test.ts`.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 5 lessons completed at 375 and 1280px with full score in every game: no overflow, no console errors, no button under 44px; no axe violations on the completed lessons at 375px.
+- All 5 games reach full score by keyboard in the arcade at 414px with no lost focus, keep their best after a reload and restart with Play again.
+- The review completes (answered at random) and its best shows on the hub. The hub lists 11 lessons as coming later and has the Pathfinder link.
+- With progress in four topics, `/progress`, `/learn`, the header badge and the Continue card agree; export → reset → import restores the same values. A finished RAG hub links to AI Agents.
+- No script on first load of any of the 5 lesson pages holds world data.
+- Server HTML has the lesson text; sitemap, topic share image and Course JSON-LD cover the topic; unwritten lessons, the Intermediate review and the next topic 404.
+- Regression: one lesson from each earlier topic; Hybrid Blender reached a result. No hydration warnings on a dev server.
+- Each of the five animations was looked at in one screenshot (three still, two moving). Lighthouse was not run, and nothing was checked at 360px.
+
+**Gotchas**
+- The `react-hooks` lint rule treats any function named `use…` as a hook, in data files too.
+- A button that disables itself after being pressed drops keyboard focus. Remove it instead, so `useKeepFocus` can move to `data-focus-next`.
+- The arcade page has its own `p.text-lg`: browser scripts should scope to the game card.
+- Stopping a background `next start` or `next dev` still leaves the child `node` process on the port: stop it by PID.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1038,6 +1107,15 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-14 · 11 · The capstone keeps room for 110 tokens of sources and reranks 8 candidates, words its TR-2P and dinner questions itself, and reads two columns across as a third parsing option · so every wrong pick breaks a question through the engine alone. The stage to blame is computed; the model's wrong replies are authored.
 - 2026-12-14 · 11 · TwoListsMerge asks “E-504 error when paying” (the E-504 chunk is #2 by vector), not “E-504 at checkout” (#6 in the curriculum), and RerankShuffle's first candidate drops to #5, not #6 · “at checkout” tied the two chunks after merging, and both ranks are computed.
 
+- 2026-12-16 · 12 · The Trailhead 2 tent's product code is `TR-2`, not the curriculum's `TR-2P` · the RAG corpus already uses TR-2P for the tent's replacement pole set, and `search_help` shows that text to the agent.
+- 2026-12-16 · 12 · `search_help` uses the RAG engine's keyword (BM25) search over the help chunks, headings included, not vector search · a tool call carries only a query string, and the toy embedding needs hand-written weights for every query.
+- 2026-12-16 · 12 · `issue_refund` itself refuses gift cards, undelivered or late orders, more than is refundable, and anything over $100 without an `approved` flag in its context · safe by default until Phase 13's approval gate sets the flag.
+- 2026-12-16 · 12 · The courier is simply down (`world.courier.up = false`) · the Beginner stuck runs need it to fail every time; Phase 13 adds the failure schedule.
+- 2026-12-16 · 12 · The token budget counts everything read and written, tool definitions included, and is checked before each request. Loop Runner counts a stuck task as handled only if it stops within 6 model calls, gives 3 runs and keeps the best · every one of the three limits is then needed (a test proves it).
+- 2026-12-16 · 12 · State Keeper's trap is the model writing “Refund done!” beside a call that fails; the run is 5 tool steps and a final answer.
+- 2026-12-16 · 12 · Lesson code is provider-neutral Python (`model.generate`, `reply.calls`), with field names shown by `<ToolCallFields />` and `<ReasoningNotes />` · no SDK names typed into a lesson.
+- 2026-12-16 · 12 · Tool or Talk's and Next Move's model choices, wrong moves included, are authored; every tool result they show is run.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1073,6 +1151,12 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - Elasticsearch's Enterprise licence for RRF was read from the source on the main branch; the subscriptions page's tier marks didn't come through.
   - The reranker pages' model names are what each page listed; some change often.
   - Google's File Search page redirects and its limits were only summarised, so the lesson says only that features differ by model.
+
+- Phase 12's lessons, world, game scenarios and review are written and checked by Claude only. Worth a human's eye: the right move in each Next Move step, the three flawed traces, and the two descriptions in each Tool or Talk pair.
+- `FACTS.toolCalling` and `FACTS.reasoning` (Phase 12) were read through fetching agents on 2026-12-16, parts of long pages only as summaries. Hard to confirm:
+  - OpenAI: `reasoning.summary` and the `parallel_tool_calls` default came from summaries. No default for `strict` on a function tool was found, so none is stated.
+  - Anthropic: the parallel tool use and thinking pages were partly summaries.
+  - Google: no page says which `finishReason` a normal function call ends with, whether parallel calls can be turned off, or shows the REST `toolConfig` path. Two pages disagree on the default mode, so none is stated.
 
 **Not checked**
 - Real phones, Safari and Firefox.

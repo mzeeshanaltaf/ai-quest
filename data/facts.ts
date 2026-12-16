@@ -150,6 +150,81 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /**
+   * Tool calling in each provider's basic text API. Checked 2026-12-16.
+   * OpenAI (Responses API): https://developers.openai.com/api/docs/guides/function-calling ,
+   * /guides/tools and /api/reference/resources/responses/methods/create
+   * Anthropic (Messages API): https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools ,
+   * /handle-tool-calls , /parallel-tool-use and /strict-tool-use
+   * Google (generateContent): https://ai.google.dev/gemini-api/docs/function-calling?generate-content=true
+   * (redirects to aistudio.google.com/docs) and https://ai.google.dev/api/generate-content
+   */
+  toolCalling: {
+    openai: {
+      declare: 'tools: [{ type: "function", name, description, parameters }]',
+      call: 'An output item of type "function_call", with name, arguments and call_id',
+      arguments: "arguments is a JSON string, so parse it",
+      stop: "No special stop reason: look for function_call items in output",
+      result: '{ type: "function_call_output", call_id, output }',
+      errorFlag: "No error flag documented: describe the error in output",
+      toolChoice: 'tool_choice: "auto" (default), "required", "none", or { type: "function", name }',
+      parallel: "On by default. parallel_tool_calls: false turns it off.",
+      strict: "strict: true on the function. The schema needs additionalProperties: false and every property in required.",
+      builtIn: "Web search, file search, remote MCP servers",
+      docs: "https://developers.openai.com/api/docs/guides/function-calling",
+    },
+    anthropic: {
+      declare: "tools: [{ name, description, input_schema }]",
+      call: 'A content block of type "tool_use", with id, name and input',
+      arguments: "input is already a JSON object",
+      stop: 'stop_reason: "tool_use"',
+      result: 'A user message holding { type: "tool_result", tool_use_id, content }',
+      errorFlag: "is_error: true on the tool_result",
+      toolChoice: 'tool_choice: { type: "auto" (default), "any", "tool" or "none" }. Claude Opus 5.5 and Sonnet 5.5 reject "any" and "tool".',
+      parallel: "On by default. disable_parallel_tool_use: true inside tool_choice turns it off.",
+      strict: "strict: true on the tool definition",
+      builtIn: "Web search, web fetch, code execution",
+      docs: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+    },
+    google: {
+      declare: "tools: [{ functionDeclarations: [{ name, description, parameters }] }]",
+      call: "A part holding functionCall, with name, args and id",
+      arguments: "args is already an object",
+      stop: "No special finishReason is documented: look for functionCall parts",
+      result: "A user turn with a functionResponse part: name, id and response",
+      errorFlag: 'No flag: put an "error" key in response',
+      toolChoice: "toolConfig.functionCallingConfig: mode AUTO, ANY, NONE or VALIDATED, and allowedFunctionNames",
+      parallel: "One reply can hold several calls. No setting to turn that off is documented.",
+      strict: "No strict field: the VALIDATED and ANY modes hold calls to the schema",
+      builtIn: "Google Search, code execution, URL context",
+      docs: "https://ai.google.dev/gemini-api/docs/function-calling?generate-content=true",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * Model reasoning ("thinking") and tool use. Checked 2026-12-16.
+   * OpenAI: https://developers.openai.com/api/docs/guides/reasoning
+   * Anthropic: https://platform.claude.com/docs/en/build-with-claude/thinking
+   * Google: https://ai.google.dev/gemini-api/docs/thinking and /thought-signatures (generateContent)
+   */
+  reasoning: {
+    openai: {
+      turnOn: "reasoning.effort on reasoning models. The levels and the default depend on the model.",
+      returned: "The raw reasoning isn't returned. You can ask for a summary with reasoning.summary.",
+      passBack: "Send the reasoning items back along with the tool results.",
+    },
+    anthropic: {
+      turnOn: "Claude 5.5 models think without being asked. output_config.effort sets how much.",
+      returned: 'The thinking text is empty by default. thinking: { type: "adaptive", display: "summarized" } returns a summary.',
+      passBack: "Pass the thinking blocks back unchanged with the tool results.",
+    },
+    google: {
+      turnOn: "thinkingConfig.thinkingLevel. The default depends on the model, and some can't turn thinking off.",
+      returned: "The raw thoughts aren't returned. includeThoughts: true adds summaries.",
+      passBack: "Gemini 3 and 4: send each thoughtSignature back with its function call, or the request fails.",
+    },
+    asOf: "2026-12",
+  },
+  /**
    * The Pydantic the lessons follow. The messages are what Pydantic 2.14.4 printed for JSON input
    * (`model_validate_json`), checked 2026-12-13; `{…}` is filled in by `lib/pydanticSim.ts`.
    * https://docs.pydantic.dev/latest/errors/validation_errors/

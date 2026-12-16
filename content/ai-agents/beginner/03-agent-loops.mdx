@@ -1,0 +1,118 @@
+<Step kind="explain" title="One call isn't enough">
+
+One tool call answers one question. Many tasks take several: look up the order, see it was delivered 54 days ago, check the returns policy, then reply.
+
+An **agent loop** runs the function-calling round trip again and again: call the model; if it asks for tools, run them, add the results and call it again; if it answers, stop. The model decides each next step from everything it has seen so far. That freedom is what makes it an **agent**.
+
+</Step>
+
+<Step kind="animation" title="Round and round">
+
+<Animation name="LoopOrbit" />
+
+</Step>
+
+<Step kind="explain" title="The loop in code">
+
+```python
+def run_agent(messages, max_steps=8):
+    for step in range(max_steps):
+        reply = model.generate(messages, tools=SCHEMAS)
+        messages.append(reply.message)
+        if not reply.calls:
+            return reply.text                 # the normal way out
+        for call in reply.calls:
+            messages.append(tool_result(call.id, run_tool(call)))
+    return "I couldn't finish. Passing this to a person."
+```
+
+</Step>
+
+<Step kind="explain" title="Ways to stop">
+
+The same freedom is a risk, so every loop needs limits **set in code**:
+
+- **A final answer**: the normal ending.
+- **A step limit**: at most so many model calls.
+- **A budget** for tokens, money or time.
+- **A repeated identical call**: asking the same failing thing again won't help.
+- **An error that needs a person.**
+
+When a limit stops a run, end cleanly: say what was done and what wasn't, or hand over.
+
+</Step>
+
+<Step kind="explain" title="What a loop costs, and how it fails">
+
+Every turn resends the growing history, so cost rises faster than the number of steps. Prompt caching softens this, and doesn't remove it.
+
+Loops fail in a few familiar ways: never finishing, repeating a failing call, wandering off the task, or giving up too early.
+
+<Callout>
+
+If you already know the steps, a fixed **workflow** in code is cheaper and more predictable than a loop. The Intermediate level covers that.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Predict, then set the limits">
+
+<Game id="loop-runner" />
+
+</Step>
+
+<Step kind="check" title="The normal ending">
+
+<Check
+  type="mcq"
+  question="What ends an agent loop normally?"
+  options={[
+    { text: "The step limit", why: "That is the safety net, for when something has gone wrong." },
+    { text: "The model returns a final answer instead of a tool call", why: "Right. No call means there is nothing left to run." },
+    { text: "Every tool has been used once", why: "A task uses the tools it needs, once, twice or not at all." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A good model">
+
+<Check
+  type="true-false"
+  question="A good enough model doesn't need a step limit."
+  answer={false}
+  why="False. Good models still meet failing tools and unclear tasks. The limit is what guarantees the loop ends."
+/>
+
+</Step>
+
+<Step kind="check" title="Again and again">
+
+<Check
+  type="mcq"
+  question="The agent calls the same failing tool with the same arguments five times. What should code do?"
+  options={[
+    { text: "Stop or return a clear error, then end or escalate", why: "Right. More of the same only costs money." },
+    { text: "Raise the step limit", why: "It would fail more times before stopping." },
+    { text: "Wait for the model to notice", why: "It may not, and each try is paid for." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Agent", definition: "A model that chooses its own next action, with tools, until a task is done." },
+    { term: "Agent loop", definition: "Call the model, run its tools, add the results, repeat." },
+    { term: "Stop condition", definition: "A rule in code that ends the loop." },
+    { term: "Step limit", definition: "The most model calls one run may make." },
+    { term: "Budget", definition: "A cap on tokens, money or time for a run." },
+  ]}
+/>
+
+</Step>

@@ -51,6 +51,11 @@ export const ANIMATIONS = {
   CiteTrail: lazy(() => import("./CiteTrail")),
   RecallMeter: lazy(() => import("./RecallMeter")),
   KnowledgePipeline: lazy(() => import("./KnowledgePipeline")),
+  ToolHandshake: lazy(() => import("./ToolHandshake")),
+  CallRoundTrip: lazy(() => import("./CallRoundTrip")),
+  LoopOrbit: lazy(() => import("./LoopOrbit")),
+  ThinkActObserve: lazy(() => import("./ThinkActObserve")),
+  StateLedger: lazy(() => import("./StateLedger")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

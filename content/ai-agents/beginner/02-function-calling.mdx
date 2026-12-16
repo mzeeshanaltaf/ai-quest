@@ -1,0 +1,131 @@
+import ToolCallFields from "@/components/lesson/ToolCallFields";
+
+<Step kind="explain" title="The mechanism underneath">
+
+**Function calling** is how tool calling works in the API. With your messages, you send each tool's name, description and a [JSON Schema](/learn/prompt-engineering/intermediate/json-schema) for its arguments.
+
+When the model wants a tool, its reply holds no answer. It holds a **function call**: the function's name, its arguments as JSON, and a **call ID**. Your code checks the arguments, runs the function and sends the result back in a new request, tagged with that ID.
+
+</Step>
+
+<Step kind="explain" title="Everything again">
+
+The API is [stateless](/learn/llm-fundamentals/intermediate/llm-apis): it remembers nothing between requests. So the second request carries the whole conversation so far, the model's call and then your result. The model answers, or asks for another call.
+
+</Step>
+
+<Step kind="animation" title="The round trip">
+
+<Animation name="CallRoundTrip" />
+
+</Step>
+
+<Step kind="explain" title="Each provider's names">
+
+The round trip is the same everywhere. The field names aren't, and some APIs hand you the arguments as a string you must parse.
+
+<ToolCallFields only={["declare", "call", "arguments", "stop", "result"]} />
+
+</Step>
+
+<Step kind="explain" title="Arguments can be wrong">
+
+A missing field, a number where a string belongs, an order ID that doesn't exist. [Validate](/learn/prompt-engineering/intermediate/output-validation) every call before running it.
+
+When something is wrong, **send the error back as the tool's result**:
+
+`No order "A-1023". Order IDs are "A-" and 5 digits, like A-10234.`
+
+The model can then correct itself. A crash gives it nothing to work with. A required value that nobody supplied, such as a refund amount, is a question for the user, not a guess.
+
+</Step>
+
+<Step kind="explain" title="Several calls, and choosing">
+
+One reply can ask for several **parallel calls**, such as the stock in three warehouses. Run them all and return every result with its own ID.
+
+You can also steer the choice: let the model decide, require a tool, force one, or allow none. A strict mode, where offered, makes arguments match the schema. The order they name still has to exist.
+
+<ToolCallFields only={["errorFlag", "toolChoice", "parallel", "strict"]} />
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+The shape in Python, with neutral names for the provider parts. TypeScript SDKs follow the same steps.
+
+```python
+TOOLS = {"get_order": get_order, "check_stock": check_stock}
+
+reply = model.generate(messages, tools=SCHEMAS)
+messages.append(reply.message)          # the model's calls
+for call in reply.calls:
+    error = check(call.name, call.args)  # known tool? valid arguments?
+    result = error or TOOLS[call.name](**call.args)
+    messages.append(tool_result(call.id, result))
+
+answer = model.generate(messages, tools=SCHEMAS)
+```
+
+</Step>
+
+<Step kind="game" title="You are the runtime">
+
+<Game id="call-builder" />
+
+</Step>
+
+<Step kind="check" title="What comes back">
+
+<Check
+  type="mcq"
+  question="What does the model return when it wants a tool?"
+  options={[
+    { text: "The result of the function", why: "It hasn't run anything. It can only ask." },
+    { text: "A function name, JSON arguments and a call ID", why: "Right. Your code does the rest." },
+    { text: "Python code to run", why: "It names one of your functions; you run your own code." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Bad arguments">
+
+<Check
+  type="true-false"
+  question="If the arguments fail validation, your code should crash so you notice."
+  answer={false}
+  why="False. Return the error as the tool result so the model can fix its call, and log it so you notice."
+/>
+
+</Step>
+
+<Step kind="check" title="Why the ID">
+
+<Check
+  type="mcq"
+  question="Why must the tool result carry the call's ID?"
+  options={[
+    { text: "So the model can match each result to its call", why: "Right. With several calls, order alone would be ambiguous." },
+    { text: "So the provider can bill the call", why: "Billing is by tokens, not by call IDs." },
+    { text: "So the function can be run twice", why: "The ID ties a result to a request. It runs nothing." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Function calling", definition: "The API mechanism behind tool calling." },
+    { term: "Parameters schema", definition: "The JSON Schema that describes a function's arguments." },
+    { term: "Call ID", definition: "The label that ties a result to the call that asked for it." },
+    { term: "Tool result", definition: "What your code sends back, data or an error." },
+    { term: "Parallel tool calls", definition: "Several calls asked for in one reply." },
+  ]}
+/>
+
+</Step>

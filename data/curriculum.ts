@@ -85,8 +85,14 @@ export const TOPICS: readonly TopicMeta[] = [
       { title: "Orchestration", topics: ["workflow patterns", "routing", "retries", "human approval"] },
       { title: "Frameworks & MCP", topics: ["LangGraph", "OpenAI Agents SDK", "MCP", "MCP primitives"] },
     ],
+    levelTaglines: {
+      beginner: "How does an LLM take actions?",
+      intermediate: "How do I keep an agent on track and safe?",
+      advanced: "How do I build agents with frameworks and MCP?",
+    },
     icon: "agents",
-    status: "soon",
+    status: "live",
+    lessonCount: 16,
   },
   {
     id: "ai-app-engineering",

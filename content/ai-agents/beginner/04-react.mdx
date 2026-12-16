@@ -1,0 +1,99 @@
+import { ReasoningNotes } from "@/components/lesson/ToolCallFields";
+
+<Step kind="explain" title="Reason, then act">
+
+**ReAct** (Reason + Act, from a 2022 research paper) is the pattern behind most agent loops. Before each action, the model writes a short **thought** about what it knows and what it still needs. Then it takes an **action** (a tool call). Then it reads the **observation** (the result) and thinks again.
+
+Writing the reasoning down helps the model pick the right next step and change course when a result surprises it. It also gives you a readable **trace** when something goes wrong.
+
+</Step>
+
+<Step kind="animation" title="A trace, row by row">
+
+<Animation name="ThinkActObserve" />
+
+</Step>
+
+<Step kind="explain" title="Why both halves matter">
+
+- **Acting without reasoning** repeats calls and misses what a result means.
+- **Reasoning without acting** makes facts up, the problem you met as [hallucination](/learn/llm-fundamentals/beginner/hallucination).
+
+Observations change the plan: “delivered 54 days ago” means the 30-day window has closed, so the reply changes. Send dates and sums to a tool or to code, such as `calculate`. Don't leave them to the model's head.
+
+</Step>
+
+<Step kind="explain" title="In today's APIs">
+
+You rarely write “Thought:” and “Action:” yourself now. The action is a native tool call, and many models **reason** internally before they make it. The API may not show you that reasoning, but the shape is the same.
+
+<ReasoningNotes />
+
+</Step>
+
+<Step kind="explain" title="Reasoning is not a record">
+
+<Callout type="warning">
+
+Written reasoning is **not proof** of how the model decided. Use it to debug. Don't show raw reasoning to customers, and don't treat it as an audit record: record the actions and their results instead.
+
+</Callout>
+
+</Step>
+
+<Step kind="game" title="Your move">
+
+<Game id="next-move" />
+
+</Step>
+
+<Step kind="check" title="The rhythm">
+
+<Check
+  type="order"
+  question="Put one turn of ReAct in order, up to the next thought."
+  items={["Thought: what do I need?", "Action: call a tool", "Observation: read the result", "Thought: what does it mean?"]}
+  why="Reason, act, observe, and then reason again from what came back."
+/>
+
+</Step>
+
+<Step kind="check" title="Using what you see">
+
+<Check
+  type="mcq"
+  question="An observation shows the order was delivered 54 days ago, and the window is 30 days. What should the next thought do?"
+  options={[
+    { text: "Repeat the lookup to make sure", why: "The same call gives the same answer." },
+    { text: "Use it: the return window has passed", why: "Right. The result changes what happens next." },
+    { text: "Ignore it and offer the return anyway", why: "Then the tool call was for nothing, and the reply is wrong." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A faithful record?">
+
+<Check
+  type="true-false"
+  question="A model's written reasoning is an exact record of why it acted."
+  answer={false}
+  why="False. It helps with debugging, and it can leave out or misstate what drove the choice."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "ReAct", definition: "Alternating reasoning and tool use, reading each result before the next step." },
+    { term: "Thought", definition: "The model's short reasoning before an action." },
+    { term: "Action", definition: "The tool call it makes." },
+    { term: "Observation", definition: "The result it reads back." },
+    { term: "Trace", definition: "The record of a run, step by step." },
+  ]}
+/>
+
+</Step>

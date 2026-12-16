@@ -44,6 +44,12 @@ import { MAX_SCORE as RERANK_MAX } from "./rerank-race/max";
 import { MAX_SCORE as CITE_MAX } from "./cite-check/max";
 import { MAX_SCORE as LAB_MAX } from "./retrieval-lab/max";
 import { MAX_SCORE as KNOWLEDGE_MAX } from "./knowledge-builder/max";
+// The agent games do the same: their logic imports the Acme ops world.
+import { MAX_SCORE as TALK_MAX } from "./tool-or-talk/max";
+import { MAX_SCORE as CALL_MAX } from "./call-builder/max";
+import { MAX_SCORE as LOOP_MAX } from "./loop-runner/max";
+import { MAX_SCORE as MOVE_MAX } from "./next-move/max";
+import { MAX_SCORE as STATE_MAX } from "./state-keeper/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -326,5 +332,50 @@ export const GAMES: Record<string, GameDefinition> = {
     ],
     max: KNOWLEDGE_MAX,
     Component: lazy(() => import("./knowledge-builder/Game")),
+  },
+  "tool-or-talk": {
+    intro: "Decide when a model should reach for a tool, and write descriptions that make it choose well.",
+    howTo: [
+      "8 staff requests: pick a tool, answer directly, or say no tool can do it. The tool you pick really runs.",
+      "Then 3 pairs of tool descriptions. 1 point each.",
+    ],
+    max: TALK_MAX,
+    Component: lazy(() => import("./tool-or-talk/Game")),
+  },
+  "call-builder": {
+    intro: "Be the code between the model and your tools: check each call, then build the follow-up request.",
+    howTo: [
+      "5 replies from the model: say what your code does with each. 1 point each.",
+      "Then order the messages (2 points) and pick the call ID (1 point).",
+    ],
+    max: CALL_MAX,
+    Component: lazy(() => import("./call-builder/Game")),
+  },
+  "loop-runner": {
+    intro: "Predict what an agent loop does next, then set limits that stop the stuck tasks and spare the rest.",
+    howTo: [
+      "4 runs: what happens next? 1 point each.",
+      "Then one set of limits for 5 tasks: 1 point for each handled well. 3 runs.",
+    ],
+    max: LOOP_MAX,
+    Component: lazy(() => import("./loop-runner/Game")),
+  },
+  "next-move": {
+    intro: "Play the model: think, pick the next action and read what comes back.",
+    howTo: [
+      "8 moves over 3 tasks. A wrong pick really runs, then the task goes on from the right one.",
+      "Then find the bad step in 3 finished traces. 1 point each.",
+    ],
+    max: MOVE_MAX,
+    Component: lazy(() => import("./next-move/Game")),
+  },
+  "state-keeper": {
+    intro: "Keep a refund's state true to what the tools returned, whatever the model says.",
+    howTo: [
+      "5 steps: pick the state update your code makes. 1 point each.",
+      "Then fix 3 situations. 1 point each.",
+    ],
+    max: STATE_MAX,
+    Component: lazy(() => import("./state-keeper/Game")),
   },
 };

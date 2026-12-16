@@ -1,0 +1,111 @@
+<Step kind="explain" title="What the agent carries">
+
+An agent's **state** is everything it carries from one step to the next: the goal, the steps taken, the tool results and what's still to do.
+
+In the simplest agent, the state is just the **message history** you resend each turn. That works for short tasks. But the list grows with every tool result, costs more each turn, and buries the facts that matter.
+
+</Step>
+
+<Step kind="explain" title="Structured state">
+
+Real agents also keep **structured state** in code: fields your program can check, enforce rules with, save and resume from. It can't do that with free text. (A [Pydantic model](/learn/prompt-engineering/intermediate/pydantic) works too.)
+
+```python
+@dataclass
+class RefundTask:
+    goal: str
+    order_id: str | None = None
+    days_since: int | None = None
+    refund_status: str = "none"   # none, issued or failed
+    email_sent: bool = False
+    steps_taken: int = 0
+```
+
+</Step>
+
+<Step kind="animation" title="Saved after every step">
+
+<Animation name="StateLedger" />
+
+</Step>
+
+<Step kind="explain" title="Who writes which field">
+
+**Tools and code** update the facts. The model may propose, and code validates ([business logic in code](/learn/prompt-engineering/advanced/business-logic)).
+
+<Callout type="warning">
+
+A refund is “issued” when the refund tool says so, not when the model writes “Done!”. When the two disagree, the tool's record is the **source of truth**.
+
+</Callout>
+
+</Step>
+
+<Step kind="explain" title="Checkpoints and trimming">
+
+**Checkpointing** saves the state after each step, so a crash, a timeout or a pause for a person can carry on where it left off.
+
+Trim each tool result to the fields that matter before it joins the history. State lasts for one task. What the agent remembers across tasks is **memory**, in the Intermediate level.
+
+</Step>
+
+<Step kind="game" title="Keep the books straight">
+
+<Game id="state-keeper" />
+
+</Step>
+
+<Step kind="check" title="It says it sent it">
+
+<Check
+  type="mcq"
+  question="The model says “Email sent!”, but the outbox is empty. What is true?"
+  options={[
+    { text: "The email was sent: the model made the call", why: "Saying so isn't a call, and a call can fail." },
+    { text: "No email was sent: state follows the tool result", why: "Right. The outbox records what happened." },
+    { text: "Nobody can know", why: "Your own system knows what it sent." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Only the history?">
+
+<Check
+  type="true-false"
+  question="The message list is the only state an agent can have."
+  answer={false}
+  why="False. Code can keep structured fields beside it, check them and save them."
+/>
+
+</Step>
+
+<Step kind="check" title="Why save">
+
+<Check
+  type="mcq"
+  question="Why save the state after every step?"
+  options={[
+    { text: "To make the model smarter", why: "The model doesn't see a checkpoint unless you send it." },
+    { text: "To resume after a crash or a pause", why: "Right. The run carries on without repeating what it did." },
+    { text: "To use fewer tools", why: "Saving changes nothing about which tools a task needs." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "State", definition: "Everything an agent carries from one step to the next." },
+    { term: "Message history", definition: "The conversation so far, resent with each request." },
+    { term: "Structured state", definition: "Named fields that code keeps and checks." },
+    { term: "Checkpoint", definition: "A saved copy of the state, to resume from." },
+    { term: "Source of truth", definition: "The record that wins when two disagree." },
+  ]}
+/>
+
+</Step>

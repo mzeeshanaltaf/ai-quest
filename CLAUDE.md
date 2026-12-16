@@ -83,7 +83,7 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
 
-The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. Three topics are live: `llm-fundamentals`, `prompt-engineering` and `rag`. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
+The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. Four topics are live: `llm-fundamentals`, `prompt-engineering`, `rag` and `ai-agents`. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
 
 **Metadata:** every page sets a `title`, `description` and canonical, and **no `openGraph`**: the layout leaves social titles to be filled from the page's own, and share images come from the `opengraph-image.tsx` files. `sitemap.ts` and the share cards are built from the topic registry.
 
@@ -100,6 +100,8 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - `data/scenarios/acme.ts`: the Acme Outdoor facts that topics share as their running example. Import them; don't restate them.
 - `data/topics/rag/{corpus,questions,indexes,extractions,evaluation}.ts`: RAG's knowledge base, question bank, searchable chunk sets, messy raw extractions and the retrieval test set with its configurations. Import them only from lazily loaded code (animations, game logic). After editing a sentence, run `UPDATE_TOKENS=1 npx vitest run data/topics/rag`.
 - `lib/rag/`: the retrieval engine (toy embedding, chunking, vector and BM25 keyword search, fusion, a toy reranker, metrics, `pipeline.ts` for a whole configuration, text cleaning, a graph index, metadata filters). Every rank, score and verdict a learner sees is computed by it, never hand-written.
+- `data/topics/ai-agents/{world,tools,tasks}.ts`: the Acme ops world (fixed "today", never the real clock), the agent's tools, and the task bank with its scripted policies (format at the top of `tasks.ts`). Import them only from lazily loaded code.
+- `lib/agents/`: the agent engine (tool calls and argument checks, the loop and its stop rules, structured state, checkpoints, token estimates). Every tool result, verdict and stop reason a learner sees is computed by it.
 - `data/topics/<topicId>.ts`: the topic manifest: `LessonMeta { id, slug, level, order, title, summary, minutes, roadmapTopics[], gameId, animation, available }` for every lesson. Metadata only, safe to import on the client.
 - `data/topics/index.ts`: the topic registry (`lessonsFor`, `levelLessons`, `findLesson`, `lessonHref`, `reviewHref`).
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.

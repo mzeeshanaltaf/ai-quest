@@ -5,6 +5,7 @@
 import type { ComponentType } from "react";
 import type { StepInfo } from "@/lib/lessonFlow";
 import type { LevelId, ReviewQuestion, TopicId } from "../types";
+import { BEGINNER_REVIEW as AGENTS_BEGINNER_REVIEW } from "./ai-agents/reviews/beginner";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -73,6 +74,13 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "advanced/retrieval-evaluation": () => import("@/content/rag/advanced/14-retrieval-evaluation.mdx"),
     "advanced/knowledge-assistant": () => import("@/content/rag/advanced/15-knowledge-assistant.mdx"),
   },
+  "ai-agents": {
+    "beginner/tool-calling": () => import("@/content/ai-agents/beginner/01-tool-calling.mdx"),
+    "beginner/function-calling": () => import("@/content/ai-agents/beginner/02-function-calling.mdx"),
+    "beginner/agent-loops": () => import("@/content/ai-agents/beginner/03-agent-loops.mdx"),
+    "beginner/react": () => import("@/content/ai-agents/beginner/04-react.mdx"),
+    "beginner/state": () => import("@/content/ai-agents/beginner/05-state.mdx"),
+  },
 };
 
 /** Which lessons have a file registered, for the tests. */
@@ -88,4 +96,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "llm-fundamentals": { beginner: BEGINNER_REVIEW, intermediate: INTERMEDIATE_REVIEW, advanced: ADVANCED_REVIEW },
   "prompt-engineering": { beginner: PROMPT_BEGINNER_REVIEW, intermediate: PROMPT_INTERMEDIATE_REVIEW, advanced: PROMPT_ADVANCED_REVIEW },
   rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
+  "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW },
 };

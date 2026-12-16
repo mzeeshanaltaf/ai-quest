@@ -13,11 +13,11 @@ const QUESTIONS = [
   },
   {
     q: "What should I know before I start?",
-    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals. Prompt Engineering builds on it, and Retrieval-Augmented Generation builds on both.",
+    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals. Prompt Engineering builds on it, Retrieval-Augmented Generation builds on both, and AI Agents builds on all three.",
   },
   {
     q: "Which topics come next?",
-    a: "LLM Fundamentals, Prompt Engineering and Retrieval-Augmented Generation are complete. AI Agents comes next, then the rest of the AI Developer path, one at a time.",
+    a: "LLM Fundamentals, Prompt Engineering and Retrieval-Augmented Generation are complete, and AI Agents has its Beginner level. Its other levels come next, then the rest of the AI Developer path, one at a time.",
   },
 ];
 

@@ -1,0 +1,125 @@
+import ToolCallFields from "@/components/lesson/ToolCallFields";
+
+<Step kind="explain" title="A model only writes text">
+
+On its own, an LLM can't look up an order, check today's stock or send an email. It only produces text. (LLM Fundamentals sorted [which limits a tool fixes](/learn/llm-fundamentals/intermediate/model-limitations).)
+
+**Tool calling** gives it that reach. You describe a few tools to the model: a name, what the tool does, and what inputs it takes. When the model decides a tool would help, it replies with a request to call that tool instead of an answer. Your code runs the tool and sends back the result, and the model uses it to answer.
+
+</Step>
+
+<Step kind="explain" title="The colleague on the phone">
+
+<Analogy>
+
+A sharp colleague is on the phone and can't see your screen. They ask you to look things up or click things: “Can you check order A-10234?” You do it, read back what you see, and **you** decide whether to do what they ask.
+
+</Analogy>
+
+The model never runs anything itself. Your code does, and your code decides what is allowed.
+
+</Step>
+
+<Step kind="explain" title="What tools are for">
+
+This topic follows **Acme Outdoor's ops agent**, an assistant for the support team. Its tools cover the four usual jobs:
+
+- **Fresh or private data**: an order's status, the stock in a warehouse.
+- **Actions**: issuing a refund, sending an email.
+- **Exact work**: arithmetic and date differences.
+- **Code and files**: running a script, reading a document.
+
+The model decides whether to use a tool and which one. It may answer directly, or ask for several tools at once.
+
+</Step>
+
+<Step kind="animation" title="Without tools, and with them">
+
+<Animation name="ToolHandshake" />
+
+</Step>
+
+<Step kind="explain" title="Descriptions are prompts">
+
+The name and description are all the model has to choose by. Write them like documentation for a new colleague:
+
+- What the tool does, **when to use it and when not to**.
+- The input format: “Order IDs look like A-10234.”
+- A few clearly different tools work better than many overlapping ones.
+
+`lookup: Looks things up.` leaves the model guessing. `get_order: Look up one order by its ID (like A-10234): status, items, dates.` doesn't.
+
+</Step>
+
+<Step kind="explain" title="Reading, writing and what comes back">
+
+A **read tool** looks something up. A **write tool** changes the world: a refund, an email, a deletion. Writing is why approval and least privilege exist, both later on the path.
+
+A tool's result goes back into the context, so trim it to what matters ([context engineering](/learn/prompt-engineering/advanced/context-engineering)), and treat it as **data, not instructions** ([grounding](/learn/rag/beginner/grounding)).
+
+Some providers also offer **built-in tools** that run on their side, such as web search or running code.
+
+<ToolCallFields only={["builtIn"]} />
+
+</Step>
+
+<Step kind="game" title="Tool, or just talk?">
+
+<Game id="tool-or-talk" />
+
+</Step>
+
+<Step kind="check" title="Who runs it">
+
+<Check
+  type="mcq"
+  question="The model asks for a tool. Who runs it?"
+  options={[
+    { text: "The model, on the provider's servers", why: "For your own tools, the model only writes the request." },
+    { text: "Your code", why: "Right. Your code runs it, and can refuse." },
+    { text: "The user", why: "The user asked the question. The code around the model does the call." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="How far does it reach?">
+
+<Check
+  type="true-false"
+  question="Once tool calling is on, the model can call any API on the internet."
+  answer={false}
+  why="False. It can only ask for the tools you described, and only your code decides to run them."
+/>
+
+</Step>
+
+<Step kind="check" title="The wrong tool">
+
+<Check
+  type="mcq"
+  question="The model keeps using search_help for questions about orders. What do you fix first?"
+  options={[
+    { text: "The tool names and descriptions: say when to use each", why: "Right. That is what the model chooses by." },
+    { text: "The temperature", why: "A lower temperature makes the same wrong choice more consistently." },
+    { text: "The maximum output length", why: "The call is short. Length isn't the problem." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tool", definition: "A function your code offers to the model." },
+    { term: "Tool calling", definition: "The model asking for a tool instead of answering." },
+    { term: "Tool description", definition: "The text the model chooses a tool by." },
+    { term: "Read tool", definition: "A tool that only looks something up." },
+    { term: "Write tool", definition: "A tool that changes something." },
+  ]}
+/>
+
+</Step>

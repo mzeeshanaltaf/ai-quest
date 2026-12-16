@@ -1,0 +1,112 @@
+/** The Beginner review: 10 questions across lessons B1–B5. */
+import type { ReviewQuestion } from "@/data/types";
+
+export const BEGINNER_REVIEW: ReviewQuestion[] = [
+  {
+    id: "which-tool",
+    lesson: "tool-calling",
+    type: "mcq",
+    question: "A staff member asks, “How many Ridgeline boots are left at eu-hub?” Which tool fits?",
+    options: [
+      { text: "get_order", why: "That looks up one customer's order, not warehouse stock." },
+      { text: "check_stock", why: "Right. Stock is live data that only the stock system holds." },
+      { text: "search_help", why: "Help pages hold policies, not stock figures." },
+      { text: "No tool: answer directly", why: "The model can't know today's stock." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "who-runs",
+    lesson: "tool-calling",
+    type: "true-false",
+    question: "The model runs your tools itself, on the provider's servers.",
+    answer: false,
+    why: "False. For your own tools it only asks; your code runs them and decides what is allowed.",
+  },
+  {
+    id: "bad-arguments",
+    lesson: "function-calling",
+    type: "mcq",
+    question: "The model calls get_order with `{ \"order_id\": 10234 }`, but the schema says order_id is a string. What should your code do?",
+    options: [
+      { text: "Send the validation error back as the tool result", why: "Right. The model can read it and correct the call." },
+      { text: "Run it anyway and hope", why: "Then bad input reaches your system." },
+      { text: "End the run with an exception", why: "The model could have fixed this in one more step." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "round-trip",
+    lesson: "function-calling",
+    type: "order",
+    question: "Put the function-calling round trip in order.",
+    items: [
+      "Send the messages and the tools' schemas",
+      "The model returns a function name, arguments and a call ID",
+      "Your code checks and runs the function",
+      "Send the history again with the result, tagged with the ID",
+      "The model answers",
+    ],
+    why: "Two requests: one to get the call, one to get the answer built on its result.",
+  },
+  {
+    id: "stop-scenario",
+    lesson: "agent-loops",
+    type: "mcq",
+    question: "An agent has asked for the courier's status, identically, four times, and it failed each time. What should stop this?",
+    options: [
+      { text: "A rule in code against repeating an identical call, with a step limit behind it", why: "Right. Code catches it early, and the limit is the backstop." },
+      { text: "A politer system prompt", why: "A prompt is a request. A limit in code always holds." },
+      { text: "A larger context window", why: "More room lets it repeat for longer." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "loop-end",
+    lesson: "agent-loops",
+    type: "true-false",
+    question: "In an agent loop, cost grows faster than the number of steps, because each request resends the history.",
+    answer: true,
+    why: "True. Every step adds to what the next one has to send.",
+  },
+  {
+    id: "react-order",
+    lesson: "react",
+    type: "order",
+    question: "Put these in the order ReAct produces them.",
+    items: ["Thought: I need the delivery date", "Action: get_order", "Observation: delivered 54 days ago", "Thought: the window has closed"],
+    why: "Each thought builds on the last observation.",
+  },
+  {
+    id: "observation",
+    lesson: "react",
+    type: "mcq",
+    question: "Why should a number of days come from a tool rather than from the model's reasoning?",
+    options: [
+      { text: "Date arithmetic is easy to get wrong in text, and code gets it right", why: "Right. Send sums and dates to code." },
+      { text: "Models aren't allowed to mention dates", why: "They are. They are just not reliable at calculating with them." },
+      { text: "Tools are cheaper than any reasoning", why: "Cost isn't the point here. Correctness is." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "claim",
+    lesson: "state",
+    type: "mcq",
+    question: "The model writes “Refund issued!”, and the refund tool returned an error. What goes into the state?",
+    options: [
+      { text: "refund_status: issued", why: "That records what the model said, not what happened." },
+      { text: "refund_status: failed", why: "Right. State follows the tool." },
+      { text: "Nothing: the two cancel out", why: "The failure is exactly what the next step needs to know." },
+    ],
+    answer: 1,
+  },
+  {
+    id: "checkpoint",
+    lesson: "state",
+    type: "true-false",
+    question: "A checkpoint lets a run continue after a crash without repeating the steps it had finished.",
+    answer: true,
+    why: "True. The saved state and history say what is already done.",
+  },
+];
