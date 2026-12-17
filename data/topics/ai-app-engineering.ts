@@ -70,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["async processing"],
     gameId: "concurrency-lab",
     animation: "EventLoopJuggle",
+    available: true,
   },
   {
     slug: "background-jobs",
@@ -79,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["background jobs"],
     gameId: "job-board",
     animation: "JobConveyor",
+    available: true,
   },
   {
     slug: "caching",
@@ -88,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["caching"],
     gameId: "cache-key",
     animation: "CacheShelf",
+    available: true,
   },
   {
     slug: "semantic-caching",
@@ -97,6 +100,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["semantic caching"],
     gameId: "close-enough",
     animation: "MeaningMatch",
+    available: true,
   },
   {
     slug: "rate-limiting",
@@ -106,6 +110,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["rate limiting"],
     gameId: "limit-setter",
     animation: "TokenBucket",
+    available: true,
   },
 ];
 

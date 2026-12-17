@@ -7,6 +7,8 @@ import { FACTS } from "@/data/facts";
 
 const { fastapi: sse } = FACTS.streaming;
 const { tokens } = FACTS.auth.libraries;
+const { gather, semaphore, timeout } = FACTS.webStack.asyncio;
+const { redis } = FACTS;
 
 export const ENDPOINT_SAMPLE = `class ReplyRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")   # no system_prompt, no user_id
@@ -75,10 +77,74 @@ def read(conversation_id: str, user: User = Depends(require("conversation:read")
         raise HTTPException(404)                              # don't confirm it exists
     return row`;
 
+export const ASYNC_SAMPLE = `limit = ${semaphore}(10)               # sized to the provider's limit
+
+async def model_call(prompt):
+    async with limit, ${timeout}(20):   # a cap, and a timeout
+        return await model.generate(prompt)      # an async client
+
+@app.post("/v1/replies")
+async def reply(body: ReplyRequest, user: User = Depends(current_user)):
+    conversation, docs, order = await ${gather}(
+        load_conversation(body.conversation_id, user.tenant_id),
+        search_docs(body.message, user.tenant_id),
+        fetch_order(user.id),
+    )
+    return await model_call(build_prompt(body, conversation, docs, order))`;
+
+export const JOB_SAMPLE = `@app.post("/v1/documents", status_code=202)
+async def upload(body: DocumentUpload, user: User = Depends(require("documents:upload"))):
+    job_id = new_id()
+    await db.create_job(job_id, user.tenant_id, status="queued")
+    await queue.enqueue(ingest_document, job_id, body.document_id)
+    return {"job_id": job_id, "status": "queued"}      # a worker does the rest
+
+async def ingest_document(job_id, document_id):        # runs in a worker
+    await db.update_job(job_id, status="running")
+    chunks = embed(chunk(parse(await storage.read(document_id))))
+    await db.replace_chunks(document_id, chunks)       # replace, never append
+    await db.update_job(job_id, status="done")`;
+
+export const CACHE_SAMPLE = `def cache_key(tenant_id, prompt_version, model_name, question):
+    tidy = " ".join(question.lower().split()).rstrip("?!. ")
+    return f"reply:{tenant_id}:{prompt_version}:{model_name}:{tidy}"
+
+async def cached_reply(user, question):
+    key = cache_key(user.tenant_id, PROMPT_VERSION, MODEL, question)
+    if (hit := await redis.get(key)) is not None:      # ${redis.get}
+        return hit
+    reply = await model_call(question)
+    await redis.set(key, reply, ex=3600)               # ${redis.set}
+    return reply`;
+
+export const SEMANTIC_SAMPLE = `async def semantic_lookup(user, question, threshold=0.9):
+    if is_personal(question):                  # "where is my order?": never cached
+        return None
+    vector = await embed(question)
+    best = await index.nearest(vector, tenant_id=user.tenant_id)   # this tenant only
+    if best and best.score >= threshold:
+        return best.reply
+    return None                                # a miss: ask the model, then store it`;
+
+export const RATE_SAMPLE = `async def check_limit(user, limit=120, window=60):
+    now = int(time.time())
+    key = f"rate:{user.id}:{now // window}"
+    count = await redis.incr(key)              # ${redis.increment}
+    if count == 1:
+        await redis.expire(key, window)        # ${redis.expire}
+    if count > limit:
+        wait = window - now % window
+        raise HTTPException(429, headers={"Retry-After": str(wait)})`;
+
 export const APP_SAMPLES = {
   endpoint: ["Python · FastAPI", ENDPOINT_SAMPLE],
   stream: ["Python · FastAPI", STREAM_SAMPLE],
   fallback: ["Python", FALLBACK_SAMPLE],
   auth: ["Python · FastAPI", AUTH_SAMPLE],
   permission: ["Python · FastAPI", PERMISSION_SAMPLE],
+  async: ["Python · FastAPI", ASYNC_SAMPLE],
+  job: ["Python · FastAPI", JOB_SAMPLE],
+  cache: ["Python · Redis", CACHE_SAMPLE],
+  semantic: ["Python", SEMANTIC_SAMPLE],
+  rate: ["Python · FastAPI · Redis", RATE_SAMPLE],
 } as const;

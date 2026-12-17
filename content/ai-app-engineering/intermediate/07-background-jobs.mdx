@@ -1,0 +1,112 @@
+import { AppSample, BatchNotes, QueueNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Too slow for a request">
+
+Some work is too slow to do while someone waits: ingesting a 200-page manual (parse, chunk and embed: the [RAG pipeline](/learn/rag/beginner/rag-pipeline)), rewriting 5,000 product descriptions, a nightly summary of every ticket. Connections time out, and nobody should stare at an open request.
+
+A rule of thumb: if the user is waiting for it and it takes a few seconds, do it in the request and [stream it](/learn/ai-app-engineering/beginner/streaming-responses). If it is slower, large, or not needed right now, make it a **job**.
+
+</Step>
+
+<Step kind="explain" title="Accepted, not done">
+
+The API records a job, puts it on a **queue** and answers at once with `202 Accepted` and a job ID. Separate **worker** processes take jobs off the queue, do the work and update the job's status. The client checks `GET /v1/jobs/{job_id}` while it is `queued`, `running` (with a progress figure) or `done`. A webhook, an event or an email can tell it instead.
+
+<AppSample name="job" />
+
+</Step>
+
+<Step kind="animation" title="A job's journey">
+
+<Animation name="JobConveyor" />
+
+</Step>
+
+<Step kind="explain" title="Workers crash, so jobs run twice">
+
+A worker can die half way. A job that isn't finished within a **visibility timeout** goes back on the queue for another worker. That is what keeps work from being lost, and it means a job can run more than once.
+
+So write every job to be **idempotent**: running it twice leaves the same result as running it once. Replace a document's chunks, don't append to them. Otherwise a crash after the write leaves every chunk in twice ([idempotency](/learn/ai-agents/intermediate/retries)).
+
+</Step>
+
+<Step kind="explain" title="Retries, and a place for the hopeless">
+
+A job that fails for a passing reason, such as a provider error, should be tried again with **backoff** and a maximum number of attempts ([retries](/learn/ai-agents/intermediate/retries)). A corrupt file will fail every time. After its last attempt it moves to a **dead-letter queue** and raises an alert, so a person looks at it, instead of retrying for ever.
+
+Queues come in many forms; these are examples, not recommendations:
+
+<QueueNotes />
+
+</Step>
+
+<Step kind="explain" title="On a timer, and by the batch">
+
+Some jobs start on a **schedule**, such as a nightly summary. A big task can **fan out** into one job per document, so many workers share it.
+
+For large work that can wait hours, the providers offer **batch APIs**: you submit many requests in a file and get the results later, at a lower price.
+
+<BatchNotes />
+
+</Step>
+
+<Step kind="game" title="Job Board">
+
+<Game id="job-board" />
+
+</Step>
+
+<Step kind="check" title="What the upload returns">
+
+<Check
+  type="mcq"
+  question="A customer uploads a long manual. What should the upload endpoint return?"
+  options={[
+    { text: "200 OK, once ingestion has finished", why: "That keeps the request open for minutes, and it may time out." },
+    { text: "202 Accepted, with a job ID", why: "Right. The work is queued, and the client can ask how it is going." },
+    { text: "204 No Content", why: "The client then has no way to find out what happened to its upload." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Running once">
+
+<Check
+  type="true-false"
+  question="A job only ever runs once, so it doesn't need to be idempotent."
+  answer={false}
+  why="False. A crash or a timeout can make a queue hand the same job out again, so it must be safe to repeat."
+/>
+
+</Step>
+
+<Step kind="check" title="A corrupt file">
+
+<Check
+  type="mcq"
+  question="A job has failed 3 times on a corrupt file. What should happen?"
+  options={[
+    { text: "Retry it every minute until it works", why: "It will never work. This only fills the queue with doomed attempts." },
+    { text: "Move it to the dead-letter queue and alert a person", why: "Right. It stops retrying, and someone can look at the file." },
+    { text: "Delete it silently", why: "The customer's upload would vanish with no one told." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Background job", definition: "Slow work done by a worker outside the request, with its status kept for the client to check." },
+    { term: "Queue", definition: "The line of jobs waiting for a worker." },
+    { term: "Worker", definition: "A process that takes jobs off the queue and does them." },
+    { term: "Idempotent", definition: "Safe to run twice: the second run changes nothing." },
+    { term: "Dead-letter queue", definition: "Where a job goes after its last failed attempt, for a person to look at." },
+  ]}
+/>
+
+</Step>

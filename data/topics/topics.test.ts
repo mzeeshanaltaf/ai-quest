@@ -110,7 +110,7 @@ describe.each(PAIRS)("%s %s lesson files", (topicId, level) => {
     // One question per check step, and none anywhere else: Continue relies on it.
     blocks.forEach((block, i) => expect(block.match(/<Check\b/g)?.length ?? 0).toBe(kinds[i] === "check" ? 1 : 0));
 
-    const lesson = inLevel.find((l) => file.endsWith(`-${l.slug}.mdx`))!;
+    const lesson = inLevel.find((l) => file.replace(/^\d+-/, "") === `${l.slug}.mdx`)!;
     expect(source).toContain(`<Animation name="${lesson.animation}" />`);
     expect(source).toContain(`<Game id="${lesson.gameId}" />`);
   });

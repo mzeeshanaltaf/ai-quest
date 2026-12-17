@@ -68,6 +68,11 @@ import { MAX_SCORE as STITCH_MAX } from "./stream-stitcher/max";
 import { MAX_SCORE as FAIL_MAX } from "./fail-gracefully/max";
 import { MAX_SCORE as BADGE_MAX } from "./badge-check/max";
 import { MAX_SCORE as ACCESS_MAX } from "./who-can/max";
+import { MAX_SCORE as CONCURRENCY_MAX } from "./concurrency-lab/max";
+import { MAX_SCORE as JOB_BOARD_MAX } from "./job-board/max";
+import { MAX_SCORE as CACHE_KEY_MAX } from "./cache-key/max";
+import { MAX_SCORE as CLOSE_ENOUGH_MAX } from "./close-enough/max";
+import { MAX_SCORE as LIMIT_SETTER_MAX } from "./limit-setter/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -491,5 +496,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["8 requests: allow, 403 or 404, 1 point each.", "3 rules: 1 point each."],
     max: ACCESS_MAX,
     Component: lazy(() => import("./who-can/Game")),
+  },
+  "concurrency-lab": {
+    intro: "Review five snippets for the mistakes that hurt an AI server, then tune one against a burst of 40 requests.",
+    howTo: ["5 snippets: pick what is wrong with each, 1 point each.", "3 targets for the server: 1 point for each one met."],
+    max: CONCURRENCY_MAX,
+    Component: lazy(() => import("./concurrency-lab/Game")),
+  },
+  "job-board": {
+    intro: "Decide which work belongs in a request, then run a queue of 30 documents with a crash, retries and a corrupt file.",
+    howTo: ["6 features: request, job, scheduled job or batch API, 1 point each.", "3 targets for the queue: 1 point for each one met."],
+    max: JOB_BOARD_MAX,
+    Component: lazy(() => import("./job-board/Game")),
+  },
+  "cache-key": {
+    intro: "Build the cache key for three endpoints, then keep a help-centre cache fresh through a policy change.",
+    howTo: ["3 endpoints: 2 points for the best safe key, 1 for a safe one that hits less, 0 for a leak.", "2 freshness targets: 1 point for each one met."],
+    max: CACHE_KEY_MAX,
+    Component: lazy(() => import("./cache-key/Game")),
+  },
+  "close-enough": {
+    intro: "Judge whether two questions share an answer, set a similarity threshold, and decide when a cache should not answer at all.",
+    howTo: ["6 pairs: same answer or not, 1 point each.", "A threshold for 20 questions: 2 points for no wrong answers and enough hits, 1 for no wrong answers.", "3 questions: use, bypass or miss, 1 point each."],
+    max: CLOSE_ENOUGH_MAX,
+    Component: lazy(() => import("./close-enough/Game")),
+  },
+  "limit-setter": {
+    intro: "Predict a token bucket, then set plan limits that stop a looping script without hurting ordinary users or the provider quota.",
+    howTo: ["5 requests: allowed or 429, 1 point each.", "3 targets for a simulated day: 1 point for each one met.", "1 question: the right response to a request over the limit."],
+    max: LIMIT_SETTER_MAX,
+    Component: lazy(() => import("./limit-setter/Game")),
   },
 };

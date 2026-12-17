@@ -1,0 +1,102 @@
+import { AppSample, AsyncClientNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="A model call is mostly waiting">
+
+For several seconds, your server does nothing but wait for the provider to write a reply ([inference](/learn/llm-fundamentals/intermediate/inference)). The same goes for the database and for other APIs. An AI app spends nearly all of each request waiting, not computing.
+
+If each request holds a worker for that whole time, the server is **synchronous**. With 4 workers it serves 4 users at once, and the fifth waits in line.
+
+</Step>
+
+<Step kind="explain" title="One loop, many waits">
+
+**Async** code starts a call, serves other requests while it waits, and picks the first one up again when the answer arrives. One process can then hold hundreds of waiting calls. In Python that means `async def` and `await` with an async client, which FastAPI supports directly. Node.js works this way by default.
+
+Async doesn't make the model faster. It stops your server wasting the wait.
+
+</Step>
+
+<Step kind="animation" title="Workers, a loop, and a block">
+
+<Animation name="EventLoopJuggle" />
+
+</Step>
+
+<Step kind="explain" title="Run independent calls together">
+
+A reply may need the conversation, a document search and the customer's order. None needs another's result, so start them together. The time is then the slowest call, not the sum ([workflow patterns](/learn/ai-agents/intermediate/workflow-patterns)): 1 s, 2 s and 3 s take about 3 s together and 6 s one after another.
+
+<AppSample name="async" />
+
+</Step>
+
+<Step kind="explain" title="Two traps">
+
+A **blocking call** inside async code freezes every request on that process. A sync client, `time.sleep`, or heavy CPU work such as parsing a big PDF all do it. Use the SDK's async client, wait with `await asyncio.sleep`, and move heavy work to a thread, a worker process or a [background job](/learn/ai-app-engineering/intermediate/background-jobs).
+
+The other trap is the opposite: **no limit**. Start 500 calls at once and the provider answers most with `429`. Cap concurrency with a **semaphore** sized to the provider's limit, and put a **timeout** on every awaited call ([error handling](/learn/ai-app-engineering/beginner/error-handling)).
+
+<AsyncClientNotes />
+
+</Step>
+
+<Step kind="game" title="Concurrency Lab">
+
+<Game id="concurrency-lab" />
+
+</Step>
+
+<Step kind="check" title="Why async helps">
+
+<Check
+  type="mcq"
+  question="Why does async help an AI app so much?"
+  options={[
+    { text: "It makes the model write faster", why: "The model takes just as long. Async changes what your server does while it waits." },
+    { text: "The server spends most of each request waiting", why: "Right. Async lets it serve other requests during that wait." },
+    { text: "It makes the code shorter", why: "It usually doesn't. The gain is in how many requests one process can hold." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A sync client in an async endpoint">
+
+<Check
+  type="true-false"
+  question="Calling a sync SDK client inside an async endpoint is harmless."
+  answer={false}
+  why="False. The call holds the event loop until it returns, so every other request on that process waits too."
+/>
+
+</Step>
+
+<Step kind="check" title="Three lookups together">
+
+<Check
+  type="mcq"
+  question="Three independent lookups take 1 s, 2 s and 3 s. Run together, about how long do they take?"
+  options={[
+    { text: "1 second", why: "That is the fastest one. You wait for them all." },
+    { text: "3 seconds", why: "Right. Together, the time is the slowest call." },
+    { text: "6 seconds", why: "That is one after another. Together they overlap." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Async", definition: "Code that starts a wait, serves other work meanwhile, and carries on when the answer arrives." },
+    { term: "Await", definition: "The point where an async function waits for a result without holding up the rest." },
+    { term: "Concurrency", definition: "Many requests in progress at once, not necessarily running at the same instant." },
+    { term: "Blocking call", definition: "A call that holds the whole event loop until it finishes." },
+    { term: "Semaphore", definition: "A counter that lets only a set number of calls run at once." },
+  ]}
+/>
+
+</Step>

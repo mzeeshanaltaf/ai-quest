@@ -852,6 +852,137 @@ export const FACTS = {
       anthropic: "AsyncAnthropic",
       google: "genai.Client().aio",
     },
+    /** Re-checked 2026-12-17 (Phase 16): OpenAI and Anthropic from their SDK pages, Google from its README. */
+    asyncio: {
+      gather: "asyncio.gather",
+      timeout: "asyncio.timeout",
+      semaphore: "asyncio.Semaphore",
+      sleep: "asyncio.sleep",
+      toThread: "asyncio.to_thread",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * Examples of job queues, read from each project's own page on 2026-12-17. Examples, not
+   * recommendations. SQS's `VisibilityTimeout` default is from its developer guide.
+   * https://docs.celeryq.dev/ , https://python-rq.org/ , https://dramatiq.io/ ,
+   * https://arq-docs.helpmanual.io/ , https://docs.bullmq.io/ ,
+   * https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html ,
+   * https://fastapi.tiangolo.com/tutorial/background-tasks/
+   */
+  queues: {
+    examples: [
+      { name: "Celery", language: "Python", backs: "RabbitMQ or Redis (also Amazon SQS)", docs: "https://docs.celeryq.dev/" },
+      { name: "RQ", language: "Python", backs: "Redis or Valkey", docs: "https://python-rq.org/" },
+      { name: "Dramatiq", language: "Python", backs: "RabbitMQ or Redis", docs: "https://dramatiq.io/" },
+      { name: "arq", language: "Python (asyncio)", backs: "Redis", docs: "https://arq-docs.helpmanual.io/" },
+      { name: "BullMQ", language: "Node.js", backs: "Redis, Valkey or PostgreSQL", docs: "https://docs.bullmq.io/" },
+      { name: "Amazon SQS", language: "any (a hosted queue)", backs: "a managed service", docs: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html" },
+    ],
+    /** In one request's process, for small jobs only. */
+    inProcess: { name: "BackgroundTasks", from: "fastapi", note: "For small jobs that need the app's own objects. FastAPI's docs point to bigger tools like Celery for heavy ones." },
+    /** The terms, as SQS names them. */
+    sqs: { visibilityTimeout: "VisibilityTimeout", visibilityDefault: "30 seconds", deadLetterSetting: "maxReceiveCount" },
+    asOf: "2026-12",
+  },
+  /**
+   * Discounted batch processing, read from each provider's docs on 2026-12-17.
+   * OpenAI: https://developers.openai.com/api/docs/guides/batch
+   * Anthropic: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+   * Google: https://ai.google.dev/gemini-api/docs/batch-api (redirects to aistudio.google.com/docs/batch-api)
+   */
+  batchApis: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI",
+        name: "Batch API",
+        discount: "50% off synchronous prices",
+        window: "A 24-hour completion window",
+        limits: "Up to 50,000 requests and 200 MB per batch",
+        results: "A .jsonl output file, with failures in an error file; match lines by custom_id",
+        docs: "https://developers.openai.com/api/docs/guides/batch",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic",
+        name: "Message Batches API",
+        discount: "50% of standard prices",
+        window: "Most batches finish within an hour; a batch expires after 24 hours",
+        limits: "Up to 100,000 requests or 256 MB per batch",
+        results: "A .jsonl file at results_url, in any order; match by custom_id",
+        docs: "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      },
+      {
+        id: "google",
+        label: "Google",
+        name: "Batch API",
+        discount: "50% of the standard cost",
+        window: "A target turnaround of 24 hours",
+        limits: "Inline requests under 20 MB, or an input file up to 2 GB",
+        results: "Inline responses, or a JSONL result file",
+        docs: "https://aistudio.google.com/docs/batch-api",
+      },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * The commands the lessons use, from https://redis.io/docs/latest/commands/ (set, get, incr, expire, ttl)
+   * and https://redis.io/docs/latest/develop/ai/search-and-query/vectors/. Checked 2026-12-17.
+   */
+  redis: {
+    set: "SET key value EX seconds",
+    setIfAbsent: "SET key value NX EX seconds",
+    get: "GET key",
+    increment: "INCR key",
+    expire: "EXPIRE key seconds",
+    expireOnce: "EXPIRE key seconds NX",
+    expireOnceSince: "7.0",
+    ttl: "TTL key",
+    vectorSearch: "Redis can index vectors (FLAT or HNSW) and search them by COSINE, L2 or IP distance.",
+    docs: "https://redis.io/docs/latest/commands/",
+    vectorDocs: "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/",
+    asOf: "2026-12",
+  },
+  /**
+   * What each provider limits and how it tells you. Read from the rate-limit pages on 2026-12-17.
+   * OpenAI: https://developers.openai.com/api/docs/guides/rate-limits
+   * Anthropic: https://platform.claude.com/docs/en/api/rate-limits
+   * Google: https://ai.google.dev/gemini-api/docs/rate-limits (redirects to aistudio.google.com/docs/rate-limits)
+   * Retry-After: RFC 9110, section 10.2.3. The IETF's RateLimit header fields are still an Internet-Draft.
+   */
+  rateLimits: {
+    providers: [
+      {
+        id: "openai",
+        label: "OpenAI",
+        limited: "Requests, tokens and images, per minute or day",
+        tiers: "Usage tiers (Free, Build, Launch, Grow) that rise as total credit purchases reach thresholds",
+        headers: "x-ratelimit-limit-requests, x-ratelimit-remaining-requests, x-ratelimit-reset-requests, the same three for tokens, and Retry-After",
+        status: "429",
+        docs: "https://developers.openai.com/api/docs/guides/rate-limits",
+      },
+      {
+        id: "anthropic",
+        label: "Anthropic",
+        limited: "Requests, input tokens and output tokens per minute, for each model class",
+        tiers: "Usage tiers, assigned automatically from usage history",
+        headers: "anthropic-ratelimit-requests-limit, -remaining and -reset, the same for tokens, input tokens and output tokens, and retry-after",
+        status: "429 rate_limit_error",
+        docs: "https://platform.claude.com/docs/en/api/rate-limits",
+      },
+      {
+        id: "google",
+        label: "Google",
+        limited: "Requests per minute and day, and input tokens per minute, for each project",
+        tiers: "Free, then Tier 1 to 3 by spend",
+        headers: "None documented on the rate-limits page",
+        status: "429 RESOURCE_EXHAUSTED",
+        docs: "https://ai.google.dev/gemini-api/docs/rate-limits",
+      },
+    ],
+    retryAfter: { standard: "RFC 9110, section 10.2.3", forms: "a number of seconds, or a date" },
+    draftHeaders: "RateLimit and RateLimit-Policy, from an IETF Internet-Draft that is not yet a standard",
     asOf: "2026-12",
   },
 } as const;

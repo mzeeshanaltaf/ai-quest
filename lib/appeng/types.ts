@@ -76,6 +76,8 @@ export interface ApiRequest {
 export interface ApiResponse {
   status: number;
   body: unknown;
+  /** Response headers, when a stage sets any (a `429` sets `Retry-After`). */
+  headers?: Record<string, string>;
 }
 
 export type Verdict = { allowed: true } | { allowed: false; status: 401 | 403 | 404; reason: string };

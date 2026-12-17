@@ -1,0 +1,102 @@
+import { AppSample } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Different words, same question">
+
+An exact cache misses "how long do I have to send stuff back?" after "what's your returns window?": different words, one question. A **semantic cache** embeds each question ([embeddings](/learn/rag/beginner/embeddings)) and, when a new one arrives, looks for a stored question whose embedding is close enough ([similarity search](/learn/rag/beginner/similarity-search)). If one is, it returns that stored answer.
+
+The lookup: embed the question, find the nearest stored one, compare the score with a **threshold**, then hit or miss. On a miss, the model answers and the new pair is stored. Each lookup costs an embedding call: cheap, not free.
+
+</Step>
+
+<Step kind="animation" title="Inside the circle">
+
+<Animation name="MeaningMatch" />
+
+</Step>
+
+<Step kind="explain" title="The threshold decides everything">
+
+Set it too low, and a question that only *looks* similar gets the wrong answer. "Can I return boots?" and "Can I return a gift card?" share most of their words and have opposite answers. Set it too high, and the cache almost never hits.
+
+A **false hit** is worse than a miss. A miss costs a few seconds and a few cents. A false hit is a wrong answer, given confidently and at speed. Embeddings can also miss small words such as "not", which flip a meaning.
+
+Illustrative: the scores in this lesson come from a toy embedding with 10 named dimensions. Real embedding models learn hundreds or thousands of dimensions that have no names.
+
+</Step>
+
+<Step kind="explain" title="Tune it on labelled pairs">
+
+Collect pairs of questions labelled "same answer" or "different answer" ([evaluation sets](/learn/prompt-engineering/advanced/prompt-versioning)). Choose a threshold that gives no wrong answers you can see, then measure how many questions still hit. If too few do, the answer is better paraphrase examples and a better embedding model, not a lower threshold.
+
+</Step>
+
+<Step kind="explain" title="Where it fits, and where it must not">
+
+Scope the cache by tenant, as for any cache: a question from one tenant must never find another tenant's entry. Skip it for personal or time-sensitive questions such as "where is my order A-10234?". Keep expiry and invalidation too, since an answer about a policy goes stale.
+
+The order of work: **exact cache first, semantic cache second, the model last.** The vectors can live next to the cache, for example in Redis or in PostgreSQL with pgvector ([vector databases](/learn/rag/intermediate/vector-databases)).
+
+<AppSample name="semantic" />
+
+</Step>
+
+<Step kind="game" title="Close Enough">
+
+<Game id="close-enough" />
+
+</Step>
+
+<Step kind="check" title="The threshold's job">
+
+<Check
+  type="mcq"
+  question="What does the similarity threshold control?"
+  options={[
+    { text: "How long a stored answer lives", why: "That is the expiry (TTL). The threshold is about matching." },
+    { text: "How similar a new question must be to reuse a stored answer", why: "Right. Higher means stricter: fewer hits and fewer false ones." },
+    { text: "How many answers the cache can hold", why: "That is the size limit." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Where is my order?">
+
+<Check
+  type="true-false"
+  question='A semantic cache is safe for "Where is my order?"'
+  answer={false}
+  why="False. The answer is personal to one customer and changes as the parcel moves. Skip the cache for questions like this."
+/>
+
+</Step>
+
+<Step kind="check" title="A threshold set too low">
+
+<Check
+  type="mcq"
+  question="The threshold is set too low. What goes wrong?"
+  options={[
+    { text: "Nothing ever hits", why: "That is a threshold set too high." },
+    { text: "Different questions get each other's answers", why: "Right. Look-alike questions score as close enough, and the stored reply goes to the wrong one." },
+    { text: "The cache gets slower", why: "Lookups take the same time. The trouble is what comes back." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Semantic cache", definition: "A cache that reuses an answer when a new question means the same, matched by embeddings." },
+    { term: "Similarity threshold", definition: "How close a new question must score to a stored one for its answer to be reused." },
+    { term: "False hit", definition: "A reused answer that belongs to a different question." },
+    { term: "Cache scope", definition: "What a lookup may see: usually one tenant's entries only." },
+    { term: "Embedding", definition: "A list of numbers that places a piece of text so that similar meanings sit close." },
+  ]}
+/>
+
+</Step>

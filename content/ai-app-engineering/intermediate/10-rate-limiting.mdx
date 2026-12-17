@@ -1,0 +1,108 @@
+import { AppSample, RateLimitNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="One script can use it all">
+
+One script stuck in a loop, or one eager customer, can use up your provider quota and your budget and slow everyone else down. **Rate limits** cap use per user, per API key or per tenant, and Free gets less than Pro.
+
+Check the limit right after authentication and before the model call, so a refused request costs almost nothing.
+
+</Step>
+
+<Step kind="explain" title="Requests, tokens and money">
+
+AI apps need two kinds of limit. **Requests** per minute stops a loop. **LLM tokens** per minute or per day stops the other kind of abuse, because one request can be 50 tokens or 50,000 ([the token rule](/learn/llm-fundamentals/beginner/tokens)). A request-only limit lets a few huge prompts through. Add a monthly spend cap per tenant too.
+
+A third control is a **concurrency** limit: how many calls one caller may have in flight at once.
+
+</Step>
+
+<Step kind="animation" title="A bucket, and a window's edge">
+
+<Animation name="TokenBucket" />
+
+</Step>
+
+<Step kind="explain" title="Three ways to count">
+
+A **fixed window** counts requests in each clock minute. It is simple, but a burst at the edge of two windows can double the limit. A **sliding window** counts the last 60 seconds, so there is no edge. A **token bucket** holds a number of permits and refills at a steady rate: it allows a short burst, then a steady pace. A "token" here is a permit, not an LLM token.
+
+</Step>
+
+<Step kind="explain" title="Saying no politely">
+
+Over the limit, answer `429 Too Many Requests` with a `Retry-After` header, so a well-behaved client waits and retries ([retries](/learn/ai-agents/intermediate/retries)). Headers can also tell clients their limit and what is left. Your providers rate-limit you in the same way, and name their headers differently:
+
+<RateLimitNotes />
+
+</Step>
+
+<Step kind="explain" title="Count in one shared place">
+
+If each server keeps its own counter, a user can multiply their limit by the number of servers. Keep the counters in a shared store such as Redis, so every server counts the same.
+
+<AppSample name="rate" />
+
+Your own limits also protect the quota you share across every customer, which is the reason to set them per tenant.
+
+</Step>
+
+<Step kind="game" title="Limit Setter">
+
+<Game id="limit-setter" />
+
+</Step>
+
+<Step kind="check" title="Why limit tokens">
+
+<Check
+  type="mcq"
+  question="Why limit tokens, not just requests?"
+  options={[
+    { text: "Tokens are easier to count", why: "Requests are easier to count. The point is what each one costs." },
+    { text: "One request can be tiny or huge", why: "Right. A few enormous prompts can use a quota that many small requests would not." },
+    { text: "The provider only accepts token limits", why: "Providers limit both, and you should too." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A counter on each server">
+
+<Check
+  type="true-false"
+  question="Each server can keep its own counter."
+  answer={false}
+  why="False. A user's requests spread across servers, so each counter sees only a part. Keep the count in a shared store."
+/>
+
+</Step>
+
+<Step kind="check" title="After a 429">
+
+<Check
+  type="mcq"
+  question="A client gets 429 with Retry-After: 20. What should it do?"
+  options={[
+    { text: "Retry at once", why: "That is the traffic the limit was meant to stop." },
+    { text: "Wait 20 seconds, then retry", why: "Right. Retry-After says how long to wait." },
+    { text: "Give up, since 429 means the request was wrong", why: "The request was fine. The caller was only too fast." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Rate limit", definition: "A cap on how much one caller may use in a period." },
+    { term: "Token bucket", definition: "A limiter with permits that refill steadily: it allows a burst, then a steady rate." },
+    { term: "429 Too Many Requests", definition: "The status that says the caller is over a limit." },
+    { term: "Retry-After", definition: "A header that says how long to wait before trying again." },
+    { term: "Quota", definition: "The total a provider or plan allows over a period." },
+  ]}
+/>
+
+</Step>

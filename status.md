@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 16, [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md). Read the Phase 15 handoff notes.
-**Last updated:** 2026-12-16 (Phase 15 done: AI Application Engineering is live with its Beginner level)
+**Next up:** Phase 17, [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md). Read the Phase 16 handoff notes.
+**Last updated:** 2026-12-17 (Phase 16 done: AI Application Engineering has its Beginner and Intermediate levels)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -23,7 +23,7 @@
 | 13 | [AI Agents: Intermediate](docs/plan/phase-13-ai-agents-intermediate.md) | ✅ Done | 2026-12-16 |
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ✅ Done | 2026-12-16 |
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ✅ Done | 2026-12-16 |
-| 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ⬜ Not started | |
+| 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ✅ Done | 2026-12-17 |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
@@ -197,14 +197,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 16: AI Application Engineering, Intermediate
-- [ ] `FACTS.queues`, `batchApis`, `redis` and `rateLimits`, verified with `asOf`; `webStack` async clients re-checked
-- [ ] Traffic, request logs and cache questions (`traffic.ts`, `cacheQuestions.ts`)
-- [ ] `lib/appeng/sim.ts`, `jobs.ts`, `cache.ts`, `semanticCache.ts`, `ratelimit.ts` + tests
-- [ ] Intermediate lessons 06–10 (MDX)
-- [ ] Animations: EventLoopJuggle, JobConveyor, CacheShelf, MeaningMatch, TokenBucket
-- [ ] Games: concurrency-lab, job-board, cache-key, close-enough, limit-setter (targets computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.queues`, `batchApis`, `redis` and `rateLimits`, verified with `asOf`; `webStack` async clients re-checked (and `asyncio` names added)
+- [x] Traffic, request logs and cache questions (`traffic.ts`, `cacheQuestions.ts`)
+- [x] `lib/appeng/sim.ts`, `jobs.ts`, `cache.ts`, `semanticCache.ts`, `ratelimit.ts` + tests
+- [x] Intermediate lessons 06–10 (MDX)
+- [x] Animations: EventLoopJuggle, JobConveyor, CacheShelf, MeaningMatch, TokenBucket
+- [x] Games: concurrency-lab, job-board, cache-key, close-enough, limit-setter (targets computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 17: AI Application Engineering, Advanced & topic finish
 - [ ] `FACTS.postgresRls` and `FACTS.gateways`, verified with `asOf`; `batchApis` re-checked
@@ -1159,6 +1159,63 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - Browser scripts: `order` and `match` checks can't be solved by clicking around (pick regression lessons without them); a review moves on with "Next question" / "See my score"; reset needs the word "reset" typed.
 - To play the games to a full score from a script, an answer key was written out by a temporary Vitest file that imports each game's logic, then deleted.
 
+### Phase 16 (2026-12-17)
+**What exists**
+- AI Application Engineering's Intermediate level: lessons 06–10 are `available` (10 of 15), with the Intermediate review (`data/topics/ai-app-engineering/reviews/intermediate.ts`, 10 questions, one `match`).
+- Content: `content/ai-app-engineering/intermediate/06…10-*.mdx` (10–11 steps each).
+- Animations: EventLoopJuggle, JobConveyor, CacheShelf, MeaningMatch, TokenBucket. All run the engine. Shared drawing: `components/anim/Lanes.tsx` (rows of bars on a time axis; waiting is striped grey, holding striped red, every bar labelled).
+- New data in `data/topics/ai-app-engineering/`, lazy only: `traffic.ts` (burst, ingestion jobs, three cache logs, the 7-day help week, the day of 30 users, the bucket timeline) and `cacheQuestions.ts` (stored and incoming questions with toy vectors, the 6 pairs, the 3 routing cases).
+- `FACTS.queues`, `batchApis`, `redis` and `rateLimits`, and `FACTS.webStack.asyncio`. Lesson blocks in `components/lesson/AppNotes.tsx`: `QueueNotes`, `BatchNotes`, `RedisNotes`, `RateLimitNotes`, `AsyncClientNotes`; samples `async`, `job`, `cache`, `semantic`, `rate` in `appSamples.ts`.
+- `components/games/kit/TargetList.tsx`: the met/missed list of a tuning round, with the icon and the words.
+- `ApiResponse` gained an optional `headers`.
+- Tests: `lib/appeng/intermediate.test.ts`, `components/games/appeng-intermediate.test.ts`. 910 tests, 1 skipped (the Advanced review).
+
+**Intermediate inventory** (lesson ID is `ai-app-engineering/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 6 | `async-processing` | EventLoopJuggle | `concurrency-lab` | 8 | `snippetRounds`, `runServer(setting)`, `targetsMet` |
+| 7 | `background-jobs` | JobConveyor | `job-board` | 9 | `featureRounds`, `runQueue(settings)`, `STORY_JOBS` |
+| 8 | `caching` | CacheShelf | `cache-key` | 8 | `judgeKey(endpoint, chips)`, `runWeek(ttlHours, invalidate)` |
+| 9 | `semantic-caching` | MeaningMatch | `close-enough` | 11 | `pairScore`, `runThreshold`, `thresholdPoints`, `routeFor` |
+| 10 | `rate-limiting` | TokenBucket | `limit-setter` | 9 | `predictionRounds`, `runPlans(plans)` |
+
+**The engine added** (`lib/appeng/`, pure; `cache.ts` reads `exampleCost` from `data/facts.ts`, the rest import no data)
+
+| Module | Exports |
+|---|---|
+| `sim` | `simulate(requests, setting, { provider, clientTimeoutSeconds, latencyTarget })` → `{ outcomes, p50, p95, throughput, maxWait, refused, answered, peakInFlight, met }`; `ServerSetting` is `{ kind: "sync", workers }` or `{ kind: "async", cap }`; `percentile`, `targetsMet`, `togetherSeconds`, `oneByOneSeconds`, `runLane(calls, block?)` (a blocking call on one loop) |
+| `jobs` | `runJobs(scenario, { workers, maxAttempts, idempotent })` → `{ results, events, duplicates, finishedAt, deadLetter, met }`; `statusAt(run, jobId, at)`; `targetsMet`. A scenario holds the jobs (`chunks`, `seconds`, `flaky`, `corrupt`), one `crash`, the visibility timeout, the restart time, the deadline and the retry backoff (from `lib/agents/retry.ts`) |
+| `cache` | `KEY_CHIPS`, `CHIP_LABELS`, `normalizeQuestion`, `buildKey(request, chips, versioned?)`, `replay(log, { chips, ttlSeconds?, maxEntries?, versioned? })` → rows (`hit`, `miss`, `leak-tenant`, `leak-user`, `stale`, `mixup`, with `from`) plus `hitRate`, `wrong`, `savedSeconds`, `savedUsd`, `evictions`; `bestKeys(log)`; `modelCost` |
+| `semanticCache` | `similarity`, `nearest(stored, incoming, scoped?)`, `shown`, `judge(stored, incoming[], threshold, scoped?)` → rows with a verdict (`correct-hit`, `wrong-answer`, `missed-chance`, `miss`), `bypass(text)`, `decide(stored, incoming, threshold)` |
+| `ratelimit` | `createLimiter({ kind: "fixed" \| "sliding" \| "bucket", ... })` → `check(key, at, cost?, commit?)` → `{ allowed, limit, remaining, retryAfter, resetIn }`; `runTimeline`; `createGuard({ requests, tokens })`; `HEADERS`, `limitHeaders`, `limitedResponse(result, requestId)` (a 429 with headers); `replayDay(users, plans)`, `judgeDay`, `verdictsMet` |
+
+**For Phase 17** (`gateway.ts`, `cost.ts`, `launch.ts` and the others can reuse)
+- `createGuard` is the per-tenant request and token limit of the gateway; `limitedResponse` is its 429. A tenant's plan limits are in `PLANS`.
+- `replay` with `maxEntries` and `versioned` is a gateway cache; `semanticCache.judge` is its semantic layer; `modelCost(request)` is cost per request from `FACTS.examplePrice`.
+- `simulate` takes any provider limit, so a gateway fallback between two providers can use it; `callWithRetries` (from `lib/agents/retry.ts`) and `runJobs` already share its backoff.
+- Plan numbers (`PLANS`) are Free 10 requests a minute and 20,000 tokens a day; Limit Setter's day uses its own slider lists (`FREE_RPM`, `PRO_TOKENS`, …) in `traffic.ts`, not the plan numbers. Make a link between them in Phase 17 only if a lesson needs one.
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails.
+- Copy that says the topic has two levels: `components/landing/Faq.tsx` and `README.md`.
+
+**Changing the traffic or the questions**
+- Every figure a learner sees is computed, so a new request or an edited weight can move a result. `intermediate.test.ts` holds what the games rely on: the async cap window (up to the provider's 20, with p95 under 9 s), the job settings that pass (5 or more workers, 2 or 3 attempts, idempotent), the best key per endpoint, the only-invalidation freshness result, the 0.83–0.90 threshold window, and the limit settings that pass.
+- Semantic-cache weights were built so a paraphrase's score is chosen exactly: add an unrelated concept with weight `m` to a stored question's vector to get `cos = 1 / sqrt(1 + (m/|v|)²)`.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 5 lessons completed at 360px (reduced motion) from a clean browser, and two at 1280px: no overflow, no button under 44px, no axe violations with every step shown, no console messages; title, description, canonical and share image present.
+- All 5 games reach full score in the arcade at 360px (8, 9, 8, 11 and 9) with every tuning target met, and by keyboard alone to a result at 414px. Only the Tab key leaving the page ever put focus on the body.
+- The review answered correctly scores 10 of 10, shows its by-lesson table, and the best shows on the hub. The hub links all five lessons and the review; the arcade lists the five games; the sitemap lists the new lessons; the Advanced lessons and review and the next topic 404.
+- Lighthouse 100 in all four categories on `caching` and `rate-limiting`. No engine or traffic data in any lesson's first-load scripts (834 KB, 17 scripts); lesson text is in the server HTML.
+- Dev server: the five lessons and all five games with no hydration warnings (only motion's "Reduced Motion enabled" warning).
+- The five animations were looked at as still pictures at 360px; their height holds steady while they play (a few pixels at most) after the layout fixes below. Still pictures are tall: 700–1,060px for the three that show several scenes.
+- Regression: `error-handling` (this topic), `tokens`, `system-instructions`, `chunking` and `retries` completed; AI Agents' Retry Tuner (which uses `retry.ts`) played to a result.
+
+**Gotchas**
+- A browser harness that launches Chrome many times in a row ended up with a renderer crash on the 4th or 5th launch, whatever the lesson. Run one lesson per process.
+- `topics.test.ts` matched lesson files by `endsWith("-<slug>.mdx")`, which made `semantic-caching` match `caching`; it now compares the slug exactly.
+- A sync queue must serve requests first come, first served: a request can't start before the one ahead of it did. The first version of `sim.ts` forgot this and gave a request a worker that had been taken (found by EventLoopJuggle's lane drawing).
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1333,6 +1390,22 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-16 · 15 · The toy tokens name their algorithm `toy-hs`, not a real one · the signature isn't HS256, and shouldn't claim to be.
 - 2026-12-16 · 15 · Lesson code is in `components/lesson/appSamples.ts`, with FastAPI class names from `FACTS`; `model`, `db` and `log` stand for the reader's own clients · as in AI Agents, no provider SDK names are typed into a lesson.
 
+- 2026-12-17 · 16 · `ApiResponse` has an optional `headers`, set by `ratelimit.ts`'s `limitedResponse`; the pipeline's own `limits` stage still builds its 429 with no headers · the plan names headers, and changing `runPipeline` would have moved Phase 15's tests for no lesson that needs it.
+- 2026-12-17 · 16 · Our API's rate-limit headers are `Retry-After`, `x-ratelimit-limit`, `x-ratelimit-remaining` and `x-ratelimit-reset`, and the lesson says they are our own choice · the IETF's `RateLimit` header fields are still an Internet-Draft (`FACTS.rateLimits.draftHeaders`), and each provider names its own.
+- 2026-12-17 · 16 · Concurrency Lab: a request counts as answered only with a 200 inside the client's 30 s timeout, a provider 429 is a request that took 0.2 s (so it lowers the p95), and the p95 target is 9 s · three targets that pull apart: a huge cap is fast and refused, a small one is safe and slow. The sync maximum of 16 workers gives p95 9.1 s, so no sync setting meets it.
+- 2026-12-17 · 16 · Job Board's crashed worker dies after it has written its chunks and before it says "done", and the transient failures happen before any write · so only the crash can duplicate chunks, as the curriculum says. A corrupt file's attempts equal the maximum allowed, so 4 or 5 attempts miss the "parked after at most 3" target. The deadline is 55 s, which needs 5 or more workers.
+- 2026-12-17 · 16 · Cache Key's logs use two prompt versions and two models at once (a canary and a premium route), and "Explain my latest order" is the same words from everyone · so every chip but the temperature, the timestamp and the request ID changes a right answer. A locked-in key is judged once per endpoint, and "Don't cache" earns 1 point (safe, no hits). Several keys tie for the best on the order endpoint, because the tenant and question add nothing once the user is in the key.
+- 2026-12-17 · 16 · Cache Key's freshness round has TTL steps of 1 hour to 7 days, and the 85% hit target is reached only by TTLs of 12 hours or more with invalidation · every no-invalidation setting serves a stale answer, because each question is asked just before and just after the policy change.
+- 2026-12-17 · 16 · Invalidation is the content version added to the key (`versioned`) · the curriculum's own mechanism ("a version in the key"), with nothing to delete.
+- 2026-12-17 · 16 · Close Enough's round 2 has no run limit and the threshold is compared with the two-decimal score on screen; its window is 0.83–0.90 · the numbers update live as the curriculum asks, and the stored and incoming questions' weights are hand-written (`cacheQuestions.ts`) so every score is explainable.
+- 2026-12-17 · 16 · MeaningMatch draws the new question at the centre of its map, with each stored question at a distance of 1 minus the cosine, instead of projecting the 10 dimensions to 2 · a projection can put a question inside the circle that the engine says is outside; this way the picture and the verdict never disagree.
+- 2026-12-17 · 16 · Limit Setter's plan sliders move along fixed lists (`FREE_RPM`, `FREE_TOKENS`, `PRO_RPM`, `PRO_TOKENS`, the last one "no limit"), requests use a sliding 60 s window and tokens a fixed one-day window, the busy Pro user counts as an ordinary user who must never get a 429, and the provider quota is 6.5M tokens · the three targets then pull apart as the curriculum asks (a request-only limit lets the huge-prompt user exceed the quota).
+- 2026-12-17 · 16 · Tuning rounds (Concurrency Lab, Job Board, Limit Setter, Cache Key's freshness round) give 3 runs and keep the best, like Retry Tuner · the curriculum names no limit, and unlimited runs would let a learner try every setting.
+- 2026-12-17 · 16 · `semanticCache.judge`, `nearest` and `Row` are generic over the stored entry type · the game shows the stored reply of a wrong answer, which the engine never reads.
+- 2026-12-17 · 16 · Added `components/games/kit/TargetList.tsx` · four games show met and missed targets the same way.
+- 2026-12-17 · 16 · `FACTS.redis` lists commands and vector search only, with no semantic-cache library · the Redis docs page for it returned a 404 and no library name could be confirmed.
+- 2026-12-17 · 16 · `sim.ts` serves requests first come, first served · see the gotcha above.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1393,8 +1466,16 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - Anthropic: the end of the streaming page was only summarised.
   - Next.js's list of auth libraries came from a summary. No newer RFC than 8725 was seen, but the RFC index wasn't checked.
 
+- Phase 16's lessons, traffic, hand-written embedding weights, game scenarios and review are written and checked by Claude only. Worth a human's eye: the verdict for each Concurrency Lab snippet, the place chosen for each Job Board feature, the tied best keys on Cache Key's order endpoint, the weights behind Close Enough (a paraphrase's score is built to a target, not measured), and Limit Setter's quota and limit lists.
+- `FACTS.queues`, `batchApis`, `redis`, `rateLimits` and `webStack.asyncio` (Phase 16), checked 2026-12-17 through fetching agents. Hard to confirm:
+  - Redis: the page guessed for semantic caching returned a 404, so no semantic-cache library is named. `EXPIRE … NX` being "since 7.0" comes from the page's metadata, not its prose.
+  - Rate limits: Google's page names no response headers; OpenAI's and Anthropic's were read verbatim. `Retry-After`'s two forms (seconds or a date) came from a summary of RFC 9110 section 10.2.3. The IETF header draft is at version 12, expiring 2027-05-24.
+  - Batch APIs: OpenAI's and Anthropic's limits are verbatim. Google's page states no maximum number of requests per batch, and its 48-hour expiry came from a summary, so it is not used. Anthropic's extended-output beta header is not mentioned.
+  - Queues: ARQ's page does not say whether it is in maintenance mode, and Inngest's and Temporal's pages gave no language or backend, so neither is listed. SQS's visibility timeout default (30 seconds) is from its developer guide.
+  - asyncio: `to_thread` "since 3.9" came from a summary. Google's `client.aio` example came partly from a summary of its README.
+
 **Not checked**
-- Lighthouse on the AI Application Engineering pages.
+- Lighthouse on the AI Application Engineering pages (the Intermediate ones included).
 - Real phones, Safari and Firefox.
 - Lighthouse on most Prompt Engineering and RAG pages: in Phase 8 two Advanced lessons and `/`, in Phase 11 two Advanced RAG lessons and `/` (all 100).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
@@ -1405,6 +1486,7 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.
 - `motion` logs a "Reduced Motion enabled" warning in development when reduced motion is on.
 - The research animation is about 950px tall on a 360px phone.
+- The Intermediate animations are tall on a 360px phone: JobConveyor about 870px, and the still pictures of EventLoopJuggle (about 1,000px) and CacheShelf (about 1,060px) show several scenes at once.
 - FallbackLadder's still picture (reduced motion) shows all three days and is about 1,650px tall on a phone.
 - ParseLayers' still picture (reduced motion) shows every stage at once and is about 1,300px tall on a phone.
 - When the capstone leaks, the reply shown is the first restricted sentence sent, which may not be about the question asked.

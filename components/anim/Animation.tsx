@@ -72,6 +72,11 @@ export const ANIMATIONS = {
   FallbackLadder: lazy(() => import("./FallbackLadder")),
   BadgeCheckpoint: lazy(() => import("./BadgeCheckpoint")),
   PermissionGate: lazy(() => import("./PermissionGate")),
+  EventLoopJuggle: lazy(() => import("./EventLoopJuggle")),
+  JobConveyor: lazy(() => import("./JobConveyor")),
+  CacheShelf: lazy(() => import("./CacheShelf")),
+  MeaningMatch: lazy(() => import("./MeaningMatch")),
+  TokenBucket: lazy(() => import("./TokenBucket")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

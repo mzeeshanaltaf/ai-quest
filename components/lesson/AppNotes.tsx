@@ -100,3 +100,108 @@ export function AuthNotes() {
     />
   );
 }
+
+export function QueueNotes() {
+  const { examples, inProcess, sqs, asOf } = FACTS.queues;
+  return (
+    <Cards
+      items={examples.map((e) => ({
+        id: e.name,
+        label: e.name,
+        rows: [
+          ["Language", e.language],
+          ["Backed by", e.backs],
+        ],
+      }))}
+      note={`Examples, not recommendations, as of ${formatAsOf(asOf)}. For small jobs that need the app's own objects, FastAPI has ${inProcess.name}. Amazon SQS calls the wait ${sqs.visibilityTimeout} (${sqs.visibilityDefault} by default) and moves a message to a dead-letter queue after ${sqs.deadLetterSetting} receives.`}
+    />
+  );
+}
+
+export function BatchNotes() {
+  const { providers, asOf } = FACTS.batchApis;
+  return (
+    <Cards
+      items={providers.map((p) => ({
+        id: p.id,
+        label: `${p.label}: ${p.name}`,
+        rows: [
+          ["Price", p.discount],
+          ["Time", p.window],
+          ["Size", p.limits],
+          ["Results", p.results],
+        ],
+      }))}
+      note={`As of ${formatAsOf(asOf)}. Check each provider's page before relying on a figure.`}
+    />
+  );
+}
+
+export function RedisNotes() {
+  const { set, setIfAbsent, get, increment, expire, expireOnce, expireOnceSince, ttl, vectorSearch, asOf } = FACTS.redis;
+  return (
+    <Cards
+      items={[
+        {
+          id: "redis",
+          label: "Redis commands",
+          rows: [
+            ["Store, with an expiry", set],
+            ["Store only if absent", setIfAbsent],
+            ["Read", get],
+            ["Count up", increment],
+            ["Set an expiry", expire],
+            ["Only if there is none", `${expireOnce} (Redis ${expireOnceSince} and later)`],
+            ["Seconds left", ttl],
+            ["Vectors", vectorSearch],
+          ],
+        },
+      ]}
+      note={`As of ${formatAsOf(asOf)}, from the Redis command reference.`}
+    />
+  );
+}
+
+export function RateLimitNotes() {
+  const { providers, retryAfter, draftHeaders, asOf } = FACTS.rateLimits;
+  return (
+    <Cards
+      items={providers.map((p) => ({
+        id: p.id,
+        label: p.label,
+        rows: [
+          ["What is limited", p.limited],
+          ["Tiers", p.tiers],
+          ["Headers", p.headers],
+          ["Over the limit", p.status],
+        ],
+      }))}
+      note={`As of ${formatAsOf(asOf)}. Retry-After is defined in ${retryAfter.standard}: ${retryAfter.forms}. The ${draftHeaders}. Our own API's header names are our choice.`}
+    />
+  );
+}
+
+export function AsyncClientNotes() {
+  const { asyncClients, asyncio, asOf } = FACTS.webStack;
+  return (
+    <Cards
+      items={[
+        {
+          id: "async",
+          label: "Async in Python",
+          rows: [
+            ["OpenAI's async client", asyncClients.openai],
+            ["Anthropic's async client", asyncClients.anthropic],
+            ["Google's async client", asyncClients.google],
+            ["Run calls together", asyncio.gather],
+            ["Limit how many at once", asyncio.semaphore],
+            ["Give up after a time", asyncio.timeout],
+            ["Wait without blocking", asyncio.sleep],
+            ["Move blocking work to a thread", asyncio.toThread],
+          ],
+        },
+      ]}
+      note={`As of ${formatAsOf(asOf)}, from each SDK's page and the Python documentation.`}
+    />
+  );
+}

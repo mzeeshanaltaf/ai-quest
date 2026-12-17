@@ -1,0 +1,106 @@
+import { AppSample, RedisNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Answer once, reuse often">
+
+Many requests repeat: the same help-centre question, the same product summary, the same text to embed. A **cache** stores a result under a **key**. The next identical request is answered in milliseconds at no model cost, instead of seconds and cents.
+
+What is worth caching in an AI app: embeddings of the same text, retrieval results, tool results, and full replies to common questions. With a temperature above zero a cached reply fixes one of many possible answers, which is usually fine for a help-centre answer.
+
+</Step>
+
+<Step kind="animation" title="The shelf">
+
+<Animation name="CacheShelf" />
+
+</Step>
+
+<Step kind="explain" title="The key decides who shares">
+
+The key must hold **everything that changes the answer**: the prompt version, the model, the tenant always, and the user when the answer is personal. Tidy the question first (case, spaces, end punctuation), or "What is your returns window?" and "what is your returns window" are two entries.
+
+Leave out what has no effect on the answer, such as the temperature, or hits are given away. And never add a timestamp or a request ID: no two requests would ever share a key.
+
+If the key leaves out the tenant, one customer is served another's answer. That is a data leak, not a slow cache.
+
+</Step>
+
+<Step kind="explain" title="Expiry, invalidation and room">
+
+Each entry needs an **expiry** (**TTL**), so nothing lives for ever. But time alone isn't enough: when the returns policy changes, entries stored a minute ago are now wrong. Put a version in the key (`returns-policy:v3`), and an update makes the old entries unreachable.
+
+The cache also has a size limit. When it is full, the entry used longest ago goes first (**least recently used**). When a popular entry expires, many requests may miss at once: let one of them refill it.
+
+</Step>
+
+<Step kind="explain" title="Redis, and the provider's own cache">
+
+Redis, an in-memory store that all your servers share, is the usual choice.
+
+<RedisNotes />
+
+<AppSample name="cache" />
+
+This is not the provider's **prompt caching** ([prompt caching](/learn/prompt-engineering/beginner/prompt-templates)). That makes a repeated prompt start cheaper, but the model still runs. Your cache skips the model altogether, and the two work together.
+
+</Step>
+
+<Step kind="game" title="Cache Key">
+
+<Game id="cache-key" />
+
+</Step>
+
+<Step kind="check" title="A key with no tenant">
+
+<Check
+  type="mcq"
+  question="The cache key leaves out the tenant ID. What can happen?"
+  options={[
+    { text: "Nothing: the question text is enough", why: "Two tenants can ask the same words and need different answers." },
+    { text: "One tenant is served another tenant's answer", why: "Right. Both map to one entry, and whoever asked first decides what everyone gets." },
+    { text: "The cache stops working", why: "It works. It just works for the wrong people." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="A request ID in the key">
+
+<Check
+  type="true-false"
+  question="Adding the request ID to the key makes the cache safer."
+  answer={false}
+  why="False. Every request has its own ID, so no two share a key and nothing ever hits. It is safe only because it is useless."
+/>
+
+</Step>
+
+<Step kind="check" title="After a policy change">
+
+<Check
+  type="mcq"
+  question="The returns policy changed. How do you stop old answers being served?"
+  options={[
+    { text: "Wait: they will expire eventually", why: "Until then customers are told the old policy." },
+    { text: "Invalidate: put a version in the key, or delete the entries", why: "Right. The update makes the old answers unreachable straight away." },
+    { text: "Lower the temperature", why: "That changes how the model writes. It doesn't touch the stored answers." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Cache", definition: "A store of results, so a repeated request is answered without repeating the work." },
+    { term: "Cache key", definition: "What identifies an entry: everything that changes the answer, and nothing that doesn't." },
+    { term: "Hit rate", definition: "The share of requests answered from the cache." },
+    { term: "TTL", definition: "Time to live: how long an entry may be used before it expires." },
+    { term: "Invalidation", definition: "Retiring entries when what they were built from changes." },
+  ]}
+/>
+
+</Step>
