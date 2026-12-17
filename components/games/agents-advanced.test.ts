@@ -124,7 +124,7 @@ describe("Build the Research Agent", () => {
         if (research.runQuestion(design, q).outcome !== "good") expect(research.culprits(design, q).length).toBeGreaterThan(0);
       }
     }
-  });
+  }, 60_000); // searches every design: about 4 to 8 seconds, depending on the machine
 });
 
 describe("code samples", () => {

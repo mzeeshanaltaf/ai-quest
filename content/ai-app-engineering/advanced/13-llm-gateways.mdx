@@ -1,0 +1,116 @@
+import { AppSample, GatewayNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Glue in every service">
+
+As an app grows, several services call several providers. Keys end up copied into each one. Retries and fallbacks are written again, a little differently, in every service. And nobody can say what you spent yesterday, or which tenant spent it.
+
+An **LLM gateway** is one service in the middle. Your code calls the gateway, and the gateway calls the providers.
+
+</Step>
+
+<Step kind="animation" title="Before and after">
+
+<Animation name="GatewayHub" />
+
+</Step>
+
+<Step kind="explain" title="What a gateway does">
+
+- **Holds the provider keys**, so no service has a copy.
+- **Translates** each call to the provider's own API, often behind one OpenAI-compatible API, so the client keeps its SDK and changes only the base URL and the key.
+- **Routes and falls back** ([model routing](/learn/ai-app-engineering/advanced/model-routing)), and **retries** with backoff ([retries](/learn/ai-agents/intermediate/retries)).
+- **Enforces limits and budgets** per tenant, team or key ([rate limiting](/learn/ai-app-engineering/intermediate/rate-limiting)), and can cache ([caching](/learn/ai-app-engineering/intermediate/caching)).
+- **Logs every call**: the tenant, model, tokens, cost, latency and outcome.
+
+</Step>
+
+<Step kind="explain" title="What stays in your app">
+
+The gateway sees model calls. It doesn't know your product. Prompts, business rules (“refunds over $100 need [approval](/learn/ai-agents/intermediate/human-approval)”), permissions and what a user may see all stay in the app. Putting them in a gateway would hide your product's rules where nobody looks for them.
+
+A gateway also enforces each tenant's own policy: an EU-only tenant gets only EU-hosted models, and a tenant with a spent budget is stopped before any model is called.
+
+</Step>
+
+<Step kind="explain" title="Keys per caller">
+
+Give each service, and where it helps each tenant, a **gateway-issued key**. Provider keys never leave the gateway, and each caller can be limited and revoked on its own. The code change is small:
+
+<AppSample name="gateway" />
+
+Gateways come as open-source software you run, and as managed services:
+
+<GatewayNotes />
+
+</Step>
+
+<Step kind="explain" title="What a gateway costs">
+
+- **An extra hop.** Small next to a model call that takes seconds.
+- **One more thing that must stay up.** Run more than one copy.
+- **A place that sees every prompt.** Decide what it logs and for how long ([cost per tenant](/learn/ai-app-engineering/advanced/cost-optimization) and debugging need the log, privacy needs a retention rule).
+
+A thin wrapper inside your app is enough at first. A gateway pays off with several services, teams or providers. Reading the log as traces and dashboards is what AI Observability teaches.
+
+</Step>
+
+<Step kind="game" title="Gateway Config">
+
+<Game id="gateway-config" />
+
+</Step>
+
+<Step kind="check" title="Where the keys live">
+
+<Check
+  type="mcq"
+  question="With a gateway, where do the provider API keys live?"
+  options={[
+    { text: "In every service that calls a model", why: "That is the sprawl a gateway replaces." },
+    { text: "Only in the gateway", why: "Right. Services hold gateway keys, which are limited and revocable on their own." },
+    { text: "In the browser, so calls are faster", why: "A key in a browser is public. Never." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Business rules">
+
+<Check
+  type="true-false"
+  question="Business rules such as an approval threshold belong in the gateway."
+  answer={false}
+  why="False. They need the order, the customer and the approver, which only your app knows. The gateway handles model calls."
+/>
+
+</Step>
+
+<Step kind="check" title="The usage log">
+
+<Check
+  type="mcq"
+  question="What does the gateway's usage log make possible?"
+  options={[
+    { text: "Cost per tenant and per feature, and debugging", why: "Right. One row per call, with tokens, cost and outcome, is what both are built from." },
+    { text: "Skipping authentication", why: "The log records calls. It doesn't decide who may make them." },
+    { text: "Using a larger model for free", why: "A log measures spend. It doesn't lower it." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "LLM gateway", definition: "One service in front of every model provider that handles keys, routing, retries, limits and logs." },
+    { term: "Unified API", definition: "One request format for many providers, often OpenAI-compatible." },
+    { term: "Gateway key", definition: "A key the gateway issues to a service or tenant, limited and revocable on its own." },
+    { term: "Budget", definition: "A cap on what a tenant or key may spend in a period." },
+    { term: "Usage log", definition: "A row per call with tenant, model, tokens, cost, latency and outcome." },
+  ]}
+/>
+
+</Step>

@@ -1,0 +1,122 @@
+import { AppSample } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="The day it goes live">
+
+It is launch day for Acme Assist. The roadmap's project is a production AI SaaS: **Next.js → FastAPI → AI orchestration → an LLM → PostgreSQL → pgvector → Redis**. You have built each part in an earlier lesson. This lesson follows one request through all of them, and then puts them under launch-day pressure.
+
+</Step>
+
+<Step kind="explain" title="One request, the whole stack">
+
+1. **Next.js** signs the user in ([authentication](/learn/ai-app-engineering/beginner/authentication)), calls the API and shows the reply as it streams ([streaming](/learn/ai-app-engineering/beginner/streaming-responses)).
+2. **FastAPI** checks the token and takes the tenant from it, checks permissions ([authorization](/learn/ai-app-engineering/beginner/authorization)) and the tenant's limits ([rate limiting](/learn/ai-app-engineering/intermediate/rate-limiting)), validates the request ([API design](/learn/ai-app-engineering/beginner/api-design)), and runs async ([async processing](/learn/ai-app-engineering/intermediate/async-processing)).
+3. **AI orchestration** builds the prompt from a versioned template, retrieves documents, and may run an agent with tools: [Prompt Engineering](/learn/prompt-engineering/advanced/support-assistant), [RAG](/learn/rag/advanced/knowledge-assistant) and [AI Agents](/learn/ai-agents/advanced/research-agent).
+4. The **LLM** call goes through a gateway ([gateways](/learn/ai-app-engineering/advanced/llm-gateways)) that routes ([routing](/learn/ai-app-engineering/advanced/model-routing)), retries and falls back ([error handling](/learn/ai-app-engineering/beginner/error-handling)), and logs tokens and cost ([cost](/learn/ai-app-engineering/advanced/cost-optimization)).
+5. **PostgreSQL** stores tenants, users, conversations and jobs, with row-level security ([multi-tenancy](/learn/ai-app-engineering/advanced/multi-tenancy)). **pgvector** holds the document embeddings, searched with the tenant filter. **Redis** holds the caches ([caching](/learn/ai-app-engineering/intermediate/caching), [semantic caching](/learn/ai-app-engineering/intermediate/semantic-caching)), the rate-limit counters and the job queue.
+6. Uploads go to **background workers** that ingest documents ([background jobs](/learn/ai-app-engineering/intermediate/background-jobs)).
+
+</Step>
+
+<Step kind="animation" title="The stack, lit up">
+
+<Animation name="SaasStack" />
+
+</Step>
+
+<Step kind="explain" title="The path in code">
+
+Almost every line of the endpoint is a lesson you have done:
+
+<AppSample name="saas" />
+
+</Step>
+
+<Step kind="explain" title="Where each failure shows up">
+
+- A **forged tenant claim**: the signature check fails, and the tenant comes from the token, never a header or a body.
+- A **looping Free-plan script**: rate limits and budgets stop it before the bill does.
+- A **provider outage**: the gateway falls back to the other provider.
+- A **300-page upload**: a background job with idempotent writes, so a crashed worker's retry changes nothing.
+- A question **close to another tenant's cached one**: the tenant is in every cache key and in the search.
+- A **slow first token**: streaming, with time to first token as a number you watch.
+
+</Step>
+
+<Step kind="explain" title="A launch checklist">
+
+- Limits and budgets are set for every plan, and the alerts reach a person.
+- Fallbacks have been **tested**, by switching a provider off.
+- Provider keys live only on the server and in the gateway.
+- Row-level security is on, and the app connects as a role that can't skip it.
+- Every cache key and every vector search has the tenant in it.
+- A job can run twice without harm, and a failing job ends in a dead-letter queue.
+- Errors show a request ID and nothing internal.
+
+</Step>
+
+<Step kind="explain" title="What comes next">
+
+You can now build a product that is fast, reliable, secure and ready for many customers. **AI Evaluation & Security** is next: it attacks what you built, with prompt injection, data leakage and tenant isolation tests. **AI Observability** after that shows you what the running product is doing, with traces, latency and cost dashboards.
+
+</Step>
+
+<Step kind="game" title="Launch Day">
+
+<Game id="launch-day" />
+
+</Step>
+
+<Step kind="check" title="The path of a request">
+
+<Check
+  type="order"
+  question="Put one reply's journey in order, from the browser to the screen."
+  items={["Next.js sends the message with the user's token", "FastAPI checks the token, permission, limits and schema", "Orchestration builds the prompt and retrieves chunks for this tenant", "The gateway calls the model, with fallback", "The reply streams back to the browser"]}
+  why="Identity and limits come first, so a stranger costs nothing. The tenant filter shapes the prompt. The gateway sits just before the model, and the answer streams on the way back."
+/>
+
+</Step>
+
+<Step kind="check" title="An outage on launch day">
+
+<Check
+  type="mcq"
+  question="Provider A goes down during launch. What keeps replies flowing?"
+  options={[
+    { text: "A larger server", why: "The servers are fine. The provider is down." },
+    { text: "The gateway's fallback route to Provider B", why: "Right. The product changes route, and the customer sees nothing." },
+    { text: "Retrying every second until it returns", why: "A provider that is down stays down, and the retries pile on top." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Someone else's answer">
+
+<Check
+  type="mcq"
+  question="t-books is shown an answer that was cached for t-acme. Which part was built wrong?"
+  options={[
+    { text: "The cache key or the semantic cache's scope", why: "Right. The tenant has to be in every key and in every nearest-neighbour search." },
+    { text: "The streaming", why: "Streaming only delivers what the server decided to send." },
+    { text: "The rate limit", why: "A limit protects the quota. It doesn't decide what a cache returns." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Request path", definition: "The checks and calls one request goes through, from the browser to the model and back." },
+    { term: "Orchestration", definition: "The code that builds the prompt, retrieves documents and runs tools around a model call." },
+    { term: "Data layer", definition: "The database, vector index and cache that hold a product's state, kept apart by tenant." },
+    { term: "Worker", definition: "A process that takes jobs from a queue and does the slow work." },
+    { term: "Launch checklist", definition: "The things to have tested and switched on before real customers arrive." },
+  ]}
+/>
+
+</Step>

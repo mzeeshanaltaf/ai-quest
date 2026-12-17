@@ -1,0 +1,125 @@
+/** The Advanced review (docs/curriculum/ai-app-engineering.md, "Advanced review"). Two capstone scenarios are tagged `production-saas`. */
+import type { ReviewQuestion } from "../../../types";
+
+export const ADVANCED_REVIEW: ReviewQuestion[] = [
+  {
+    id: "fetch-by-id",
+    lesson: "multi-tenancy",
+    type: "mcq",
+    question: "A user at one shop edits the ID in the URL and reads another shop's conversation. What is the underlying problem?",
+    exhibits: [{ label: "SQL · PostgreSQL", code: "SELECT * FROM conversations WHERE id = $1;" }],
+    options: [
+      { text: "The query looks a row up by ID and never limits it to the caller's tenant", why: "Right. Enforce the tenant in one place, such as row-level security, so a query that forgets it still can't cross." },
+      { text: "The IDs are too short to guess", why: "Hiding IDs isn't a check. Anyone who learns one, or tries many, gets the row." },
+      { text: "The page needs a CAPTCHA", why: "That slows a bot. The data is still open to a person." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "design",
+    lesson: "multi-tenancy",
+    type: "mcq",
+    question: "A customer's contract says its data must sit in a database of its own, in the EU. A thousand other shops have no such need. What do you do?",
+    options: [
+      { text: "A database of its own for that customer, and shared tables with row-level security for the rest", why: "Right. The cheapest design that meets each customer's need, not one design for everyone." },
+      { text: "A database for each of the thousand shops too, to be consistent", why: "That is a thousand databases to run for no one's benefit." },
+      { text: "Shared tables for everyone, with a note in the contract", why: "A note doesn't separate any data. The contract asks for a database of its own." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "cascade-check",
+    lesson: "model-routing",
+    type: "mcq",
+    question: "Acme tries a small model first and escalates when needed, but customers still get wrong replies from the small model. What is the most likely gap?",
+    options: [
+      { text: "The check that triggers escalation is weak or missing, so bad replies aren't noticed", why: "Right. A cascade is only as good as its check: a schema, a citation, a tested confidence." },
+      { text: "The large model is too slow", why: "It isn't being asked, so its speed isn't the issue." },
+      { text: "The cache is too small", why: "A cache decides what is reused. It doesn't judge a reply." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "eu-outage",
+    lesson: "model-routing",
+    type: "mcq",
+    question: "Provider A goes down. Acme's router falls back to Provider B, which is hosted in the EU. What happens to the EU-only tenant?",
+    options: [
+      { text: "Nothing changes: its requests were only ever sent to EU-hosted models", why: "Right. The tenant's policy picks the models first, so an outage elsewhere doesn't touch it." },
+      { text: "It is sent to Provider A once it comes back, whatever the contract says", why: "A contract is enforced in the router's policy, not by what is convenient." },
+      { text: "All its requests fail until Provider A returns", why: "It never used Provider A." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "gateway-jobs",
+    lesson: "llm-gateways",
+    type: "match",
+    question: "Match each problem to what solves it.",
+    pairs: [
+      { left: "Every service has its own copy of the provider keys", right: "A gateway holds them" },
+      { left: "One tenant's bug ran up the bill", right: "A per-tenant budget" },
+      { left: "Provider A is down", right: "A fallback route" },
+      { left: "Nobody knows which tenant spent what", right: "The usage log" },
+    ],
+    why: "A gateway is one place for keys, routing, budgets and logs, so each of these is solved once instead of in every service.",
+  },
+  {
+    id: "gateway-auth",
+    lesson: "llm-gateways",
+    type: "true-false",
+    question: "Because the gateway holds the provider keys, the services that call it no longer need to be authenticated.",
+    answer: false,
+    why: "False. Each service calls the gateway with a gateway-issued key, which is limited and revocable. Without it, anyone who can reach the gateway can spend your money.",
+  },
+  {
+    id: "trim-then-cache",
+    lesson: "cost-optimization",
+    type: "mcq",
+    question: "Acme trims its system prompt to half its length, and then turns on the provider's prompt caching. Compared with turning on caching first, what happens to the saving from caching?",
+    options: [
+      { text: "It is smaller, because less of the prompt is left to cache", why: "Right. Levers overlap: the saving from caching is the cached tokens times the discount." },
+      { text: "It is larger, because a shorter prompt is cached faster", why: "A shorter prompt has fewer tokens to discount." },
+      { text: "It is the same, because the levers are independent", why: "They are not. Several levers act on the same tokens." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "reply-cost",
+    lesson: "cost-optimization",
+    type: "estimate",
+    question: "A reply uses 2,000 input tokens and 500 output tokens. With Illustrative prices of $3 per million input tokens and $15 per million output tokens, about how many cents does it cost?",
+    answer: 1.35,
+    tolerance: 0.2,
+    min: 0,
+    max: 5,
+    why: "2,000 × $3 ÷ 1,000,000 = $0.006 and 500 × $15 ÷ 1,000,000 = $0.0075, so $0.0135, which is 1.35 cents. Output costs more per token, and here it is the larger part.",
+  },
+  {
+    id: "bulk-reply",
+    lesson: "production-saas",
+    type: "mcq",
+    question: "Acme adds a “bulk reply” feature: an admin selects 500 conversations and Acme Assist drafts a reply to each. Which design fits?",
+    options: [
+      {
+        text: "A background job per batch, with a per-tenant budget, a batch API if the admin doesn't need them at once, and a permission check for each conversation",
+        why: "Right. It is slow work (a job, not a request), it spends the tenant's money (a budget), it can wait (a batch price) and it touches many conversations (a permission check on each).",
+      },
+      { text: "One request that loops over the 500 conversations and streams every draft", why: "It would outlast the request timeout, hold a connection, and spend with no budget in the way." },
+      { text: "A button in the frontend that sends 500 requests at once", why: "That floods the provider's limit and the tenant's own, and the permission checks happen 500 times in the browser's hands." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "weekend-bill",
+    lesson: "production-saas",
+    type: "mcq",
+    question: "A Free-plan shop's script ran all weekend. Every request was within the per-minute limit, yet Acme paid $80. Which part of the stack was missing?",
+    options: [
+      { text: "A per-tenant budget, which stops spending at a monthly cap", why: "Right. A request limit slows a caller down. Only a budget ends the spending, and an alert on spend would have shown it on Friday night." },
+      { text: "Row-level security", why: "That keeps tenants' data apart. It has no say over how much a tenant spends." },
+      { text: "Streaming", why: "Streaming changes how a reply is delivered, not how many are asked for." },
+    ],
+    answer: 0,
+  },
+];

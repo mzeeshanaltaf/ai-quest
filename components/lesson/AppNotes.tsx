@@ -205,3 +205,54 @@ export function AsyncClientNotes() {
     />
   );
 }
+
+export function PostgresRlsNotes() {
+  const { setLocalMeaning, missingOk, bypass, defaultDeny, asOf } = FACTS.postgresRls;
+  return (
+    <Cards
+      items={[
+        {
+          id: "rls",
+          label: "What the PostgreSQL docs say",
+          rows: [
+            ["Turn it on", "ALTER TABLE … ENABLE ROW LEVEL SECURITY"],
+            ["Include the owner", "ALTER TABLE … FORCE ROW LEVEL SECURITY"],
+            ["Who skips it", bypass],
+            ["With no policy", defaultDeny],
+            ["A setting for this request", setLocalMeaning],
+            ["If the setting is missing", missingOk],
+          ],
+        },
+      ]}
+      note={`As of ${formatAsOf(asOf)}, from the PostgreSQL documentation for row-level security, CREATE POLICY and set_config.`}
+    />
+  );
+}
+
+export function GatewayNotes() {
+  const { examples, baseUrlNote, asOf } = FACTS.gateways;
+  return (
+    <Cards
+      items={examples.map((e) => ({
+        id: e.name,
+        label: e.name,
+        rows: [
+          ["Kind", e.kind],
+          ["What it does", e.line],
+          ["Per tenant or team", e.tenantHint],
+        ],
+      }))}
+      note={`Examples, not recommendations, as of ${formatAsOf(asOf)}: this list changes quickly. ${baseUrlNote}`}
+    />
+  );
+}
+
+/** The example price, read from the facts file. */
+export function ExamplePrice() {
+  const { inputPerMillion, outputPerMillion } = FACTS.examplePrice;
+  return (
+    <>
+      ${inputPerMillion} per million input tokens and ${outputPerMillion} per million output tokens
+    </>
+  );
+}

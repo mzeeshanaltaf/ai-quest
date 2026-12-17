@@ -985,6 +985,83 @@ export const FACTS = {
     draftHeaders: "RateLimit and RateLimit-Policy, from an IETF Internet-Draft that is not yet a standard",
     asOf: "2026-12",
   },
+  /**
+   * Row-level security in PostgreSQL, read from the current docs (PostgreSQL 19) on 2026-12-17.
+   * https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+   * https://www.postgresql.org/docs/current/sql-createpolicy.html
+   * https://www.postgresql.org/docs/current/sql-altertable.html
+   * https://www.postgresql.org/docs/current/functions-admin.html (current_setting, set_config)
+   * pgvector's cosine-distance operator: https://github.com/pgvector/pgvector
+   * The docs' own policy example compares with `current_user`; comparing with a per-request setting is
+   * the common pattern for tenants and is built from `current_setting` and `set_config`.
+   */
+  postgresRls: {
+    enable: "ALTER TABLE conversations ENABLE ROW LEVEL SECURITY;",
+    force: "ALTER TABLE conversations FORCE ROW LEVEL SECURITY;",
+    policy: "CREATE POLICY tenant_isolation ON conversations USING (tenant_id = current_setting('app.current_tenant', true));",
+    setTenant: "SELECT set_config('app.current_tenant', $1, true);",
+    /** `true` as the last argument limits the setting to the current transaction. */
+    setLocalMeaning: "With is_local set to true, the new value only applies during the current transaction.",
+    missingOk: "With missing_ok set to true, current_setting returns NULL instead of an error when the setting doesn't exist.",
+    bypass: "Superusers and roles with the BYPASSRLS attribute always bypass row security. Table owners normally bypass it too, unless the table has FORCE ROW LEVEL SECURITY.",
+    defaultDeny: "With row security enabled and no policy, no rows are visible or can be changed.",
+    vectorOperator: "<=>",
+    vectorOperatorMeans: "cosine distance in pgvector",
+    docs: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    asOf: "2026-12",
+  },
+  /**
+   * Examples of LLM gateways, read from each project's own pages on 2026-12-17. Examples, not
+   * recommendations: this list changes quickly. Conventions: an OpenAI-compatible endpoint (the client
+   * keeps its SDK and changes the base URL and the key), keys issued by the gateway, and budgets and
+   * fallbacks set in the gateway. How a caller names its tenant differs by product.
+   * https://docs.litellm.ai/docs/simple_proxy , https://docs.litellm.ai/docs/proxy/virtual_keys ,
+   * https://docs.litellm.ai/docs/proxy/budgets , https://docs.litellm.ai/docs/proxy/customers ,
+   * https://github.com/Portkey-AI/gateway , https://openrouter.ai/docs ,
+   * https://developers.cloudflare.com/ai-gateway/ , https://vercel.com/docs/ai-gateway
+   */
+  gateways: {
+    examples: [
+      {
+        name: "LiteLLM Proxy",
+        kind: "Open source (MIT), self-hosted",
+        line: "One OpenAI-compatible endpoint for 100+ providers. Virtual keys per user, team or project, each with budgets and rate limits; fallbacks and retries.",
+        tenantHint: "Per-key and per-team budgets; a customer's identity can be sent in request headers (see its customers page).",
+        docs: "https://docs.litellm.ai/docs/simple_proxy",
+      },
+      {
+        name: "Portkey AI Gateway",
+        kind: "Open source (MIT), with a hosted version",
+        line: "Fallbacks, load balancing, retries, request timeouts and guardrails across many providers; virtual keys.",
+        tenantHint: "Per-caller metadata headers and budgets weren't confirmed in the pages read.",
+        docs: "https://github.com/Portkey-AI/gateway",
+      },
+      {
+        name: "OpenRouter",
+        kind: "Managed",
+        line: "One API for many models, usable from the OpenAI SDK by changing the base URL; handles fallbacks between providers.",
+        tenantHint: "Its attribution headers name your app, not your end users.",
+        docs: "https://openrouter.ai/docs",
+      },
+      {
+        name: "Cloudflare AI Gateway",
+        kind: "Managed",
+        line: "Analytics, logging, caching, rate limiting, retries and model fallback in front of your AI calls.",
+        tenantHint: "Not confirmed in the pages read.",
+        docs: "https://developers.cloudflare.com/ai-gateway/",
+      },
+      {
+        name: "Vercel AI Gateway",
+        kind: "Managed",
+        line: "A hosted unified API; budgets per team, project, API key or member (an over-budget request is rejected), and ordered fallbacks.",
+        tenantHint: "Spend is reported by user, tag or provider.",
+        docs: "https://vercel.com/docs/ai-gateway",
+      },
+    ],
+    /** The shape of the client change, shown in the lesson's sample. */
+    baseUrlNote: "The client keeps its OpenAI SDK: only the base URL and the key change.",
+    asOf: "2026-12",
+  },
 } as const;
 
 export type ProviderId = "openai" | "anthropic" | "google";

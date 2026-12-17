@@ -1,0 +1,115 @@
+import { AppSample, PostgresRlsNotes } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Many shops, one app">
+
+Acme Assist now serves many shops. Each is a **tenant**, with its own users, documents, conversations, settings and bill. **Multi-tenancy** means one app serves all of them while each tenant's data stays apart: a bookshop's agent must never read Acme's customers, and the other way round.
+
+The tenant comes from the verified token ([authentication](/learn/ai-app-engineering/beginner/authentication)), never from a field the caller sends, and never from the model.
+
+</Step>
+
+<Step kind="explain" title="Three designs">
+
+- **Shared tables.** Every row has a `tenant_id`. The cheapest, and the most common.
+- **A schema for each tenant**, in one database. More separation, and every change has to be applied to every schema.
+- **A database for each tenant.** The strongest separation, and the most work to run. Worth it when a contract asks for it, for example data that must stay in the EU.
+
+Pick the cheapest design that meets what the customer needs. Five thousand small shops on the Free plan can't each have a database.
+
+</Step>
+
+<Step kind="animation" title="Opening every floor">
+
+<Animation name="TenantTower" />
+
+</Step>
+
+<Step kind="explain" title="Make the database say no">
+
+With shared tables, every query has to filter by tenant. Don't rely on remembering it in every query: a query that fetches `WHERE id = $1` returns another tenant's row if the ID is theirs ([the same flaw as in authorization](/learn/ai-app-engineering/beginner/authorization)). Enforce it in one place. **Row-level security** in PostgreSQL does that: a policy on the table compares each row's `tenant_id` with a setting your app makes for the request.
+
+<AppSample name="rls" />
+
+<PostgresRlsNotes />
+
+</Step>
+
+<Step kind="explain" title="AI adds new places to cross">
+
+Ordinary tables are the easy part. AI features add more:
+
+- **Vector search.** Similar text is similar text, whoever owns it. Filter by tenant in the **same query**, not after the top few results ([metadata filtering](/learn/rag/intermediate/metadata-filtering)).
+- **Caches and semantic caches.** The tenant belongs in every key ([caching](/learn/ai-app-engineering/intermediate/caching), [semantic caching](/learn/ai-app-engineering/intermediate/semantic-caching)).
+- **Prompts and memory.** Never put two tenants' data into one context, and scope an agent's [memory](/learn/ai-agents/intermediate/memory) by tenant.
+- **Logs and evaluation data**, which collect everyone's questions in one place.
+
+</Step>
+
+<Step kind="explain" title="Settings, and noisy neighbours">
+
+Each tenant also has its own settings: which models it may use, its prompts, its limits and its budget. And when one tenant's load slows everyone else down, that is the **noisy neighbour** problem. Per-tenant limits ([rate limiting](/learn/ai-app-engineering/intermediate/rate-limiting)) are its fix.
+
+Attacking and testing tenant isolation comes later, in AI Evaluation & Security. Here you build it.
+
+</Step>
+
+<Step kind="game" title="Tenant Guard">
+
+<Game id="tenant-guard" />
+
+</Step>
+
+<Step kind="check" title="Where the tenant comes from">
+
+<Check
+  type="mcq"
+  question="Where should the tenant ID of a request come from?"
+  options={[
+    { text: "A header the frontend sets", why: "A header is whatever the caller writes." },
+    { text: "The verified session or token", why: "Right. The server checked the signature, so the caller can't change it." },
+    { text: "The body of the request", why: "A body is the caller's too. A forged tenant ID is one line." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="Does it always filter?">
+
+<Check
+  type="true-false"
+  question="With row-level security enabled, every database role is always filtered."
+  answer={false}
+  why="False. Superusers and roles with BYPASSRLS always skip it, and a table's owner skips it too unless the table has FORCE ROW LEVEL SECURITY. Connect your app as a role that can't."
+/>
+
+</Step>
+
+<Step kind="check" title="A vector search that crossed">
+
+<Check
+  type="mcq"
+  question="A vector search for an Acme user returns a document that belongs to a bookshop. What was missing?"
+  options={[
+    { text: "A larger top-k", why: "More results would only bring more of other tenants' documents." },
+    { text: "The tenant filter inside the search query", why: "Right. Then other tenants' rows are never candidates." },
+    { text: "A lower temperature", why: "Temperature changes how the model writes. It has no effect on which rows are fetched." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tenant", definition: "One customer organisation of your app, with its own users and data." },
+    { term: "Multi-tenancy", definition: "One app serving many tenants, with each one's data kept apart." },
+    { term: "Tenant isolation", definition: "The guarantee that one tenant can't read or change another's data." },
+    { term: "Row-level security", definition: "A database feature that hides rows from a query unless a policy allows them." },
+    { term: "Noisy neighbour", definition: "A tenant whose load slows others down." },
+  ]}
+/>
+
+</Step>

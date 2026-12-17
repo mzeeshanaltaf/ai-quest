@@ -77,6 +77,11 @@ export const ANIMATIONS = {
   CacheShelf: lazy(() => import("./CacheShelf")),
   MeaningMatch: lazy(() => import("./MeaningMatch")),
   TokenBucket: lazy(() => import("./TokenBucket")),
+  TenantTower: lazy(() => import("./TenantTower")),
+  ModelSwitchyard: lazy(() => import("./ModelSwitchyard")),
+  GatewayHub: lazy(() => import("./GatewayHub")),
+  CostWaterfall: lazy(() => import("./CostWaterfall")),
+  SaasStack: lazy(() => import("./SaasStack")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

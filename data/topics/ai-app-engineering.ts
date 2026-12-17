@@ -123,6 +123,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["multi-tenancy"],
     gameId: "tenant-guard",
     animation: "TenantTower",
+    available: true,
   },
   {
     slug: "model-routing",
@@ -132,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["model routing"],
     gameId: "route-planner",
     animation: "ModelSwitchyard",
+    available: true,
   },
   {
     slug: "llm-gateways",
@@ -141,6 +143,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["LLM gateways"],
     gameId: "gateway-config",
     animation: "GatewayHub",
+    available: true,
   },
   {
     slug: "cost-optimization",
@@ -150,6 +153,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["cost optimization"],
     gameId: "budget-cutter",
     animation: "CostWaterfall",
+    available: true,
   },
   {
     slug: "production-saas",
@@ -159,6 +163,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["Production AI SaaS"],
     gameId: "launch-day",
     animation: "SaasStack",
+    available: true,
   },
 ];
 

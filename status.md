@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 17, [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md). Read the Phase 16 handoff notes.
-**Last updated:** 2026-12-17 (Phase 16 done: AI Application Engineering has its Beginner and Intermediate levels)
+**Next up:** Phase 18, [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md). Read the Phase 17 handoff notes.
+**Last updated:** 2026-12-17 (Phase 17 done: AI Application Engineering is complete, five of the seven topics are finished)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -24,7 +24,7 @@
 | 14 | [AI Agents: Advanced & topic finish](docs/plan/phase-14-ai-agents-advanced.md) | ✅ Done | 2026-12-16 |
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ✅ Done | 2026-12-16 |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ✅ Done | 2026-12-17 |
-| 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ⬜ Not started | |
+| 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ✅ Done | 2026-12-17 |
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
@@ -207,16 +207,16 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 17: AI Application Engineering, Advanced & topic finish
-- [ ] `FACTS.postgresRls` and `FACTS.gateways`, verified with `asOf`; `batchApis` re-checked
-- [ ] Tenancy tables, eval set, incident day, cost profiles, launch-day incidents
-- [ ] `lib/appeng/tenancy.ts`, `modelRouter.ts`, `gateway.ts`, `cost.ts`, `launch.ts` + tests
-- [ ] Advanced lessons 11–15 (MDX), lesson 15 the capstone
-- [ ] Animations: TenantTower, ModelSwitchyard, GatewayHub, CostWaterfall, SaasStack
-- [ ] Games: tenant-guard, route-planner, gateway-config, budget-cutter, launch-day
-- [ ] Advanced review; "Topic complete" with AI Evaluation & Security up next
-- [ ] Quality bar for a new topic, over all 15 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.postgresRls` and `FACTS.gateways`, verified with `asOf`; `batchApis` re-checked
+- [x] Tenancy tables, eval set, incident day, cost profiles, launch-day incidents
+- [x] `lib/appeng/tenancy.ts`, `modelRouter.ts`, `gateway.ts`, `cost.ts`, `launch.ts` + tests
+- [x] Advanced lessons 11–15 (MDX), lesson 15 the capstone
+- [x] Animations: TenantTower, ModelSwitchyard, GatewayHub, CostWaterfall, SaasStack
+- [x] Games: tenant-guard, route-planner, gateway-config, budget-cutter, launch-day
+- [x] Advanced review; "Topic complete" with AI Evaluation & Security up next
+- [x] Quality bar for a new topic, over all 15 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 18: AI Evaluation & Security, setup & Beginner
 - [ ] Six live topics: manifest (17 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 6]`
@@ -1216,6 +1216,75 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - `topics.test.ts` matched lesson files by `endsWith("-<slug>.mdx")`, which made `semantic-caching` match `caching`; it now compares the slug exactly.
 - A sync queue must serve requests first come, first served: a request can't start before the one ahead of it did. The first version of `sim.ts` forgot this and gave a request a worker that had been taken (found by EventLoopJuggle's lane drawing).
 
+### Phase 17 (2026-12-17)
+**What exists**
+- AI Application Engineering is complete: all 15 lessons are `available`, with 3 reviews. Its hub shows "Topic complete" with AI Evaluation & Security "coming soon". Five of the seven topics are finished.
+- Content: `content/ai-app-engineering/advanced/11…15-*.mdx` (9–11 steps each). Review: `data/topics/ai-app-engineering/reviews/advanced.ts` (10 questions: mcq, true-false, one `match`, one `estimate`; two capstone scenarios tagged `production-saas`).
+- Animations: TenantTower, ModelSwitchyard, GatewayHub, CostWaterfall, SaasStack. All run the engine.
+- `FACTS.postgresRls` and `FACTS.gateways`; `batchApis` re-checked (unchanged). Lesson blocks in `components/lesson/AppNotes.tsx`: `PostgresRlsNotes`, `GatewayNotes`, `ExamplePrice`; samples `rls`, `router`, `gateway`, `cost`, `saas` in `appSamples.ts`.
+- New data in `data/topics/ai-app-engineering/`, lazy only: `tenancy.ts`, `evalSet.ts`, `incidentDay.ts`, `launch.ts`.
+- Tests: `lib/appeng/advanced.test.ts`, `components/games/appeng-advanced.test.ts`. 962 tests, none skipped.
+
+**The whole topic** (lesson ID is `ai-app-engineering/<level>/<slug>`)
+
+| # | Level | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|---|
+| 1 | beginner | `api-design` | EndpointBlueprint | `contract-check` | 11 | `runRequest`, `verdictFor`, `changesFor` |
+| 2 | beginner | `streaming-responses` | StreamRace | `stream-stitcher` | 10 | `rightScreen`, `brokenScreen` |
+| 3 | beginner | `error-handling` | FallbackLadder | `fail-gracefully` | 9 | `verdictFor`, `BODY_CASES` |
+| 4 | beginner | `authentication` | BadgeCheckpoint | `badge-check` | 10 | `verdictFor`, `shown` |
+| 5 | beginner | `authorization` | PermissionGate | `who-can` | 11 | `decide`, `verdictFor` |
+| 6 | intermediate | `async-processing` | EventLoopJuggle | `concurrency-lab` | 8 | `snippetRounds`, `runServer(setting)` |
+| 7 | intermediate | `background-jobs` | JobConveyor | `job-board` | 9 | `featureRounds`, `runQueue(settings)` |
+| 8 | intermediate | `caching` | CacheShelf | `cache-key` | 8 | `judgeKey`, `runWeek` |
+| 9 | intermediate | `semantic-caching` | MeaningMatch | `close-enough` | 11 | `pairScore`, `runThreshold` |
+| 10 | intermediate | `rate-limiting` | TokenBucket | `limit-setter` | 9 | `predictionRounds`, `runPlans` |
+| 11 | advanced | `multi-tenancy` | TenantTower | `tenant-guard` | 9 | `runCase(case)`, `codeOf`, `DESIGN_ROUNDS` |
+| 12 | advanced | `model-routing` | ModelSwitchyard | `route-planner` | 8 | `bestRoute(case)`, `runStrategy(strategy)` |
+| 13 | advanced | `llm-gateways` | GatewayHub | `gateway-config` | 11 | `CARDS`, `runDay(settings)`, `highlights` |
+| 14 | advanced | `cost-optimization` | CostWaterfall | `budget-cutter` | 8 | `PROFILES`, `runLevers(levers)` |
+| 15 | advanced | `production-saas` | SaasStack | `launch-day` | 12 | `runAll(picks)`, `score(picks)` |
+
+**The finished `lib/appeng/` API** (all pure; `cache.ts`, `cost.ts` and `modelRouter.ts` read `data/facts.ts`, nothing imports product data)
+
+| Module | Exports |
+|---|---|
+| `types`, `api`, `sse`, `errors`, `auth`, `authz` | as in the Phase 15 notes |
+| `sim`, `jobs`, `cache`, `semanticCache`, `ratelimit` | as in the Phase 16 notes |
+| `tenancy` | `Query` (`select`, `nearest` with `filter: "inside" \| "after"`, `cache`), `toSql(query)`, `toCommand(query)`, `paramsOf(query, ctx)` (each value with its source: session, url or body), `run(db, query, ctx, { rls, role?, forced? })` → `{ rows, removed, leaked, verdict }`, `designFor(customer)` |
+| `modelRouter` | `MODELS` (`a-small`, `a-large`, `b-small`, `b-large`; B is EU-hosted; small is a tenth of the price and 2.5 times as fast), `EvalRequest`, `Strategy { base: large \| small \| cascade, image, classifier, short }`, `choose`, `providerFor(request, { down, fallback })`, `answer`, `evaluate(set, strategy, conditions)` → `{ answers, quality, usd, p50, p95, escalated }`, `judgeRoute`, `routeTargetsMet`, `allStrategies` |
+| `gateway` | `GatewayConfig { primary, fallback, retries, budgets, cache }`, `DayWorld`, `candidates(config, tenant)` (the tenant's policy, in code), `replayDay(world, config)` → `{ rows, spent, totals }` (each row's outcome is `ok`, `cache`, `outage`, `quota`, `budget` or `policy`), `judgeGateway`, `gatewayTargetsMet`, `failuresBy` |
+| `cost` | `LEVERS`, `LEVER_IDS`, `trimmed`, `segmentCosts`, `applyLevers(set, levers)` → `{ per1000, qualityPercent, p95, rows }`, `judgeLevers`, `budgetTargetsMet`, `waterfall(request, order)`, `marginOf`, `losingMoney`, `leverSets(size)` |
+| `launch` | `LaunchPicks`, `BEST_PICKS`, `STAGE_ORDER`, `gatewayFor(pick)`, `runLaunch(picks, world)` → six `Incident { id, title, stage, outcome, detail }`, `handledCount` |
+
+**What the engine computes, and what is authored**
+- Authored and labelled Illustrative: the 40 requests' stored labels (does the small or the large model answer acceptably, does the check catch a bad small answer, what the classifier says, which are repeats), token segments, prices (the large model is `FACTS.examplePrice`, the small one a tenth), speeds, the gateway day's traffic, the provider quota (100 calls a minute) and the plan caps. Everything a learner reads off them is computed.
+- Route Planner passes only with a cascade plus the classifier (14 s target: a plain cascade is cheap and good but slow, because an escalated request pays for both calls). Budget Cutter: 28 of the 163 sets of at most four levers pass; no single lever does; routing alone fails latency; the small model for everything fails quality. Gateway Config: the loop's calls change every time, so a cache never stops it; a fallback on the same provider doesn't help in an outage; with no EU fallback t-gear gets no answer at all (`policy`); with no budget the loop uses the shared quota for six minutes and t-acme's lunchtime requests are refused.
+- Launch Day: each wrong pick breaks exactly the incident of its own stage (a test holds this), and the best picks handle all six. The incidents' outcomes beyond the curriculum's list: "an empty answer" (post-filtering a vector search leaves nothing).
+
+**For Phase 18 and later**
+- Six live topics once AI Evaluation & Security goes live: add it to `SIZES` in `topics.test.ts`. The AI Application Engineering hub's "Up next" links to it by itself once it is `live`.
+- Copy that names the live topics: `components/landing/Faq.tsx` (two answers), `components/landing/PathTrail.tsx`, `README.md`.
+- AI Evaluation & Security attacks what this topic builds. Reusable pieces: `tenancy.run` (a leak check with the verdict and the rows), `launch.runLaunch` (six incidents), `gateway.replayDay`, `authz.authorize`, `auth.verifyToken` and `tamper`, `semanticCache.judge` with `scoped` false, and `sse.streamReply` for cancellation.
+- Changing the evaluation set or the incident day moves results the games rely on. `lib/appeng/advanced.test.ts` holds them: the strategies that pass, the lever sets that pass, the configurations that pass and fail, and each launch pick's effect.
+- `PickRounds` keeps its state when two of them follow each other in the same place: give each a `key`.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- From one clean browser at 360px (reduced motion, touch): all 15 lessons completed with their games skipped, ending in "Topic complete" with "Up next: AI Evaluation & Security (coming soon)". No overflow, no button under 44px, no axe violations on the five new lessons, no console messages; title, description and canonical present, and no `openGraph`.
+- All five new games reach a result in the arcade at 360px with a best score kept after a reload (by random clicking), with no console errors, no lost focus, no axe violations and no overflow. Their full scores are proved by the tests, not played in the browser.
+- The Advanced review shows ten questions and its by-lesson table lists all five lessons, two questions under "Production AI SaaS". The Beginner and Intermediate reviews were not re-walked.
+- Still pictures for the five animations at 360px (400–1,240px tall); heights hold steady while they play, apart from two small wobbles fixed afterwards (ModelSwitchyard's title, SaasStack's caption), which were rebuilt but not looked at again.
+- The motion setting was only checked through the system preference (reduced motion on and off); the in-app setting on `/progress` was not toggled this phase, though every new animation uses the shared `AnimFrame`.
+- Lighthouse 100 in all four categories on `model-routing` and `production-saas`. No engine or data in any lesson's first-load scripts (17 scripts); lesson text is in the server HTML.
+- Dev server: five lessons and two games with no hydration warnings or console messages. Regression: one lesson from each level of AI Agents and one each from LLM Fundamentals, Prompt Engineering and RAG, all completed.
+
+**Gotchas**
+- `aria-disabled="false"` is still an attribute: a browser script that tests `getAttribute("aria-disabled")` must compare it with `"true"`.
+- In a lesson walker, find the pending check in the last revealed step (`[id^=step-]` with a height), not the last `section` on the page.
+- Git Bash rewrites a leading `/` in an environment variable that holds a path: set `MSYS_NO_PATHCONV=1` when passing URLs that way.
+- `agents-advanced.test.ts`'s search of all 729 capstone designs takes 4–8 seconds depending on the machine, so it now has a 60 s timeout.
+- Two steps of one lesson with the same title (any case) give axe a `landmark-unique` failure.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1406,6 +1475,19 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-17 · 16 · `FACTS.redis` lists commands and vector search only, with no semantic-cache library · the Redis docs page for it returned a 404 and no library name could be confirmed.
 - 2026-12-17 · 16 · `sim.ts` serves requests first come, first served · see the gotcha above.
 
+- 2026-12-17 · 17 · The model router lives in `lib/appeng/modelRouter.ts` with its four models (`a-small`, `a-large`, `b-small`, `b-large`) defined in the engine, not in data · the gateway, the cost levers and launch day all need the same models and prices, and the large model's price is `FACTS.examplePrice`. Provider B is the EU-hosted one, so a tenant's EU rule is a provider rule.
+- 2026-12-17 · 17 · A tenant's own policy (EU-only) is applied by the router and the gateway whatever the strategy or configuration, and a gateway with no EU model configured gives that tenant no answer (`policy`) · the curriculum says the contract is enforced in code; it also makes "no fallback" fail the retailer.
+- 2026-12-17 · 17 · Route Planner's strategy is a default route (all large, small by default, or a cascade) plus three rule toggles (image, difficulty classifier, short chat turn), with 3 runs and the best kept · the curriculum's "rules" strategy is small by default plus rules. The 14-second target is between the cascade with the classifier (12.6 s) and a plain cascade (16.8 s), so only a cascade with the classifier passes all three.
+- 2026-12-17 · 17 · The eval set's classifier misses one hard request and one medium request, the check misses one medium and one hard, and the large model fails one hard request · an imperfect baseline makes "95% of all-large's quality" a real target, and each rule then has a price.
+- 2026-12-17 · 17 · Gateway Config has one budget toggle, not separate budget and per-tenant request-limit toggles, and the budget is the fixed-window limiter of `ratelimit.ts` counting dollars · the plan names budgets only, and one toggle keeps "no budget fails a target" provable. A fallback on the same provider doesn't survive an outage, and the bike shop's loop changes its message every time, so a cache doesn't stop it.
+- 2026-12-17 · 17 · The gateway day's targets: at least 99% of ordinary requests answered; the loop tenant's month spend within its cap; no ordinary request from another tenant refused by the shared quota. The bike shop's own requests are all before 13:30 · otherwise a budget that stops the loop would also count its later ordinary requests as failures.
+- 2026-12-17 · 17 · Budget Cutter's "route" lever is a plain cascade (no classifier), the levers carry stated quality penalties (0.5 points for trimming, 2 for fewer chunks, 0.5 for shorter output, 0.5 for the reply cache), and quality may fall at most 3 points, cost by at least half and the 95th percentile may not rise · routing alone then fails latency, which is the interaction the lesson teaches, and 28 of 163 sets pass.
+- 2026-12-17 · 17 · Budget Cutter's batch lever saves nothing on live conversations, on purpose · it is the distractor for "work that can wait".
+- 2026-12-17 · 17 · Launch Day has seven outcomes, not the curriculum's six: "an empty answer" is added for filtering a vector search after the top k · each wrong option must break an incident, and that is what post-filtering does. The "raw errors" option breaks incident 6 (a provider error reaches the customer) with the outcome "a leak". The front-door incident counts only what reaches a model against the plan's cap, whatever the gateway's own budget would do.
+- 2026-12-17 · 17 · Tenant Guard's tables, vectors and cache are made up and small, and the "leaks" rows are shown struck through with a warning and the words "another tenant's" · color is never the only signal.
+- 2026-12-17 · 17 · `agents-advanced.test.ts`'s exhaustive search got a 60-second timeout · it takes 4–8 seconds on this machine, and the default is 5.
+- 2026-12-17 · 17 · SaasStack's progress lines are lit from engine runs (the limiter, the tenant-filtered vector search, the job queue and the gateway's configuration) · the capstone animation shouldn't state numbers that nothing computes.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1474,13 +1556,22 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - Queues: ARQ's page does not say whether it is in maintenance mode, and Inngest's and Temporal's pages gave no language or backend, so neither is listed. SQS's visibility timeout default (30 seconds) is from its developer guide.
   - asyncio: `to_thread` "since 3.9" came from a summary. Google's `client.aio` example came partly from a summary of its README.
 
+- Phase 17's lessons, evaluation set, incident day, launch-day material, game scenarios and review are written and checked by Claude only. Worth a human's eye: the security advice in the topic's lessons B4, B5 and A11 (verify then take the tenant from the token, 404 for another tenant's item, row-level security with a role that can't bypass it and a per-request setting set inside the transaction), the stored quality labels and the classifier's errors in the 40 requests, the plan's remaining numbers (the provider quota, the budgets, the month's spend so far), and the options Launch Day calls wrong.
+- `FACTS.postgresRls` and `FACTS.gateways` (Phase 17), checked 2026-12-17 through fetching agents. Hard to confirm:
+  - PostgreSQL: the docs' own policy example compares with `current_user`; the `current_setting('app.current_tenant', true)` form in `FACTS.postgresRls.policy` is built from the documented `current_setting` and `set_config`, not copied from a docs example. The docs page said PostgreSQL 19.
+  - Gateways: LiteLLM and Portkey are MIT licensed and OpenAI-compatible on their pages. Portkey's page gave no per-caller header or virtual-key budget, Cloudflare's overview gave no base URL or per-user header, OpenRouter's routing options were not read, LiteLLM's users page returned nothing, Envoy AI Gateway's site redirected to another host and Kong's was not tried, so neither is listed. Portkey's README says both "250+" and "1,600+" providers, so no count is stated. Vercel's budgets and its `402` for an over-budget request are from its page; the lesson doesn't state a status.
+  - Batch APIs: OpenAI, Anthropic and Google figures re-read verbatim and unchanged. Google's pages state no maximum request count. Prompt-caching read prices: Anthropic says a tenth of the input price, with a twentieth on some models, and OpenAI a tenth or a twentieth by model: the lessons say "a tenth or less" and don't name a flat figure.
+
 **Not checked**
-- Lighthouse on the AI Application Engineering pages (the Intermediate ones included).
+- Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).
+- Keyboard-only play of the five Phase 17 games in a browser. Every control is a native button, slider or the kit's `BinSorter`, `Choice` and `PickRounds`, and each move-on button carries `data-focus-next`, but no Tab-only run was done this phase.
 - Real phones, Safari and Firefox.
 - Lighthouse on most Prompt Engineering and RAG pages: in Phase 8 two Advanced lessons and `/`, in Phase 11 two Advanced RAG lessons and `/` (all 100).
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
 
 **Minor**
+- The Advanced animations are tall on a 360px phone: TenantTower about 1,240px, GatewayHub 1,110px, ModelSwitchyard 1,020px, SaasStack 950px, CostWaterfall 860px.
+- Launch Day's "300-page manual" is ten jobs of 12 chunks each, with a crash on the fourth, not a real document.
 - The "Motion settings" link under a still animation is a link inside a sentence, so it is 18–38px tall, not 44. WCAG exempts inline links; it is the one exception to Phase 8's 44px check.
 - axe reports low contrast on the faded chart labels in the multimodal animation (`PatchTokens`). They are part of a picture and left as they are.
 - The tokenizer is still a download of about 2 MB (about 1 MB gzipped) for anyone who types in the token demo or plays Token Ninja.

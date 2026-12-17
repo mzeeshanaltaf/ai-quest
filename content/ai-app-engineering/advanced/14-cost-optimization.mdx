@@ -1,0 +1,112 @@
+import { AppSample, BatchNotes, ExamplePrice } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Where the money goes">
+
+A call costs its input tokens times the input price, plus its output tokens times the output price, plus embeddings, retrieval and tool calls. For example, at <ExamplePrice /> (Illustrative: [prices change](/learn/llm-fundamentals/intermediate/llm-apis)), output costs several times more per token than input.
+
+Where do the tokens go? The system prompt, the history, the retrieved chunks and the question make the input, and the reply is the output. Measure the shares before you cut anything.
+
+</Step>
+
+<Step kind="explain" title="Measure before you cut">
+
+Track cost per request, per feature and per tenant, from the [gateway's usage log](/learn/ai-app-engineering/advanced/llm-gateways), and compare it with what each plan earns. A Free user who costs more than a Pro user pays is a problem you can only see in that table.
+
+<AppSample name="cost" />
+
+Set **spend alerts** per tenant and per day, so a loop shows up in an hour, not at the end of the month.
+
+</Step>
+
+<Step kind="animation" title="Cutting one request">
+
+<Animation name="CostWaterfall" />
+
+</Step>
+
+<Step kind="explain" title="The levers, roughly in order">
+
+1. **Shorter prompts and contexts.** Trim the history, retrieve fewer chunks ([context engineering](/learn/prompt-engineering/advanced/context-engineering)).
+2. **Shorter outputs.** They cost the most per token and take the longest to write.
+3. **Prompt caching** for the long, repeated start of the prompt ([prompt caching](/learn/prompt-engineering/beginner/prompt-templates)).
+4. **Reply and semantic caches** for repeated questions ([caching](/learn/ai-app-engineering/intermediate/caching)).
+5. **Smaller models**, through [routing](/learn/ai-app-engineering/advanced/model-routing).
+6. **Batch APIs** for work that can wait.
+7. **Fewer agent steps**.
+
+</Step>
+
+<Step kind="explain" title="Batch prices, and what can wait">
+
+A nightly report over 10,000 tickets isn't read until morning, so it can take a batch API's discount. A customer waiting for a reply can't.
+
+<BatchNotes />
+
+</Step>
+
+<Step kind="explain" title="Levers overlap, and quality is the guard">
+
+Levers don't add up. Prompt caching saves less after you have trimmed the prompt, because less is left to cache. A reply cache and a cheaper route shrink the same requests. And every lever has a price in quality, so after each change, run your [evaluation set](/learn/prompt-engineering/advanced/prompt-versioning): a cheaper wrong answer costs more in the end. The cheapest model is not the most cost-effective one.
+
+</Step>
+
+<Step kind="game" title="Budget Cutter">
+
+<Game id="budget-cutter" />
+
+</Step>
+
+<Step kind="check" title="Before you cut">
+
+<Check
+  type="mcq"
+  question="What should you do before cutting costs?"
+  options={[
+    { text: "Switch to the smallest model", why: "Without measuring, you don't know what it will break." },
+    { text: "Measure cost per request, feature and tenant", why: "Right. You can only cut what you can see." },
+    { text: "Remove the system prompt", why: "That removes behaviour along with tokens." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="The cheapest model">
+
+<Check
+  type="true-false"
+  question="The cheapest model is always the most cost-effective."
+  answer={false}
+  why="False. A wrong answer sends a customer back, or a person in to fix it. Measure quality on an evaluation set as well as price."
+/>
+
+</Step>
+
+<Step kind="check" title="An overnight report">
+
+<Check
+  type="mcq"
+  question="A report runs overnight over 10,000 tickets. Which lever fits?"
+  options={[
+    { text: "A batch API", why: "Right. Work that can wait is what discounted batch processing is for." },
+    { text: "Streaming", why: "Streaming helps a person who is watching. Nobody watches this." },
+    { text: "A higher temperature", why: "Temperature changes style, not price." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Cost per request", definition: "Input tokens times the input price, plus output tokens times the output price." },
+    { term: "Unit economics", definition: "What a customer costs you compared with what they pay." },
+    { term: "Prompt caching", definition: "The provider's discount for a prompt start it has seen before." },
+    { term: "Batch API", definition: "Discounted processing for work that can wait hours." },
+    { term: "Spend alert", definition: "A warning when a tenant or a day's cost passes a line." },
+  ]}
+/>
+
+</Step>

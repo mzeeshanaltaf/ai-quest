@@ -1,0 +1,104 @@
+import { AppSample } from "@/components/lesson/AppNotes";
+
+<Step kind="explain" title="Most requests are easy">
+
+“thanks, that's all!” and a dispute over three orders and two policies don't need the same model. A small model answers the first one well, faster and for a fraction of the price. **Model routing** chooses the model for each request. It is [choosing a model](/learn/llm-fundamentals/advanced/model-selection), done automatically for every call, and [routing](/learn/ai-agents/intermediate/routing) a request to a model instead of to a path.
+
+</Step>
+
+<Step kind="explain" title="Three ways to choose">
+
+- **Rules.** This feature, this plan, this length, this request has an image. Cheap and predictable, so use them first.
+- **A classifier.** A small model or a trained model predicts how hard the request is. It is right most of the time, not always.
+- **A cascade.** Try the small model first, **check** its answer, and **escalate** to the large model only when the check fails.
+
+</Step>
+
+<Step kind="animation" title="The switchyard">
+
+<Animation name="ModelSwitchyard" />
+
+</Step>
+
+<Step kind="explain" title="The check has to be real">
+
+A cascade is only as good as its check. A real check is something code can test: the reply [validates against its schema](/learn/prompt-engineering/intermediate/output-validation), it [cites a source](/learn/rag/advanced/citations), a classifier you tested gives it a high enough score. “The small model sounded sure” is not a check.
+
+A cascade also costs something. Every escalated request pays for the small call and then the large one, and waits for both. It pays off when most requests stay small.
+
+</Step>
+
+<Step kind="explain" title="Availability and policy">
+
+Routing also handles outages. When a provider is down or rate-limiting you, **fall back** to the other one, which only works if your prompts run on both. And it applies each tenant's own rules, in code: an enterprise tenant's contract may say its data stays in the EU, so its requests only ever go to EU-hosted models, whatever is cheaper or faster.
+
+<AppSample name="router" />
+
+</Step>
+
+<Step kind="explain" title="Measure every route">
+
+A cheap route that gives wrong answers is not cheap. Run each route over an **evaluation set** of real requests with labels for which answers were acceptable ([evaluation sets](/learn/prompt-engineering/advanced/prompt-versioning)), and compare quality, cost and latency together. Run it again when a model changes. Routing is often done inside a [gateway](/learn/ai-app-engineering/advanced/llm-gateways).
+
+</Step>
+
+<Step kind="game" title="Route Planner">
+
+<Game id="route-planner" />
+
+</Step>
+
+<Step kind="check" title="What a cascade does">
+
+<Check
+  type="mcq"
+  question="What does a cascade do?"
+  options={[
+    { text: "Sends every request to the large model and the small one, and picks the better reply", why: "That pays for both on every request." },
+    { text: "Tries a small model first and escalates when its answer fails a check", why: "Right. Most requests stay on the cheap model, and the hard ones climb." },
+    { text: "Chooses the model by the length of the request alone", why: "That is a rule. A cascade decides from the answer's own check." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="check" title="The safe default">
+
+<Check
+  type="true-false"
+  question="Routing everything to the biggest model is the safe default."
+  answer={false}
+  why="False. It is slower and much more expensive, and for easy requests often no better. Measure on an evaluation set instead of guessing."
+/>
+
+</Step>
+
+<Step kind="check" title="A contract about the EU">
+
+<Check
+  type="mcq"
+  question="A tenant's contract says its data stays in the EU. Where is that enforced?"
+  options={[
+    { text: "In the system prompt", why: "A prompt asks. It enforces nothing." },
+    { text: "In the router's policy for that tenant, in code", why: "Right. The router only offers that tenant EU-hosted models, so no prompt or request can change it." },
+    { text: "In the cheapest-model rule", why: "Cost has nothing to do with where a model runs." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Model routing", definition: "Choosing which model answers each request." },
+    { term: "Cascade", definition: "Trying a cheap model first and moving to a stronger one when a check fails." },
+    { term: "Escalation", definition: "Sending a request to a stronger model after a weaker one failed." },
+    { term: "Fallback", definition: "Using another model or provider when the first can't answer." },
+    { term: "Evaluation set", definition: "A fixed set of requests with labels, used to compare routes." },
+  ]}
+/>
+
+</Step>

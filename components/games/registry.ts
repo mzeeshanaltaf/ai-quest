@@ -73,6 +73,11 @@ import { MAX_SCORE as JOB_BOARD_MAX } from "./job-board/max";
 import { MAX_SCORE as CACHE_KEY_MAX } from "./cache-key/max";
 import { MAX_SCORE as CLOSE_ENOUGH_MAX } from "./close-enough/max";
 import { MAX_SCORE as LIMIT_SETTER_MAX } from "./limit-setter/max";
+import { MAX_SCORE as TENANT_MAX } from "./tenant-guard/max";
+import { MAX_SCORE as ROUTE_MAX } from "./route-planner/max";
+import { MAX_SCORE as GATEWAY_MAX } from "./gateway-config/max";
+import { MAX_SCORE as BUDGET_MAX } from "./budget-cutter/max";
+import { MAX_SCORE as LAUNCH_MAX } from "./launch-day/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -526,5 +531,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["5 requests: allowed or 429, 1 point each.", "3 targets for a simulated day: 1 point for each one met.", "1 question: the right response to a request over the limit."],
     max: LIMIT_SETTER_MAX,
     Component: lazy(() => import("./limit-setter/Game")),
+  },
+  "tenant-guard": {
+    intro: "Run six code paths as a user of one tenant and see whether another tenant's rows come back, then choose a tenancy design for three customers.",
+    howTo: ["6 code paths: safe or leaks, 1 point each.", "3 customers: pick the design that fits, 1 point each."],
+    max: TENANT_MAX,
+    Component: lazy(() => import("./tenant-guard/Game")),
+  },
+  "route-planner": {
+    intro: "Send five requests to the right model, then build a routing strategy that keeps quality, cuts cost and stays fast on a 40-request evaluation set.",
+    howTo: ["5 requests: pick the model, 1 point each.", "3 targets for the strategy: 1 point for each one met."],
+    max: ROUTE_MAX,
+    Component: lazy(() => import("./route-planner/Game")),
+  },
+  "gateway-config": {
+    intro: "Decide what belongs in an LLM gateway, then configure one and replay a day with a provider outage and a customer's runaway loop.",
+    howTo: ["8 responsibilities: gateway or app, 1 point each.", "3 targets for the day: 1 point for each one met."],
+    max: GATEWAY_MAX,
+    Component: lazy(() => import("./gateway-config/Game")),
+  },
+  "budget-cutter": {
+    intro: "Pick the first cost lever for five profiles, then choose up to four levers that halve Acme Assist's bill without hurting quality or speed.",
+    howTo: ["5 cost profiles: pick the lever to pull first, 1 point each.", "3 targets for the levers: 1 point for each one met."],
+    max: BUDGET_MAX,
+    Component: lazy(() => import("./budget-cutter/Game")),
+  },
+  "launch-day": {
+    intro: "Choose one option for each of six stages of Acme Assist's stack, then watch six launch-day incidents run through what you built.",
+    howTo: ["6 stages: 1 point for each best choice.", "6 incidents: 1 point for each one your stack handles."],
+    max: LAUNCH_MAX,
+    Component: lazy(() => import("./launch-day/Game")),
   },
 };

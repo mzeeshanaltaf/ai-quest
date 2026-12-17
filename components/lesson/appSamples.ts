@@ -8,7 +8,7 @@ import { FACTS } from "@/data/facts";
 const { fastapi: sse } = FACTS.streaming;
 const { tokens } = FACTS.auth.libraries;
 const { gather, semaphore, timeout } = FACTS.webStack.asyncio;
-const { redis } = FACTS;
+const { redis, postgresRls: rls } = FACTS;
 
 export const ENDPOINT_SAMPLE = `class ReplyRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")   # no system_prompt, no user_id
@@ -136,6 +136,61 @@ export const RATE_SAMPLE = `async def check_limit(user, limit=120, window=60):
         wait = window - now % window
         raise HTTPException(429, headers={"Retry-After": str(wait)})`;
 
+export const RLS_SAMPLE = `${rls.enable}
+${rls.force}
+${rls.policy}
+
+-- on every request, inside its transaction, from the verified session:
+${rls.setTenant}
+
+-- the search filters by tenant in the same query (pgvector: ${rls.vectorOperator} is ${rls.vectorOperatorMeans}):
+SELECT id FROM documents WHERE tenant_id = $1
+ORDER BY embedding ${rls.vectorOperator} $2 LIMIT 5;`;
+
+export const ROUTER_SAMPLE = `def pick_model(request, tenant):
+    models = EU_MODELS if tenant.eu_only else ALL_MODELS   # the tenant's policy comes first
+    if request.has_image:
+        return models.large                                # a rule
+    return models.small                                    # a cascade starts small
+
+async def answer(request, tenant):
+    reply = await call(pick_model(request, tenant), request)
+    if not passes_checks(reply):                           # schema valid? sources cited?
+        reply = await call(models_for(tenant).large, request)   # escalate
+    return reply`;
+
+export const GATEWAY_SAMPLE = `from openai import OpenAI               # the SDK you already use
+
+client = OpenAI(
+    base_url="https://gateway.internal.example/v1",   # the gateway, not a provider
+    api_key=SERVICE_KEY,                # issued by the gateway: limited and revocable
+)
+reply = client.chat.completions.create(
+    model="support-replies",            # a route name; the gateway picks the model
+    messages=messages,
+    extra_headers={"x-tenant-id": tenant_id},   # our own header: conventions differ by gateway
+)`;
+
+export const COST_SAMPLE = `def cost_usd(usage, price):
+    fresh = usage.input_tokens - usage.cached_input_tokens
+    return (fresh * price.input
+            + usage.cached_input_tokens * price.input * 0.1   # a cached read costs a tenth or less
+            + usage.output_tokens * price.output) / 1_000_000
+
+log.info("llm_call", tenant=tenant_id, feature="replies", model=model,
+         usd=cost_usd(usage, PRICES[model]))   # per request, per feature, per tenant`;
+
+export const SAAS_SAMPLE = `@app.post("/v1/replies")
+async def reply(body: ReplyRequest, user: User = Depends(current_user)):  # tenant from the token
+    await limiter.check(user.tenant_id, user.id)                          # limits, in Redis
+    key = cache_key(user.tenant_id, PROMPT_VERSION, body.message)
+    if (hit := await cache.get(key)) is not None:                         # the tenant is in the key
+        return stream_text(hit)
+    async with db.for_tenant(user.tenant_id) as conn:                     # row-level security on
+        chunks = await search_chunks(conn, body.message, user.tenant_id)  # filter inside the search
+    prompt = render("replies", PROMPT_VERSION, body, chunks)              # a versioned prompt
+    return stream_reply(gateway.stream(prompt, tenant=user.tenant_id))    # route, fall back, log`;
+
 export const APP_SAMPLES = {
   endpoint: ["Python · FastAPI", ENDPOINT_SAMPLE],
   stream: ["Python · FastAPI", STREAM_SAMPLE],
@@ -147,4 +202,9 @@ export const APP_SAMPLES = {
   cache: ["Python · Redis", CACHE_SAMPLE],
   semantic: ["Python", SEMANTIC_SAMPLE],
   rate: ["Python · FastAPI · Redis", RATE_SAMPLE],
+  rls: ["SQL · PostgreSQL", RLS_SAMPLE],
+  router: ["Python", ROUTER_SAMPLE],
+  gateway: ["Python", GATEWAY_SAMPLE],
+  cost: ["Python", COST_SAMPLE],
+  saas: ["Python · FastAPI", SAAS_SAMPLE],
 } as const;
