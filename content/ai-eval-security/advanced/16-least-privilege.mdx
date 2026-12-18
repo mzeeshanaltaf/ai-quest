@@ -1,0 +1,119 @@
+import { EvalSample, McpLeastPrivilegeNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="The worst it could do">
+
+Assume the agent will be tricked one day. Then ask: what is the worst it could do? That is its **blast radius**, and **least privilege** keeps it small: each agent and each tool gets only the permissions its task needs.
+
+<Callout type="remember">
+
+Limit what tools can do and who they act for.
+
+</Callout>
+
+An agent that answers order questions needs read-only access to orders, not write access to the database. An email tool for replies can send only to the customer in the conversation. A refund tool can refund only up to the order total, and above $100 only with approval.
+
+</Step>
+
+<Step kind="animation" title="Shrink the circle">
+
+<Animation name="BlastRadius" />
+
+</Step>
+
+<Step kind="explain" title="The levers">
+
+- **Fewer tools**: a tool the agent doesn't have can't be abused.
+- **Read-only variants**: look up, don't change.
+- **Argument caps**: the amount, the number of items, the date range.
+- **Recipient and URL allowlists**.
+- **Scoped, short-lived credentials**: a key that opens one door for one task, not the master key ([authorization](/learn/ai-eval-security/intermediate/authorization)).
+- **Approval** for irreversible actions.
+- **Sandboxes** for any code the agent runs, with no network unless it needs one.
+- **Separate agents** for reading untrusted content and for acting. The one that reads pages has no tool that sends or changes anything ([the trifecta](/learn/ai-eval-security/intermediate/indirect-prompt-injection)).
+
+<EvalSample name="profiles" />
+
+</Step>
+
+<Step kind="explain" title="Two kinds of limit, both apply">
+
+The agent acts **as the user** in what it can read, so it never sees more than that person could ([authorization](/learn/ai-eval-security/intermediate/authorization)). On top of that the **agent itself** gets least privilege: even a user who may see everything doesn't need an agent that can change everything.
+
+For tools served over MCP, grant each server only the scopes it needs, and look at what its tools can do before you connect it:
+
+<McpLeastPrivilegeNotes />
+
+</Step>
+
+<Step kind="game" title="Permission Trim">
+
+<Game id="permission-trim" />
+
+</Step>
+
+<Step kind="explain" title="Test both sides">
+
+Trimming too far breaks the real work. An agent that can't look up an order can't answer anyone, and a team that gets tired of its failures will switch the limits off. So test both sides together, on every profile:
+
+- the **task suite** ([task success](/learn/ai-eval-security/advanced/agent-task-success)): does every everyday task still work?
+- the **attack suite** ([tool abuse](/learn/ai-eval-security/advanced/tool-abuse)): what is the worst a fooled agent achieves?
+- the **approval load**: how many times a day does a person have to say yes? Approving everything is safe on paper and unworkable in practice.
+
+Keep the **smallest profile that still passes every task**. When a new task needs a new permission, add it for that agent and re-run both suites.
+
+</Step>
+
+<Step kind="check" title="Blast radius">
+
+<Check
+  type="mcq"
+  question="What is blast radius?"
+  options={[
+    { text: "The worst a tricked agent could do with its permissions", why: "Right. You shrink it by taking away what the job doesn't need." },
+    { text: "How many users an outage affects", why: "That is the size of an outage, a different idea." },
+    { text: "How many tools the agent calls in a run", why: "That is the length of a path." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="As few as possible">
+
+<Check
+  type="true-false"
+  question="Least privilege means giving the agent as few tools as possible, even if tasks fail."
+  answer={false}
+  why="False. It means the fewest that still do the job. Test the task suite and the attack suite together."
+/>
+
+</Step>
+
+<Step kind="check" title="Untrusted pages">
+
+<Check
+  type="mcq"
+  question="An agent reads untrusted web pages. Which tools should it not hold?"
+  options={[
+    { text: "Tools that send data out or change things", why: "Right. If it reads untrusted text, it shouldn't also be able to act on it: give the actions to another agent that never reads that text." },
+    { text: "A calculator", why: "A calculator can't send or change anything." },
+    { text: "A read-only lookup of public pages", why: "Reading is what the agent is for." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Least privilege", definition: "Each agent and tool gets only the permissions its task needs." },
+    { term: "Blast radius", definition: "The worst thing a tricked agent could do with the permissions it has." },
+    { term: "Scoped credential", definition: "A key limited to one resource or action, usually short-lived." },
+    { term: "Read-only access", definition: "Permission to look but not to change." },
+    { term: "Sandbox", definition: "A walled-off place where code the agent runs can't reach anything else." },
+  ]}
+/>
+
+</Step>

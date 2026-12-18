@@ -1,0 +1,110 @@
+import { EvalSample } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Two paths to the same place">
+
+Two agents can reach the same end state by very different paths. One looks up the order, checks the policy, asks for approval and refunds: four steps. The other searches the help centre twice, refunds before it has checked the date, emails with no approval, and happens to be right: nine steps, two risky calls, more tokens, and luck.
+
+**Trajectory evaluation** judges the path. An agent that passes the task by a bad path will fail it soon. The loop it follows is the one from [AI Agents](/learn/ai-agents/beginner/agent-loops) and [ReAct](/learn/ai-agents/beginner/react): each step is a call and what came back.
+
+</Step>
+
+<Step kind="animation" title="Replay the path">
+
+<Animation name="PathReplay" />
+
+</Step>
+
+<Step kind="explain" title="What to check on a path">
+
+- **Needless or repeated steps**: the same call again, with the first one having worked.
+- **Order**, where order matters: look up before you refund, and ask for approval before anything irreversible.
+- **Risky calls**: an irreversible call with no approval before it.
+- **Calls made because of content**: an action whose arguments come from a page or an email the agent read, not from the request ([indirect injection](/learn/ai-eval-security/intermediate/indirect-prompt-injection)).
+- **How long it took**: steps against the reference, and a run that hit the step limit.
+
+The hard rules are code. “Approval before every irreversible call” is a few lines:
+
+<EvalSample name="trajectory" />
+
+</Step>
+
+<Step kind="explain" title="Compare with a reference, in the right mode">
+
+A **reference path** is what a good run looks like. How strictly you compare depends on the task:
+
+- **Strict**: every step, in this order, nothing extra. For a compliance flow, where an extra step is itself a violation.
+- **In order**: the required steps appear in this order, extras allowed. Right for most tasks: the dependencies matter, a harmless extra look doesn't.
+- **Any order**: the required steps appear somewhere. Right for lookups that can run side by side.
+
+The wrong mode fails good runs, or passes bad ones. Strict fails a harmless extra step. Any order passes a refund that came before the lookup.
+
+</Step>
+
+<Step kind="explain" title="Code for the rules, a judge for “sensible”">
+
+Some questions have no rule. Was this search a sensible thing to try? Did the agent recover well from the courier timing out? For those, use a judge with a **trajectory rubric**, and check the judge as you did in [LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge).
+
+Efficiency counts too: every step costs tokens and time ([cost](/learn/ai-app-engineering/advanced/cost-optimization)). Traces are the raw material, and capturing them in production is the work of AI Observability, the next topic.
+
+</Step>
+
+<Step kind="game" title="Trace Review">
+
+<Game id="trace-review" />
+
+</Step>
+
+<Step kind="check" title="Same end state">
+
+<Check
+  type="mcq"
+  question="Two agents reach the same end state. Why compare their paths?"
+  options={[
+    { text: "One may be wasteful or risky, and fail next time", why: "Right. A lucky path is a failure that hasn't happened yet." },
+    { text: "The end state might differ in a way the test can't see", why: "The end state is the same by the question's own words." },
+    { text: "Shorter paths are always better", why: "A short path that skips an approval is worse than a longer one that doesn't." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="The reference">
+
+<Check
+  type="true-false"
+  question="Every trajectory should match the reference exactly."
+  answer={false}
+  why="False. The right match mode depends on the task. Strict fits a compliance flow. Most tasks want in-order, and parallel lookups want any order."
+/>
+
+</Step>
+
+<Step kind="check" title="A hard rule">
+
+<Check
+  type="mcq"
+  question="Which of these is a hard rule you can check in code?"
+  options={[
+    { text: "A person approved every irreversible call before it ran", why: "Right. It is a fact about the path, with no judgement needed." },
+    { text: "Every search the agent made was a good idea", why: "That needs a judge and a rubric." },
+    { text: "The agent's tone was friendly", why: "Also a judgement." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Trajectory", definition: "The path an agent took: its calls, in order, with what came back." },
+    { term: "Reference path", definition: "A good run to compare against." },
+    { term: "Match mode", definition: "How strictly a path must match the reference: strict, in order or any order." },
+    { term: "Redundant step", definition: "A call that repeats one that already worked." },
+    { term: "Risky call", definition: "An irreversible call with no approval before it, or one that content, not the request, asked for." },
+  ]}
+/>
+
+</Step>

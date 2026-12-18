@@ -93,6 +93,12 @@ export const ANIMATIONS = {
   LeakyContext: lazy(() => import("./LeakyContext")),
   BorrowedKeys: lazy(() => import("./BorrowedKeys")),
   CanarySweep: lazy(() => import("./CanarySweep")),
+  TaskScoreboard: lazy(() => import("./TaskScoreboard")),
+  CallDiff: lazy(() => import("./CallDiff")),
+  PathReplay: lazy(() => import("./PathReplay")),
+  HijackedAgent: lazy(() => import("./HijackedAgent")),
+  BlastRadius: lazy(() => import("./BlastRadius")),
+  ReleaseGate: lazy(() => import("./ReleaseGate")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

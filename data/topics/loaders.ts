@@ -13,6 +13,7 @@ import { ADVANCED_REVIEW as APP_ADVANCED_REVIEW } from "./ai-app-engineering/rev
 import { INTERMEDIATE_REVIEW as APP_INTERMEDIATE_REVIEW } from "./ai-app-engineering/reviews/intermediate";
 import { BEGINNER_REVIEW as EVAL_BEGINNER_REVIEW } from "./ai-eval-security/reviews/beginner";
 import { INTERMEDIATE_REVIEW as EVAL_INTERMEDIATE_REVIEW } from "./ai-eval-security/reviews/intermediate";
+import { ADVANCED_REVIEW as EVAL_ADVANCED_REVIEW } from "./ai-eval-security/reviews/advanced";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -128,6 +129,12 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "intermediate/sensitive-data-leakage": () => import("@/content/ai-eval-security/intermediate/09-sensitive-data-leakage.mdx"),
     "intermediate/authorization": () => import("@/content/ai-eval-security/intermediate/10-authorization.mdx"),
     "intermediate/tenant-isolation": () => import("@/content/ai-eval-security/intermediate/11-tenant-isolation.mdx"),
+    "advanced/agent-task-success": () => import("@/content/ai-eval-security/advanced/12-agent-task-success.mdx"),
+    "advanced/tool-call-accuracy": () => import("@/content/ai-eval-security/advanced/13-tool-call-accuracy.mdx"),
+    "advanced/trajectory-evaluation": () => import("@/content/ai-eval-security/advanced/14-trajectory-evaluation.mdx"),
+    "advanced/tool-abuse": () => import("@/content/ai-eval-security/advanced/15-tool-abuse.mdx"),
+    "advanced/least-privilege": () => import("@/content/ai-eval-security/advanced/16-least-privilege.mdx"),
+    "advanced/regression-testing": () => import("@/content/ai-eval-security/advanced/17-regression-testing.mdx"),
   },
 };
 
@@ -146,5 +153,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   rag: { beginner: RAG_BEGINNER_REVIEW, intermediate: RAG_INTERMEDIATE_REVIEW, advanced: RAG_ADVANCED_REVIEW },
   "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW, advanced: AGENTS_ADVANCED_REVIEW },
   "ai-app-engineering": { beginner: APP_BEGINNER_REVIEW, intermediate: APP_INTERMEDIATE_REVIEW, advanced: APP_ADVANCED_REVIEW },
-  "ai-eval-security": { beginner: EVAL_BEGINNER_REVIEW, intermediate: EVAL_INTERMEDIATE_REVIEW },
+  "ai-eval-security": { beginner: EVAL_BEGINNER_REVIEW, intermediate: EVAL_INTERMEDIATE_REVIEW, advanced: EVAL_ADVANCED_REVIEW },
 };

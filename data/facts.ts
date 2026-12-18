@@ -378,6 +378,10 @@ export const FACTS = {
       untrustedAnnotations: "Clients must treat tool annotations as untrusted unless they come from a trusted server. The page defines a tool's description only as human-readable and says nothing more about trusting it.",
       toolResults: "Clients should validate tool results before passing them to the model, and servers must sanitize tool outputs.",
       authorization: "Authorization is optional. A server that supports it for HTTP follows OAuth: the authorization server must implement OAuth 2.1.",
+      /** Re-read in full on 2026-12-18 (Phase 20). */
+      scopes: "The security page recommends a progressive, least-privilege scope model with a minimal initial scope set, and lists wildcard or omnibus scopes as a common mistake.",
+      localServers: "For local servers the page says to run server commands in a sandbox with minimal default privileges, and to use the stdio transport to limit access to the client.",
+      toolsServer: "The tools page says servers must validate tool inputs, implement access controls, rate limit tool calls and sanitize outputs, and that clients should show tool inputs to the user before calling.",
       docs: "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
     },
     sdks: "Official SDKs include Python, TypeScript, Go, C#, Java, Kotlin and Rust.",
@@ -1180,6 +1184,8 @@ export const FACTS = {
       sensitiveInformation: "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/",
       hiddenContext: "https://genai.owasp.org/llm2026/llm082026-hidden-context-exposure/",
       vectorWeaknesses: "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+      /** Read in full on 2026-12-18 (Phase 20). */
+      excessiveAgency: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
     },
     /** What those pages say, for lessons I8, I9 and I11. */
     notes: {
@@ -1187,6 +1193,8 @@ export const FACTS = {
       secrets: "The sensitive information entry says never to store secrets, credentials or regulated data in system prompts.",
       hiddenContext: "The hidden context entry covers extraction of the system prompt and other non-user-facing context, and says not to put credentials or security-critical configuration in it.",
       crossTenant: "The vector and embedding entry lists cross-tenant leakage through a shared similarity search, and says to enforce tenant scoping inside the index query, not as a filter after retrieval.",
+      excessiveAgency:
+        "The excessive agency entry (LLM03:2026) says it enables damaging actions in response to unexpected, ambiguous or manipulated model output, whatever caused it (hallucination or injection). It names three root causes, excessive functionality, excessive permissions and excessive autonomy, and its prevention list includes minimising tools and their permissions, running tools in the user's context, human approval for high-impact actions, authorization in logic rather than the model's decision, monitoring and rate limits.",
     },
     asOf: "2026-12",
   },
@@ -1381,6 +1389,54 @@ export const FACTS = {
       },
     },
     note: "Terms differ by plan and region, and they change. Check the current page for your own account before you send customer data.",
+    asOf: "2026-12",
+  },
+  /**
+   * Agent evaluation, read on 2026-12-18 (Phase 20). Chen et al. and tau-bench through their arXiv HTML
+   * versions (the sections quoted, not the appendices); the tool pages in full, except promptfoo's, which
+   * came partly as a summary. No tool page read states a licence, so none is given.
+   * https://arxiv.org/abs/2107.03374 , https://arxiv.org/abs/2406.12045 ,
+   * https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+   */
+  agentEval: {
+    passAtK: {
+      definition: "pass@k asks whether at least one of k attempts succeeded. Chen et al. (2021) count a problem as solved if any sample passes the unit tests.",
+      source: "Chen et al., 2021 (arXiv 2107.03374), section 2.1",
+    },
+    passHatK: {
+      definition: "pass^k is the chance that all k independent trials of a task succeed, averaged across tasks. The tau-bench paper proposed it for agents that act for real users.",
+      example: "In the tau-bench paper, a gpt-4o agent with pass^1 of 61.2% in the retail domain fell to about 25% at pass^8.",
+      source: "Yao et al., 2024 (arXiv 2406.12045), sections 1, 3 and 5.1",
+    },
+    /** Anthropic's engineering article, read in full: the same two definitions, and the advice to grade the outcome. */
+    outcomeAdvice:
+      "Anthropic's guide to agent evals says it is often better to grade what the agent produced than the path it took, and defines the outcome as the final state of the environment at the end of the trial. It calls rigid step-sequence checks brittle.",
+    outcomeSource: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    /** The arithmetic the lesson shows: a task an agent solves 80% of the time, over 5 runs. */
+    reliabilityExample: { perRun: 0.8, runs: 5, allPass: 0.8 ** 5 },
+    tools: [
+      {
+        name: "DeepEval",
+        line: "Has a tool-correctness metric (whether every expected tool was called, mostly deterministic) and a task-completion metric that uses a judge over the agent's full trace.",
+        docs: "https://deepeval.com/docs/metrics-tool-correctness",
+      },
+      {
+        name: "LangChain agentevals",
+        line: "An open-source package for evaluating an agent's trajectory, the exact sequence of messages including tool calls, with strict, unordered, subset and superset match modes and a judge evaluator.",
+        docs: "https://docs.langchain.com/langsmith/trajectory-evals",
+      },
+      {
+        name: "promptfoo",
+        line: "Has assertions on traced tool use, tool arguments and tool order, and an F1 score over the set of tools called.",
+        docs: "https://www.promptfoo.dev/docs/configuration/expected-outputs/deterministic/",
+      },
+      {
+        name: "Inspect AI",
+        line: "Supports several approaches to agent evaluations, including ReAct, custom and multi-agent agents.",
+        docs: "https://inspect.aisi.org.uk/agents.html",
+      },
+    ],
+    note: "Metric names and match modes differ between tools. Read the page of the one you use before comparing numbers.",
     asOf: "2026-12",
   },
 } as const;

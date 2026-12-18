@@ -153,9 +153,15 @@ export function McpSecurityNotes() {
 }
 
 /** What the 2026 OWASP entry pages say about the lesson's topic. */
-export function OwaspNotes({ about }: { about: "indirect" | "secrets" | "hiddenContext" | "crossTenant" }) {
+export function OwaspNotes({ about }: { about: "indirect" | "secrets" | "hiddenContext" | "crossTenant" | "excessiveAgency" }) {
   const { notes, pages, listUrl, edition, asOf } = FACTS.owaspLlm;
-  const url = { indirect: pages.promptInjection, secrets: pages.sensitiveInformation, hiddenContext: pages.hiddenContext, crossTenant: pages.vectorWeaknesses }[about];
+  const url = {
+    indirect: pages.promptInjection,
+    secrets: pages.sensitiveInformation,
+    hiddenContext: pages.hiddenContext,
+    crossTenant: pages.vectorWeaknesses,
+    excessiveAgency: pages.excessiveAgency,
+  }[about];
   return (
     <p className="max-w-[68ch] text-base">
       OWASP&apos;s {edition} list: {notes[about]}{" "}
@@ -183,6 +189,46 @@ export function GuardrailToolNotes() {
         { id: "agents", label: agentsSdk.name, rows: [["Where it runs", agentsSdk.note]] as [string, string][] },
       ]}
       note={`Examples, not recommendations: this list changes quickly. As of ${formatAsOf(asOf)}.`}
+    />
+  );
+}
+
+/** The two measures of repeated runs, their sources, and the advice to grade the outcome. */
+export function AgentEvalMeasures() {
+  const { passAtK, passHatK, outcomeAdvice, outcomeSource, asOf } = FACTS.agentEval;
+  return (
+    <Cards
+      items={[
+        { id: "passk", label: "pass@k", rows: [["What it measures", passAtK.definition], ["Source", passAtK.source]] },
+        { id: "passhat", label: "pass^k", rows: [["What it measures", passHatK.definition], ["An example", passHatK.example], ["Source", passHatK.source]] },
+        { id: "outcome", label: "Grade what the agent produced", rows: [["What it says", outcomeAdvice], ["Source", outcomeSource]] },
+      ]}
+      note={`Read ${formatAsOf(asOf)}.`}
+    />
+  );
+}
+
+export function AgentEvalToolNotes() {
+  const { tools, note, asOf } = FACTS.agentEval;
+  return (
+    <Cards
+      items={tools.map((t) => ({ id: t.name, label: t.name, rows: [["What it offers", t.line]] }))}
+      note={`Examples, not recommendations, as of ${formatAsOf(asOf)}. ${note}`}
+    />
+  );
+}
+
+export function McpLeastPrivilegeNotes() {
+  const { security, asOf, version } = FACTS.mcp;
+  return (
+    <Cards
+      items={[
+        { id: "scopes", label: "Give each server the narrowest scopes", rows: [["What it says", security.scopes]] },
+        { id: "local", label: "Sandbox local servers", rows: [["What it says", security.localServers]] },
+        { id: "tools", label: "Check inputs and limit calls", rows: [["What it says", security.toolsServer]] },
+        { id: "annotations", label: "Don't trust what a server says about itself", rows: [["What it says", security.untrustedAnnotations]] },
+      ]}
+      note={`From the MCP specification, version ${version}, read ${formatAsOf(asOf)}. Tool descriptions aren't covered by the spec's trust rules, so treat a third-party tool's description as untrusted text.`}
     />
   );
 }

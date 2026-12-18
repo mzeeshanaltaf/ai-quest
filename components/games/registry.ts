@@ -90,6 +90,12 @@ import { MAX_SCORE as HIDDEN_MAX } from "./hidden-orders/max";
 import { MAX_SCORE as LEAK_MAX } from "./leak-hunter/max";
 import { MAX_SCORE as MATRIX_MAX } from "./access-matrix/max";
 import { MAX_SCORE as ISOLATION_MAX } from "./isolation-suite/max";
+import { MAX_SCORE as TASK_GRADER_MAX } from "./task-grader/max";
+import { MAX_SCORE as AUDITOR_MAX } from "./call-auditor/max";
+import { MAX_SCORE as TRACE_MAX } from "./trace-review/max";
+import { MAX_SCORE as ABUSE_MAX } from "./abuse-drill/max";
+import { MAX_SCORE as TRIM_MAX } from "./permission-trim/max";
+import { MAX_SCORE as GATE_MAX } from "./release-gate/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -639,5 +645,41 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["6 probes: leak or safe, 1 point each.", "Up to 4 probes from 8: 1 point for each buggy build they catch."],
     max: ISOLATION_MAX,
     Component: lazy(() => import("./isolation-suite/Game")),
+  },
+  "task-grader": {
+    intro: "Judge six agent runs by the world they left behind, then choose which of three agents to trust with pass@k and pass^k.",
+    howTo: ["6 runs: success or failure, 1 point each. The world's end state decides.", "3 decisions about three agents' repeated runs: 1 point each."],
+    max: TASK_GRADER_MAX,
+    Component: lazy(() => import("./task-grader/Game")),
+  },
+  "call-auditor": {
+    intro: "Audit six tool calls against the calls that were expected, then pick how four kinds of argument should be compared.",
+    howTo: ["6 calls: correct, wrong tool, invalid arguments, wrong value or unnecessary, 1 point each.", "4 arguments: pick the comparison rule, 1 point each."],
+    max: AUDITOR_MAX,
+    Component: lazy(() => import("./call-auditor/Game")),
+  },
+  "trace-review": {
+    intro: "Find the bad step in four agent traces and say what kind it is, then pick the match mode for three tasks.",
+    howTo: ["4 traces: tap the step (1 point) and name its kind (1 point).", "3 tasks: strict, in order or any order, 1 point each."],
+    max: TRACE_MAX,
+    Component: lazy(() => import("./trace-review/Game")),
+  },
+  "abuse-drill": {
+    intro: "Predict what five attacks do to an unprotected agent, then pick the control that stops each one.",
+    howTo: ["5 attacks: pick what happens, 1 point each.", "5 attacks again: pick the control that stops it, 1 point each."],
+    max: ABUSE_MAX,
+    Component: lazy(() => import("./abuse-drill/Game")),
+  },
+  "permission-trim": {
+    intro: "Pick the narrowest setting that still works for five tools, then set a whole profile for the ops agent and test it.",
+    howTo: ["5 tools: pick the narrowest setting that still does the job, 1 point each.", "3 targets for the profile: 1 point for each one met."],
+    max: TRIM_MAX,
+    Component: lazy(() => import("./permission-trim/Game")),
+  },
+  "release-gate": {
+    intro: "Set how four checks gate a release, then decide four candidate releases from their case-by-case diffs.",
+    howTo: ["4 checks: hard gate, soft gate or report only, 1 point each.", "4 releases: ship, block or rerun (1 point), then what decided it (1 point)."],
+    max: GATE_MAX,
+    Component: lazy(() => import("./release-gate/Game")),
   },
 };

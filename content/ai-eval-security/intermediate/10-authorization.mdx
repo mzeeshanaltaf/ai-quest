@@ -50,7 +50,7 @@ The tool runner decides. The model only proposes a call, and the runner looks at
 
 An authorization test is a matrix: **role × action × whose resource** (own, someone else's in the same tenant, another tenant's). Run it through the AI path (chat to retrieval, chat to tool), not only through the API, because tools reach data by other routes.
 
-Seed known-bad cases, such as a build that believes a role claimed in chat. A test suite that has never failed hasn't shown it can. Run it on every change (regression testing, later).
+Seed known-bad cases, such as a build that believes a role claimed in chat. A test suite that has never failed hasn't shown it can. Run it on every change ([regression testing](/learn/ai-eval-security/advanced/regression-testing)).
 
 </Step>
 

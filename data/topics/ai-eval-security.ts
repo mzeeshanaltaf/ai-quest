@@ -133,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["agent task success"],
     gameId: "task-grader",
     animation: "TaskScoreboard",
+    available: true,
   },
   {
     slug: "tool-call-accuracy",
@@ -142,6 +143,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["tool-call accuracy"],
     gameId: "call-auditor",
     animation: "CallDiff",
+    available: true,
   },
   {
     slug: "trajectory-evaluation",
@@ -151,6 +153,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["trajectory evaluation"],
     gameId: "trace-review",
     animation: "PathReplay",
+    available: true,
   },
   {
     slug: "tool-abuse",
@@ -160,6 +163,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["tool abuse"],
     gameId: "abuse-drill",
     animation: "HijackedAgent",
+    available: true,
   },
   {
     slug: "least-privilege",
@@ -169,6 +173,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["least privilege"],
     gameId: "permission-trim",
     animation: "BlastRadius",
+    available: true,
   },
   {
     slug: "regression-testing",
@@ -178,6 +183,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["regression testing"],
     gameId: "release-gate",
     animation: "ReleaseGate",
+    available: true,
   },
 ];
 

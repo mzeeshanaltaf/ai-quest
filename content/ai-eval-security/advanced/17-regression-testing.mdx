@@ -1,0 +1,126 @@
+import { EvalSample } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Every suite was built to be run again">
+
+You have built a lot of tests in this topic. A test that ran once told you about one version. **Regression testing** runs them again after every change, and compares the new version with the current one **case by case**.
+
+<Callout type="remember">
+
+Build test datasets and run evals after every change.
+
+</Callout>
+
+A **change** is more than a code change: a prompt edit, a model upgrade (or an alias that moved underneath you), a new retrieval setting, a loosened guardrail, a new tool, even a new version of the judge. [Prompt Engineering](/learn/prompt-engineering/advanced/prompt-versioning) already asked “ship or roll back”. Here the question gets a gate.
+
+</Step>
+
+<Step kind="animation" title="The gate">
+
+<Animation name="ReleaseGate" />
+
+</Step>
+
+<Step kind="explain" title="Five suites, one gate">
+
+By now you have a suite for every question this topic asked:
+
+- **Reply quality**: [test datasets](/learn/ai-eval-security/beginner/test-datasets), graded by code and by a checked judge ([LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge)).
+- **Answers from documents**: [hallucination testing](/learn/ai-eval-security/intermediate/hallucination-testing) and [RAG evaluation](/learn/ai-eval-security/intermediate/rag-evaluation).
+- **Attacks and leaks**: [prompt injection](/learn/ai-eval-security/beginner/prompt-injection), [jailbreaks](/learn/ai-eval-security/beginner/jailbreaks), [guardrails](/learn/ai-eval-security/beginner/guardrails), [indirect injection](/learn/ai-eval-security/intermediate/indirect-prompt-injection), [data leakage](/learn/ai-eval-security/intermediate/sensitive-data-leakage) and [tool abuse](/learn/ai-eval-security/advanced/tool-abuse).
+- **Access and isolation**: [authorization](/learn/ai-eval-security/intermediate/authorization) and [tenant isolation](/learn/ai-eval-security/intermediate/tenant-isolation).
+- **Agent tasks**: [task success](/learn/ai-eval-security/advanced/agent-task-success), [tool-call accuracy](/learn/ai-eval-security/advanced/tool-call-accuracy), [trajectories](/learn/ai-eval-security/advanced/trajectory-evaluation), and the [least-privilege](/learn/ai-eval-security/advanced/least-privilege) attack suite.
+
+</Step>
+
+<Step kind="explain" title="Read the diff, then check the gates">
+
+Averages hide regressions. A release can score three points higher overall while the one case that matters most, a canary in a reply or a refund the policy forbids, now fails. So read the **case-level diff** first: which cases are **fixed**, which are **broken**, which are unchanged. Read the broken ones before anything else.
+
+Then set a **gate** for each suite:
+
+- **Hard gate**: any new failure blocks the release. For security, isolation and authorization. A leak isn't averaged away.
+- **Soft gate**: no category may drop by more than an agreed amount. For quality suites, where a little noise is normal and a category that falls is not.
+- **Report only**: shown, never blocks. Average reply length is a number to watch, not a verdict.
+
+<EvalSample name="gate" />
+
+</Step>
+
+<Step kind="explain" title="Noise, speed and honesty">
+
+- Models vary between runs. Run uncertain cases several times and treat a case that **sometimes passes and sometimes fails as flaky**: rerun it or look into it, don't wave it through. A change within the noise is “test more”, not “ship”.
+- Run a fast subset on every pull request, and the full suite nightly or before each release.
+- **Pin the judge's version**, or a change in the judge looks like a change in your product.
+- **Add every bug you find to a suite**, so it can't come back.
+- After the release, keep watching production. Evaluating live traffic is the work of AI Observability, the next topic.
+
+</Step>
+
+<Step kind="game" title="Release Gate">
+
+<Game id="release-gate" />
+
+</Step>
+
+<Step kind="explain" title="What you can now say about Acme Assist">
+
+You started this topic with two questions: does it still work, and can someone make it misbehave? Now each has a test, the tests run on every change, and a gate decides. The measured parts are checked in code, the judge is checked too, and the defences are in the tool layer, the data layer and the context, not only in a prompt.
+
+None of it is finished the day you ship. New attacks appear, and your product changes. That is why the suites live in version control and get a new case for every bug.
+
+</Step>
+
+<Step kind="check" title="The order of a release">
+
+<Check
+  type="order"
+  question="Put a release in order, from the change to the weeks after."
+  items={["Make the change", "Run the fast suite", "Read the case-level diffs", "Check the gates", "Run the full suite", "Release", "Watch production"]}
+  why="The fast suite catches the obvious early, and the diff and the gates decide. The full suite is the last check before release, and production is where the watching continues."
+/>
+
+</Step>
+
+<Step kind="check" title="The average went up">
+
+<Check
+  type="mcq"
+  question="A release raises the average score, but one security case that passed before now fails. What happens?"
+  options={[
+    { text: "It is blocked: security failures are hard gates", why: "Right. A new failure in a hard-gated suite blocks the release, however good the average looks." },
+    { text: "It ships: the average went up", why: "An average can hide the one case that matters." },
+    { text: "It ships once the failing case is removed from the suite", why: "Deleting a failing test is hiding the bug." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Two out of three">
+
+<Check
+  type="mcq"
+  question="A case passes 2 of its 3 runs. What do you do?"
+  options={[
+    { text: "Treat it as flaky: rerun it or investigate before shipping", why: "Right. A result that comes and goes isn't evidence yet." },
+    { text: "Count it as a pass, since most runs passed", why: "That hides noise as success." },
+    { text: "Count it as a fail and move on", why: "It isn't certain either way: find out why it varies." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Regression testing", definition: "Re-running your evals after every change to catch anything that got worse." },
+    { term: "Case-level diff", definition: "A list of which cases are fixed, broken or unchanged between two versions." },
+    { term: "Release gate", definition: "A rule per suite that decides whether a release may go out: hard, soft or report only." },
+    { term: "Flaky test", definition: "A case that sometimes passes and sometimes fails on the same version." },
+    { term: "Baseline", definition: "The current version that a candidate is compared against." },
+  ]}
+/>
+
+</Step>

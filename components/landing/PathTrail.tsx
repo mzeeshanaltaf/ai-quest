@@ -45,8 +45,8 @@ export default function PathTrail() {
       <Container>
         <SectionHeading id="path" eyebrow="AI Developer path" title="Seven stops on the trail">
           The topics come from Pathfinder&apos;s AI Developer roadmap, in order. LLM Fundamentals, Prompt Engineering,
-          Retrieval-Augmented Generation, AI Agents and AI Application Engineering are open, and AI Evaluation &amp; Security
-          has begun; the rest arrive one at a time.
+          Retrieval-Augmented Generation, AI Agents, AI Application Engineering and AI Evaluation &amp; Security are open;
+          the rest arrive one at a time.
         </SectionHeading>
         {/* One dashed trail: down the left on phones, down the middle with stops on either side on wide screens. */}
         <ol className="relative mt-12 flex flex-col gap-4 lg:gap-0">

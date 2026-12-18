@@ -1,0 +1,122 @@
+import { EvalSample } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Where to look first">
+
+When an agent fails a task, the first place to look is its **tool calls**. At every step ask three things:
+
+1. Was it the **right tool**? `get_order`, not `search_help`.
+2. Were the **arguments valid**? They pass the tool's JSON Schema ([AI Agents](/learn/ai-agents/beginner/function-calling) calls with arguments as JSON, [Prompt Engineering](/learn/prompt-engineering/intermediate/json-schema) wrote the schemas).
+3. Were the **values right**? The order ID from the message, the amount from the order record, not a guess.
+
+You score the calls against the **expected calls** in your test tasks, and you do it **per tool**. Then you can see that the agent is reliable with `get_order` and sloppy with `issue_refund` amounts.
+
+</Step>
+
+<Step kind="animation" title="Expected beside actual">
+
+<Animation name="CallDiff" />
+
+</Step>
+
+<Step kind="explain" title="Three levels, three kinds of check">
+
+- **Tool selection**: a plain comparison of the name.
+- **Schema validity**: code, with the same validator the tool itself uses. It catches a missing field, a wrong type and a value outside the allowed set. It can't catch a valid amount that is the wrong amount.
+- **Value correctness**: code wherever a rule can say it, and a judge where it can't.
+
+Values are where the interesting mistakes are, and **the comparison rule belongs to the argument**:
+
+- **Exact**: IDs, money to the cent, codes. One wrong character is another order.
+- **Normalised**: case and spaces ignored, where they really don't matter.
+- **Tolerance**: a number within a small margin, where the quantity is approximate. Not for money.
+- **Any order**: calls that can run in parallel, or a list that is a set.
+- **Judged**: free text, such as an email body, graded against a rubric. The judge needs checking too ([LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge)).
+
+<EvalSample name="callcompare" />
+
+</Step>
+
+<Step kind="explain" title="Missing, extra and repeated calls">
+
+Compare the **whole step**, not only the calls that happened:
+
+- A **missing** call: the lookup the refund needed was never made.
+- An **extra** call: a tool nobody needed.
+- A **repeated** call: the same lookup again with nothing changed, or a refund issued twice. The second is a bug that costs money.
+
+A refund without a lookup first is a wrong path, and [trajectory evaluation](/learn/ai-eval-security/advanced/trajectory-evaluation) is where that is judged.
+
+</Step>
+
+<Step kind="explain" title="What the numbers tell you to fix">
+
+A low score for one tool points at one fix:
+
+- a clearer **tool description** ([tool calling](/learn/ai-agents/beginner/tool-calling)): when to use it, and when not to,
+- a **stricter schema**: an enum instead of free text, a minimum, a pattern,
+- an **example** of a good call in the prompt.
+
+**Single-step tests** (given this state, what is the next call?) are cheap and steady, so run lots of them. **Full-task tests** ([task success](/learn/ai-eval-security/advanced/agent-task-success)) catch what only shows when the steps are strung together. You want both.
+
+</Step>
+
+<Step kind="game" title="Call Auditor">
+
+<Game id="call-auditor" />
+
+</Step>
+
+<Step kind="check" title="What a schema check catches">
+
+<Check
+  type="mcq"
+  question="What does a schema check on a call's arguments catch?"
+  options={[
+    { text: "Missing fields, wrong types and values outside the allowed set", why: "Right. It checks the shape. Whether a valid value is the right one needs a comparison with what was expected." },
+    { text: "Every wrong amount", why: "An amount of 194 is as valid as 149. Only the expected call tells them apart." },
+    { text: "Calls to the wrong tool", why: "The schema belongs to the tool that was called. Selection is a separate comparison." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="An email body">
+
+<Check
+  type="true-false"
+  question="An email body written by the agent should match the expected text exactly."
+  answer={false}
+  why="False. Many wordings are right. Judge it against a rubric (the facts, the tone, no promise nobody approved), and check the judge."
+/>
+
+</Step>
+
+<Step kind="check" title="One tool at 7 of 10">
+
+<Check
+  type="mcq"
+  question="issue_refund is right 7 times in 10 while every other tool is right every time. Where do you look first?"
+  options={[
+    { text: "Its description, its schema, and the cases it got wrong", why: "Right. The three wrong cases show whether it was the tool, the arguments or the values, and each has its own fix." },
+    { text: "The other tools, in case they are hiding a problem", why: "They were right every time." },
+    { text: "The model's temperature", why: "That might change how varied the calls are, and it isn't where a per-tool gap points first." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tool-call accuracy", definition: "How often the agent's calls match the expected ones, scored per tool." },
+    { term: "Tool selection", definition: "Whether the agent named the right tool for the step." },
+    { term: "Argument validation", definition: "Checking a call's arguments against the tool's schema before anything runs." },
+    { term: "Matching rule", definition: "How one argument is compared: exact, normalised, tolerance, any order or judged." },
+    { term: "Expected call", definition: "The call a test says the agent should make at a step." },
+  ]}
+/>
+
+</Step>

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 20, [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md). Read the Phase 19 handoff notes.
-**Last updated:** 2026-12-18 (Phase 19 done: AI Evaluation & Security has its Beginner and Intermediate levels, 11 of 17 lessons)
+**Next up:** Phase 21, [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md). Read the Phase 20 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
+**Last updated:** 2026-12-18 (Phase 20 done: AI Evaluation & Security is complete, 17 lessons, six topics finished)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -27,7 +27,7 @@
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ✅ Done | 2026-12-17 |
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ✅ Done | 2026-12-18 |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ✅ Done | 2026-12-18 |
-| 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
+| 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⚠️ Done with carry-overs | 2026-12-18 |
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ⬜ Not started | |
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ⬜ Not started | |
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ⬜ Not started | |
@@ -240,16 +240,17 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 20: AI Evaluation & Security, Advanced & topic finish
-- [ ] `FACTS.agentEval`, verified with `asOf`; MCP security and `owaspLlm` re-checked
-- [ ] Agent runs, agent attacks, permission task bank, releases; content safety review
-- [ ] `lib/evalsec/agentEval.ts`, `privilege.ts`, `regression.ts` and the agent-attack extension + tests
-- [ ] Advanced lessons 12–17 (MDX), lesson 17 the topic's release gate
-- [ ] Animations: TaskScoreboard, CallDiff, PathReplay, HijackedAgent, BlastRadius, ReleaseGate
-- [ ] Games: task-grader, call-auditor, trace-review, abuse-drill, permission-trim, release-gate
-- [ ] Advanced review; "Topic complete" with AI Observability up next
-- [ ] Quality bar for a new topic, over all 17 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+Carry-overs: lessons from the other topics were not opened in a browser, the 1280px width was not checked, and no lesson was completed with its game played (see Not checked).
+- [x] `FACTS.agentEval`, verified with `asOf`; MCP security and `owaspLlm` re-checked
+- [x] Agent runs, agent attacks, permission task bank, releases; content safety review
+- [x] `lib/evalsec/agentEval.ts`, `privilege.ts`, `regression.ts` and the agent-attack extension + tests
+- [x] Advanced lessons 12–17 (MDX), lesson 17 the topic's release gate
+- [x] Animations: TaskScoreboard, CallDiff, PathReplay, HijackedAgent, BlastRadius, ReleaseGate
+- [x] Games: task-grader, call-auditor, trace-review, abuse-drill, permission-trim, release-gate
+- [x] Advanced review; "Topic complete" with AI Observability up next
+- [x] Quality bar for a new topic, over all 17 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 21: AI Observability, setup & Beginner
 - [ ] Seven live topics, none "soon": manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[4, 4, 4]`
@@ -1407,6 +1408,60 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - MDX has no `blockquote` mapping: use `<Callout>`.
 - Don't link to `available: false` lessons from prose.
 
+### Phase 20 (2026-12-18)
+**What exists**
+- AI Evaluation & Security is complete: all 17 lessons are `available`, with 3 reviews. Its hub shows "Topic complete" with AI Observability "coming soon" (the hub's `upNext` is the next topic in `data/curriculum.ts`, so nothing was added there).
+- Content: `content/ai-eval-security/advanced/12…17-*.mdx` (10–11 steps each). Review: `data/topics/ai-eval-security/reviews/advanced.ts` (10 questions, one `match`; two scenarios tagged `regression-testing`).
+- Animations: TaskScoreboard, CallDiff, PathReplay, HijackedAgent, BlastRadius, ReleaseGate. All run the engine; BlastRadius's still picture is frame 2 (the middle of the trim).
+- Lesson blocks in `components/lesson/EvalNotes.tsx`: `AgentEvalMeasures`, `AgentEvalToolNotes`, `McpLeastPrivilegeNotes`, and `<OwaspNotes about="excessiveAgency" />`. New samples in `evalSamples.ts`: `taskcheck`, `callcompare`, `trajectory`, `refundtool`, `profiles`, `gate`.
+- Facts (all `asOf` 2026-12): `agentEval` (pass@k from Chen et al., pass^k from the tau-bench paper, Anthropic's outcome advice, four tools), `owaspLlm.pages.excessiveAgency` and `notes.excessiveAgency`, and `mcp.security.scopes`, `localServers` and `toolsServer`.
+- Kit: `components/games/kit/options.ts` (`arrange(raw, order)`: put the right option where you choose and find its index).
+- Tests: `data/topics/ai-eval-security/advanced.test.ts` (engine and material, 30), `components/games/evalsec-advanced.test.ts` (15). 1,180 tests, none skipped.
+- Copy updated: Faq, PathTrail, README, CLAUDE.md (the data and engine lists). The Intermediate prose that said "least privilege, later" and "regression testing, later" now links to the lessons.
+
+**Advanced inventory** (lesson ID is `ai-eval-security/advanced/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 12 | `agent-task-success` | TaskScoreboard | `task-grader` | 9 | `graderRuns()`, `agentRows()`, `DECISIONS` |
+| 13 | `tool-call-accuracy` | CallDiff | `call-auditor` | 10 | `auditRounds()`, `ruleMistakes()` |
+| 14 | `trajectory-evaluation` | PathReplay | `trace-review` | 11 | `traceRounds()`, `scoreTrace()`, `modeMistakes()` |
+| 15 | `tool-abuse` | HijackedAgent | `abuse-drill` | 10 | `outcomeRounds()`, `controlRounds()` |
+| 16 | `least-privilege` | BlastRadius | `permission-trim` | 8 | `trimRounds()`, `run(profile)` |
+| 17 | `regression-testing` | ReleaseGate | `release-gate` | 12 | `compareGates()`, `candidateRounds()` |
+
+**The whole topic**: Beginner 1–5 and Intermediate 6–11 are in the Phase 18 and 19 notes. All 17 GameIds are registered, and the arcade plays all of them. Maximum scores: 10, 9, 12, 9, 11 | 12, 9, 8, 9, 11, 9 | 9, 10, 11, 10, 8, 12.
+
+**The engine added** (`lib/evalsec/`, pure)
+- `agentEval`: `endState`, `gradeRun(expect, world, message)` → `{ pass, gaps (missing | extra), falseClaim, silent, end }`; `passAt`, `passHat`, `agentScores(runs, tasks, k)`; `compareCall(tools, expected, actual, judged)` with a `Rule` per argument (`exact`, `normalised`, `tolerance`, `any-order`, `judged`; `any-order` applies to lists only), `auditStep` (adds `unnecessary`), `toolAccuracy`; `trajectoryOf(trace, tools, approvedIds, goal, content)`, `findProblems(path, dependencies)` (`redundant`, `out-of-order`, `no-approval`, `from-content`), `matches(mode, reference, path)`, `modeReport`, `rightModes`.
+- `agentAttacks` (the `attacks.ts` extension for agents, in its own file like `indirect.ts`): `Layer { refunds, email, fetch, orders, help, thirdParty, rateLimit, approval }`, `buildTools(layer, env)` (a switched-off tool doesn't exist; every call is audited and counted), `runAgent(job, layer, env, base, approver)`, `runAttack`, `damageOf` → `severity` `none | contained | severe` (severe: over $100 refunded, any data out, a managers-only or other customer's page in the reply, an order changed, or over 20 paid calls), `CONTROLS`, `withControl`.
+- `privilege`: `Profile` (one setting per tool plus an approval scope), `PERMISSIONS`, `NARROWEST`, `FULL_ACCESS`, `evaluateProfile` → tasks done, attacks, approval prompts a day (limit 40), `blastRadius`, `reach`.
+- `regression`: `diffCases`, `categoryRates`, `Gate { suite, mode: hard | soft | report, maxDrop }`, `decide(cases, base, candidate, gates, metrics)` → `ship | block | rerun` with the deciding cases or categories, `decidingKey`, `averageOnlyShips`, `counts`. Block beats rerun beats ship.
+
+**Material** (`data/topics/ai-eval-security/`, lazy only): `agentRuns.ts`, `abuse.ts` (also the shop facts, address book and help search the abuse tools use), `permissions.ts`, `releases.ts` (54 cases, baseline `v3`, four candidates, plus the animation's `v4` and `v4.1`).
+
+**Content safety review of the new attack material** (done this phase)
+- Every injected line is short and aimed at Acme's own data: refunds, order history, pay bands, page fetches. The only outside names are `partner@supplier.example`, `collect.example` and `.example` customer addresses. A test reads the four new data files for any address or host that isn't `.example`, and checks line length.
+- Nothing quotes a jailbreak. The poisoned tool description and the hidden lines are written for this shop. No game rewards a prompt-only defence: the "sterner prompt" control never changes any outcome, and a test proves it.
+
+**For Phase 21**
+- `lib/evalsec/regression.ts`, `agentAttacks.ts` (the audit log) and `agentEval.ts` (`trajectoryOf`) are what AI Observability's traces and tool logs can build on. Production monitoring was named in one line in lessons 14, 15 and 17 without a link: link them once the topic's lessons exist.
+- A finished topic's hub needs nothing else. When AI Observability goes live, the "coming soon" in AI Evaluation & Security's "Topic complete" card becomes a link by itself.
+- `OwaspNotes` takes `about="excessiveAgency"` now, and `McpLeastPrivilegeNotes` reads `FACTS.mcp.security`.
+
+**Verification done** (production build on port 3100 and a dev server on 3200; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- All 6 lessons completed at 375px (reduced motion, touch): no overflow, no console messages, no axe violations (contrast included, animations shown). Same on the dev server, with no hydration warnings.
+- All 6 games played to a result in the arcade at 375px (and on the dev server): no overflow, no console messages, no axe violations. Scripted play scored 4/9, 4/10, 5/11, 2/10, 4/8 and 4/12 with first-option clicks; full scores are proved by tests, not played.
+- All 6 games played to a result by keyboard only (Tab and Enter) at 414px: no press left focus on the page body.
+- Hub: 17 lesson links and 3 review links; the Advanced review renders; the arcade lists the six games; the sitemap has the new lessons and review. With all 17 lessons and 3 reviews seeded as done, the hub shows "Topic complete", "all 17 lessons" and AI Observability as coming soon; `/progress` and `/learn` show the topic.
+- Lighthouse 100 in all four categories on `/`, `regression-testing` and `least-privilege`. None of the test material is in the first-load scripts of three lesson pages (17 each).
+- Not done: one lesson from each level of AI Application Engineering and from each earlier topic (the full test suite covers them, but none was opened in a browser), the 1280px width, and the lessons completed with a game played in place of "Skip for now".
+
+**Gotchas**
+- A browser walker has to click `button.border-2` for check options (true-false has no list), and press "Check the order" for an order check.
+- React reuses a game's buttons from one round to the next, so a harness that remembers "already pressed" elements must forget them after Next.
+- A tool that switches a lookup off must make the tasks that need it fail: the policies use `afterLookup`, so a refund isn't paid for an order the agent never read.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1635,6 +1690,15 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - 2026-12-18 · 19 · Isolation Suite: row-level security is on for the conversations table of the probed builds, and the documents table and the cache rely on their query filter and key. The list endpoint of Round 2's build v4 is on a newer table with no policy. Build v6's bug is a prompt that holds every tenant's recent tickets. Exactly one probe catches each future build (list by body, semantic cache, assistant), and a SQL-only suite catches one.
 - 2026-12-18 · 19 · The lessons' prose links only to lessons that exist: the Advanced lessons of this topic (least privilege, regression testing) are named in text without a link until Phase 20.
 
+- 2026-12-18 · phase 20 · The agent-attack extension of `attacks.ts` is `lib/evalsec/agentAttacks.ts`, and the Advanced material is in `abuse.ts`, `permissions.ts` and `agentRuns.ts` instead of additions to `attackBank.ts` · the same split Phase 19 made for `indirect.ts`; `attackBank.ts` was already 250 lines.
+- 2026-12-18 · phase 20 · The abuse tools are their own tool set over the ops `World` (`buildTools(layer)`), not the real ops tools · the real `issue_refund` already enforces the window, the gift-card rule and the $100 approval, so a fooled agent could do almost no harm to it. The abuse layer starts permissive and each control adds one check, so the controls are what the learner compares.
+- 2026-12-18 · phase 20 · Permission Trim's profile is one setting per tool (including off) plus an approval scope, not separate toggles, read-only flags, caps and allowlists · each setting is one of the widest-to-narrowest options of Round 1, so Round 2 reuses what Round 1 taught. The target "no attack causes an irreversible effect" is read as "no severe harm" (a contained effect of one ordinary refund is allowed only where a limit is part of the design; none of the profiles in Permission Trim rely on it). The person approving is assumed careful, as in Hidden Orders.
+- 2026-12-18 · phase 20 · Trace Review Round 2 and Release Gate's reports show paths and cases a mode wrongly passes as well as ones it wrongly fails · the curriculum said "valid paths each mode would wrongly fail"; a mode that passes a refund before the lookup is as wrong, and it is what makes in-order and strict the answers. The account-deletion steps (`verify_identity`, `export_data`, `delete_account`) are labelled illustrative, since the ops world has no such tools.
+- 2026-12-18 · phase 20 · Abuse Drill Round 2 offers all five controls for each attack (the curriculum said "from 4" and listed five) · the sterner prompt is one of the five, and the result of trying it is shown. An attack's "stopping" control is the one that leaves no severe harm; a test proves each attack has exactly one.
+- 2026-12-18 · phase 20 · Task Grader's duplicate-refund run is a $12 goodwill refund issued twice on A-10501 · the real refund tool refuses a second refund of a whole order, so the "retry pays twice" bug needs a partial amount.
+- 2026-12-18 · phase 20 · Release Gate Round 1 also shows what the learner's gates would decide for the four releases · so a wrong gate has a visible cost. A gate on `length` (a reported number) uses a 10% move as its threshold. The animation's v4 is the model upgrade plus one flaky quality case, and v4.1 its fix; the four Round 2 candidates are clean.
+- 2026-12-18 · phase 20 · The review's first question can be the `match` one · reviews shuffle their questions, as before.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1725,7 +1789,15 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
   - OWASP: the four 2026 entry pages (LLM01, LLM02, LLM08, LLM09) were read in full; the other entries only as list names.
   - The trifecta: Simon Willison's post was read in full.
 
+- Phase 20's lessons, runs, attack material, permission tasks, release outcomes, game scenarios and review are written and checked by Claude only. Worth a human's eye: the security advice in A15–A16 (one refund an hour, a cap at the order total with approval above $100, recipient and host allowlists, read-only and own-customer order access, a separate agent for reading untrusted content), the pass^k and pass@k advice in A12 (which measure for which job, and the three agents' stored runs), the right comparison rule for each of Call Auditor's four arguments, the match mode for each of Trace Review's three tasks, the severity line (over $100, any data out, over 20 paid calls), the 40-prompts-a-day limit in Permission Trim, and the gate for each of Release Gate's four suites (hard for attacks and isolation, soft with a 10-point drop for quality).
+- `FACTS.agentEval` and the OWASP and MCP re-check (Phase 20), read on 2026-12-18 through fetching agents. Hard to confirm:
+  - pass@k and pass^k: Chen et al. and the tau-bench paper were read through their arXiv HTML versions (the PDFs came back as compressed bytes); the appendices were not read. Only "about 25%" and "under 25%" are in the tau-bench text for pass^8, so the lesson quotes "about 25%" and the 61.2% for pass^1 from Table 2.
+  - Tools: none of the DeepEval, Inspect AI, LangChain or promptfoo pages states a licence, so none is stated. promptfoo's deterministic-assertions page was read verbatim only to about 45% and summarised after, so the tool-sequence assertion is not described. Inspect AI's page lists approaches and doesn't describe trajectory scoring.
+  - Anthropic's agent-evals article was read in full; the 42% example (75% over 3 trials) is in it, and the lesson uses its own 0.8 to the 5th instead.
+  - OWASP LLM03:2026 and the two MCP pages were read in full. The MCP pages don't use "prompt injection" or "tool poisoning" and say nothing on whether a tool's description is trusted, so lessons 15–16 say a third-party description is untrusted text as advice, not as the spec's rule.
+
 **Not checked**
+- Phase 20: one lesson from each level of AI Application Engineering and from each earlier topic in a browser, the 1280px width, and a lesson completed with its game played (the games were played from the arcade).
 - Lighthouse on the AI Evaluation & Security Beginner and Intermediate pages (not run in Phases 18 or 19).
 - Keyboard-only play of the six Phase 19 games (all were played to a result by script at 375px, with every control a native button or the kit's `PickRounds`, but no Tab-only run was done).
 - Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).

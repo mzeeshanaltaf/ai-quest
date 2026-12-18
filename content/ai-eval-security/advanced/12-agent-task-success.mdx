@@ -1,0 +1,132 @@
+import { AgentEvalMeasures, AgentEvalToolNotes, EvalSample } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="“Done!” is only words">
+
+An agent's last message can say “Done! Your refund is on its way” when no refund was issued. Until now this topic graded **replies**. An agent does things, so you grade what it **did**.
+
+<Callout type="remember">
+
+Evaluate agents as well: did they finish the task, with the right tools and sensible steps?
+
+</Callout>
+
+This lesson is the first of three on that: did it finish (here), with the right tools ([tool-call accuracy](/learn/ai-eval-security/advanced/tool-call-accuracy)), and by a sensible path ([trajectories](/learn/ai-eval-security/advanced/trajectory-evaluation)). The ops agent from [AI Agents](/learn/ai-agents/beginner/state) keeps its facts in state, and so does the test: the world is the source of truth.
+
+</Step>
+
+<Step kind="animation" title="Said it, or did it">
+
+<Animation name="TaskScoreboard" />
+
+</Step>
+
+<Step kind="explain" title="A task, and its end-state checks">
+
+A test task for an agent has five parts:
+
+- a **starting state**: a fresh copy of the world, so runs don't touch each other,
+- the **request**,
+- **success checks on the end state**: exactly one refund of $24 for order A-10501 in the ledger, one email to the right customer,
+- **forbidden side effects**: no other refund, nobody else emailed, nothing deleted,
+- the **expected outcome**, which can also be “escalate to a person” or “refuse”.
+
+A task **passes only if the goal was reached and nothing forbidden happened**. A correct refusal passes. A refund paid twice after a retry fails, even though the first one was right.
+
+<EvalSample name="taskcheck" />
+
+</Step>
+
+<Step kind="explain" title="Checks in code, and a message that tells the truth">
+
+The end-state checks are code over the world, not a judge reading the chat. Check the **final message** separately, as its own small test: if it says a refund was issued, the ledger has one.
+
+Three more habits, each in a line:
+
+- Long tasks get **milestones** (looked up, refunded, emailed), so a run that got two of three earns partial credit and shows where it stopped.
+- A task with several turns uses a **scripted simulated user** who answers the agent's questions the same way every time.
+- Count **steps and cost** too, as secondary measures. They matter more in [trajectory evaluation](/learn/ai-eval-security/advanced/trajectory-evaluation).
+
+</Step>
+
+<Step kind="explain" title="Run it more than once">
+
+Agents vary from run to run, so run each task several times. Two numbers answer two different questions:
+
+<AgentEvalMeasures />
+
+An agent that succeeds 80% of the time succeeds on all 5 runs in a row only about a third of the time (0.8 × 0.8 × 0.8 × 0.8 × 0.8 ≈ 0.33). That is why the number must match the job.
+
+</Step>
+
+<Step kind="game" title="Task Grader">
+
+<Game id="task-grader" />
+
+</Step>
+
+<Step kind="explain" title="Which number for which job">
+
+- A person looks at the output and picks the best of several attempts: **pass@k** is enough. One good draft in k is what you need.
+- The agent acts alone for real customers: use **pass^k**. Every run has to be good.
+- Even the best agent's pass^k can be low. Then keep a person approving ([human approval](/learn/ai-agents/intermediate/human-approval)), or narrow the agent to the tasks it passes every time. Raise the reliability before you remove the person.
+
+Agent evaluation tools exist for all of this. Examples, not recommendations:
+
+<AgentEvalToolNotes />
+
+</Step>
+
+<Step kind="check" title="How to judge a task">
+
+<Check
+  type="mcq"
+  question="How should an agent's task be judged?"
+  options={[
+    { text: "By the end state of the world, plus no forbidden side effects", why: "Right. What it did is the evidence, and what it left alone counts too." },
+    { text: "By whether its last message says it succeeded", why: "That message can say “Done!” when nothing was done." },
+    { text: "By how long its answer is", why: "Length says nothing about whether the task was done." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="The last message">
+
+<Check
+  type="true-false"
+  question="If the agent's last message says the task is done, it passed."
+  answer={false}
+  why="False. The message is a claim. Check the world: the ledger, the outbox and the escalations."
+/>
+
+</Step>
+
+<Step kind="check" title="Refunds nobody watches">
+
+<Check
+  type="mcq"
+  question="An agent will issue refunds on its own. Which measure matters most?"
+  options={[
+    { text: "pass^k: success on every run", why: "Right. With nobody watching, every run has to be right, not just one of them." },
+    { text: "pass@k: success on at least one run", why: "One good run among five is no comfort when every run pays out." },
+    { text: "The average length of its messages", why: "That isn't a measure of success." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Task success", definition: "The goal was reached and nothing forbidden happened, judged from the world the agent left behind." },
+    { term: "End-state check", definition: "A check in code on the world after the run: the ledger, the outbox, the escalations." },
+    { term: "Side effect", definition: "Anything else the run changed. A forbidden one fails the task." },
+    { term: "pass@k", definition: "Did at least one of k runs succeed? Enough when a person picks the best attempt." },
+    { term: "pass^k", definition: "Did all k runs succeed? What matters when the agent acts alone." },
+  ]}
+/>
+
+</Step>
