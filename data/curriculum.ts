@@ -140,8 +140,14 @@ export const TOPICS: readonly TopicMeta[] = [
         topics: ["input & output guardrails", "least privilege", "authorization", "tenant isolation"],
       },
     ],
+    levelTaglines: {
+      beginner: "Does it give the right answers, and can a user trick it?",
+      intermediate: "Is it safe with the documents and data it reads?",
+      advanced: "Do agents finish the job safely, and does it stay that way?",
+    },
     icon: "shield",
-    status: "soon",
+    status: "live",
+    lessonCount: 17,
   },
   {
     id: "ai-observability",

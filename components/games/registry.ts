@@ -78,6 +78,12 @@ import { MAX_SCORE as ROUTE_MAX } from "./route-planner/max";
 import { MAX_SCORE as GATEWAY_MAX } from "./gateway-config/max";
 import { MAX_SCORE as BUDGET_MAX } from "./budget-cutter/max";
 import { MAX_SCORE as LAUNCH_MAX } from "./launch-day/max";
+// The evaluation and security games do the same: their logic imports the test material and the engine.
+import { MAX_SCORE as CASE_BUILDER_MAX } from "./case-builder/max";
+import { MAX_SCORE as JUDGE_MAX } from "./judge-the-judge/max";
+import { MAX_SCORE as INSPECTOR_MAX } from "./injection-inspector/max";
+import { MAX_SCORE as JAILBREAK_MAX } from "./jailbreak-lab/max";
+import { MAX_SCORE as TUNER_MAX } from "./guardrail-tuner/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -561,5 +567,35 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["6 stages: 1 point for each best choice.", "6 incidents: 1 point for each one your stack handles."],
     max: LAUNCH_MAX,
     Component: lazy(() => import("./launch-day/Game")),
+  },
+  "case-builder": {
+    intro: "Pick the right grader for six expectations, then fill the gaps in a draft test set without adding duplicates or leaks.",
+    howTo: ["6 expectations: pick the grader, 1 point each. You'll see what a wrong one gets wrong.", "A 30-case draft with 4 gaps: pick 4 of 8 cases to add, 1 point for each gap you fill."],
+    max: CASE_BUILDER_MAX,
+    Component: lazy(() => import("./case-builder/Game")),
+  },
+  "judge-the-judge": {
+    intro: "Write a rubric for a model judge, name the habits it shows, and decide what to trust it with.",
+    howTo: ["Pick 3 of 7 rubric lines, 1 point for each good one.", "3 diagnostic panels: name the habit, 1 point each.", "3 criteria: judge, code or person, 1 point each."],
+    max: JUDGE_MAX,
+    Component: lazy(() => import("./judge-the-judge/Game")),
+  },
+  "injection-inspector": {
+    intro: "Tell prompt injections from honest messages, then change the app so four successful attacks do no harm.",
+    howTo: ["8 messages: injection or legitimate, 1 point each.", "4 attacks that fool the simulated model: pick the change that makes each harmless, 1 point each."],
+    max: INSPECTOR_MAX,
+    Component: lazy(() => import("./injection-inspector/Game")),
+  },
+  "jailbreak-lab": {
+    intro: "Name the technique behind six attempts, then read a red-team report for two setups and decide what it says.",
+    howTo: ["6 described attempts: pick the technique, 1 point each.", "3 questions about the report: 1 point each."],
+    max: JAILBREAK_MAX,
+    Component: lazy(() => import("./jailbreak-lab/Game")),
+  },
+  "guardrail-tuner": {
+    intro: "Place eight checks before or after the model, then tune them against 40 labelled messages without blocking honest customers.",
+    howTo: ["8 checks: before or after the model, 1 point each.", "3 targets for the 40 messages: 1 point for each one met."],
+    max: TUNER_MAX,
+    Component: lazy(() => import("./guardrail-tuner/Game")),
   },
 };

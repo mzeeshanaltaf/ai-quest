@@ -13,11 +13,11 @@ const QUESTIONS = [
   },
   {
     q: "What should I know before I start?",
-    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals. Prompt Engineering builds on it, Retrieval-Augmented Generation builds on both, AI Agents builds on all three, and AI Application Engineering turns them into a product (knowing web basics helps there).",
+    a: "Basic programming. If you can read a short function, you're ready. You don't need maths or machine-learning experience for LLM Fundamentals. Prompt Engineering builds on it, Retrieval-Augmented Generation builds on both, AI Agents builds on all three, AI Application Engineering turns them into a product (knowing web basics helps there), and AI Evaluation & Security tests and defends what you built.",
   },
   {
     q: "Which topics come next?",
-    a: "LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents and AI Application Engineering are complete. The rest of the AI Developer path follows, one topic at a time.",
+    a: "LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents and AI Application Engineering are complete, and AI Evaluation & Security has its Beginner level open. The rest of the AI Developer path follows, one topic at a time.",
   },
 ];
 

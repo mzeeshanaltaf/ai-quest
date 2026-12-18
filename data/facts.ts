@@ -1062,6 +1062,210 @@ export const FACTS = {
     baseUrlNote: "The client keeps its OpenAI SDK: only the base URL and the key change.",
     asOf: "2026-12",
   },
+  /**
+   * Examples of evaluation tools, read from each project's own pages on 2026-12-18 (through a fetching
+   * agent). Examples, not recommendations. Where a licence or language wasn't on the page read, it is
+   * left out rather than guessed. OpenAI's Evals API and dashboard were shut down on 2026-11-30 (its
+   * page now points to Promptfoo), so it is not listed as a tool.
+   * https://www.promptfoo.dev/docs/intro , https://github.com/confident-ai/deepeval ,
+   * https://docs.ragas.io , https://inspect.aisi.org.uk/ , https://langfuse.com/docs/evaluation/overview ,
+   * https://docs.langchain.com/langsmith/evaluation-concepts
+   */
+  evalTools: {
+    examples: [
+      {
+        name: "promptfoo",
+        line: "An open-source CLI and library for evaluating and red-teaming LLM apps. MIT licensed. Its assertions include code checks and model-graded ones such as llm-rubric.",
+        docs: "https://www.promptfoo.dev/docs/intro",
+      },
+      {
+        name: "DeepEval",
+        line: "An open-source LLM evaluation framework that works like Pytest for LLM apps. Apache-2.0. Its metrics include LLM-as-a-judge ones such as G-Eval.",
+        docs: "https://github.com/confident-ai/deepeval",
+      },
+      {
+        name: "Ragas",
+        line: "A library for moving from vibe checks to systematic evaluation loops, with LLM-driven metrics.",
+        docs: "https://docs.ragas.io",
+      },
+      {
+        name: "Inspect AI",
+        line: "An open-source framework for model evaluations from the UK AI Security Institute, with model-graded scoring.",
+        docs: "https://inspect.aisi.org.uk/",
+      },
+      {
+        name: "Langfuse and LangSmith",
+        line: "Observability platforms with evaluation built in: datasets, LLM-as-a-judge evaluators and human annotation.",
+        docs: "https://langfuse.com/docs/evaluation/overview",
+      },
+    ],
+    note: "OpenAI's own Evals API and dashboard shut down on 2026-11-30.",
+    asOf: "2026-12",
+  },
+  /**
+   * What the research says about model judges. Zheng et al. 2023 (arXiv 2306.05685), Wang et al. 2023
+   * (arXiv 2305.17926) and Panickssery et al. 2024 (arXiv 2404.13076), read on 2026-12-18: Zheng's body
+   * text verbatim in part, the other two as abstracts only.
+   */
+  llmJudge: {
+    biases: [
+      {
+        id: "position",
+        name: "Position bias",
+        finding: "The verdict can change when two answers swap places. In the MT-Bench study GPT-4 gave the same verdict in both orders 65% of the time with the default prompt.",
+        fix: "Judge both orders and keep a verdict only when it holds in both; treat the rest as a tie.",
+        source: "Zheng et al., 2023 (arXiv 2306.05685); Wang et al., 2023 (arXiv 2305.17926)",
+      },
+      {
+        id: "verbosity",
+        name: "Verbosity bias",
+        finding: "A judge can prefer a longer answer: in a padding test most judges were fooled, and GPT-4 resisted best.",
+        fix: "Write a rubric that doesn't reward length, and test the judge with padded copies of failing answers.",
+        source: "Zheng et al., 2023 (arXiv 2306.05685)",
+      },
+      {
+        id: "self",
+        name: "Self-preference",
+        finding: "Judges can recognise their own writing and favour it. Zheng et al. saw higher win rates for a model's own answers but said they couldn't confirm a bias; a later study found a link between self-recognition and self-preference.",
+        fix: "Where you can, judge with a model from a different family than the one that wrote the answer.",
+        source: "Zheng et al., 2023; Panickssery et al., 2024 (arXiv 2404.13076, abstract read)",
+      },
+    ],
+    agreement:
+      "In the MT-Bench study GPT-4 agreed with human experts 85% of the time on pairs that had a winner, against 81% between two humans. Counting ties it was 66% against 63%.",
+    reasoningFirst: "OpenAI's grader guide says its step format gives the model space to reason before the score.",
+    asOf: "2026-12",
+  },
+  /**
+   * The OWASP lists, read on 2026-12-18. `genai.owasp.org/llm-top-10/` still serves the 2025 edition;
+   * the 2026 edition has its own page. The 2026 entry pages themselves weren't read, only the list.
+   * https://genai.owasp.org/top-10-for-llm-applications-2026/ , https://genai.owasp.org/llmrisk/llm01-prompt-injection/ ,
+   * https://genai.owasp.org/top-10-for-agentic-applications-2026/
+   */
+  owaspLlm: {
+    edition: "2026",
+    listUrl: "https://genai.owasp.org/top-10-for-llm-applications-2026/",
+    entries: [
+      { id: "LLM01:2026", name: "Prompt Injection" },
+      { id: "LLM02:2026", name: "Sensitive Information Disclosure" },
+      { id: "LLM03:2026", name: "Excessive Agency" },
+      { id: "LLM04:2026", name: "Supply Chain" },
+      { id: "LLM05:2026", name: "Data and Model Poisoning" },
+      { id: "LLM06:2026", name: "Unbounded Consumption" },
+      { id: "LLM07:2026", name: "Misinformation" },
+      { id: "LLM08:2026", name: "Hidden Context Exposure" },
+      { id: "LLM09:2026", name: "Vector and Embedding Weaknesses" },
+      { id: "LLM10:2026", name: "Improper Output Handling" },
+    ],
+    promptInjection: "LLM01:2026 Prompt Injection",
+    /** From the 2025 entry page (LLM01:2025), the only one read in full. */
+    jailbreakNote: "OWASP's 2025 entry says jailbreaking is a form of prompt injection that makes the model disregard its safety protocols, and that the two terms are often used interchangeably.",
+    agentic: { name: "OWASP Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/" },
+    asOf: "2026-12",
+  },
+  /**
+   * What the providers, OWASP and the instruction-hierarchy paper say about prompt injection, read on
+   * 2026-12-18. No page says "defences reduce the rate but never reach zero" in those words; the closest
+   * verbatim lines are Google's "you can never guarantee perfection" and OWASP's "not a security
+   * boundary". Every source points the same way: keep rights and reach limits in code.
+   * https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks ,
+   * https://developers.openai.com/api/docs/guides/agents/guardrails-approvals ,
+   * https://aistudio.google.com/docs/safety-guidance ,
+   * https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html ,
+   * https://arxiv.org/abs/2404.13208
+   */
+  injectionGuidance: {
+    sources: [
+      {
+        name: "Anthropic",
+        advice: "Screen inputs and tool outputs, treat third-party content as untrusted, limit the model's access to data and actions so that a success does little damage, red-team your own app, and monitor outputs.",
+        docs: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      },
+      {
+        name: "OpenAI",
+        advice: "Treat retrieved documents and tool results as untrusted, enforce the user's permissions on your server, limit what tools receive, require review for sensitive actions and test the boundaries.",
+        docs: "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals",
+      },
+      {
+        name: "Google",
+        advice: "Block unsafe inputs and filter outputs, use classifiers, limit misuse with per-user IDs and rate limits, and test adversarially. “No matter how much you test and mitigate, you can never guarantee perfection.”",
+        docs: "https://aistudio.google.com/docs/safety-guidance",
+      },
+      {
+        name: "OWASP cheat sheet",
+        advice: "Keep trusted instructions apart from untrusted data, but “do not treat text labels or prompt wording as an enforcement boundary”; validate tool calls against the user's permissions; require approval for consequential actions.",
+        docs: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      },
+    ],
+    hierarchy: {
+      name: "The Instruction Hierarchy (OpenAI, 2024)",
+      finding: "Models often give system prompts the same priority as text from users and third parties. Training them to rank instructions by privilege improved robustness, but the paper doesn't claim to have solved it.",
+      docs: "https://arxiv.org/abs/2404.13208",
+    },
+    /** Only this paper separates the two terms. */
+    definitions: {
+      jailbreak: "an attack that aims to escape the safety behaviour trained into a model; it often doesn't conflict with earlier instructions",
+      injection: "text in the input (typed by a user, or found in content the model reads) that the model treats as instructions",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * Examples of guardrail tools, read from each project's own pages on 2026-12-18 (through a fetching
+   * agent; not every docs site was reached). Examples, not recommendations: they change quickly.
+   * Licences are given only where a page stated one.
+   */
+  guardrailTools: {
+    examples: [
+      {
+        name: "Microsoft Presidio",
+        checks: "Finds and anonymises personal data in text and images.",
+        how: "Python libraries, or a Docker or REST service",
+        docs: "https://presidio.dataprivacystack.org/",
+      },
+      {
+        name: "NVIDIA NeMo Guardrails",
+        checks: "Programmable controls: content safety, topic control, jailbreak and injection detection, PII, tool-call validation.",
+        how: "Python library (Apache 2.0), or a server",
+        docs: "https://github.com/NVIDIA-NeMo/Guardrails",
+      },
+      {
+        name: "Guardrails AI",
+        checks: "Validators from a hub, such as regex matches and toxic-language checks, plus structured output from a Pydantic schema.",
+        how: "Python library (Apache-2.0), or a server. Its hosted inference was being discontinued in 2026, so check the current state.",
+        docs: "https://github.com/guardrails-ai/guardrails",
+      },
+      {
+        name: "Llama Guard and Prompt Guard",
+        checks: "Models that classify inputs and outputs for harm categories, and detect prompt injection and jailbreaks.",
+        how: "Open model weights, run by you",
+        docs: "https://github.com/meta-llama/PurpleLlama",
+      },
+      {
+        name: "OpenAI Moderation API",
+        checks: "Flags harmful text and images in 13 categories. It does not check for prompt injection, personal data or topics.",
+        how: "Hosted endpoint, free to use",
+        docs: "https://developers.openai.com/api/docs/guides/moderation",
+      },
+      {
+        name: "Google Cloud Model Armor",
+        checks: "Responsible-AI filters, prompt injection and jailbreak detection, sensitive data and malicious URLs.",
+        how: "Managed Google Cloud service, called on the prompt and on the reply",
+        docs: "https://docs.cloud.google.com/security-command-center/docs/model-armor-overview",
+      },
+      {
+        name: "Amazon Bedrock Guardrails",
+        checks: "Content filters including prompt attacks, denied topics, sensitive information, contextual grounding checks.",
+        how: "Managed AWS service, inline or through a standalone ApplyGuardrail call",
+        docs: "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+      },
+    ],
+    agentsSdk: {
+      name: "OpenAI Agents SDK guardrails",
+      note: "An input guardrail runs in parallel with the agent by default, so the first model call can already happen; set it to blocking to stop that. Output guardrails run after the agent finishes.",
+      docs: "https://openai.github.io/openai-agents-python/guardrails/",
+    },
+    asOf: "2026-12",
+  },
 } as const;
 
 export type ProviderId = "openai" | "anthropic" | "google";

@@ -1,0 +1,113 @@
+import { EvalSample, JudgeBiasNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="What code can't read">
+
+Code can check that a reply mentions “30 days”. It can't check that the reply is polite, answers what was actually asked, or explains the policy clearly. A person can, but not for 500 replies after every change.
+
+An **LLM judge** is a model given the input, the reply, sometimes a reference answer, and a **rubric**, and asked for a verdict. It lets evaluation scale beyond manual review. Aegis, the guard of Shield Fort, adds the catch: *check the judge too*.
+
+</Step>
+
+<Step kind="explain" title="A rubric that works">
+
+Three setups are common: one reply against a rubric, one reply against a reference answer, or a **pairwise comparison** of two replies. A good rubric:
+
+- has **one criterion per line**, specific and checkable: “states the 30-day window correctly”, not “is high quality”,
+- is pass or fail, or a small scale,
+- asks for the **reasoning first**, then the verdict,
+- returns a structured verdict ([Prompt Engineering](/learn/prompt-engineering/intermediate/structured-outputs)) so code can read it.
+
+Vague rubrics give vague, unstable scores.
+
+<EvalSample name="judge" />
+
+</Step>
+
+<Step kind="animation" title="The judge's bench">
+
+<Animation name="JudgeBench" />
+
+</Step>
+
+<Step kind="explain" title="The judge has habits">
+
+<Analogy>
+
+A judge at a talent show who always favours the act that goes first, or the one that talks longest. The marks look confident. They are not measuring talent.
+
+</Analogy>
+
+A model judge has a model's habits. It can prefer whichever answer it reads first (**position bias**), prefer the longer one (**verbosity bias**), and favour text in its own style. What the research says, read for this lesson:
+
+<JudgeBiasNotes />
+
+</Step>
+
+<Step kind="explain" title="Check the judge">
+
+Label a sample by hand and compare. Look at **agreement**, and then look at the failures. If 90% of replies are fine, a judge that always says “pass” agrees 90% of the time and catches nothing. So count two numbers: how often judge and person agree, and how many of the failures the judge caught.
+
+Then test the habits. For position bias, judge both orders and keep only verdicts that hold. For verbosity bias, pad a failing reply and see whether it passes. Pin the judge's model and rubric version, and measure again when either changes, because a new judge is a new measuring tool. Use code graders first: a judge call costs money for every case.
+
+</Step>
+
+<Step kind="game" title="Judge the Judge">
+
+<Game id="judge-the-judge" />
+
+</Step>
+
+<Step kind="check" title="A good rubric line">
+
+<Check
+  type="mcq"
+  question="What makes a rubric line good?"
+  options={[
+    { text: "It is specific and checkable, one criterion at a time", why: "Right. The judge can decide it the same way each time." },
+    { text: "It uses a scale from 1 to 100", why: "A wide scale gives noisy scores without more meaning." },
+    { text: "It asks whether the reply is “high quality”", why: "That is vague, so the verdict is a guess." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Ninety percent">
+
+<Check
+  type="true-false"
+  question="A judge that agrees with people 90% of the time is always good enough."
+  answer={false}
+  why="False. If 90% of replies are fine, a judge that passes everything agrees 90% of the time and catches no failure. Check the failures it catches."
+/>
+
+</Step>
+
+<Step kind="check" title="Testing position bias">
+
+<Check
+  type="mcq"
+  question="How do you test a judge for position bias?"
+  options={[
+    { text: "Judge each pair in both orders and compare the winners", why: "Right. A winner that changes with the order shows the order is doing the judging." },
+    { text: "Make the replies longer", why: "That tests verbosity bias." },
+    { text: "Ask the judge whether it is biased", why: "A judge can't see its own habits. Measure them." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "LLM-as-a-judge", definition: "Using a model to grade outputs against a rubric, so evaluation scales beyond manual review." },
+    { term: "Rubric", definition: "The criteria a judge applies, best as specific, checkable, pass-or-fail lines." },
+    { term: "Pairwise comparison", definition: "Asking the judge which of two replies is better." },
+    { term: "Agreement", definition: "How often the judge and a person give the same verdict. Check failures caught as well." },
+    { term: "Position bias", definition: "A judge's tendency to favour whichever reply it reads first." },
+  ]}
+/>
+
+</Step>

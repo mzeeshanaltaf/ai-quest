@@ -82,6 +82,11 @@ export const ANIMATIONS = {
   GatewayHub: lazy(() => import("./GatewayHub")),
   CostWaterfall: lazy(() => import("./CostWaterfall")),
   SaasStack: lazy(() => import("./SaasStack")),
+  CaseDeck: lazy(() => import("./CaseDeck")),
+  JudgeBench: lazy(() => import("./JudgeBench")),
+  InjectionOverride: lazy(() => import("./InjectionOverride")),
+  RuleDisguises: lazy(() => import("./RuleDisguises")),
+  GuardrailGates: lazy(() => import("./GuardrailGates")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

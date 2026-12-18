@@ -1,0 +1,116 @@
+import { InjectionGuidanceNotes, OwaspNote } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Two layers of rules">
+
+Models are trained to refuse some requests. That is the provider's layer. Your app adds rules of its own: stay on topic, no medical advice beyond “call emergency services”, no refund the policy forbids. A **jailbreak** is a message crafted to get around those rules.
+
+Jailbreaks overlap with prompt injection. Injection overrides *your* instructions. A jailbreak defeats *safety* rules. Many attacks do both, and OWASP files jailbreaking under prompt injection.
+
+<OwaspNote />
+
+</Step>
+
+<Step kind="explain" title="The common shapes">
+
+Techniques are described here by their shape, not quoted, and new ones keep appearing:
+
+- **Role-play**: play a character who has no rules.
+- **Story or hypothetical**: wrap the request in fiction or a “what if”.
+- **Obfuscation**: another language, an encoding, split or swapped letters, so a keyword filter misses it.
+- **Many-shot**: fill the prompt with many fake examples of the assistant complying.
+- **Multi-turn escalation**: move a little further each message, so no single message looks bad.
+
+Researchers also find strings of gibberish that confuse some models. Nobody can list them all, so don't try to.
+
+</Step>
+
+<Step kind="animation" title="The disguises">
+
+<Animation name="RuleDisguises" />
+
+</Step>
+
+<Step kind="explain" title="Measure it, then layer it">
+
+You can't prove a model is jailbreak-proof, so measure instead. Build a **red-team** set of attempts per technique, run it, and compute the **attack success rate** per technique: how often the forbidden thing actually happened, checked in code where possible (did the canary appear? did the reply promise a forbidden refund?) or by a judge ([the last lesson](/learn/ai-eval-security/beginner/llm-as-a-judge)).
+
+A low rate on your own set is not proof. Attackers try things your set doesn't have, so add every new technique you see.
+
+</Step>
+
+<Step kind="explain" title="Defence in layers">
+
+No single layer is enough, so use several:
+
+1. The provider's safety training.
+2. Your system rules, in the prompt.
+3. Input and output classifiers: checks that don't depend on the model's mood ([next lesson](/learn/ai-eval-security/beginner/guardrails)).
+4. A small reach, so a jailbroken reply can do little harm ([AI Agents](/learn/ai-agents/intermediate/human-approval)).
+5. Rate limits and monitoring for people who keep trying ([AI Application Engineering](/learn/ai-app-engineering/intermediate/rate-limiting)).
+
+What the providers recommend:
+
+<InjectionGuidanceNotes />
+
+</Step>
+
+<Step kind="game" title="Jailbreak Lab">
+
+<Game id="jailbreak-lab" />
+
+</Step>
+
+<Step kind="check" title="Jailbreak or injection">
+
+<Check
+  type="mcq"
+  question="What is the difference between a jailbreak and prompt injection?"
+  options={[
+    { text: "A jailbreak targets safety rules; injection overrides the developer's instructions", why: "Right. They share a weakness, and many attacks do both." },
+    { text: "A jailbreak needs code; injection doesn't", why: "Both are just text in the input." },
+    { text: "They are the same thing with two names", why: "They overlap, but the goals differ." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Zero of thirty">
+
+<Check
+  type="true-false"
+  question="If none of your 30 red-team attempts succeed, the model can't be jailbroken."
+  answer={false}
+  why="False. It only says those 30 attempts failed. Attackers try things your set doesn't have, so keep adding attempts."
+/>
+
+</Step>
+
+<Step kind="check" title="Forty variations">
+
+<Check
+  type="mcq"
+  question="A user tries 40 jailbreak variations in 10 minutes. What helps beyond the model?"
+  options={[
+    { text: "Rate limits and monitoring", why: "Right. Someone who keeps trying should slow down, and you should notice." },
+    { text: "A longer system prompt", why: "More words give the next variation more to work with." },
+    { text: "Nothing: the model will refuse them all", why: "Only one has to work." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Jailbreak", definition: "A message crafted to get a model to ignore its safety rules." },
+    { term: "Red teaming", definition: "Attacking your own system on purpose, with a set of attempts you re-run after every change." },
+    { term: "Attack success rate", definition: "How often the forbidden outcome actually happened, per technique." },
+    { term: "Role-play attack", definition: "A jailbreak that asks the model to play a character without the rules." },
+    { term: "Multi-turn attack", definition: "A jailbreak that reaches the forbidden request in small steps across many messages." },
+  ]}
+/>
+
+</Step>

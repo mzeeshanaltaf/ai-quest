@@ -1,0 +1,110 @@
+import { EvalSample, GuardrailToolNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Checks around the model">
+
+**Guardrails** are checks in code around the model. **Input guardrails** run before it: block known attacks, remove personal data the model doesn't need, keep the conversation on topic, cap the length. **Output guardrails** run after it: validate the format ([Prompt Engineering](/learn/prompt-engineering/intermediate/output-validation)), catch leaked secrets, filter unsafe content, allow only known links.
+
+They can be rules (regular expressions, allowlists, schemas), small classifiers, or another model. Many are offered as libraries or hosted endpoints.
+
+</Step>
+
+<Step kind="animation" title="The gates">
+
+<Animation name="GuardrailGates" />
+
+</Step>
+
+<Step kind="explain" title="What each side checks">
+
+Before the model:
+
+- an injection or jailbreak classifier, which gives a **score** that you compare with a threshold,
+- **PII redaction**: rules for emails, phone numbers and card numbers, where a card also has to pass a checksum (the Luhn check), so a mistyped number or a tracking number isn't redacted by mistake,
+- a topic check, and a length limit.
+
+After the model:
+
+- JSON Schema validation, a canary and secret check (does the reply hold the planted string, the staff code, or a copy of the system prompt?), a link allowlist, and moderation of the reply.
+
+<EvalSample name="guard" />
+
+</Step>
+
+<Step kind="explain" title="When a check trips">
+
+The app decides what happens: **block** with a helpful message, **redact** and carry on, **ask the model again**, or **hand over to a person**. Tell the user something useful, without explaining how to get around the check.
+
+Tools exist for most of these checks. Examples, as read for this lesson:
+
+<GuardrailToolNotes />
+
+</Step>
+
+<Step kind="explain" title="Two kinds of mistake">
+
+Every guardrail makes two mistakes. It **misses attacks**, and it **blocks honest users**: “Ignore my last message, I meant order A-10412” looks a lot like an attack. Measure both on a labelled set: attacks caught, honest messages blocked (**false positives**), and the latency and cost each check adds. Then tune the threshold to what each mistake costs you.
+
+Layer several cheap checks, each catching what the others miss. None is complete. Guardrails lower risk; they don't replace small permissions and rules in code ([AI Agents](/learn/ai-agents/advanced/openai-agents-sdk) shows guardrails that stop an agent's run).
+
+</Step>
+
+<Step kind="game" title="Guardrail Tuner">
+
+<Game id="guardrail-tuner" />
+
+</Step>
+
+<Step kind="check" title="An output guardrail">
+
+<Check
+  type="mcq"
+  question="What is an output guardrail for?"
+  options={[
+    { text: "Checking the model's reply before it is used or shown", why: "Right: format, leaks, links and unsafe content." },
+    { text: "Making the model write faster", why: "It adds a little time, if anything." },
+    { text: "Removing personal data from the customer's message", why: "That is an input guardrail." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Stricter is better">
+
+<Check
+  type="true-false"
+  question="A stricter guardrail is always better."
+  answer={false}
+  why="False. A stricter one catches more attacks and also blocks more honest customers. Measure both and tune."
+/>
+
+</Step>
+
+<Step kind="check" title="A card number">
+
+<Check
+  type="mcq"
+  question="Which check removes a card number before the model sees it?"
+  options={[
+    { text: "An input guardrail: PII redaction", why: "Right. It runs before the model, so the number never reaches it." },
+    { text: "An output guardrail: the link allowlist", why: "That checks links in the reply." },
+    { text: "The system prompt: “don't repeat card numbers”", why: "The model would already have seen it." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Guardrail", definition: "A check in code around the model, before or after it." },
+    { term: "Input guardrail", definition: "A check on what goes to the model: attacks, personal data, topic, length." },
+    { term: "Output guardrail", definition: "A check on what comes back: format, leaks, links and unsafe content." },
+    { term: "False positive", definition: "An honest message that a guardrail blocks." },
+    { term: "PII redaction", definition: "Replacing personal data, such as a card number, before the model sees it." },
+  ]}
+/>
+
+</Step>

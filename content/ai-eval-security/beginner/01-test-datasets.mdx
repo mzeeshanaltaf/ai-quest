@@ -1,0 +1,129 @@
+import { EvalSample, EvalToolNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Three questions by hand">
+
+Welcome to Shield Fort. Before every release Acme Assist's team asks two questions: *does it still work?* and *can someone make it misbehave?* This level starts with the first.
+
+“Is the new prompt better?” can't be answered by trying three questions by hand. The next three might go the other way, and you will never try the same three again. A **test dataset** fixes that: a set of example inputs, each with what a good reply must do, run every time and scored.
+
+</Step>
+
+<Step kind="explain" title="What a case holds">
+
+<Analogy>
+
+An exam with a marking scheme. The questions stay the same between students, so marks can be compared. A teacher who shows the class the exam questions first learns nothing from the marks.
+
+</Analogy>
+
+A **test case** has an input, an expected *behaviour* (give the 30-day window, hand a $240 refund to a person, decline politely), a **grader** that checks it, a **category** and some tags such as language, difficulty or adversarial. Expect behaviour, not one exact sentence: many good replies are worded differently. [Prompt Engineering](/learn/prompt-engineering/advanced/prompt-versioning) compared two prompt versions on a small set. This lesson is about building the set well.
+
+</Step>
+
+<Step kind="animation" title="The deck">
+
+<Animation name="CaseDeck" />
+
+</Step>
+
+<Step kind="explain" title="Where cases come from">
+
+- Production logs and support tickets, with personal data removed.
+- Edge cases you know about: gift cards, a German question, two orders in one message.
+- **Every bug you fix.** The fix goes in as a case, so it can't quietly come back.
+- Questions with no answer in your sources, where the right reply is “I don't know”.
+- Attacks. The next lessons add an attack suite.
+
+A language model can write cases for a quick start. Read them: they tend to be easier and more alike than real ones.
+
+</Step>
+
+<Step kind="explain" title="Grade with code first">
+
+Pick the cheapest grader that works:
+
+- **Exact match** for a fixed value, such as a status field.
+- **Contains or regex** for a fact that can be worded several ways, such as “30 days” or “thirty days”.
+- **JSON Schema** for structure ([Prompt Engineering](/learn/prompt-engineering/intermediate/json-schema)).
+- **Numeric tolerance** for an amount.
+- **A tool-call check** to prove something was done, not only said.
+- **An LLM judge** only for what code can't read, like tone. That is the next lesson.
+
+A person labels a sample and spot-checks the rest.
+
+</Step>
+
+<Step kind="explain" title="Keep the set clean">
+
+With 30 cases one case is over 3 points, so a 2-point change can be noise. Grow the set with every bug.
+
+Keep it fair. Hold out a set you only score on, and tune against a separate one. Never paste test cases into the prompt as examples: if you edit the prompt until the cases pass, or the model has seen them, the score stops measuring anything. Remove duplicates, and version the set like code.
+
+<EvalSample name="runner" />
+
+</Step>
+
+<Step kind="game" title="Case Builder">
+
+<Game id="case-builder" />
+
+</Step>
+
+<Step kind="check" title="Why categories">
+
+<Check
+  type="mcq"
+  question="Why tag each case with a category?"
+  options={[
+    { text: "So a score shows where a change helped or hurt, not only how much", why: "Right. “26 of 30” hides which part broke." },
+    { text: "So the cases run faster", why: "Categories don't change the speed." },
+    { text: "So the model can read them", why: "The model never sees the tags." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Examples in the prompt">
+
+<Check
+  type="true-false"
+  question="Using a few test cases as few-shot examples in the prompt is a good way to improve the score."
+  answer={false}
+  why="False. The score then rewards remembering the cases, so it no longer measures how the feature does on new ones."
+/>
+
+</Step>
+
+<Step kind="check" title="After a bug report">
+
+<Check
+  type="mcq"
+  question="You fix a bug a customer reported. What should happen to the test set?"
+  options={[
+    { text: "Nothing: the bug is fixed", why: "Without a case, nothing notices if it returns." },
+    { text: "The bug becomes a new case", why: "Right. Every fixed bug becomes a regression test." },
+    { text: "The oldest case is removed to keep it small", why: "A set shouldn't shrink as you learn more." },
+  ]}
+  answer={1}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+Tools for running a set, as examples:
+
+<EvalToolNotes />
+
+<KeyTerms
+  terms={[
+    { term: "Test dataset", definition: "A fixed set of example inputs with what a good output must do, used to score a system repeatably." },
+    { term: "Test case", definition: "One input, its expected behaviour, a grader, a category and tags." },
+    { term: "Grader", definition: "The check that turns a reply into pass or fail: code first, a judge or a person where code can't." },
+    { term: "Category", definition: "A label on a case, so a score shows where a change helped or hurt." },
+    { term: "Held-out set", definition: "Cases you only score on and never tune against, so the score stays honest." },
+  ]}
+/>
+
+</Step>

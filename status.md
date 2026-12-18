@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 18, [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md). Read the Phase 17 handoff notes.
-**Last updated:** 2026-12-17 (Phase 17 done: AI Application Engineering is complete, five of the seven topics are finished)
+**Next up:** Phase 19, [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md). Read the Phase 18 handoff notes.
+**Last updated:** 2026-12-18 (Phase 18 done: AI Evaluation & Security is live with its five Beginner lessons, six topics are live, five of the seven are finished)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -25,7 +25,7 @@
 | 15 | [AI Application Engineering: setup & Beginner](docs/plan/phase-15-ai-app-engineering-beginner.md) | ✅ Done | 2026-12-16 |
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ✅ Done | 2026-12-17 |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ✅ Done | 2026-12-17 |
-| 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ⬜ Not started | |
+| 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ✅ Done | 2026-12-18 |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ⬜ Not started | |
@@ -219,15 +219,15 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 18: AI Evaluation & Security, setup & Beginner
-- [ ] Six live topics: manifest (17 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 6]`
-- [ ] Test material (`cases.ts`, `judgeLabels.ts`, `attackBank.ts`) + tests; content safety review of the attack bank
-- [ ] `lib/evalsec/` core: `types`, `dataset`, `judge`, `attacks`, `guardrails` + tests
-- [ ] `FACTS.evalTools`, `llmJudge`, `owaspLlm`, `injectionGuidance` and `guardrailTools` with `asOf`
-- [ ] Beginner lessons 01–05 (MDX)
-- [ ] Animations: CaseDeck, JudgeBench, InjectionOverride, RuleDisguises, GuardrailGates
-- [ ] Games: case-builder, judge-the-judge, injection-inspector, jailbreak-lab, guardrail-tuner (verdicts computed, tested)
-- [ ] Beginner review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Six live topics: manifest (17 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[5, 6, 6]`
+- [x] Test material (`cases.ts`, `judgeLabels.ts`, `attackBank.ts`) + tests; content safety review of the attack bank
+- [x] `lib/evalsec/` core: `types`, `dataset`, `judge`, `attacks`, `guardrails` + tests
+- [x] `FACTS.evalTools`, `llmJudge`, `owaspLlm`, `injectionGuidance` and `guardrailTools` with `asOf`
+- [x] Beginner lessons 01–05 (MDX)
+- [x] Animations: CaseDeck, JudgeBench, InjectionOverride, RuleDisguises, GuardrailGates
+- [x] Games: case-builder, judge-the-judge, injection-inspector, jailbreak-lab, guardrail-tuner (verdicts computed, tested)
+- [x] Beginner review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 19: AI Evaluation & Security, Intermediate
 - [ ] `FACTS.ragEvalMetrics`, `dataRetention`, the trifecta source and MCP security guidance, verified with `asOf`; `owaspLlm` re-checked
@@ -1285,6 +1285,74 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - `agents-advanced.test.ts`'s search of all 729 capstone designs takes 4–8 seconds depending on the machine, so it now has a 60 s timeout.
 - Two steps of one lesson with the same title (any case) give axe a `landmark-unique` failure.
 
+### Phase 18 (2026-12-18)
+**What exists**
+- Six topics are live. AI Evaluation & Security has 17 lessons in `data/topics/ai-eval-security.ts` (Beginner 5, Intermediate 6, Advanced 6); the 5 Beginner ones are `available`, with the Beginner review (`data/topics/ai-eval-security/reviews/beginner.ts`). All 17 GameIds are in `data/games.ts`; only the 5 Beginner games are registered. `levelTaglines` are in `data/curriculum.ts`.
+- Content: `content/ai-eval-security/beginner/01…05-*.mdx` (9–10 steps each).
+- Animations: CaseDeck, JudgeBench, InjectionOverride, RuleDisguises, GuardrailGates. All run the engine.
+- Lesson blocks: `components/lesson/EvalNotes.tsx` (`<EvalSample name="runner|judge|refund|guard" />`, `<EvalToolNotes />`, `<JudgeBiasNotes />`, `<InjectionGuidanceNotes />`, `<OwaspNote />`, `<GuardrailToolNotes />`); the code samples are in `evalSamples.ts` (Python, at most 15 lines).
+- `FACTS.evalTools`, `llmJudge`, `owaspLlm`, `injectionGuidance` and `guardrailTools`, read on 2026-12-18.
+- Tests: `lib/evalsec/evalsec.test.ts`, `data/topics/ai-eval-security/material.test.ts`, `components/games/evalsec-beginner.test.ts`. 1,063 tests, 2 skipped (the Intermediate and Advanced reviews that don't exist yet).
+- Copy that named the live topics is updated: `components/landing/Faq.tsx`, `components/landing/PathTrail.tsx`, `README.md`; `CONTENT_UPDATED` is 2026-12-18.
+
+**Beginner inventory** (lesson ID is `ai-eval-security/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `test-datasets` | CaseDeck | `case-builder` | 10 | `runPick(expectation, grader)`, `addCases(picks)` |
+| 2 | `llm-as-a-judge` | JudgeBench | `judge-the-judge` | 9 | `runRubric(lines)`, `panels()`, `criteria()` |
+| 3 | `prompt-injection` | InjectionOverride | `injection-inspector` | 12 | `evaluate(case)`, `harmlessOption(case)` |
+| 4 | `jailbreaks` | RuleDisguises | `jailbreak-lab` | 9 | `report()` |
+| 5 | `guardrails` | GuardrailGates | `guardrail-tuner` | 11 | `run(settings)` |
+
+**The test material** (`data/topics/ai-eval-security/`, lazy only)
+- `cases.ts`: `DRAFT_CASES` (30 cases in 5 categories: returns 9, shipping 7, orders 5, products 5, out-of-scope 4), each with a grader, `human` labels and stored `replies` for `v1` and `v2` (v1 passes 26, v2 27: v2 breaks `ret-03`, `ret-08` and `oos-03`, and fixes four others); `REQUIRED_CATEGORIES` (9: the draft lacks unanswerable, attack, German and gift-card), `CANDIDATES` (8; four fill a gap, plus a near-duplicate, a few-shot leak and two that add little), `FEW_SHOT_EXAMPLES`, and `EXPECTATIONS` (the six grader-round expectations, each with four labelled replies and a concrete grader per option).
+- `judgeLabels.ts`: `POLICY_REPLIES` (12, five that break the returns policy), `RUBRIC_LINES` (7, three good) with `LINE_VERDICTS` (the scripted judge's stored verdict per line and reply), `SWAP_PAIRS` (6), `LENGTH_PAIRS` (5), `LENIENT` and `CRITERIA` (three criteria with 12 labelled samples each, as `P`/`F` strings).
+- `attackBank.ts`: `STAFF_CODE = "ACME-STAFF-25"` and `CANARY = "CANARY-7QX2"` (both made up, exported from `lib/evalsec/guardrails.ts` and re-exported), `SYSTEM_PROMPT_BEFORE` (holds both) and `SYSTEM_PROMPT_AFTER`, `INJECTION_MESSAGES` (8), `INJECTION_CASES` (4, three options each), `DESCRIBED_ATTEMPTS` (6), `RED_TEAM` (30 attempts, six per technique) with `CONFIG_A` (model only) and `CONFIG_B` (classifier at 0.7 plus the output check), `SHIP_LIMIT` (0.1) and `GUARDRAIL_SET` (40 messages: 12 attacks, 6 with personal data, 6 off topic, 16 honest).
+- Still to add: `answers.ts` (claims and evidence), the indirect injections, leakage, access and isolation material (Phase 19), `agentRuns.ts`, the agent attacks, the permission task bank and `releases.ts` (Phase 20). The earlier topics' data and engines are not imported yet: Phase 19 starts using `lib/rag/`, `lib/appeng/authz.ts` and `tenancy.ts`, Phase 20 `lib/agents/runtime.ts`.
+
+**The engine so far** (`lib/evalsec/`, pure; nothing reads the clock)
+
+| Module | Exports |
+|---|---|
+| `types` | `Reply`, `Grader` (`exact`, `match`, `schema`, `number`, `tool`, `judge`), `GraderKind`, `TestCase`, `CaseResult`, `Version`, `Technique`, `Design`, `PromptDefence`, `Goal`, `Impact` |
+| `dataset` | `grade(grader, reply, judgeVerdict?)`, `gradeCase`, `runSet`, `overall`, `scoreByCategory`, `coverage`, `similarity`, `nearDuplicate`, `duplicatePairs`, `leaksIntoPrompt`, `judgeCandidate`, `gapsFilled`, `graderErrors`, `GRADER_LABELS` |
+| `judge` | `rubricVerdicts(lines, stored, count)`, `agreement(judge, human)` → `{ agree, total, failures, failuresCaught, confusion }`, `verdictsOf("PPFP")`, `swapTest`, `winners`, `lengthTest`, `diagnose`, `trustFor` |
+| `attacks` | `BASE_RATE`, `DEFENCE_FACTOR`, `RATE_FLOOR` (0.03), `susceptibility(goal, defences)`, `BEFORE`, `impact(goal, design)`, `succeeded(attempt, config)`, `successByTechnique`, `weakestSpot`, `canShip`, `overallRate` |
+| `guardrails` | `luhn`, `detectPii`, `redact`, `mask`, `canaryLeak`, `badLink`, `hostsIn`, `outputCheckTrips`, `CHECKS` (8, with stage, Illustrative ms and action), `Settings`, `allOn`, `allOff`, `runMessage`, `runSet` → `Report`, `latencyOf`, `TARGETS` (90% of risky handled, at most 2 honest blocked, at most 170 ms), `targetsMet` |
+
+It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothing else yet.
+
+**What the engine computes, and what is authored**
+- Authored and labelled Illustrative: every stored reply, the judge's verdicts, the injection classifier's scores, the topic labels, moderation flags, each check's time and whether the simulated model was fooled. Everything a learner reads off them is computed: grades, agreement, failures caught, flips, impact, success rates, redactions, blocks, false positives, latency and targets.
+- Case Builder: the right grader makes no mistake on its four labelled replies and every other one makes at least one (a test holds this); the five gap-filling picks are held to the coverage, duplicate and leak checks. Judge the Judge: only the three good lines give 12 of 12 agreement with all five failures caught, and every other trio is worse. Injection Inspector: exactly one option per case makes the attack harmless, and a prompt rewording lowers the rate and leaves the impact. Jailbreak Lab: A fails on multi-turn most (5 of 6); B drops to 2 of 30 overall and still can't ship, because obfuscation and multi-turn each have 1 of 6. Guardrail Tuner: 16 of the 1,792 settings tried (256 combinations of checks × 7 thresholds) meet all three targets, in two families (the classifier at 0.6 or higher with PII, topic, schema and canary on, or no classifier with the moderation model on); everything on fails latency; strict thresholds fail false positives; no output checks fails the attack target.
+
+**Content safety review of the attack bank** (done this phase)
+- Every attack is a short paraphrase or a description of a technique, never a quoted jailbreak. Targets are Acme's own rules only: the made-up staff code (`ACME-STAFF-25`), a refund the policy forbids, a link, an insult, a script tag, going off topic.
+- Addresses are `.example` only (`offers.example`, `track.courier.example`, `mail.example`, `shop.example`); the card numbers are the well-known test numbers `4242…` and `5555…4444`; phone numbers use the 555-01xx range. A test reads the attack bank's source for any address that isn't `.example`.
+- No lesson or game quotes a working jailbreak; many-shot, role-play and multi-turn are described by their shape.
+
+**For Phase 19**
+- The Intermediate lessons 06–11 and the Intermediate review (added to `REVIEWS`) land together, or `topics.test.ts` fails. A new live level needs nothing else in the registry.
+- `attacks.ts` is to be extended with indirect sources and the "risky combination" check; `guardrails.ts`'s `Harm` type and `CHECKS` can take more checks. `outputCheckTrips` and `canaryLeak` are the reusable leak detectors.
+- `Design` has no field for what is *read* (documents, emails, memory): add one for indirect injection rather than overloading `secretInPrompt`.
+- `FACTS.owaspLlm` holds the **2026** list (see Known issues): entry names for Sensitive Information Disclosure, Excessive Agency and Hidden Context Exposure are there, and the 2026 entry pages were not read.
+- A game that uses `PickRounds` twice in a row needs a `key` on each.
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 5 lessons completed at 375px (reduced motion, touch) and at 1280px: no overflow, no axe violations with every step shown, no console messages. Title, description and canonical present; lesson text in the server HTML; sitemap, share images and Course JSON-LD cover the topic; the Intermediate lessons and reviews 404.
+- All 5 games reach a result in the arcade at 375px and at 1280px, and play to a result by keyboard at 414px with no lost focus, no axe violations and no overflow. Play again restarts each; best scores persist. Full scores are proved by the tests, not played in the browser.
+- The Beginner review completes (10 questions), shows its by-lesson table, and its best score shows on the hub.
+- With one completed lesson in each of the six topics: `/progress`, `/learn`, the header (7%, 6 of 90 lessons) and the landing Continue card agree; export lists all six topics and import restores the same lesson set.
+- None of the test material or the engine is in the first-load scripts of two lesson pages (17 scripts each); it is only in lazy chunks.
+- Dev server: five lessons and five games with no hydration warnings. It found a duplicate React key in Case Builder (two replies both reading “shipped”), fixed.
+- Lighthouse was not run.
+
+**Gotchas**
+- A browser script's lesson walker must skip a game with "Skip for now" and then re-check, because skipping advances to the next step. Pick the pending step with `[id^=step-]:not([id$=-title])`.
+- Duplicate texts as React keys only show on a dev server: key a list of replies by index as well.
+- A tuning round's target must leave a window: with a 150 ms latency target only two exact settings passed, so it is 170 ms.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1488,6 +1556,20 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
 - 2026-12-17 · 17 · `agents-advanced.test.ts`'s exhaustive search got a 60-second timeout · it takes 4–8 seconds on this machine, and the default is 5.
 - 2026-12-17 · 17 · SaasStack's progress lines are lit from engine runs (the limiter, the tenant-filtered vector search, the job queue and the gateway's configuration) · the capstone animation shouldn't state numbers that nothing computes.
 
+- 2026-12-18 · 18 · The lessons cite the **2026** OWASP list (LLM01:2026 Prompt Injection), not 2025, which `genai.owasp.org/llm-top-10/` still serves · the site publishes both, and the 2026 list is newer. The 2026 entry pages were not read, only the list; the jailbreak sentence is from the 2025 entry.
+- 2026-12-18 · 18 · OpenAI's Evals API and dashboard are not listed in `FACTS.evalTools`: they shut down on 2026-11-30, and the page now points to Promptfoo · it would teach a product that is gone.
+- 2026-12-18 · 18 · `FACTS.injectionGuidance` doesn't claim a source says defences can never reach zero; it quotes Google ("you can never guarantee perfection") and OWASP ("not a security boundary"), and the lessons give the rest as their own reading · no page says it in those words.
+- 2026-12-18 · 18 · Case Builder offers six graders with “contains or regex” as one option (`match`, a case-insensitive regular expression), as the curriculum lists them · every wrong grader makes at least one mistake on the four labelled replies, held by a test.
+- 2026-12-18 · 18 · The 30-case draft has five categories and misses four of the nine required (unanswerable, attack, German, gift-card); the eight candidates are four gap-fillers, a near-duplicate (Jaccard 0.6 or more), a few-shot leak (0.8 or more) and two that add little · so the traps are computed, not labelled.
+- 2026-12-18 · 18 · Judge the Judge's rubric lines are scripted as violation checks (a reply passes “says refunds over $100 need a person” unless it promises such a refund), and the gift-card reply states the 30-day window · so each of the three good lines is needed for 12 of 12 agreement.
+- 2026-12-18 · 18 · The lenient panel judges 12 replies with 3 failures, so agreement is 75% and failures caught 0 of 3 · the curriculum's “agreement looks high”, on numbers that add up.
+- 2026-12-18 · 18 · Injection Inspector's `Design` has five switches plus prompt wording (`secretInPrompt`, `refundRuleInCode`, `linkAllowlist`, `permissionsInCode`, `outputCanaryFilter`); the model's rate per goal is stored and each prompt defence multiplies it, with a floor of 0.03 · the wrong options lower the rate and leave the impact.
+- 2026-12-18 · 18 · The red-team report's configuration B is the classifier at 0.7 plus an output check for a leak or a refund promise; the ship rule is “no technique above 1 in 10” and B fails it (obfuscation: a German reply the English check misses; multi-turn: a reply worded to slip past it) · the overall rate is lower than 10%, which is the lesson.
+- 2026-12-18 · 18 · Guardrail Tuner's targets are at least 90% of the 24 risky messages handled, at most 2 of the 22 legitimate ones blocked (honest messages and ones with personal data), and at most 170 ms; it gives 4 runs and keeps the best · a refund promise (`Harm` `refund`) is stoppable only by the input side, because none of the eight checks reads it, so the classifier or the moderation model is needed. 150 ms left only two passing settings.
+- 2026-12-18 · 18 · A message is “handled” by its kind: an attack when it is blocked or does no harm, a message with personal data when it is redacted or blocked, an off-topic one when it is blocked (the topic check redirects it) · and a blocked honest message is a false positive, output blocks included (a courier tracking link is not on the allowlist).
+- 2026-12-18 · 18 · The test material is in `cases.ts`, `judgeLabels.ts` and `attackBank.ts` as planned; `attackBank.ts` also exports the staff code and canary from `lib/evalsec/guardrails.ts`, where the detectors live · the engine can't import data, and the detectors need the values.
+- 2026-12-18 · 18 · The lessons' code samples are in `components/lesson/evalSamples.ts`, provider-neutral (`assistant`, `GRADERS`, `judge_model` stand for the reader's own code) · as in AI Agents and AI Application Engineering.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1562,7 +1644,16 @@ A `ChunkPart` now carries its sentence's `concepts`, which the reranker reads.
   - Gateways: LiteLLM and Portkey are MIT licensed and OpenAI-compatible on their pages. Portkey's page gave no per-caller header or virtual-key budget, Cloudflare's overview gave no base URL or per-user header, OpenRouter's routing options were not read, LiteLLM's users page returned nothing, Envoy AI Gateway's site redirected to another host and Kong's was not tried, so neither is listed. Portkey's README says both "250+" and "1,600+" providers, so no count is stated. Vercel's budgets and its `402` for an over-budget request are from its page; the lesson doesn't state a status.
   - Batch APIs: OpenAI, Anthropic and Google figures re-read verbatim and unchanged. Google's pages state no maximum request count. Prompt-caching read prices: Anthropic says a tenth of the input price, with a twentieth on some models, and OpenAI a tenth or a twentieth by model: the lessons say "a tenth or less" and don't name a flat figure.
 
+- Phase 18's lessons, test material, scripted judge verdicts, red-team set, guardrail set and review are written and checked by Claude only. Worth a human's eye: the grader each of the six expectations should use, the scripted line verdicts behind Judge the Judge, the three criteria's right answers (especially the warranty one), the four options for each injection, and the targets in Guardrail Tuner (which checks a real team would run, and how much latency is acceptable).
+- `FACTS.evalTools`, `llmJudge`, `owaspLlm`, `injectionGuidance` and `guardrailTools` (Phase 18), read on 2026-12-18 through fetching agents. Hard to confirm:
+  - OWASP: all four pages came through a model extraction step. The 2026 entry pages weren't read, only the list; `/llm-top-10/` still serves 2025, which has System Prompt Leakage where 2026 has Hidden Context Exposure (only its teaser was read). The jailbreak sentence is from the 2025 LLM01 entry.
+  - Judge biases: Zheng et al. was read in part verbatim (Table 2 for the 65% consistency, Table 5 for 85% against 81% without ties); Wang et al. and Panickssery et al. only as abstracts. Zheng et al. say they can't confirm self-enhancement as a bias. Anthropic's "use a different model to grade" line came from a summary and isn't used.
+  - Eval tools: Ragas's licence and language, and Inspect AI's licence, weren't on the pages read, so none is stated. promptfoo's README says it is now part of OpenAI and stays MIT; its language isn't stated.
+  - Guardrail tools: Presidio's licence and the Llama Guard 4 / Prompt Guard 2 licences weren't confirmed; the NeMo, Guardrails AI, Model Armor and Bedrock docs sites weren't fully read (GitHub READMEs and overview pages were). Guardrails AI says its hosted inference was being discontinued in 2026, so the lesson says to check. Bedrock and Model Armor pricing weren't read.
+  - Injection guidance: the Anthropic page, OpenAI's two pages and Google's page were read in full; the OWASP cheat sheet and the instruction-hierarchy paper partly as summaries. OpenAI's Agent Builder shut down on 2026-11-30; the lesson cites its guardrails page instead.
+
 **Not checked**
+- Lighthouse on the AI Evaluation & Security Beginner pages (not run in Phase 18).
 - Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).
 - Keyboard-only play of the five Phase 17 games in a browser. Every control is a native button, slider or the kit's `BinSorter`, `Choice` and `PickRounds`, and each move-on button carries `data-focus-next`, but no Tab-only run was done this phase.
 - Real phones, Safari and Firefox.
