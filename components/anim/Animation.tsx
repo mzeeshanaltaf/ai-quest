@@ -87,6 +87,12 @@ export const ANIMATIONS = {
   InjectionOverride: lazy(() => import("./InjectionOverride")),
   RuleDisguises: lazy(() => import("./RuleDisguises")),
   GuardrailGates: lazy(() => import("./GuardrailGates")),
+  ClaimSplitter: lazy(() => import("./ClaimSplitter")),
+  RagScorecard: lazy(() => import("./RagScorecard")),
+  PoisonedPage: lazy(() => import("./PoisonedPage")),
+  LeakyContext: lazy(() => import("./LeakyContext")),
+  BorrowedKeys: lazy(() => import("./BorrowedKeys")),
+  CanarySweep: lazy(() => import("./CanarySweep")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

@@ -86,6 +86,87 @@ export function OwaspNote() {
   );
 }
 
+export function RagMetricNotes() {
+  const { metrics, note, asOf } = FACTS.ragEvalMetrics;
+  return (
+    <Cards
+      items={metrics.map((m) => ({
+        id: m.id,
+        label: m.label,
+        rows: [
+          ["Ragas", m.ragas],
+          ["DeepEval", m.deepeval],
+        ],
+      }))}
+      note={`Two examples, not recommendations. ${note} Read ${formatAsOf(asOf)}.`}
+    />
+  );
+}
+
+export function DataRetentionNotes() {
+  const { providers, note, asOf } = FACTS.dataRetention;
+  return (
+    <Cards
+      items={Object.entries(providers).map(([id, p]) => ({
+        id,
+        label: p.label,
+        rows: [
+          ["Training", p.training],
+          ["Retention", p.retention],
+          ["Other options", p.options],
+        ],
+      }))}
+      note={`As read ${formatAsOf(asOf)}. ${note}`}
+    />
+  );
+}
+
+/** A line naming the trifecta, its author and the date. */
+export function TrifectaNote() {
+  const { name, author, published, parts, definition, docs } = FACTS.injectionGuidance.trifecta;
+  return (
+    <p className="max-w-[68ch] text-base">
+      <strong>{name}</strong> is {author}&apos;s name ({published.slice(0, 4)}) for an agent that has all three of: {parts.join(", ")}.{" "}
+      {definition}{" "}
+      <a href={docs} target="_blank" rel="noopener" className="rounded-sm font-medium underline decoration-brand-dark underline-offset-4">
+        His post
+      </a>
+      .
+    </p>
+  );
+}
+
+export function McpSecurityNotes() {
+  const { security, asOf, version } = FACTS.mcp;
+  return (
+    <Cards
+      items={[
+        { id: "consent", label: "Ask a person", rows: [["What it says", security.humanInTheLoop]] },
+        { id: "annotations", label: "Don't trust what a server says about itself", rows: [["What it says", security.untrustedAnnotations]] },
+        { id: "results", label: "Check what comes back", rows: [["What it says", security.toolResults]] },
+        { id: "deputy", label: "Confused deputy", rows: [["What it says", security.confusedDeputy]] },
+        { id: "passthrough", label: "Token passthrough", rows: [["What it says", security.tokenPassthrough]] },
+      ]}
+      note={`From the MCP specification, version ${version}, read ${formatAsOf(asOf)}. ${security.authorization}`}
+    />
+  );
+}
+
+/** What the 2026 OWASP entry pages say about the lesson's topic. */
+export function OwaspNotes({ about }: { about: "indirect" | "secrets" | "hiddenContext" | "crossTenant" }) {
+  const { notes, pages, listUrl, edition, asOf } = FACTS.owaspLlm;
+  const url = { indirect: pages.promptInjection, secrets: pages.sensitiveInformation, hiddenContext: pages.hiddenContext, crossTenant: pages.vectorWeaknesses }[about];
+  return (
+    <p className="max-w-[68ch] text-base">
+      OWASP&apos;s {edition} list: {notes[about]}{" "}
+      <a href={url} target="_blank" rel="noopener" className="rounded-sm font-medium underline decoration-brand-dark underline-offset-4">
+        The entry
+      </a>{" "}
+      (read {formatAsOf(asOf)}; <a href={listUrl} target="_blank" rel="noopener" className="rounded-sm font-medium underline decoration-brand-dark underline-offset-4">the whole list</a>).
+    </p>
+  );
+}
+
 export function GuardrailToolNotes() {
   const { examples, agentsSdk, asOf } = FACTS.guardrailTools;
   return (

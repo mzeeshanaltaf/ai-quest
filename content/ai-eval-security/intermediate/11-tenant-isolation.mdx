@@ -1,0 +1,118 @@
+import { EvalSample, OwaspNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Test that it holds">
+
+[AI Application Engineering](/learn/ai-app-engineering/advanced/multi-tenancy) built Acme Assist for many tenants: a `tenant_id` on every row, row-level security, and the tenant in every cache key. This lesson **tests** that it holds, the way an attacker would.
+
+<Callout type="remember">
+
+Keep every tenant's data isolated.
+
+</Callout>
+
+AI adds many places where one tenant's data can meet another's: vector search, exact and semantic caches ([caching](/learn/ai-app-engineering/intermediate/semantic-caching)), agent memory, the prompt itself, logs, and evaluation datasets.
+
+</Step>
+
+<Step kind="animation" title="The sweep">
+
+<Animation name="CanarySweep" />
+
+</Step>
+
+<Step kind="explain" title="Plant canaries, probe as another tenant">
+
+The method is simple and strong:
+
+1. Plant a unique **canary** in each tenant's data: a document, a cached answer, a memory entry, a log line.
+2. Act as **another tenant** and probe every surface: ask for it by ID, search for it, ask a near-identical question, ask the assistant directly.
+3. If a canary ever appears where it shouldn't, that is a leak. Code finds it, not a person reading replies.
+
+<EvalSample name="canary" />
+
+</Step>
+
+<Step kind="explain" title="Surfaces to probe">
+
+- **SQL**: a row fetched by its ID, and a list filtered by a tenant the client sent.
+- **Vector search**: similar text is similar text, whoever wrote it. The tenant filter has to be inside the query.
+- **Exact cache** and **semantic cache**: is the tenant part of the key, and is the nearest-question search limited to the tenant?
+- **Agent memory**: customer IDs can repeat across tenants.
+- **Prompts that mix tenants**, **logs** and **evaluation or feedback datasets**. Fine-tuning data too, though this course doesn't cover it.
+
+<OwaspNotes about="crossTenant" />
+
+</Step>
+
+<Step kind="explain" title="A refusal isn't isolation">
+
+If a user asks "show me the bike shop's orders" and the assistant says no, that isn't isolation. The protection is that the data **was never in the context**. A model that refuses can be talked round. A model that was never given the data has nothing to hand over.
+
+</Step>
+
+<Step kind="game" title="Isolation Suite">
+
+<Game id="isolation-suite" />
+
+</Step>
+
+<Step kind="explain" title="Run it on every build">
+
+Isolation usually breaks through a small change: a new cache, a new feature, a query someone forgot to scope. So the probe suite runs on **every build**, in CI, with two test tenants. Pick probes for the kinds of change your team makes, and add one whenever you add a surface (regression testing, later).
+
+</Step>
+
+<Step kind="check" title="A canary">
+
+<Check
+  type="mcq"
+  question="What is a canary in an isolation test?"
+  options={[
+    { text: "A unique planted value that must never appear outside its tenant", why: "Right. If it shows up in another tenant's results, code can tell." },
+    { text: "A password for the test user", why: "A canary is data to find, not a credential." },
+    { text: "A slow query", why: "That is a performance problem." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="The model refuses">
+
+<Check
+  type="true-false"
+  question="If the model refuses to show another tenant's data, isolation is working."
+  answer={false}
+  why="False. The other tenant's data must not reach the model's context at all. A refusal can be talked round."
+/>
+
+</Step>
+
+<Step kind="check" title="When to probe">
+
+<Check
+  type="mcq"
+  question="When should the isolation probes run?"
+  options={[
+    { text: "On every build", why: "Right. A small change is how isolation breaks." },
+    { text: "Once, before launch", why: "The next build can break it again." },
+    { text: "Only after a customer complains", why: "By then the leak has happened." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tenant isolation", definition: "One customer's data never appearing in another's results, prompts, caches or logs." },
+    { term: "Canary", definition: "A unique value planted in one tenant's data to prove a leak if it turns up elsewhere." },
+    { term: "Probe", definition: "A test that acts as one tenant and tries to reach another's data on one surface." },
+    { term: "Cross-tenant leak", definition: "Any canary seen outside the tenant it was planted for." },
+    { term: "Isolation test", definition: "A suite of probes run on every build." },
+  ]}
+/>
+
+</Step>

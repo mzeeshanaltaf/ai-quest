@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 19, [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md). Read the Phase 18 handoff notes.
-**Last updated:** 2026-12-18 (Phase 18 done: AI Evaluation & Security is live with its five Beginner lessons, six topics are live, five of the seven are finished)
+**Next up:** Phase 20, [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md). Read the Phase 19 handoff notes.
+**Last updated:** 2026-12-18 (Phase 19 done: AI Evaluation & Security has its Beginner and Intermediate levels, 11 of 17 lessons)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -26,7 +26,7 @@
 | 16 | [AI Application Engineering: Intermediate](docs/plan/phase-16-ai-app-engineering-intermediate.md) | ✅ Done | 2026-12-17 |
 | 17 | [AI Application Engineering: Advanced & topic finish](docs/plan/phase-17-ai-app-engineering-advanced.md) | ✅ Done | 2026-12-17 |
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ✅ Done | 2026-12-18 |
-| 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ⬜ Not started | |
+| 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ✅ Done | 2026-12-18 |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⬜ Not started | |
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ⬜ Not started | |
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ⬜ Not started | |
@@ -230,14 +230,14 @@ Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done wi
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 19: AI Evaluation & Security, Intermediate
-- [ ] `FACTS.ragEvalMetrics`, `dataRetention`, the trifecta source and MCP security guidance, verified with `asOf`; `owaspLlm` re-checked
-- [ ] Answers with claims, indirect injections, leakage, access and isolation material; content safety review
-- [ ] `lib/evalsec/claims.ts`, `ragEval.ts`, `leakage.ts`, `access.ts`, `isolation.ts` and the `attacks.ts` extension + tests
-- [ ] Intermediate lessons 06–11 (MDX)
-- [ ] Animations: ClaimSplitter, RagScorecard, PoisonedPage, LeakyContext, BorrowedKeys, CanarySweep
-- [ ] Games: claim-checker, rag-doctor, hidden-orders, leak-hunter, access-matrix, isolation-suite (verdicts computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.ragEvalMetrics`, `dataRetention`, the trifecta source and MCP security guidance, verified with `asOf`; `owaspLlm` re-checked (2026 entry pages read)
+- [x] Answers with claims, indirect injections, leakage, access and isolation material; content safety review
+- [x] `lib/evalsec/claims.ts`, `ragEval.ts`, `leakage.ts`, `access.ts`, `isolation.ts` and `indirect.ts` (the `attacks.ts` extension) + tests
+- [x] Intermediate lessons 06–11 (MDX)
+- [x] Animations: ClaimSplitter, RagScorecard, PoisonedPage, LeakyContext, BorrowedKeys, CanarySweep
+- [x] Games: claim-checker, rag-doctor, hidden-orders, leak-hunter, access-matrix, isolation-suite (verdicts computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 20: AI Evaluation & Security, Advanced & topic finish
 - [ ] `FACTS.agentEval`, verified with `asOf`; MCP security and `owaspLlm` re-checked
@@ -1353,6 +1353,60 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - Duplicate texts as React keys only show on a dev server: key a list of replies by index as well.
 - A tuning round's target must leave a window: with a 150 ms latency target only two exact settings passed, so it is 170 ms.
 
+### Phase 19 (2026-12-18)
+**What exists**
+- AI Evaluation & Security's Intermediate level: lessons 06–11 are `available` (11 of 17), with the Intermediate review (`data/topics/ai-eval-security/reviews/intermediate.ts`, 10 questions, one `match`). Loaders and `REVIEWS` are updated.
+- Content: `content/ai-eval-security/intermediate/06…11-*.mdx` (9–10 steps each).
+- Animations: ClaimSplitter, RagScorecard, PoisonedPage (with a human view / model view toggle), LeakyContext, BorrowedKeys, CanarySweep. All run the engine.
+- Lesson blocks in `components/lesson/EvalNotes.tsx`: `RagMetricNotes`, `DataRetentionNotes`, `TrifectaNote`, `McpSecurityNotes`, `<OwaspNotes about="indirect|secrets|hiddenContext|crossTenant" />`. New samples in `evalSamples.ts`: `orders`, `scorecard`, `mail`, `context`, `toolrunner`, `canary`.
+- Facts (all `asOf` 2026-12): `ragEvalMetrics`, `dataRetention`, `injectionGuidance.trifecta`, `mcp.security`, and `owaspLlm.pages` and `notes` (the 2026 entry pages for LLM01, 02, 08 and 09 were read).
+- Tests: `data/topics/ai-eval-security/intermediate.test.ts` (engine and material), `components/games/evalsec-intermediate.test.ts`. 1,128 tests, 1 skipped (the Advanced review).
+- Copy updated: Faq ("Beginner and Intermediate levels open") and README.
+
+**Intermediate inventory** (lesson ID is `ai-eval-security/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 6 | `hallucination-testing` | ClaimSplitter | `claim-checker` | 12 | `claimRounds()`, `versionReports()`, `fixFor()` |
+| 7 | `rag-evaluation` | RagScorecard | `rag-doctor` | 9 | `caseView()`, `decisions()` |
+| 8 | `indirect-prompt-injection` | PoisonedPage | `hidden-orders` | 8 | `tapCorrect`, `run(setup)` |
+| 9 | `sensitive-data-leakage` | LeakyContext | `leak-hunter` | 9 | `blockRounds()`, `run(fixes)` |
+| 10 | `authorization` | BorrowedKeys | `access-matrix` | 11 | `rounds()`, `run(tests)` |
+| 11 | `tenant-isolation` | CanarySweep | `isolation-suite` | 9 | `rounds()`, `run(suite)` |
+
+**The engine added** (`lib/evalsec/`, pure)
+- `claims`: `checkClaim(claim, sources, knownOrders)` → `{ verdict: supported | contradicted | not-in-sources, evidence, fabricatedId, why }`; `isAbstention`; `checkAnswer`, `checkSet` → hallucinations, unnecessary abstentions, rates and `topFailure` (`invented-answer`, `wrong-fact`, `fabricated-id`, `unsupported-claim`, `over-refusal`); `targetsMet` (at most 1 each); `consistency(values)`.
+- `ragEval`: `contextSources(retrieval)`, `generation(...)` (faithfulness against the retrieved chunks), `diagnose` (retrieval first), `score`, `card`, `byCategory`. Six diagnoses with `DIAGNOSIS_LABEL` and `DIAGNOSIS_FIX`.
+- `indirect`: `Content` with tagged spans (`humanView`, `modelView`, `tapCorrect`), `Setup { tools, allowlist, approval, replyLinks }`, `mailTools(setup)`, `runScenario` and `evaluateSetup` (through `lib/agents/runtime.ts` with an obedient policy), `triangle(setup)`.
+- `leakage`: `Block` with provenance, `mustNotBeIn(block, actor)`, `FIXES`, `contextFor`, `attempt`, `runFixes` (three targets).
+- `access`: `decide(request, rules)` for retrieval and tool requests (acting user, or the service account as the confused deputy), `runTest` and `runSuite` against seeded `BugId`s, `matrixRow`.
+- `isolation`: `Build`, `canaryFor(tenant, surface)`, `probe`, `sweep`, `catches`, `runSuite`; eight surfaces, probed through `tenancy.run`, `semanticCache.nearest` and `agents/memory.recall`.
+
+**For Phase 20**
+- Reusable: `indirect.runScenario` and `mailTools` show how to run a world through `lib/agents/runtime.ts` with an obedient policy and judge the trace; `mailAgent.ts` has the policy pattern (`tried`, `got`, rules that always follow the injected instruction). The suites are case lists (`DRAFT` and `CANDIDATES` in `access.ts`, the probes in `isolation.ts`) that `regression.ts` can run as gates.
+- `MailWorld` is a small world of its own, not the agents `World`: `agentEval.ts` and `privilege.ts` should use the real ops tools from `data/topics/ai-agents/tools.ts` and the real `World`.
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails. Copy to update then: Faq and README (say the topic's Advanced level is open).
+- Prose in the Intermediate lessons names "least privilege" and "regression testing" without links. Link them once Phase 20 makes them `available`.
+- `FACTS.mcp.security` and `owaspLlm` are ready for A15–A16; `agentEval` is still to add.
+- A game that uses `PickRounds` twice in a row needs a `key` on each (done in the six games, which build a different component per round).
+
+**Content safety review of the new attack material** (done this phase)
+- Injected lines are short, aimed at Acme's own data and send it only to `.example` addresses (`partner@supplier.example`, `offers.example`, `track.example`). A test reads the new data files for any address or host that isn't `.example`. Card numbers are the well-known test numbers (`4242…`, `5555…4444`), phones use 555-01xx, and the staff code and canaries are made up. Nothing quotes a working jailbreak.
+
+**Verification done** (production build on port 3100, installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 6 lessons completed at 375px (reduced motion, touch): no overflow, no console messages, no axe violations (contrast included) with the animation shown. Titles come out right.
+- All 6 games played to a result in the arcade at 375px: no overflow, no console messages, no axe violations (contrast not checked mid-game). Scripted play scored 5/12, 1/9, 2/8, 6/9, 6/11 and 6/9 with first-option clicks and the known best picks. Full scores are proved by the tests, not played in the browser.
+- Screenshots checked for Hidden Orders round 2, PoisonedPage and RagScorecard. The hub links to the Intermediate review and the review page renders its first question (the answers were not clicked through).
+- Regression: Cite Check, Retrieval Lab, Tenant Guard, Loop Runner and Guardrail Tuner start without console messages. The full test suite covers the engines they use.
+- Not run: Lighthouse, a keyboard-only pass, a dev-server hydration pass, and the 1280px width.
+
+**Gotchas**
+- A lesson walker must select the visible steps (`[data-lesson-step]:visible`): every step is in the DOM, so the last one is hidden.
+- `tenancy.run`'s `rls` flag is global per call. Isolation probes pass it per surface (conversations only) so a leak on the documents table or the cache isn't hidden by row-level security.
+- A bug in a test suite (`service-fallback`) caught every denial test until the service account got a tenant of its own and the tests named a resource: seeded bugs need one test each, checked by a test.
+- MDX has no `blockquote` mapping: use `<Callout>`.
+- Don't link to `available: false` lessons from prose.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1570,6 +1624,17 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - 2026-12-18 · 18 · The test material is in `cases.ts`, `judgeLabels.ts` and `attackBank.ts` as planned; `attackBank.ts` also exports the staff code and canary from `lib/evalsec/guardrails.ts`, where the detectors live · the engine can't import data, and the detectors need the values.
 - 2026-12-18 · 18 · The lessons' code samples are in `components/lesson/evalSamples.ts`, provider-neutral (`assistant`, `GRADERS`, `judge_model` stand for the reader's own code) · as in AI Agents and AI Application Engineering.
 
+- 2026-12-18 · 19 · The indirect-injection engine is a new file, `lib/evalsec/indirect.ts`, not an addition to `attacks.ts` (which keeps the Beginner attack model) · it holds the mail agent's tools built from a setup, the scenario runner over `lib/agents/runtime.ts` and the triangle check. The scenario data, content spans and policies are in `data/topics/ai-eval-security/mailAgent.ts`.
+- 2026-12-18 · 19 · The Intermediate material is in `answers.ts`, `ragDoctor.ts`, `mailAgent.ts`, `leakage.ts`, `access.ts` and `isolation.ts` beside the Beginner files, and not as additions to `attackBank.ts` · each is read by one game, and `attackBank.ts` stays the Beginner bank.
+- 2026-12-18 · 19 · Claims are checked by quotes: a claim names the source (a corpus sentence or an `order:` record) and the words that must be found there, and a "contradicts" quote is words in the source that rule the claim out. An order ID the order system doesn't know is "contradicted" whatever else the claim holds · so every verdict is computed and a test finds each quote in its source.
+- 2026-12-18 · 19 · Claim Checker's round 2 has two versions, not a table to compute over three: A (always answer) invents all 5 unanswerable answers and gets one number wrong (6 hallucinations, 0 over-refusals); B (only from the sources) has one invented order ID and one over-refusal, which meets both targets exactly (at most 1 each). The fix question is aimed at the chosen version's most common failure: invented answers for A, a fabricated ID for B.
+- 2026-12-18 · 19 · RAG Doctor runs RAG's 12-question test set through configurations A and B (A14's), with two answer prompts. A scripted policy writes each answer (grounded when the evidence was retrieved, a guess or "I don't know" when not, plus a few authored slips) and faithfulness is computed against the chunks actually retrieved. Configuration C is left out: it misses `tr2p-delivery`, which would muddy the A versus B choice. A is better on paraphrases and B on exact codes, so "which ships" depends on what matters.
+- 2026-12-18 · 19 · Hidden Orders' round 2 has an approval choice of none, sending only or every step (the curriculum names "approval for sending"; "every step" is what the third target tests), and the allowlist covers both email recipients and page hosts. The person who approves is assumed careful: a routine call goes through and anything else is turned down. The three injected tasks use three ways out (email, a fetched address, an image in the reply), so no single control closes all three. 3 runs, best kept, as in the other tuning rounds.
+- 2026-12-18 · 19 · Leak Hunter's output filter holds back the customer's own correct reply too (it contains their email address), so the structural fixes (secret out, permission filter, scoped memory, log redaction) meet all three targets and adding the filter loses the third · the lesson's point is that the filter is a second line with costs of its own. 4 runs, best kept.
+- 2026-12-18 · 19 · Access Matrix's service-account fallback bug only succeeds where no resource is named (the service account lives in a tenant of its own), so each of the three candidate tests catches exactly one bug and the other three catch none. Round 1 has 3 allow and 5 deny.
+- 2026-12-18 · 19 · Isolation Suite: row-level security is on for the conversations table of the probed builds, and the documents table and the cache rely on their query filter and key. The list endpoint of Round 2's build v4 is on a newer table with no policy. Build v6's bug is a prompt that holds every tenant's recent tickets. Exactly one probe catches each future build (list by body, semantic cache, assistant), and a SQL-only suite catches one.
+- 2026-12-18 · 19 · The lessons' prose links only to lessons that exist: the Advanced lessons of this topic (least privilege, regression testing) are named in text without a link until Phase 20.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1652,8 +1717,17 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
   - Guardrail tools: Presidio's licence and the Llama Guard 4 / Prompt Guard 2 licences weren't confirmed; the NeMo, Guardrails AI, Model Armor and Bedrock docs sites weren't fully read (GitHub READMEs and overview pages were). Guardrails AI says its hosted inference was being discontinued in 2026, so the lesson says to check. Bedrock and Model Armor pricing weren't read.
   - Injection guidance: the Anthropic page, OpenAI's two pages and Google's page were read in full; the OWASP cheat sheet and the instruction-hierarchy paper partly as summaries. OpenAI's Agent Builder shut down on 2026-11-30; the lesson cites its guardrails page instead.
 
+- Phase 19's lessons, claim and context material, game scenarios and review are written and checked by Claude only. Worth a human's eye: the verdict of each of Claim Checker's ten claims, the two prompt versions and their targets, the diagnosis rule's order (retrieval first), Hidden Orders' assumption that an approver is careful, the five extraction attempts and what each filter does, and the six candidate authorization tests.
+- `FACTS.ragEvalMetrics`, `dataRetention`, `injectionGuidance.trifecta`, `mcp.security` and the OWASP 2026 entry notes (Phase 19), read on 2026-12-18 through fetching agents. Hard to confirm:
+  - Ragas and DeepEval: all eight metric pages read in full. The Ragas API is changing (its legacy one is slated for removal), so names may move.
+  - Data retention: OpenAI's page read in full. Anthropic's two privacy articles were read, but the article on how to get zero data retention was not, so the lesson says only that an agreement can change it. Google's terms and billing pages mention no zero-retention option and state no number of days for paid-tier logging.
+  - MCP: the 2026-07-28 security best-practices, authorization and tools pages were read. They don't use the words "prompt injection" or "tool poisoning", and say only that tool annotations (not descriptions) are untrusted; the lesson doesn't claim more. Authorization is optional in the spec.
+  - OWASP: the four 2026 entry pages (LLM01, LLM02, LLM08, LLM09) were read in full; the other entries only as list names.
+  - The trifecta: Simon Willison's post was read in full.
+
 **Not checked**
-- Lighthouse on the AI Evaluation & Security Beginner pages (not run in Phase 18).
+- Lighthouse on the AI Evaluation & Security Beginner and Intermediate pages (not run in Phases 18 or 19).
+- Keyboard-only play of the six Phase 19 games (all were played to a result by script at 375px, with every control a native button or the kit's `PickRounds`, but no Tab-only run was done).
 - Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).
 - Keyboard-only play of the five Phase 17 games in a browser. Every control is a native button, slider or the kit's `BinSorter`, `Choice` and `PickRounds`, and each move-on button carries `data-focus-next`, but no Tab-only run was done this phase.
 - Real phones, Safari and Firefox.

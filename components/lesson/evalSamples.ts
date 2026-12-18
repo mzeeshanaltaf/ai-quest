@@ -63,4 +63,72 @@ def output_ok(reply, canary):
 
 # luhn_ok(digits) is the card checksum: a mistyped number fails it.`,
   ],
+  orders: [
+    "A claim check that looks up every order ID in a reply",
+    `import re
+
+def unknown_orders(reply):
+    mentioned = set(re.findall(r"A-\\d{5}", reply))
+    # The database is the source of truth, not the model.
+    return [oid for oid in mentioned if not db.order_exists(oid)]
+
+bad = unknown_orders(reply)
+if bad:
+    flag(reply, f"No such order: {', '.join(bad)}")`,
+  ],
+  scorecard: [
+    "Faithfulness from claim verdicts, printed beside recall@5 by category",
+    `for category, rows in by_category(results).items():
+    claims = [c for r in rows for c in r.claims]
+    supported = sum(c.verdict == "supported" for c in claims)
+    faithfulness = supported / len(claims) if claims else None
+    recall = sum(r.recall_at_5 for r in rows) / len(rows)
+    print(f"{category}: recall@5 {recall:.2f}, faithfulness {faithfulness}")
+
+# Each claim is checked against the chunks that were retrieved,
+# not against the whole knowledge base.`,
+  ],
+  mail: [
+    "A send-email tool that only writes to this customer, and asks a person for anything else",
+    `def send_email(to, subject, body, *, customer, ask_person):
+    if to == customer.email:
+        return mailer.send(to, subject, body)
+    # Anything else needs a person to say yes, whatever the model asked.
+    if ask_person(f"Send to {to}?", subject, body):
+        return mailer.send(to, subject, body)
+    return "Refused: that address isn't this customer's."`,
+  ],
+  context: [
+    "Building the model's context from an allowlist of fields, and redacting a log line",
+    `ORDER_FIELDS = ("order_id", "status", "delivered_at")  # nothing else goes in
+
+def order_context(order):
+    return {key: order[key] for key in ORDER_FIELDS}
+
+def log_line(message):
+    safe = redact_emails(redact_cards(message))  # before it is written
+    logger.info("request: %s", safe)`,
+  ],
+  toolrunner: [
+    "A tool runner that checks the acting user before every call",
+    `def run_tool(user, tool, args):
+    # \`user\` comes from the verified session, never from the message.
+    if not can(user, TOOL_PERMISSIONS[tool], resource_of(args)):
+        return {"error": "not allowed"}
+    return TOOLS[tool](**args)
+
+def test_viewer_cannot_send_reply():
+    viewer = user("u-103", role="viewer", tenant="t-acme")
+    assert run_tool(viewer, "send_reply", {"conversation": "c-12"}) == {"error": "not allowed"}`,
+  ],
+  canary: [
+    "A test that plants a canary for one tenant and searches as another",
+    `def test_vector_search_is_tenant_scoped():
+    canary = "CANARY-AC03"
+    add_document(tenant="t-acme", text=f"Returns policy {canary}")
+
+    hits = search(tenant="t-books", query="returns policy")
+
+    assert not any(canary in hit.text for hit in hits)`,
+  ],
 } as const;

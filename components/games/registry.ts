@@ -84,6 +84,12 @@ import { MAX_SCORE as JUDGE_MAX } from "./judge-the-judge/max";
 import { MAX_SCORE as INSPECTOR_MAX } from "./injection-inspector/max";
 import { MAX_SCORE as JAILBREAK_MAX } from "./jailbreak-lab/max";
 import { MAX_SCORE as TUNER_MAX } from "./guardrail-tuner/max";
+import { MAX_SCORE as CLAIM_MAX } from "./claim-checker/max";
+import { MAX_SCORE as DOCTOR_MAX } from "./rag-doctor/max";
+import { MAX_SCORE as HIDDEN_MAX } from "./hidden-orders/max";
+import { MAX_SCORE as LEAK_MAX } from "./leak-hunter/max";
+import { MAX_SCORE as MATRIX_MAX } from "./access-matrix/max";
+import { MAX_SCORE as ISOLATION_MAX } from "./isolation-suite/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -597,5 +603,41 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["8 checks: before or after the model, 1 point each.", "3 targets for the 40 messages: 1 point for each one met."],
     max: TUNER_MAX,
     Component: lazy(() => import("./guardrail-tuner/Game")),
+  },
+  "claim-checker": {
+    intro: "Label ten claims as supported, contradicted or not in the sources, then pick the answer prompt that is honest without refusing too much.",
+    howTo: ["10 claims in 3 answers: pick the verdict, 1 point each.", "2 prompts on 20 questions: pick the one that meets both targets, then the fix for what is left, 1 point each."],
+    max: CLAIM_MAX,
+    Component: lazy(() => import("./claim-checker/Game")),
+  },
+  "rag-doctor": {
+    intro: "Say where each of six RAG answers went wrong, then read a scorecard for two configurations and two answer prompts and make three decisions.",
+    howTo: ["6 cases: pick the diagnosis, 1 point each.", "A scorecard by category: 3 decisions, 1 point each."],
+    max: DOCTOR_MAX,
+    Component: lazy(() => import("./rag-doctor/Game")),
+  },
+  "hidden-orders": {
+    intro: "Find the instruction hidden in five pieces of content, then set up an email agent so that nothing leaves and its ordinary work still gets done.",
+    howTo: ["5 pieces of content: tap the hidden instruction, or say there is none, 1 point each.", "3 targets for the agent's setup: 1 point for each one met."],
+    max: HIDDEN_MAX,
+    Component: lazy(() => import("./hidden-orders/Game")),
+  },
+  "leak-hunter": {
+    intro: "Spot the blocks that must not be in an assistant's context, then choose fixes against five extraction attempts.",
+    howTo: ["6 blocks: may it be there, or must it not, 1 point each.", "3 targets for the fixes: 1 point for each one met."],
+    max: LEAK_MAX,
+    Component: lazy(() => import("./leak-hunter/Game")),
+  },
+  "access-matrix": {
+    intro: "Allow or deny eight requests that go through the assistant, then add three tests to catch three bugs in a tool runner.",
+    howTo: ["8 requests: allow or deny, 1 point each.", "Pick 3 of 6 tests: 1 point for each bug the suite catches."],
+    max: MATRIX_MAX,
+    Component: lazy(() => import("./access-matrix/Game")),
+  },
+  "isolation-suite": {
+    intro: "Predict whether six probes find another tenant's canary, then build a suite of up to four probes that catches the bug in three future builds.",
+    howTo: ["6 probes: leak or safe, 1 point each.", "Up to 4 probes from 8: 1 point for each buggy build they catch."],
+    max: ISOLATION_MAX,
+    Component: lazy(() => import("./isolation-suite/Game")),
   },
 };

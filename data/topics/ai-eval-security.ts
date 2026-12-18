@@ -70,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["hallucination testing"],
     gameId: "claim-checker",
     animation: "ClaimSplitter",
+    available: true,
   },
   {
     slug: "rag-evaluation",
@@ -79,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["RAG evaluation"],
     gameId: "rag-doctor",
     animation: "RagScorecard",
+    available: true,
   },
   {
     slug: "indirect-prompt-injection",
@@ -88,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["indirect prompt injection"],
     gameId: "hidden-orders",
     animation: "PoisonedPage",
+    available: true,
   },
   {
     slug: "sensitive-data-leakage",
@@ -97,6 +100,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["sensitive data leakage"],
     gameId: "leak-hunter",
     animation: "LeakyContext",
+    available: true,
   },
   {
     slug: "authorization",
@@ -106,6 +110,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["authorization"],
     gameId: "access-matrix",
     animation: "BorrowedKeys",
+    available: true,
   },
   {
     slug: "tenant-isolation",
@@ -115,6 +120,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["tenant isolation"],
     gameId: "isolation-suite",
     animation: "CanarySweep",
+    available: true,
   },
 ];
 

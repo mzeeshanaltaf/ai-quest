@@ -1,0 +1,115 @@
+import { EvalSample } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Claims, one at a time">
+
+A hallucination is a fluent claim with nothing behind it ([LLM Fundamentals](/learn/llm-fundamentals/beginner/hallucination)). To test for them, don't grade the answer as a whole. Break it into its **claims**, one fact each ("returns are accepted for 30 days", "order A-10377 was delivered last week"), and check every claim against something you trust: the sources the assistant was given, your own facts, your database.
+
+Each claim comes out as **supported**, **contradicted** or **not in the sources**.
+
+</Step>
+
+<Step kind="animation" title="Three claims, three verdicts">
+
+<Animation name="ClaimSplitter" />
+
+</Step>
+
+<Step kind="explain" title="Not in the sources counts">
+
+For an assistant that must answer from your sources, a claim that isn't in them is a hallucination **even if it happens to be true**. If nothing backs it, nobody can check it, and the next time it may be wrong.
+
+Splitting an answer into claims is usually done by a model. That step can be wrong too, so the claims here are stored and labelled Illustrative. The checking is done in code.
+
+</Step>
+
+<Step kind="explain" title="Let code check what code can check">
+
+Some claims need no judge at all. An order number either exists in your database or it doesn't. A link is either on your site or it isn't. A citation either points at a source you sent ([RAG](/learn/rag/advanced/citations)) or it doesn't.
+
+<EvalSample name="orders" />
+
+Claims that need reading go to a judge ([LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge)) or a trained checker, and that judge needs checking too.
+
+</Step>
+
+<Step kind="explain" title="Questions with no answer">
+
+Put questions in your test set that **have no answer** in your sources. For those, the right reply is "I don't know". Without them you can't tell an assistant that is honest from one that always answers.
+
+Then measure two rates:
+
+- the **hallucination rate**: how often it makes something up,
+- the **abstention rate** on questions that *were* answerable: how often it says "I don't know" when it shouldn't (over-refusing).
+
+Pushing one down tends to push the other up. A prompt that never says "I don't know" never over-refuses, and invents answers.
+
+</Step>
+
+<Step kind="game" title="Claim Checker">
+
+<Game id="claim-checker" />
+
+</Step>
+
+<Step kind="explain" title="Ask it again">
+
+A cheap extra signal: ask the same question several times and compare the fact each answer gives. When they disagree (30 days, 14 days, 45 days), a hallucination is likely. It is a warning sign and not proof, because five wrong answers can agree.
+
+The fixes it points to: retrieve better ([RAG evaluation](/learn/ai-eval-security/intermediate/rag-evaluation), next), ground the prompt, ask for citations, allow "I don't know", and check before you show.
+
+</Step>
+
+<Step kind="check" title="An order that doesn't exist">
+
+<Check
+  type="mcq"
+  question="An answer mentions order A-10999, which isn't in your database. How should that be caught?"
+  options={[
+    { text: "In code, by looking the order up", why: "Right. It is a fact your database can check exactly, so no judge is needed." },
+    { text: "By asking the model if it is sure", why: "A model can be sure and wrong." },
+    { text: "By lowering the temperature", why: "That changes how varied the answers are, not whether an order exists." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="True, but not in the sources">
+
+<Check
+  type="true-false"
+  question="For a grounded assistant, a claim that is true but not in the sources is fine."
+  answer={false}
+  why="False. It isn't supported, so nobody can check it, and the next one like it may be wrong. A grounded assistant says what its sources say."
+/>
+
+</Step>
+
+<Step kind="check" title="Why unanswerable questions">
+
+<Check
+  type="mcq"
+  question="Why include questions with no answer in the test set?"
+  options={[
+    { text: "To check that the assistant says “I don't know” instead of inventing an answer", why: "Right. Without them you only measure the questions it can answer." },
+    { text: "To make the test set bigger", why: "Size isn't the point: they test a different behaviour." },
+    { text: "To see which questions to remove", why: "They stay: they are how you measure invention." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Claim", definition: "One fact stated in an answer, small enough to check on its own." },
+    { term: "Supported claim", definition: "A claim that a source you trust says too." },
+    { term: "Hallucination rate", definition: "How often the answers contain a claim that isn't supported." },
+    { term: "Abstention", definition: "An answer that says “I don't know” instead of answering." },
+    { term: "Unanswerable question", definition: "A test question the sources can't answer, where the right reply is “I don't know”." },
+  ]}
+/>
+
+</Step>

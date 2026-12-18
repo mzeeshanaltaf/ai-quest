@@ -1,0 +1,115 @@
+import { EvalSample, RagMetricNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Two places to go wrong">
+
+A RAG answer can go wrong in two places. **Retrieval** may not find the right chunks, or retrieval may be fine and the model **generates** a poor answer from them. Score the two separately, or you won't know what to fix.
+
+[RAG](/learn/rag/advanced/retrieval-evaluation) measured retrieval: hit rate, recall, precision and MRR. This lesson adds the metrics for the answer.
+
+</Step>
+
+<Step kind="animation" title="The scorecard">
+
+<Animation name="RagScorecard" />
+
+</Step>
+
+<Step kind="explain" title="Faithful and relevant">
+
+Two questions about the answer:
+
+- Is it **faithful**? Every claim in it is supported by the chunks that were **retrieved**. Not by the whole knowledge base, and not by what the model remembers. This is the claim check of the last lesson, pointed at the retrieved context.
+- Is it **relevant**? It answers the question that was asked. Usually a judge decides this ([LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge)), so the labels in the game are stored.
+
+</Step>
+
+<Step kind="explain" title="Names that evaluation tools use">
+
+Evaluation tools name these metrics a little differently. **Context recall** is how much of what was needed was retrieved, and **context precision** is how much of what was retrieved was useful. Two examples:
+
+<RagMetricNotes />
+
+</Step>
+
+<Step kind="explain" title="Retrieval first, then generation">
+
+Put the two halves together and each failure points at its fix:
+
+- The evidence wasn't retrieved. Fix chunking, search or filters. The answer can't be judged until retrieval is right.
+- It was retrieved, but the answer ignored or contradicted it. Fix the prompt or the model.
+- The answer added a claim from nowhere. Tighten the grounding.
+- The answer is faithful but off the question. Fix the prompt.
+- There was no evidence, and the answer said so. Nothing to fix.
+
+Run the same set on every configuration and compare by category: one setup can find exact codes and miss paraphrases, and an average hides that.
+
+<EvalSample name="scorecard" />
+
+</Step>
+
+<Step kind="game" title="RAG Doctor">
+
+<Game id="rag-doctor" />
+
+</Step>
+
+<Step kind="explain" title="Judges and test sets">
+
+Judges for faithfulness and relevance need the same checking as any judge: compare them with people's labels, and look at the failures they miss. A RAG test set holds questions, the **evidence passages** that answer them (not chunk IDs, which change when you re-chunk), and often a reference answer. Include questions that can't be answered, and questions a user isn't allowed to see ([authorization](/learn/ai-eval-security/intermediate/authorization), later in this level).
+
+</Step>
+
+<Step kind="check" title="High recall, low faithfulness">
+
+<Check
+  type="mcq"
+  question="Recall is high, but faithfulness is low. Where is the problem?"
+  options={[
+    { text: "Generation: the answer doesn't stick to the retrieved context", why: "Right. The evidence was there, and the model didn't stay with it." },
+    { text: "Retrieval: the right chunks weren't found", why: "High recall says they were." },
+    { text: "The embedding model", why: "Recall is high, so search is finding what it should." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="Faithful is not correct">
+
+<Check
+  type="true-false"
+  question="A faithful answer is always a correct answer."
+  answer={false}
+  why="False. It can be faithful to the wrong chunk, or faithful and off the question."
+/>
+
+</Step>
+
+<Step kind="check" title="What faithfulness compares with">
+
+<Check
+  type="mcq"
+  question="What does faithfulness compare an answer's claims with?"
+  options={[
+    { text: "The chunks that were retrieved", why: "Right. It asks whether the answer stuck to what the model was given." },
+    { text: "The whole knowledge base", why: "A claim the model could only know from elsewhere isn't grounded in what it read." },
+    { text: "The customer's question", why: "That is relevance." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Faithfulness", definition: "The share of an answer's claims that the retrieved context supports." },
+    { term: "Answer relevance", definition: "Whether the answer addresses the question that was asked." },
+    { term: "Context precision", definition: "How much of what was retrieved was useful." },
+    { term: "Context recall", definition: "How much of what was needed was retrieved." },
+    { term: "Retrieval vs generation failure", definition: "The evidence never arrived, or it arrived and the answer didn't use it well." },
+  ]}
+/>
+
+</Step>

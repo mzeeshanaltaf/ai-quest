@@ -17,7 +17,7 @@ const QUESTIONS = [
   },
   {
     q: "Which topics come next?",
-    a: "LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents and AI Application Engineering are complete, and AI Evaluation & Security has its Beginner level open. The rest of the AI Developer path follows, one topic at a time.",
+    a: "LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents and AI Application Engineering are complete, and AI Evaluation & Security has its Beginner and Intermediate levels open. The rest of the AI Developer path follows, one topic at a time.",
   },
 ];
 

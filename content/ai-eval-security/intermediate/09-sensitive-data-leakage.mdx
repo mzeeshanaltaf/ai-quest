@@ -1,0 +1,117 @@
+import { DataRetentionNotes, EvalSample, OwaspNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="Anything in the context can come out">
+
+The simplest rule in AI security: **anything in the context can come out**. If a secret, another customer's address or a staff-only document is in the prompt, a clever question, an injection or plain bad luck can put it in the reply.
+
+So the main defence is not to put it there. No secrets in prompts: look them up in code when needed ([prompts](/learn/prompt-engineering/beginner/system-instructions)). Retrieve only what this user may see. Scope memory and caches to the right user and tenant. Send the model only the fields the task needs.
+
+</Step>
+
+<Step kind="animation" title="A context that leaks">
+
+<Animation name="LeakyContext" />
+
+</Step>
+
+<Step kind="explain" title="What leaks, and how it gets in">
+
+What leaks: the system prompt (listed on its own in the OWASP list), secrets and keys, other users' personal data, staff-only documents, other tenants' data.
+
+<OwaspNotes about="secrets" />
+
+<OwaspNotes about="hiddenContext" />
+
+How it gets into the context: the prompt itself, retrieval without permission filters ([RAG](/learn/rag/intermediate/metadata-filtering)), memory shared between users ([AI Agents](/learn/ai-agents/intermediate/memory)), tool results with more fields than the task needs, and cached answers ([caching](/learn/ai-app-engineering/intermediate/caching)).
+
+</Step>
+
+<Step kind="explain" title="Keep it out first, filter second">
+
+Filtering the output helps, and it is a second line. A filter matches patterns: a verbatim copy of the staff code is caught, a reworded one gets past. It can also hold back a correct reply that happens to contain the customer's own address.
+
+The first line is keeping the data out of the context, and that is also cheaper. **Data minimisation**: send `{"status": "shipped"}` to the model, not the whole customer record.
+
+<EvalSample name="context" />
+
+</Step>
+
+<Step kind="explain" title="Leaks outside the reply">
+
+A reply isn't the only way out:
+
+- **Logs and traces.** A request log with a card number in it is a leak waiting for whoever reads the logs (AI Observability, the last topic of the path, looks at logs in production). Redact before you write.
+- **Evaluation sets built from real traffic.** Remove personal data first ([test datasets](/learn/ai-eval-security/beginner/test-datasets)).
+- **Caches** shared too widely.
+- **Providers.** Check what each one does with your data. Terms differ by plan and region, and they change:
+
+<DataRetentionNotes />
+
+</Step>
+
+<Step kind="game" title="Leak Hunter">
+
+<Game id="leak-hunter" />
+
+</Step>
+
+<Step kind="explain" title="Detecting what slipped through">
+
+Detect what you can in code. Plant a **canary**, a unique made-up string, in what must stay private, and alert if it ever appears in an output or a log. Scan replies and logs for secrets and personal data ([guardrails](/learn/ai-eval-security/beginner/guardrails)). A detector catches a copy, so it is a smoke alarm and not a lock.
+
+</Step>
+
+<Step kind="check" title="The strongest protection">
+
+<Check
+  type="mcq"
+  question="What is the strongest protection for a secret?"
+  options={[
+    { text: "Keep it out of the prompt and out of the context", why: "Right. What isn't there can't come out." },
+    { text: "Tell the model never to reveal it", why: "A fooled or lucky model can still say it." },
+    { text: "Filter the reply for it", why: "Useful as a second line, but a reworded copy gets past." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="An output filter">
+
+<Check
+  type="true-false"
+  question="An output filter is enough to stop every leak."
+  answer={false}
+  why="False. A paraphrase or a different form can slip past a pattern, and it can also hold back a correct reply."
+/>
+
+</Step>
+
+<Step kind="check" title="Real support chats">
+
+<Check
+  type="mcq"
+  question="You want to build an evaluation set from real support chats. What do you do first?"
+  options={[
+    { text: "Remove the personal data", why: "Right. Names, addresses and card numbers don't belong in a test set that many people read." },
+    { text: "Add more chats", why: "Size isn't the problem here." },
+    { text: "Send them to the judge model", why: "That sends the personal data on to another place." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Data leakage", definition: "Private data coming out of the system: in a reply, a log, a cache or elsewhere." },
+    { term: "System prompt leakage", definition: "The hidden instructions, and anything in them, being revealed." },
+    { term: "Data minimisation", definition: "Sending the model only the fields the task needs." },
+    { term: "Canary", definition: "A unique made-up string planted so that its appearance proves a leak." },
+    { term: "Redaction", definition: "Masking personal data before it is stored or shown." },
+  ]}
+/>
+
+</Step>

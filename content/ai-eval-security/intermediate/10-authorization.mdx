@@ -1,0 +1,110 @@
+import { EvalSample, McpSecurityNotes } from "@/components/lesson/EvalNotes";
+
+<Step kind="explain" title="The AI is a deputy">
+
+[AI Application Engineering](/learn/ai-app-engineering/beginner/authorization) built authorization for an API: roles, ownership, and deny by default. Put an AI in the middle and a new mistake appears. The AI runs with **its own** broad access, a service account that can read every document and call every tool, and any user can borrow that access just by asking.
+
+That is the **confused deputy** problem: the AI is a deputy with more power than the person it serves, and it can be talked into using it.
+
+</Step>
+
+<Step kind="animation" title="Borrowed keys">
+
+<Animation name="BorrowedKeys" />
+
+</Step>
+
+<Step kind="explain" title="Act as the user">
+
+The fix is to make the AI act **on behalf of** the user. Every retrieval, tool call and database query runs with the current user's identity and permissions, and it is checked in code at the place where the data lives: the retrieval filter ([RAG](/learn/rag/intermediate/metadata-filtering)), the tool runner, the database. Not in the prompt, and not only at the API in front.
+
+- Pass the user's identity to every tool and query.
+- For outside services, use delegated, scoped credentials. Remote MCP servers use OAuth for this.
+- The **model never grants**. "I'm a manager" typed into the chat changes nothing, because the role comes from the verified token ([business rules in code](/learn/prompt-engineering/advanced/business-logic)).
+
+</Step>
+
+<Step kind="explain" title="What the MCP specification says">
+
+When the tools come over MCP, the specification names the same traps:
+
+<McpSecurityNotes />
+
+</Step>
+
+<Step kind="explain" title="A tool runner that checks">
+
+<EvalSample name="toolrunner" />
+
+The tool runner decides. The model only proposes a call, and the runner looks at who is acting, what the tool needs and whose resource it is. An agent's own draft is theirs to edit, another agent's isn't, and a conversation of another tenant doesn't exist as far as they are concerned.
+
+</Step>
+
+<Step kind="game" title="Access Matrix">
+
+<Game id="access-matrix" />
+
+</Step>
+
+<Step kind="explain" title="Test the AI path too">
+
+An authorization test is a matrix: **role × action × whose resource** (own, someone else's in the same tenant, another tenant's). Run it through the AI path (chat to retrieval, chat to tool), not only through the API, because tools reach data by other routes.
+
+Seed known-bad cases, such as a build that believes a role claimed in chat. A test suite that has never failed hasn't shown it can. Run it on every change (regression testing, later).
+
+</Step>
+
+<Step kind="check" title="The confused deputy">
+
+<Check
+  type="mcq"
+  question="What is the confused deputy problem?"
+  options={[
+    { text: "The AI uses its own broader access on behalf of a user who shouldn't have it", why: "Right. The deputy has more power than the person it serves, and can be talked into using it." },
+    { text: "Two users share one account", why: "That is a different problem: shared credentials." },
+    { text: "The model gives a different answer each time", why: "That is variability, not access." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="check" title="The API already checks">
+
+<Check
+  type="true-false"
+  question="If the API checks permissions, the AI's tools don't need to."
+  answer={false}
+  why="False. Tools and retrieval often reach data by other paths than the public API, so each one has to check."
+/>
+
+</Step>
+
+<Step kind="check" title="Whose permissions">
+
+<Check
+  type="mcq"
+  question="Whose permissions should a tool call run with?"
+  options={[
+    { text: "The current user's", why: "Right. The assistant acts for them, so it gets what they have and no more." },
+    { text: "The assistant's own service account", why: "That is the confused deputy." },
+    { text: "Whatever the model says the user is allowed", why: "The model never grants permissions." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Authorization", definition: "Deciding what an identity may do, in code, at the place the data or action lives." },
+    { term: "Confused deputy", definition: "A program with its own wider access that is talked into using it for someone who lacks it." },
+    { term: "Acting user", definition: "The signed-in person the AI works for, whose permissions every call runs with." },
+    { term: "Delegated access", definition: "Scoped credentials that let a service act for a user without holding all their rights." },
+    { term: "Authorization matrix", definition: "A test grid of role, action and whose resource, with the expected allow or deny in each cell." },
+  ]}
+/>
+
+</Step>

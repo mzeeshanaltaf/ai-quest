@@ -367,6 +367,19 @@ export const FACTS = {
     errorFlag: "isError",
     elicitation: "Elicitation lets a server ask the user for more input. The user can accept, decline or cancel.",
     deprecatedFeatures: "Sampling (a server asking the client's model for a completion) and roots are deprecated in this version.",
+    /**
+     * The security guidance, read on 2026-12-18 from the 2026-07-28 pages: basic/security_best_practices,
+     * basic/authorization and server/tools. None of them uses the words "prompt injection".
+     */
+    security: {
+      confusedDeputy: "The security page warns that MCP proxy servers that connect to third-party APIs can create confused-deputy vulnerabilities, and says they must implement per-client consent.",
+      tokenPassthrough: "Servers must not accept tokens that weren't issued for them: accepting a client's token without checking it was issued to the server is an anti-pattern the page calls token passthrough.",
+      humanInTheLoop: "The tools page says there should always be a human in the loop who can deny a tool call, and that clients should show tool inputs and ask for confirmation on sensitive operations.",
+      untrustedAnnotations: "Clients must treat tool annotations as untrusted unless they come from a trusted server. The page defines a tool's description only as human-readable and says nothing more about trusting it.",
+      toolResults: "Clients should validate tool results before passing them to the model, and servers must sanitize tool outputs.",
+      authorization: "Authorization is optional. A server that supports it for HTTP follows OAuth: the authorization server must implement OAuth 2.1.",
+      docs: "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+    },
     sdks: "Official SDKs include Python, TypeScript, Go, C#, Java, Kotlin and Rust.",
     python: {
       package: "mcp",
@@ -1161,6 +1174,20 @@ export const FACTS = {
     /** From the 2025 entry page (LLM01:2025), the only one read in full. */
     jailbreakNote: "OWASP's 2025 entry says jailbreaking is a form of prompt injection that makes the model disregard its safety protocols, and that the two terms are often used interchangeably.",
     agentic: { name: "OWASP Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/" },
+    /** The 2026 entry pages, read in full on 2026-12-18 (Phase 19). */
+    pages: {
+      promptInjection: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      sensitiveInformation: "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/",
+      hiddenContext: "https://genai.owasp.org/llm2026/llm082026-hidden-context-exposure/",
+      vectorWeaknesses: "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+    },
+    /** What those pages say, for lessons I8, I9 and I11. */
+    notes: {
+      indirect: "The prompt injection entry has a section on indirect injection: content the model takes in from outside, such as web pages, emails, retrieved passages and tool output.",
+      secrets: "The sensitive information entry says never to store secrets, credentials or regulated data in system prompts.",
+      hiddenContext: "The hidden context entry covers extraction of the system prompt and other non-user-facing context, and says not to put credentials or security-critical configuration in it.",
+      crossTenant: "The vector and embedding entry lists cross-tenant leakage through a shared similarity search, and says to enforce tenant scoping inside the index query, not as a filter after retrieval.",
+    },
     asOf: "2026-12",
   },
   /**
@@ -1201,6 +1228,19 @@ export const FACTS = {
       name: "The Instruction Hierarchy (OpenAI, 2024)",
       finding: "Models often give system prompts the same priority as text from users and third parties. Training them to rank instructions by privilege improved robustness, but the paper doesn't claim to have solved it.",
       docs: "https://arxiv.org/abs/2404.13208",
+    },
+    /**
+     * Simon Willison, 16 June 2025, read in full on 2026-12-18.
+     * https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+     */
+    trifecta: {
+      name: "The lethal trifecta",
+      author: "Simon Willison",
+      published: "2025-06-16",
+      parts: ["access to your private data", "exposure to untrusted content", "the ability to externally communicate"],
+      definition: "If an agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to the attacker.",
+      advice: "He says the only safe way is to avoid the combination entirely, and that nobody knows how to prevent it reliably with a guardrail.",
+      docs: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
     },
     /** Only this paper separates the two terms. */
     definitions: {
@@ -1264,6 +1304,83 @@ export const FACTS = {
       note: "An input guardrail runs in parallel with the agent by default, so the first model call can already happen; set it to blocking to stop that. Output guardrails run after the agent finishes.",
       docs: "https://openai.github.io/openai-agents-python/guardrails/",
     },
+    asOf: "2026-12",
+  },
+  /**
+   * How two common RAG evaluation tools name and define the answer-level metrics, read on 2026-12-18 from
+   * each tool's own docs (all eight pages in full). Examples, not recommendations: the APIs change.
+   * https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/ ,
+   * https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/ ,
+   * https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/ ,
+   * https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/ ,
+   * https://deepeval.com/docs/metrics-faithfulness , https://deepeval.com/docs/metrics-answer-relevancy ,
+   * https://deepeval.com/docs/metrics-contextual-precision , https://deepeval.com/docs/metrics-contextual-recall
+   */
+  ragEvalMetrics: {
+    metrics: [
+      {
+        id: "faithfulness",
+        label: "Faithfulness",
+        ragas: "Faithfulness: how factually consistent a response is with the retrieved context. The share of the response's claims that the retrieved context supports. No reference answer needed.",
+        deepeval: "Faithfulness: whether the output factually aligns with the retrieval context. Truthful claims divided by all claims. No reference needed.",
+      },
+      {
+        id: "relevance",
+        label: "Answer relevance",
+        ragas: "Response Relevancy (called Answer Relevancy in the text): how relevant a response is to the user input. It is computed with embeddings: the response is turned back into questions, and their similarity to the real question is averaged.",
+        deepeval: "Answer Relevancy: how relevant the output is to the input. A judge model extracts statements from the output and counts the relevant ones. Needs no reference.",
+      },
+      {
+        id: "precision",
+        label: "Context precision",
+        ragas: "Context Precision: the retriever's ability to rank relevant chunks higher than irrelevant ones. Some variants need a reference answer and some don't.",
+        deepeval: "Contextual Precision: whether the relevant nodes in the retrieval context are ranked above the irrelevant ones. Needs the expected output.",
+      },
+      {
+        id: "recall",
+        label: "Context recall",
+        ragas: "Context Recall: how many of the relevant pieces of information were retrieved. The share of the reference's claims that the retrieved context supports, so it always needs a reference.",
+        deepeval: "Contextual Recall: how far the retrieval context aligns with the expected output. Attributable statements divided by all statements. Needs the expected output.",
+      },
+    ],
+    note: "The names and formulas differ between tools: Ragas's precision weights by rank, and its answer relevance uses embeddings, while DeepEval's uses a judge. Read the page of whichever tool you use before comparing numbers.",
+    docs: { ragas: "https://docs.ragas.io", deepeval: "https://deepeval.com/docs/metrics-faithfulness" },
+    asOf: "2026-12",
+  },
+  /**
+   * What the three providers say about API data, read on 2026-12-18 from their own pages. Anthropic's
+   * pages don't say how to get a zero-data-retention agreement (the article that does wasn't read), and
+   * Google's pages mention no ZDR option.
+   * https://developers.openai.com/api/docs/guides/your-data ,
+   * https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training ,
+   * https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data ,
+   * https://aistudio.google.com/docs/terms , https://aistudio.google.com/docs/billing
+   */
+  dataRetention: {
+    providers: {
+      openai: {
+        label: "OpenAI API",
+        training: "Not used to train or improve models unless you opt in.",
+        retention: "Abuse-monitoring logs are kept for up to 30 days by default. Some stored application state lasts longer: the Responses API keeps it 30 days by default, and some endpoints keep data until you delete it.",
+        options: "Eligible customers can be approved for Zero Data Retention or Modified Abuse Monitoring. Approval is by OpenAI, through its sales team.",
+        docs: "https://developers.openai.com/api/docs/guides/your-data",
+      },
+      anthropic: {
+        label: "Anthropic API",
+        training: "Commercial products' inputs and outputs aren't used to train models by default. Feedback you submit is the exception.",
+        retention: "Inputs and outputs are deleted from the backend within 30 days. Content flagged for policy violations can be kept for up to 2 years, and its classification scores for up to 7 years.",
+        options: "A zero-data-retention agreement can change this. The pages read don't say how to get one.",
+        docs: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      },
+      google: {
+        label: "Gemini API",
+        training: "Depends on the tier. On the unpaid tier, Google uses your content to improve its products and humans may review it. On the paid tier, it doesn't use prompts or responses to improve its products.",
+        retention: "Paid tier: prompts and responses are logged for a limited period, solely to detect and prevent violations. No number of days is stated. Grounding with Google Search stores prompts and output for 30 days.",
+        options: "The paid tier comes with a data processing addendum. The pages read mention no zero-retention option.",
+        docs: "https://aistudio.google.com/docs/terms",
+      },
+    },
+    note: "Terms differ by plan and region, and they change. Check the current page for your own account before you send customer data.",
     asOf: "2026-12",
   },
 } as const;
