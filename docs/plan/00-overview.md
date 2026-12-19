@@ -69,7 +69,7 @@ hooks/useHydrated.ts, hooks/useReducedMotionPref.ts
 | 21 | [AI Observability: setup & Beginner](phase-21-ai-observability-beginner.md) | Seven live topics, none left "soon"; manifest for 12 lessons; the seeded traffic day; observability engine core (traces, instrumentation, logs); 4 Beginner lessons, animations and games; Beginner review |
 | 22 | [AI Observability: Intermediate](phase-22-ai-observability-intermediate.md) | 4 lessons on every request: latency, cost, success rates and OpenTelemetry; metrics, spend, outcomes, alerts and an in-memory Collector in the engine; Intermediate review |
 | 23 | [AI Observability: Advanced](phase-23-ai-observability-advanced.md) | 4 lessons ending in "From black box to full visibility"; conventions, tool-log replay, hash-chained audit log and incident modules; Advanced review; quality pass for the topic; "Path complete" |
-| X | [Deploy](phase-x-deploy.md) | Release check, Coolify deploy, domain, analytics. Numbered once the topic phases are done |
+| 24 | [Deploy](phase-24-deploy.md) | Release check, Coolify deploy, domain, analytics |
 
 After deployment:
 - Refine based on user feedback, in its own session.

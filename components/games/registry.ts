@@ -105,6 +105,10 @@ import { MAX_SCORE as P95_MAX } from "./p95-hunter/max";
 import { MAX_SCORE as SPEND_MAX } from "./spend-watch/max";
 import { MAX_SCORE as ALERT_MAX } from "./alert-desk/max";
 import { MAX_SCORE as COLLECTOR_MAX } from "./collector-config/max";
+import { MAX_SCORE as FIXER_MAX } from "./attribute-fixer/max";
+import { MAX_SCORE as REPLAY_MAX } from "./replay-desk/max";
+import { MAX_SCORE as AUDIT_MAX } from "./audit-trail/max";
+import { MAX_SCORE as NIGHT_MAX } from "./night-shift/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -738,5 +742,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["8 jobs: app or Collector, 1 point each.", "Sampling: 1 point for each of 3 targets, best of 3 runs."],
     max: COLLECTOR_MAX,
     Component: lazy(() => import("./collector-config/Game")),
+  },
+  "attribute-fixer": {
+    intro: "Rename a service's own attributes to the conventional ones, then validate three spans.",
+    howTo: ["8 attributes: pick the right name, 1 point each.", "3 spans: pick the 4 rows that are wrong, 1 point each."],
+    max: FIXER_MAX,
+    Component: lazy(() => import("./attribute-fixer/Game")),
+  },
+  "replay-desk": {
+    intro: "Question a week of tool logs, then replay the run that refunded the wrong order and fix it.",
+    howTo: ["5 questions: build a query from chips and run it once, 1 point each.", "3 steps: replay, pick the fix, pick the regression case, 1 point each."],
+    max: REPLAY_MAX,
+    Component: lazy(() => import("./replay-desk/Game")),
+  },
+  "audit-trail": {
+    intro: "Decide what goes in the audit log, then find what was changed in a disputed refund's trail.",
+    howTo: ["8 events: audit log, tool log or neither, 1 point each.", "3 questions on a 12-entry log, 1 point each."],
+    max: AUDIT_MAX,
+    Component: lazy(() => import("./audit-trail/Game")),
+  },
+  "night-shift": {
+    intro: "Set up Acme Assist's telemetry, then see what it tells you during a night of incidents.",
+    howTo: ["6 stages: pick one of 3 options, 1 point for each best pick.", "6 incidents: 1 point for each your setup handles."],
+    max: NIGHT_MAX,
+    Component: lazy(() => import("./night-shift/Game")),
   },
 };

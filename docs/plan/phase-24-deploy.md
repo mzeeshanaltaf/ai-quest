@@ -1,6 +1,4 @@
-# Phase X: Deployment
-
-> "X" is a placeholder. When all the topic phases are done, give this phase its number, rename the file and update the links to it (CLAUDE.md, status.md, [00-overview.md](00-overview.md), [phase-5-polish.md](phase-5-polish.md)).
+# Phase 24: Deployment
 
 **Goal:** put the completed application live on the Coolify VPS, on its own subdomain, with auto-deploys from GitHub and analytics.
 

@@ -21,7 +21,7 @@ function Spans({ c }: { c: TrailCase }) {
         <span className="font-semibold">Question:</span> {c.question}
       </p>
       <div className="rounded-control border border-line bg-white px-3 py-2">
-        <p className="font-mono text-xs font-semibold">retrieval knowledge-base</p>
+        <p className="font-mono text-xs font-semibold">retrieval</p>
         <p className="mt-1 text-xs text-soft wrap-anywhere">
           filters: {filterText(c)} · k={setup.k} · rerank {setup.rerank} · prompt room {setup.promptTokens} tokens · {setup.indexVersion}
         </p>

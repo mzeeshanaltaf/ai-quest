@@ -1,0 +1,116 @@
+import { LogKinds, ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Traces forget, the tool log doesn't">
+
+Traces are [sampled](/learn/ai-observability/intermediate/opentelemetry) and kept for days. Some records have to be complete and kept longer. A **tool log** holds one record for **every** tool call an agent makes, with no sampling:
+
+- when, which run and trace, which agent, and on whose behalf (the **acting user**, from [authorization](/learn/ai-eval-security/intermediate/authorization));
+- the tool, its arguments, the result or error, and how long it took;
+- the idempotency key for anything that changes something, and the [approval](/learn/ai-agents/intermediate/human-approval) it relied on.
+
+**Blocked calls are logged too.** A `send_email` stopped by the recipient allowlist is exactly what you want to find later.
+
+<Callout type="remember">
+
+Keep logs of errors, requests and tool calls.
+
+</Callout>
+
+<Analogy>
+
+A flight recorder. It records every control input, not a sample of them, because nobody knows in advance which one will matter.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="Record, then replay">
+
+<Animation name="ToolLedger" />
+
+</Step>
+
+<Step kind="explain" title="Questions a trace can't answer">
+
+Because nothing is sampled, a query over the tool log can answer:
+
+- every refund over $100 last week, and who approved it;
+- every attempt to email someone who wasn't part of the conversation;
+- whether any agent ever called a tool that deletes. An empty answer is then a real answer.
+
+It also shows patterns of [abuse](/learn/ai-eval-security/advanced/tool-abuse): many refunds, unknown recipients, one tool called over and over. Redact arguments and results like any other log, and store large results by reference. Keep it apart from the [audit log](/learn/ai-observability/advanced/audit-logs): one is for debugging, the other is evidence.
+
+<LogKinds />
+
+</Step>
+
+<Step kind="check" title="Sampled tool logs">
+
+<Check
+  type="true-false"
+  question="Tool logs can be sampled like traces."
+  answer={false}
+  why="False. You need every call: the one you are looking for usually looked ordinary at the time."
+/>
+
+</Step>
+
+<Step kind="explain" title="Replay">
+
+With the recorded results you can **replay** a run: each tool becomes a stub that hands back what it returned the first time. The agent runs offline exactly as it did in production, and nothing real is paid or sent. Change one thing (a check, a prompt, the model) and see whether the bad step goes away, and what else moves.
+
+A replay only works if the record is enough. Missing records, randomness you didn't record and results that depend on the time will all send it somewhere else. A replay that reproduces a bug is a ready-made [regression case](/learn/ai-eval-security/advanced/regression-testing).
+
+<ObsSample name="toollog" />
+
+</Step>
+
+<Step kind="check" title="Why replay">
+
+<Check
+  type="mcq"
+  question="What does replaying a run with recorded tool results let you do?"
+  options={[
+    { text: "Reproduce it offline and try a fix without any real side effects", why: "Right. The stubs answer for the tools, so no money moves and no email goes out." },
+    { text: "Undo what the run did", why: "A replay changes nothing in the real world, including what already happened." },
+    { text: "Recover the model's reasoning from that day", why: "A replay follows the recorded results. It can't tell you what the model was thinking." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="game" title="Replay Desk">
+
+<Game id="replay-desk" />
+
+</Step>
+
+<Step kind="check" title="A blocked email">
+
+<Check
+  type="mcq"
+  question="The allowlist blocks a send_email. What should the tool log hold?"
+  options={[
+    { text: "A record of the attempt, marked blocked, with the reason", why: "Right. An attempt that failed tells you what the agent tried to do, and someone may have told it to." },
+    { text: "Nothing: the email was never sent", why: "Then an injection that keeps trying is invisible until one gets through." },
+    { text: "A record saying the email was sent", why: "A log that records what didn't happen is worse than no log." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Tool log", definition: "A complete record of every tool call an agent makes." },
+    { term: "Acting user", definition: "The person the agent was working for when it made the call." },
+    { term: "Blocked call", definition: "A call a check refused before the tool ran. It is logged too." },
+    { term: "Replay", definition: "Running a recorded run again, offline, with the tools stubbed." },
+    { term: "Recorded result", definition: "What a tool returned the first time, handed back by its stub." },
+  ]}
+/>
+
+</Step>

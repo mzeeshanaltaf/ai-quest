@@ -94,31 +94,46 @@ export interface Histogram {
   count: number;
 }
 
-/** One complete tool-call record (Phase 23). */
+/** How a tool call ended. `blocked` is a call a check refused before the tool ran. */
+export type ToolOutcomeKind = "ok" | "error" | "blocked";
+
+/** One complete tool-call record (lesson A10). */
 export interface ToolLogRecord {
+  /** Ms since the traffic day's midnight; negative for the days before. */
   time: number;
   traceId: string;
   runId: string;
   agent: string;
+  tenant: string;
   actingUser: string;
   tool: string;
   args: Readonly<Record<string, FieldValue>>;
-  ok: boolean;
+  outcome: ToolOutcomeKind;
   result: string;
   durationMs: number;
+  /** For calls that change something. */
   idempotencyKey?: string;
+  /** The approval the call relied on. */
   approval?: string;
 }
 
-/** One entry of an append-only audit log (Phase 23). */
-export interface AuditEntry {
+/** What one audit entry says (lesson A11). */
+export interface AuditFields {
   seq: number;
   time: number;
+  tenant: string;
   actor: string;
+  actorKind: "person" | "agent" | "service" | "staff";
   onBehalfOf?: string;
+  approvedBy?: string;
   action: string;
   target: string;
   policyVersion?: string;
+  detail?: string;
+}
+
+/** One entry of an append-only audit log, chained to the one before. */
+export interface AuditEntry extends AuditFields {
   prevHash: string;
   hash: string;
 }

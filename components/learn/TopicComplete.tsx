@@ -1,11 +1,12 @@
 "use client";
 
-/** Shown on the topic hub once every lesson is complete. */
+/** Shown on the topic hub once every lesson is complete. The path's last topic has no "Up next". */
 import { motion } from "motion/react";
 import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Card from "@/components/ui/Card";
+import { EndOfPath } from "./PathComplete";
 import { lessonsFor, levelLessons } from "@/data/topics";
 import { LEVELS, type TopicId } from "@/data/types";
 import { useHydrated } from "@/hooks/useHydrated";
@@ -21,7 +22,7 @@ export default function TopicComplete({
 }: {
   topicId: TopicId;
   title: string;
-  /** `href` is null while that topic is still to come. */
+  /** `href` is null while that topic is still to come. Left out for the last topic of the path. */
   upNext?: { title: string; href: string | null };
 }) {
   const hydrated = useHydrated();
@@ -61,7 +62,9 @@ export default function TopicComplete({
           </ul>
         </>
       )}
-      {upNext && (
+      {!upNext ? (
+        <EndOfPath />
+      ) : (
         <p className="mt-4 font-semibold">
           Up next:{" "}
           {upNext.href ? (

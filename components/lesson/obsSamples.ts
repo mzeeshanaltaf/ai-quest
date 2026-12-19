@@ -20,7 +20,7 @@ ${code.getTracer}
 def handle_chat(request):
     with ${code.startSpan}("POST /v1/chat") as span:
         ${code.setAttribute}("acme.tenant", request.tenant)
-        with ${code.startSpan}("retrieval knowledge-base"):
+        with ${code.startSpan}("retrieval"):
             chunks = search(request.question)
         with ${code.startSpan}(f"${OP.chat} {MODEL}") as llm:
             llm.set_attribute("${A.requestModel}", MODEL)
@@ -48,7 +48,7 @@ def run_tool(call):
     "A retrieval span: IDs, versions and scores, in the app's own namespace",
     `def retrieve(question, tenant):
     filters = {"tenant": tenant, "status": "current", "language": detect(question)}
-    with ${code.startSpan}("retrieval knowledge-base") as span:
+    with ${code.startSpan}("retrieval") as span:
         ${code.setAttribute}("acme.retrieval.query", question)
         ${code.setAttribute}("acme.retrieval.filters", json.dumps(filters))
         ${code.setAttribute}("acme.retrieval.k", 3)
@@ -137,5 +137,56 @@ ${sdk.addProcessor}(${sdk.processor}(${sdk.exporter}))
 ${sdk.setProvider}(provider)
 
 tracer = trace.get_tracer("acme.assist")`,
+  ],
+  conventions: [
+    "A model call with the conventional names, and your own for what has none",
+    `def chat(messages, tenant):
+    with ${code.startSpan}(f"${OP.chat} {MODEL}") as span:
+        ${code.setAttribute}("${A.operation}", "${OP.chat}")
+        ${code.setAttribute}("${A.provider}", PROVIDER)
+        ${code.setAttribute}("${A.requestModel}", MODEL)
+        ${code.setAttribute}("${A.promptName}", "reply")
+        ${code.setAttribute}("${A.promptVersion}", "v8")
+        ${code.setAttribute}("acme.tenant", tenant)
+        reply = model.generate(MODEL, messages)
+        ${code.setAttribute}("${A.responseModel}", reply.model)
+        ${code.setAttribute}("${A.inputTokens}", reply.usage.input_tokens)
+        ${code.setAttribute}("${A.outputTokens}", reply.usage.output_tokens)
+        return reply`,
+  ],
+  toollog: [
+    "One record per call, blocked or not, and a stub that replays it",
+    `def call_tool(call, run):
+    refused = check(call, run)  # allowlists, limits, "was this order looked up?"
+    result = {"error": refused} if refused else TOOLS[call.name](**call.args)
+    tool_log.append({
+        "time": now(), "trace_id": run.trace_id, "run_id": run.id,
+        "agent": run.agent, "acting_user": run.user, "tool": call.name,
+        "args": redact(call.args), "result": redact(result), "blocked": bool(refused),
+        "approval": run.approval_for(call),
+    })
+    return result
+
+def replay_stub(records):
+    saved = {(r["tool"], key(r["args"])): r["result"] for r in records}
+    return lambda name, args: saved.get((name, key(redact(args))), "not recorded")`,
+  ],
+  audit: [
+    "A hash chain, and the walk that finds the first broken entry",
+    `import hashlib, json
+def entry_hash(entry, previous):
+    text = previous + json.dumps(entry, sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+def append(log, entry):
+    previous = log[-1]["hash"] if log else "0" * 64
+    log.append({"entry": entry, "previous": previous, "hash": entry_hash(entry, previous)})
+
+def first_broken(log):
+    previous = "0" * 64
+    for i, row in enumerate(log):
+        if row["previous"] != previous or entry_hash(row["entry"], previous) != row["hash"]:
+            return i
+        previous = row["hash"]`,
   ],
 } as const;

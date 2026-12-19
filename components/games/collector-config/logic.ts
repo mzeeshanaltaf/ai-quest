@@ -14,7 +14,7 @@ export const CARDS: SortCard<Place>[] = [
   { id: "tool-span", text: "A span around a tool call", bin: "app", why: "Only the code knows when a tool starts and ends." },
   { id: "service-name", text: "Setting service.name", bin: "app", why: "A resource attribute: each service says who it is." },
   { id: "traceparent", text: "Passing traceparent to the worker", bin: "app", why: "The calling code has to send the context with its request or job." },
-  { id: "prompt-version", text: "An acme.prompt_version attribute", bin: "app", why: "Only the app knows which prompt it used." },
+  { id: "prompt-version", text: "A gen_ai.prompt.version attribute", bin: "app", why: "Only the app knows which prompt it used." },
   { id: "redact", text: "Redacting emails from every service's telemetry", bin: "collector", why: "One rule covers every service, including one that forgot." },
   { id: "tail", text: "Tail sampling that keeps every error", bin: "collector", why: "Only after the trace is complete can anything know it failed." },
   { id: "two-backends", text: "Sending to two backends", bin: "collector", why: "An exporter in configuration, with no code change." },

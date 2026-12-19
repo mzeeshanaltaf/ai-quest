@@ -1448,7 +1448,8 @@ export const FACTS = {
   /**
    * OpenTelemetry for Python, read on 2026-12-19 (Phase 21) from opentelemetry.io: the Python status
    * table, the instrumentation and exporter pages, and the SDK configuration pages. Phase 22 adds the
-   * Collector processors and the sampler settings the lessons use.
+   * Collector processors and the sampler settings the lessons use. Phase 23 re-checked the Python
+   * status table and added the transform processor.
    */
   otel: {
     parts: [
@@ -1522,7 +1523,9 @@ export const FACTS = {
     samplers: { alwaysOn: "always_on", ratio: "traceidratio", parentRatio: "parentbased_traceidratio", argument: "OTEL_TRACES_SAMPLER_ARG" },
     /** The Collector's processors, from the components table and their READMEs. */
     collector: {
+      /** Its README says the transform processor supersedes it. */
       attributes: { name: "attributes", does: "adds, changes or deletes attributes" },
+      transform: { name: "transform", does: "changes telemetry with short statements, such as renaming an attribute" },
       redaction: { name: "redaction", does: "removes attributes that aren't allowed and masks values that match", where: "the contrib and Kubernetes distributions" },
       filter: { name: "filter", does: "drops spans, metrics or logs that match a condition" },
       tailSampling: {
@@ -1559,20 +1562,24 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /**
-   * OpenTelemetry's GenAI semantic conventions, read on 2026-12-19 (Phase 21). They have moved out of
-   * the main semantic-conventions repository into their own, whose first standalone release is v0.1.0
-   * (depends on semantic-conventions v1.45.0). The opentelemetry.io pages now only say "moved". Read:
-   * client-inference.md, execute-tool.md, invoke-agent.md, retrieval.md and the registry, partly as
-   * summaries (see Known issues). Phase 23 completes this entry.
+   * OpenTelemetry's GenAI semantic conventions, read on 2026-12-19 (Phases 21 and 23). They have moved
+   * out of the main semantic-conventions repository into their own, whose first standalone release is
+   * v0.1.0 (depends on semantic-conventions v1.45.0). The opentelemetry.io pages now only say "moved".
+   * Read: client-inference.md, execute-tool.md, invoke-agent.md, retrieval.md, the span and metric
+   * registry pages, the CHANGELOG and docs/README.md, partly as summaries (see Known issues), and the
+   * general attribute naming page of semantic-conventions.
    */
   genaiSemconv: {
     release: "v0.1.0",
     status: "Development",
     statusNote: "The GenAI conventions are marked Development: names have changed before and may change again. Pin the release you follow.",
     repository: "https://github.com/open-telemetry/semantic-conventions-genai",
+    changelog: "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/CHANGELOG.md",
     spanNames: {
       inference: "{gen_ai.operation.name} {gen_ai.request.model}",
       tool: "{gen_ai.operation.name} {gen_ai.tool.name}",
+      agent: "{gen_ai.operation.name} {gen_ai.agent.name}",
+      retrieval: "{gen_ai.operation.name}",
     },
     operations: { chat: "chat", tool: "execute_tool", agent: "invoke_agent", retrieval: "retrieval", embeddings: "embeddings" },
     attributes: {
@@ -1584,8 +1591,13 @@ export const FACTS = {
       temperature: "gen_ai.request.temperature",
       inputTokens: "gen_ai.usage.input_tokens",
       outputTokens: "gen_ai.usage.output_tokens",
+      cacheReadTokens: "gen_ai.usage.cache_read.input_tokens",
+      cacheWriteTokens: "gen_ai.usage.cache_write.input_tokens",
       finishReasons: "gen_ai.response.finish_reasons",
       conversationId: "gen_ai.conversation.id",
+      errorType: "error.type",
+      promptName: "gen_ai.prompt.name",
+      promptVersion: "gen_ai.prompt.version",
       agentName: "gen_ai.agent.name",
       toolName: "gen_ai.tool.name",
       toolCallId: "gen_ai.tool.call.id",
@@ -1593,9 +1605,14 @@ export const FACTS = {
       toolResult: "gen_ai.tool.call.result",
       inputMessages: "gen_ai.input.messages",
       outputMessages: "gen_ai.output.messages",
+      systemInstructions: "gen_ai.system_instructions",
+      toolDefinitions: "gen_ai.tool.definitions",
+      retrievalTopK: "gen_ai.retrieval.top_k",
+      retrievalQuery: "gen_ai.retrieval.query.text",
+      retrievalDocuments: "gen_ai.retrieval.documents",
     },
     /** Opt-in: instrumentations should not capture them by default. */
-    optIn: ["gen_ai.input.messages", "gen_ai.output.messages", "gen_ai.tool.call.arguments", "gen_ai.tool.call.result"],
+    optIn: ["gen_ai.input.messages", "gen_ai.output.messages", "gen_ai.system_instructions", "gen_ai.tool.definitions", "gen_ai.tool.call.arguments", "gen_ai.tool.call.result", "gen_ai.retrieval.query.text", "gen_ai.retrieval.documents"],
     contentDefault: "Message content is opt-in: instrumentations should not capture it by default, but should offer a setting to turn it on.",
     /**
      * The conventions name the setting OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT (default NO_CONTENT);
@@ -1603,10 +1620,32 @@ export const FACTS = {
      */
     captureSetting: {
       conventions: "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+      values: ["NO_CONTENT", "SPAN_ONLY", "EVENT_ONLY", "SPAN_AND_EVENT"],
       openaiPython: "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT",
       note: "The conventions and the Python instrumentation for OpenAI name the setting differently. Check the one your library reads.",
     },
-    retrieval: "The release defines a retrieval span (gen_ai.retrieval), so retrieval can use standard names too.",
+    /** Histograms and counters; v0.1.0 replaced one token histogram that had a token-type attribute. */
+    metrics: {
+      inputTokens: { name: "gen_ai.client.inference.operation.input_tokens", instrument: "histogram", unit: "{token}" },
+      outputTokens: { name: "gen_ai.client.inference.operation.output_tokens", instrument: "histogram", unit: "{token}" },
+      duration: { name: "gen_ai.client.inference.duration", instrument: "histogram", unit: "s" },
+      usageCounter: "gen_ai.client.inference.usage.input_tokens",
+      required: ["gen_ai.operation.name", "gen_ai.provider.name"],
+    },
+    renames: [
+      { what: "attribute", from: "gen_ai.usage.cache_creation.input_tokens", to: "gen_ai.usage.cache_write.input_tokens" },
+      { what: "metric", from: "gen_ai.client.token.usage", to: "gen_ai.client.inference.operation.input_tokens" },
+    ],
+    retrieval: "The release defines a retrieval span (operation name retrieval), with a top-k attribute and opt-in ones for the query text and the documents.",
+    customNames: {
+      rule: "It is not recommended to use existing OpenTelemetry semantic convention namespace as a prefix for a new company- or application-specific attribute name.",
+      url: "https://github.com/open-telemetry/semantic-conventions/blob/main/docs/general/naming.md",
+    },
+    otherConventions: {
+      name: "OpenInference",
+      maker: "Arize",
+      note: "Some tools have AI conventions of their own. LangSmith and Langfuse document reading OpenInference's attribute names as well as the gen_ai ones.",
+    },
     asOf: "2026-12",
   },
   /** Examples only, read on 2026-12-19 (Phase 21) from each project's own page. Not ranked, not recommended. */
@@ -1634,19 +1673,67 @@ export const FACTS = {
     asOf: "2026-12",
   },
   /**
-   * The roadmap's four platforms, names and one line each, read on 2026-12-19 (Phase 21). Phase 23
-   * completes the entry (ingestion, conventions read, features beyond traces).
+   * The roadmap's four platforms, read on 2026-12-19 (Phases 21 and 23) from each maker's own docs,
+   * licence files and pricing pages. Features change quickly. Listed in the roadmap's order, not ranked.
    */
   observabilityPlatforms: {
-    langsmith: { name: "LangSmith", maker: "LangChain", line: "instrument an LLM application, investigate traces and monitor performance in production", docs: "https://docs.langchain.com/langsmith/home" },
-    langfuse: { name: "Langfuse", maker: "Langfuse", line: "an open-source, self-hostable AI engineering platform that captures traces through its SDKs or OpenTelemetry", docs: "https://langfuse.com/docs" },
-    phoenix: { name: "Arize Phoenix", maker: "Arize AI", line: "an open-source platform to trace and evaluate AI agents, which accepts traces over OpenTelemetry", docs: "https://arize.com/docs/phoenix" },
+    langsmith: {
+      name: "LangSmith",
+      maker: "LangChain",
+      line: "instrument an LLM application, investigate traces and monitor performance in production",
+      source: "A commercial platform: its docs name no open-source licence",
+      hosting: "LangChain's cloud (US or EU among its regions), hybrid, or self-hosted as an add-on to the Enterprise plan",
+      otel: "Accepts OTLP over HTTP; reads OpenTelemetry's GenAI attributes, OpenInference and OpenLLMetry",
+      beyond: "Dashboards and alerts, online and offline evaluations, datasets, annotation queues, prompt management",
+      docs: "https://docs.langchain.com/langsmith/home",
+    },
+    langfuse: {
+      name: "Langfuse",
+      maker: "Langfuse (its licence names ClickHouse, Inc.)",
+      line: "an open-source, self-hostable AI engineering platform that captures traces through its SDKs or OpenTelemetry",
+      source: "Open source (MIT), apart from the enterprise folders, which have their own licence",
+      hosting: "Its cloud (US, EU and Japan regions, and a HIPAA one), or self-hosted with a free core",
+      otel: "Accepts OTLP over HTTP, not gRPC; aims to follow the GenAI conventions and also maps OpenInference",
+      beyond: "Dashboards and alerts, prompt management, evaluations, datasets and experiments",
+      docs: "https://langfuse.com/docs",
+    },
+    phoenix: {
+      name: "Arize Phoenix",
+      maker: "Arize AI",
+      line: "a source-available platform to trace and evaluate AI agents, which accepts traces over OpenTelemetry",
+      source: "Source-available under the Elastic License 2.0",
+      hosting: "Self-hosted, free with no feature limits; Arize's managed product is a separate one, Arize AX",
+      otel: "Accepts OTLP over HTTP; its instrumentation is OpenInference, so check how it reads the gen_ai attributes you send",
+      beyond: "Evaluations, datasets and experiments, prompt management, annotations, project dashboards",
+      docs: "https://arize.com/docs/phoenix",
+    },
     cloud: {
       name: "Cloud observability",
       services: [
-        { cloud: "AWS", traces: "AWS X-Ray", docs: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html" },
-        { cloud: "Azure", traces: "Azure Monitor Application Insights", docs: "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview" },
-        { cloud: "Google Cloud", traces: "Cloud Trace", docs: "https://docs.cloud.google.com/trace/docs/overview" },
+        {
+          cloud: "AWS",
+          traces: "AWS X-Ray",
+          metrics: "Amazon CloudWatch",
+          logs: "CloudWatch Logs",
+          otel: "CloudWatch has OTLP endpoints for traces, metrics and logs, over HTTP only",
+          docs: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html",
+        },
+        {
+          cloud: "Azure",
+          traces: "Azure Monitor Application Insights",
+          metrics: "Azure Monitor Metrics",
+          logs: "Azure Monitor Logs",
+          otel: "The documented route for code is Microsoft's OpenTelemetry Distro",
+          docs: "https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-overview",
+        },
+        {
+          cloud: "Google Cloud",
+          traces: "Cloud Trace",
+          metrics: "Cloud Monitoring",
+          logs: "Cloud Logging",
+          otel: "Its Telemetry (OTLP) API takes traces, metrics and logs",
+          docs: "https://docs.cloud.google.com/stackdriver/docs/reference/telemetry/overview",
+        },
       ],
     },
     asOf: "2026-12",

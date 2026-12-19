@@ -63,7 +63,7 @@ export default function RetrievalSpan() {
           <div className="flex flex-col gap-2.5 text-sm">
             <p className="min-h-12 font-semibold">{CAPTIONS[frame]}</p>
             <div className="rounded-control border-2 border-ink px-3 py-2">
-              <p className="font-mono text-xs">retrieval knowledge-base</p>
+              <p className="font-mono text-xs">retrieval</p>
               <p className="mt-1">
                 <span className="text-soft">query:</span> “{GERMAN_RETURNS.question}”
               </p>

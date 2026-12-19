@@ -1,6 +1,6 @@
 # Phase 5: Polish & feedback hooks
 
-**Goal:** make what is built so far production-ready (accurate, accessible, fast, findable) and add a lightweight feedback channel. Nothing is deployed in this phase; deployment is [Phase X](phase-x-deploy.md), after the other topics are built.
+**Goal:** make what is built so far production-ready (accurate, accessible, fast, findable) and add a lightweight feedback channel. Nothing is deployed in this phase; deployment is [Phase 24](phase-24-deploy.md), after the other topics are built.
 
 ## Read first
 - [CLAUDE.md](../../CLAUDE.md).
@@ -55,5 +55,5 @@
 Run `/end-phase`. Record:
 - the quality bar each new topic has to meet (accuracy, accessibility, mobile, performance, SEO), as a short checklist in the handoff notes,
 - the `lesson-feedback` event and its fields,
-- anything that can only be checked on the live site, for [Phase X](phase-x-deploy.md),
+- anything that can only be checked on the live site, for [Phase 24](phase-24-deploy.md),
 - "Next up": the next topic (Prompt Engineering), using the "Adding a new topic" pattern in [00-overview.md](00-overview.md).

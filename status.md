@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 23, [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md). Read the Phase 22 and Phase 21 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
-**Last updated:** 2026-12-19 (Phase 22 done: AI Observability's Intermediate level, with metrics, spend, outcomes, alerts and the OpenTelemetry pipeline in `lib/obs/`)
+**Next up:** Phase 24, [Deployment](docs/plan/phase-24-deploy.md). Every topic is built. Read the Phase 23 handoff notes, all of Known issues and the quality bar in the Phase 5 notes.
+**Last updated:** 2026-12-19 (Phase 23 done: AI Observability is complete, and with it the whole AI Developer path)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -30,8 +30,8 @@
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⚠️ Done with carry-overs | 2026-12-18 |
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ✅ Done | 2026-12-19 |
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ✅ Done | 2026-12-19 |
-| 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ⬜ Not started | |
-| X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
+| 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ✅ Done | 2026-12-19 |
+| 24 | [Deployment](docs/plan/phase-24-deploy.md) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
 
@@ -274,18 +274,18 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 23: AI Observability, Advanced & path finish
-- [ ] `FACTS.genaiSemconv` and `observabilityPlatforms` completed, verified with `asOf`; `otel` re-checked
-- [ ] Tool runs, disputed-refund audit log, Night Shift material
-- [ ] `lib/obs/semconv.ts`, `toolLog.ts`, `audit.ts`, `incident.ts` + tests
-- [ ] Advanced lessons 09–12 (MDX), lesson 12 the topic's and the path's close
-- [ ] Animations: SharedNames, ToolLedger, HashChain, FullVisibility
-- [ ] Games: attribute-fixer, replay-desk, audit-trail, night-shift
-- [ ] Advanced review; "Topic complete" with the path-complete message
-- [ ] Quality bar for a new topic, over all 12 lessons
-- [ ] `CONTENT_UPDATED`, README, inventory in the handoff notes; deployment phase numbered (24)
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.genaiSemconv` and `observabilityPlatforms` completed, verified with `asOf`; `otel` re-checked
+- [x] Tool runs, disputed-refund audit log, Night Shift material
+- [x] `lib/obs/semconv.ts`, `toolLog.ts`, `audit.ts`, `incident.ts` + tests
+- [x] Advanced lessons 09–12 (MDX), lesson 12 the topic's and the path's close
+- [x] Animations: SharedNames, ToolLedger, HashChain, FullVisibility
+- [x] Games: attribute-fixer, replay-desk, audit-trail, night-shift
+- [x] Advanced review; "Topic complete" with the path-complete message
+- [x] Quality bar for a new topic, over all 12 lessons
+- [x] `CONTENT_UPDATED`, README, inventory in the handoff notes; deployment phase numbered (24)
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
-### Phase X: Deployment
+### Phase 24: Deployment
 - [ ] Release check (quality checklist on later topics, facts re-verified, lint, typecheck, test, build)
 - [ ] Coolify app, domain + DNS, env vars, deploy.yml + secrets, Umami website
 - [ ] README and status updated for the shipped app
@@ -1588,6 +1588,81 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
 - Time to first token is what a slow threshold should read here: ordinary drafted replies take longer in total than the incidents' slow requests.
 - Several `.ts` and `.md` files have CRLF line endings, so a scripted search for a multi-line string can miss. The Edit tool handles it.
 
+### Phase 23 (2026-12-19)
+**What exists**
+- AI Observability is complete: all 12 lessons are `available`, with 3 reviews. With it, **the whole AI Developer path is built**: 7 topics, 102 lessons.
+- Content: `content/ai-observability/advanced/09…12-*.mdx` (10–11 steps each). The Advanced review is `data/topics/ai-observability/reviews/advanced.ts` (10 questions: one `match`, one `order`; 3 tagged `full-visibility`).
+- Animations: SharedNames, ToolLedger, HashChain, FullVisibility.
+- Lesson blocks added to `components/lesson/ObsNotes.tsx`: `GenAiRequirements`, `GenAiMetricNotes`, `CustomNamesNote`, `LogKinds`, `PlatformNotes`; samples `conventions`, `toollog`, `audit` in `obsSamples.ts`.
+- Facts (`asOf` 2026-12): `genaiSemconv` completed (span names, attributes, content capture, metrics, renames, custom-name rule, OpenInference note), `observabilityPlatforms` completed (maker, source, hosting, OTLP, features; each cloud's traces, metrics, logs), `otel.collector.transform`.
+- New material, lazy only: `data/topics/ai-observability/{conventions,toolRuns,auditLog,nightShift}.ts`.
+- "Topic complete" on the last topic renders `EndOfPath` (`components/learn/PathComplete.tsx`); `/learn` renders `PathComplete` once all seven topics are done. A topic is last when the hub passes no `upNext`.
+- Tests: `lib/obs/advanced.test.ts`, `data/topics/ai-observability/advanced.test.ts`, `components/games/obs-advanced.test.ts`. 1,345 tests, none skipped.
+- The deployment plan is now `docs/plan/phase-24-deploy.md`.
+
+**AI Observability inventory** (lesson ID is `ai-observability/<level>/<slug>`)
+
+| # | Level | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|---|
+| 1 | beginner | `traces-and-spans` | SpanWaterfall | `trace-detective` | 9 | `readRounds()`, `joinRounds()` |
+| 2 | beginner | `llm-tool-call-tracing` | AgentTraceTree | `span-inspector` | 11 | `inspectRounds()`, `storedValue` |
+| 3 | beginner | `retrieval-tracing` | RetrievalSpan | `chunk-trail` | 9 | `TRAIL_CASES`, `trailDiagnosis` |
+| 4 | beginner | `error-request-logs` | LogTrail | `log-sleuth` | 8 | `LINES`, `QUESTIONS` |
+| 5 | intermediate | `latency` | TailLatency | `p95-hunter` | 10 | `panels()`, `periodViews()`, `bestSlice` |
+| 6 | intermediate | `token-usage-cost` | TokenMeter | `spend-watch` | 8 | `spikeViews()`, `runTuner` |
+| 7 | intermediate | `success-failure-rates` | OutcomeFunnel | `alert-desk` | 9 | `REQUESTS`, `runTuner` |
+| 8 | intermediate | `opentelemetry` | CollectorPipeline | `collector-config` | 11 | `CARDS`, `runSampling` |
+| 9 | advanced | `genai-semantic-conventions` | SharedNames | `attribute-fixer` | 12 | `NAME_ROUNDS`, `ROWS` (from `validateSpan`), `scoreProblems` |
+| 10 | advanced | `tool-logs` | ToolLedger | `replay-desk` | 8 | `INVESTIGATIONS`, `answers`, `tryFix` |
+| 11 | advanced | `audit-logs` | HashChain | `audit-trail` | 11 | `CARDS`, `brokenSeq()`, `approver()` |
+| 12 | advanced | `full-visibility` | FullVisibility | `night-shift` | 12 | `STAGES`, `night(picks)`, `score` |
+
+**The final `lib/obs/` API** (pure; nothing reads the clock; only `spend.ts` reads prices and only `instrument.ts`, `semconv.ts` and `incident.ts` read `FACTS`)
+
+| Module | Exports |
+|---|---|
+| `types` | `Span`, `SpanEvent`, `SpanLink`, `Resource`, `Trace`, `LogRecord`, `MetricPoint`, `Histogram`, `ToolLogRecord`, `ToolOutcomeKind`, `AuditFields`, `AuditEntry`, `Incident`, `SIMULATED_TRAFFIC_LABEL` |
+| `trace` | `createIds`, `encodeTraceparent`, `parseTraceparent`, `buildTree`, `validateTrace`, `selfTime`, `criticalPath`, `waterfall`, `diagnoseSpans` |
+| `instrument` | `PlanNode`, `realize`, `captureText`, `storeFields`, `llmPlan`, `toolPlan`, `agentPlan`, `teamPlan`, `runRetrieval`, `retrievalPlan`, `diagnoseTrail`, `requestPlan` |
+| `logs` | `clock`, `toJson`, `toLine`, `redactRecord`, `createLog`, `lintLine`, `runQuery`, `groupBy`, `fingerprint`, `errorGroups` |
+| `traffic` | `generateDay`, `traceOf`, `cachedDay` |
+| `metrics` | `percentile`, `mean`, `summarise`, `histogram`, `estimatePercentile`, `mergeHistograms`, `groupItems`, `seriesCount`, `exemplars`, `sliceScores` |
+| `spend` | `rowUsd`, `totals`, `spendBy`, `diagnoseSpike`, `reconcile`, `usageSeries` |
+| `outcomes` | `classify`, `tally`, `funnel`, `judgeSample`, `passRate`, `burnRate`, `budgetUsed`, `daysLeft`, `countsAgainstSlo` |
+| `alerts` | `evaluateRules`, `matchIncidents`, and the rules (error rate, burn rate, quality, thumbs-down, total, daily and per-task spend) |
+| `otel` | `shouldSample`, `simpleProcessor`, `batchProcessor`, `createTracerProvider`, `toOtlp`, `traceFacts`, `tailKeeps`, `collect` (`rename`, `deleteKeys`, `redactKeys`, `dropNames`, `tail`), `storedUsd` |
+| `semconv` | `RULES`, `KNOWN`, `isConventional`, `isInvented`, `isOwnNamespace`, `spanType`, `validateSpan`, `renameAttributes`, `mapSpan`, `backendView` |
+| `sha256` | `sha256` |
+| `audit` | `append`, `buildLog`, `verify(log, { head })`, `tamper`, `chainOf`, `queryAudit`, `policyInForce`, `staleEntries`, `canonical`, `hashEntry` |
+| `toolLog` | `guardTool`, `allowRecipients`, `requireLookedUpOrder`, `recordRun`, `queryTools`, `replayTools`, `replay`, `diffRuns`, `refundsOf`, `judgeRefunds`, `tryChange` |
+| `incident` | `TelemetryConfig`, `runNight(config, input)`, `keeps`, `spansStored`, `latencyAlarm`, `qualityAlarm`, `replyCostRatio`, `cardCopies` |
+
+Earlier engines it calls now also include `lib/agents/runtime.ts` for replay (`run`, `sameCall`).
+
+**For Phase 24 (deployment)**
+- Everything is built. Start with the release check: re-verify `data/facts.ts` (most `asOf` values are 2026-12) and read all of Known issues.
+- Env vars: `NEXT_PUBLIC_FEEDBACK_EMAIL` is needed at build time beside the three in the plan.
+- Lighthouse ≥ 90 on a lesson of each topic is in the plan's acceptance criteria: several topics' pages have never been run (see Known issues).
+
+**Verification done** (production build and a dev server; installed Chrome via `playwright-core`, `axe-core` and `lighthouse` from the session scratchpad; the scripts were not committed)
+- lint, typecheck, 1,345 tests and build pass (257 pages).
+- All 12 AI Observability lessons walked: the Advanced four at 375px with each game played in place to full score (production, and again on the dev server), the other eight at 360px on the dev server with each game started. No console messages, hydration warnings, axe violations or overflow.
+- All 12 games reach a result in the arcade: the Advanced four to full score by mouse at 360px and by keyboard at 414px with no lost focus and the best score kept after a reload; the other eight by random keyboard play at 360 and 414px.
+- All 3 reviews complete and keep a best score. With only this topic seeded as done, the hub lists the six unfinished topics; with everything done it says the path is complete and `/learn` shows the card. `/progress` shows 102 of 102, and each topic's arcade lists all its games (15, 12, 15, 16, 15, 17, 12).
+- The new animations hold their height while playing at 360px; the in-app motion setting wins over the system preference both ways.
+- Regression: `tokens`, `user-prompts`, `chunking`, `tool-calling`, `caching`, `test-datasets`, `authorization`, `regression-testing` walked on production and dev.
+- No topic material in any first-load script of the Advanced lessons, the hub, `/learn` or `/`. Sitemap lists the 4 lessons and the review; share images return 200.
+- Lighthouse 100 in all categories on `advanced/full-visibility` and `/`.
+- Night Shift computes in 139 ms at 4× CPU throttling.
+- Not run: real phones, Safari, Firefox, a screen reader.
+
+**Gotchas**
+- `npm test` fails every file when the shell's drive letter is lowercase (`e:\`): `Set-Location 'E:\…'` first.
+- `20261123` also appears in React's canary version string, so it is a false marker when checking first-load scripts for traffic material.
+- `data/topics/ai-observability/material.test.ts` fails on any clock read in the topic's data, `new Date(...)` included.
+- Phase 22's note of 1,422 tests was wrong: the suite had 1,311 at the start of this phase.
+- In a browser driver, a step's "Play it" label is also monospace: select a game's prompt by more than `.font-mono`.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1855,6 +1930,18 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
 - 2026-12-19 · 22 · Lesson I8 teaches batching on the exporter (`sending_queue.batch`) and doesn't teach the Collector's `batch` processor, which the curriculum names · it has been deprecated since 2026-11-24.
 - 2026-12-19 · 22 · `FACTS.providers` gained `cachedUsage` and `reasoningUsage`; `FACTS.slo` is new and `FACTS.otel` gained the SDK code names, samplers and Collector processors. Cached tokens are on spans as `acme.usage.cached_input_tokens`; the standard name is left to lesson A9.
 - 2026-12-19 · 22 · `components/games/kit/AlarmTuner.tsx` (choose rules, replay, see what was caught) is shared by Spend Watch and Alert Desk, and `components/anim/Stacked.tsx` holds an animation's height steady · both were needed twice or more.
+- 2026-12-19 · 23 · Attribute Fixer's "own namespace" item is the tenant, not the prompt version, and lesson A9's code and check follow · the pinned GenAI release (v0.1.0) has `gen_ai.prompt.name` and `gen_ai.prompt.version`, so the curriculum's answer would be wrong.
+- 2026-12-19 · 23 · The instrumentation emits `gen_ai.usage.cache_read.input_tokens`, `gen_ai.prompt.name` / `version` and `error.type`, and the retrieval span is named `retrieval` with its operation name and top-k (it was `retrieval knowledge-base`); Collector Config's card names `gen_ai.prompt.version` · the app's own telemetry should follow the conventions the topic teaches. Request IDs are unchanged.
+- 2026-12-19 · 23 · The disputed refund is the 17:20 one: on behalf of `u-101`, approved by `u-202` (t-acme's admin), under refund policy v2 after v3 was published. The curriculum's example pairs `u-104` with manager `u-101` · those two belong to different tenants, and an approval across tenants would be a bug of its own.
+- 2026-12-19 · 23 · SHA-256 is pure TypeScript (`lib/obs/sha256.ts`), tested against the FIPS vectors, not Web Crypto · synchronous, and it works outside secure contexts.
+- 2026-12-19 · 23 · Verification also takes the latest hash kept elsewhere (`head`), and the lesson says a chain alone can't catch a rewritten tail or a cut-off end · otherwise "tamper-evident" claims too much.
+- 2026-12-19 · 23 · The tool log's week is its own set of stored runs plus the 17:20 run from the traffic day, not every ops request of the day; the bike shop's loop in it is one agent run retrying `get_order` · the day's 14:30 loop is 400 separate requests, so "one tool more than 5 times in a run" wouldn't find it.
+- 2026-12-19 · 23 · Replay Desk's "stricter schema" is an exact ID length and a maximum amount · `lib/jsonSchema.ts` has no `pattern`, and no format rule could tell A-10243 from A-10234 anyway.
+- 2026-12-19 · 23 · The curriculum's fixes' outcomes on the five similar runs (which the new prompt line and the other model break) are authored policies; the check and the schema are computed · a simulated model's behaviour has to be scripted.
+- 2026-12-19 · 23 · Night Shift attaches "over budget" to the slowdown (keep everything) and to the cost incident (user-ID labels, an Illustrative 4,000 end customers), and compares reply cost for the 3 hours each side of the prompt change · every wrong pick has to break a named incident, and the morning's long documents distort a whole-day comparison.
+- 2026-12-19 · 23 · The last topic's "Topic complete" card says the AI Developer path is complete only when all seven topics are; otherwise it says this was the last topic and lists what is left. `/learn` shows a "Path complete" card when everything is done (`components/learn/PathComplete.tsx`) · the plan's wording would be untrue for a learner who finished only this topic.
+- 2026-12-19 · 23 · The deployment phase is numbered 24 and its plan renamed to `phase-24-deploy.md`, with its links updated in CLAUDE.md, this file, the overview and the Phase 5 plan; the Phase 23 plan still names the old file · the Phase 23 plan asks for it.
+- 2026-12-19 · 23 · The Collector model gained a `rename` step (`CollectorConfig.rename`), and `FACTS.otel.collector` the `transform` processor, which lesson I8's list now shows instead of `attributes` · the attributes processor's README says it is superseded.
 
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
@@ -1968,9 +2055,19 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
   - Collector: the deprecation of the `batch` processor is on its README and the components table; no YAML example of `sending_queue.batch` was found, so none is shown.
   - The Python samples (tracer provider, histograms, counter) were run against `opentelemetry-sdk` 1.46.2 with stand-in application code; `create_histogram` isn't on the instrumentation page.
 
+- Phase 23's lessons, tool runs, audit log, Night Shift material, game scenarios and review are written and checked by Claude only. Worth a human's eye: the convention names and requirement levels in A9, the platform lines in A12, the audit advice in A11 (hash chain plus a hash or storage the application can't write), the outcomes scripted for the new prompt line and the other model in Replay Desk, and Night Shift's thresholds (5 exemplar traces, a 1% head sample, the budgets).
+- `FACTS.genaiSemconv`, `observabilityPlatforms` and the OpenTelemetry re-check (Phase 23), read on 2026-12-19 through fetching agents. Hard to confirm:
+  - GenAI conventions: the inference and execute-tool registry pages were truncated and partly summarised. The output-token histogram's own page wasn't read. The older `gen_ai.system` and `prompt_tokens` renames aren't in v0.1.0's changelog, so no lesson claims them. OpenInference's spec returned 404, so its attribute names aren't quoted.
+  - LangSmith: no page states its licence (the lesson says the docs name none); gRPC support isn't mentioned; its region list differs between pages.
+  - Langfuse: `ee/LICENSE` wasn't read.
+  - Phoenix: whether it reads `gen_ai.*` attributes directly wasn't confirmed, nor was any alerting, so neither is claimed. Phase 21's line called it open source; its licence is the Elastic License 2.0, and the line now says source-available.
+  - Clouds: Azure's native OTLP ingestion wasn't confirmed (the lesson names the Distro); Google's page doesn't name Cloud Monitoring or Cloud Logging as the backends.
+  - Collector: the configuration page shows two exporters in one pipeline but doesn't say each gets a copy.
+
 **Not checked**
+- Phase 23: real phones, Safari and Firefox, and a real screen reader. Lighthouse was run on one lesson (`full-visibility`) and `/` (both 100).
 - Phase 22: Lighthouse, real phones, Safari and Firefox. The older games in the regression pass were played by random clicks to a result, not scored by hand (their scoring is held by tests).
-- Phase 21: Lighthouse on the AI Observability pages, a keyboard-only play of the four new games (every control is a native button or the kit's `PickRounds`, and move-on buttons carry `data-focus-next`), real phones. Generation time was measured with CPU throttling on a desktop, not on a phone.
+- Phase 21: real phones. (Its Lighthouse and keyboard-only gaps were closed in Phase 23.) Generation time was measured with CPU throttling on a desktop, not on a phone.
 - Lighthouse on the AI Evaluation & Security Beginner and Intermediate pages (not run in Phases 18 or 19).
 - Keyboard-only play of the six Phase 19 games (all were played to a result by script at 375px, with every control a native button or the kit's `PickRounds`, but no Tab-only run was done).
 - Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).

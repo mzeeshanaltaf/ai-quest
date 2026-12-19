@@ -1,0 +1,121 @@
+import { PlatformNotes, SignalMap } from "@/components/lesson/ObsNotes";
+import { PATHFINDER_URL } from "@/lib/seo";
+
+<Step kind="explain" title="The whole picture">
+
+Here is the roadmap's diagram again. You have built every piece of its left side and its middle.
+
+<SignalMap />
+
+- **Traces:** [spans](/learn/ai-observability/beginner/traces-and-spans), [model and tool calls](/learn/ai-observability/beginner/llm-tool-call-tracing) and [retrieval](/learn/ai-observability/beginner/retrieval-tracing).
+- **Metrics:** [latency](/learn/ai-observability/intermediate/latency), [tokens and cost](/learn/ai-observability/intermediate/token-usage-cost), [success and failure](/learn/ai-observability/intermediate/success-failure-rates).
+- **Logs:** [errors and requests](/learn/ai-observability/beginner/error-request-logs), [tool logs](/learn/ai-observability/advanced/tool-logs) and [audit logs](/learn/ai-observability/advanced/audit-logs).
+- **One standard:** [OpenTelemetry](/learn/ai-observability/intermediate/opentelemetry) with the [GenAI conventions](/learn/ai-observability/advanced/genai-semantic-conventions).
+
+What is left is a **platform** to store, search, chart and alert on it all.
+
+<Callout type="remember">
+
+Instrument with OpenTelemetry, then pick a platform: LangSmith, Langfuse, Arize Phoenix or your cloud.
+
+</Callout>
+
+</Step>
+
+<Step kind="animation" title="From black box to full visibility">
+
+<Animation name="FullVisibility" />
+
+</Step>
+
+<Step kind="explain" title="Four places it can go">
+
+The roadmap names four. The first three are built around AI traces and add tools such as evaluations, datasets and prompt management. The cloud services suit teams already running there, and put AI traces next to the rest of their infrastructure.
+
+<PlatformNotes />
+
+</Step>
+
+<Step kind="explain" title="Choosing one">
+
+Ask these of any platform, in the order that matters to you:
+
+- **Where does the data live?** A tenant may require a region, or self-hosting. Acme's `t-gear` must stay in the EU ([multi-tenancy](/learn/ai-app-engineering/advanced/multi-tenancy)).
+- **Does it take OTLP, and read the conventions you emit?**
+- **What do you need beyond traces?** Evaluations, datasets, prompt management, alerting.
+- **How does it charge,** and what does your team already run?
+
+A platform's own SDK is convenient and ties you to it. With OpenTelemetry, the Collector can send to two platforms during a trial, and switching later is configuration.
+
+</Step>
+
+<Step kind="check" title="Why OpenTelemetry">
+
+<Check
+  type="mcq"
+  question="Why instrument with OpenTelemetry rather than only one platform's SDK?"
+  options={[
+    { text: "You can switch platforms, or add one, by changing configuration", why: "Right. The services keep emitting the same telemetry; only where it goes changes." },
+    { text: "No platform SDK can record model calls", why: "They can, often in a line or two. The cost is that your code is then tied to that platform." },
+    { text: "OpenTelemetry stores and charts the data for you", why: "It produces and ships telemetry. Storing and charting is the platform's job." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="The night shift, and the checklist">
+
+Full visibility means a path from a symptom to a fix: an alert fires, a slice shows where, an exemplar opens a trace, a span shows what broke, the logs and a replay show why, the audit log shows who, and the fix ships with a new regression case.
+
+Before launch, check that you have: request IDs everywhere; model, tool and retrieval spans with conventional names; a content-capture policy and redaction; tail sampling that keeps errors and slow traces; latency, cost and success by tenant and feature; alerts someone knows how to answer; a complete tool log; a tamper-evident audit log; and a retention period for each.
+
+</Step>
+
+<Step kind="check" title="An investigation, in order">
+
+<Check
+  type="order"
+  question="Put an investigation in order, from the first sign to what stops it happening again."
+  items={["An alert fires", "A dashboard slice shows where", "An exemplar opens one trace", "A span shows the failing step", "The logs and the tool log show why", "The fix ships", "A regression case is added"]}
+  why="Each step narrows the question: whether, where, which request, which step, why. The last one keeps the answer."
+/>
+
+</Step>
+
+<Step kind="game" title="Night Shift">
+
+<Game id="night-shift" />
+
+</Step>
+
+<Step kind="check" title="An EU retailer">
+
+<Check
+  type="mcq"
+  question="Your EU retailer's data must stay in the EU. What do you check first about a platform?"
+  options={[
+    { text: "Where it stores the data: the region, or self-hosting", why: "Right. If it can't keep the data where it must be, nothing else about it matters." },
+    { text: "How many chart types it has", why: "Charts can't make up for data in the wrong place." },
+    { text: "Whether its SDK is popular", why: "Popularity says nothing about where your telemetry ends up." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+That is the last lesson of the **AI Developer path**. You can now call a model, write its prompts, ground it in your documents, give it tools, ship it as a product, test and secure it, and see what it does in production. The other paths are on <a href={PATHFINDER_URL} target="_blank" rel="noopener">Pathfinder AI</a>.
+
+<KeyTerms
+  terms={[
+    { term: "Observability", definition: "Being able to tell what a running system did, from what it records." },
+    { term: "Telemetry", definition: "The traces, metrics and logs a system sends out." },
+    { term: "Observability platform", definition: "Where telemetry is stored, searched, charted and alerted on." },
+    { term: "Investigation loop", definition: "From alert to slice, trace, span, logs, fix and regression case." },
+    { term: "Data residency", definition: "The rule about which region data may be stored in." },
+  ]}
+/>
+
+</Step>

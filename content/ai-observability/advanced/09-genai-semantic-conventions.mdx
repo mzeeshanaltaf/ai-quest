@@ -1,0 +1,112 @@
+import { CustomNamesNote, GenAiMetricNotes, GenAiRequirements, ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Three services, three names">
+
+[OpenTelemetry](/learn/ai-observability/intermediate/opentelemetry) gives you spans and attributes, but not what to call them. If one service writes `llm.model`, another `model_name` and a third `ai.model.id`, no dashboard can add up tokens by model, and every platform needs its own mapping.
+
+**Semantic conventions** are OpenTelemetry's agreed names. The **GenAI conventions** cover AI work: which operation a span performs (a chat call, a tool execution, an agent run, a retrieval), the provider, the model asked for and the one that answered, token counts, finish reasons, tool names and call IDs.
+
+Use them and any platform that reads them can show your model calls, tokens and agent runs with no extra work. Instrumentation libraries write them for you.
+
+<Analogy>
+
+Electrical sockets. Any appliance works in any room because everyone agreed on the shape, not because each room came with an adapter.
+
+</Analogy>
+
+</Step>
+
+<Step kind="animation" title="One dashboard, before and after">
+
+<Animation name="SharedNames" />
+
+</Step>
+
+<Step kind="explain" title="What goes on which span">
+
+Each attribute has a **requirement level**: **required**, **conditionally required** (required when its condition holds), **recommended**, or **opt-in** (left off unless you turn it on). You saw what a model span records in [LLM & tool call tracing](/learn/ai-observability/beginner/llm-tool-call-tracing).
+
+<GenAiRequirements />
+
+</Step>
+
+<Step kind="check" title="Why shared names">
+
+<Check
+  type="mcq"
+  question="Why use shared attribute names?"
+  options={[
+    { text: "Any platform can read them and add them up, with no mapping of your own", why: "Right. The names are the contract between what you emit and what reads it." },
+    { text: "They make spans smaller to store", why: "A name's length is the last thing on your storage bill." },
+    { text: "They stop personal data from being recorded", why: "Names don't protect anything. Content is kept out by not opting in, and by redaction." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Content, metrics and change">
+
+Message content, tool arguments and retrieved documents hold personal data, so they are **opt-in**. The attributes above record nothing of what was said until you turn capture on, with a setting such as the one in [LLM & tool call tracing](/learn/ai-observability/beginner/llm-tool-call-tracing).
+
+<GenAiMetricNotes />
+
+The conventions are marked as **in development**, so names have changed before and may again. Pin the release you follow. When a name changes, emit both for a while, or rename it in the Collector until every service has moved.
+
+</Step>
+
+<Step kind="check" title="A name that may change">
+
+<Check
+  type="mcq"
+  question="The GenAI conventions are marked as in development. What should you do?"
+  options={[
+    { text: "Pin the release you follow and read what changed when you upgrade", why: "Right. A renamed attribute silently empties a chart until something is updated." },
+    { text: "Wait until they are stable before adding any names", why: "You would run blind in the meantime. Using them now and checking upgrades costs little." },
+    { text: "Invent your own names, which never change", why: "Then nothing else can read them, which is the problem the conventions solve." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Your own names, in your own space">
+
+Your tenant, your feature and your release have no standard name. Put them in your own namespace, such as `acme.*`, never under `gen_ai`: a real attribute with that name could arrive later and mean something else.
+
+<CustomNamesNote />
+
+<ObsSample name="conventions" />
+
+</Step>
+
+<Step kind="game" title="Attribute Fixer">
+
+<Game id="attribute-fixer" />
+
+</Step>
+
+<Step kind="check" title="Where the tenant goes">
+
+<Check
+  type="true-false"
+  question="Put your tenant ID under the gen_ai prefix, so that AI platforms pick it up."
+  answer={false}
+  why="False. That prefix belongs to the conventions. Use your own namespace, such as acme.tenant, and configure the platform to group by it."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Semantic conventions", definition: "OpenTelemetry's agreed names and meanings for attributes, spans and metrics." },
+    { term: "GenAI conventions", definition: "The part for AI work: model calls, tools, agents, retrieval and tokens." },
+    { term: "Requirement level", definition: "Whether an attribute is required, conditionally required, recommended or opt-in." },
+    { term: "Namespace", definition: "The prefix of a name. Your own attributes go under your own." },
+    { term: "Opt-in content", definition: "Messages, arguments and documents, recorded only when you turn capture on." },
+  ]}
+/>
+
+</Step>

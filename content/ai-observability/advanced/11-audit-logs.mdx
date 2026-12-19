@@ -1,0 +1,110 @@
+import { ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Evidence, not debugging">
+
+A customer disputes a refund. A tenant's admin asks who exported their data. An auditor asks how you control what the AI may do. Debug logs aren't evidence: they are sampled, editable, noisy and deleted after a while.
+
+An **audit log** is a separate record of the actions that matter for security and the business: **who** did **what**, to **what**, in which tenant, **when**, and with what result. For AI, record the whole chain of responsibility: the agent, the user it acted **on behalf of**, the person who approved, and the policy version in force.
+
+<Callout type="remember">
+
+Audit logs show who did what.
+
+</Callout>
+
+<Analogy>
+
+A notary's register: numbered entries, in order, in a bound book. A torn-out page or a corrected line is obvious.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="What goes in">
+
+- Sign-ins, role and permission changes.
+- Approvals and rejections, and every irreversible action a tool took.
+- Exports and deletions of data.
+- Changes to prompts, models and guardrail settings.
+- Staff opening a tenant's data.
+
+Keep entries lean: the action and the IDs, not the conversation. The model's written reasoning is **not** an audit record ([ReAct](/learn/ai-agents/beginner/react) explained why): the actions and approvals are.
+
+</Step>
+
+<Step kind="animation" title="A chain that shows tampering">
+
+<Animation name="HashChain" />
+
+</Step>
+
+<Step kind="check" title="What makes it tamper-evident">
+
+<Check
+  type="mcq"
+  question="What makes an audit log tamper-evident?"
+  options={[
+    { text: "Each entry includes a hash of the one before, so a change breaks the chain", why: "Right. Editing or removing an old entry leaves a mismatch that verification finds." },
+    { text: "It is stored in a database with a password", why: "Anyone with the password can rewrite it, and nothing would show." },
+    { text: "It is written in a format only the application can read", why: "Obscurity isn't evidence, and the application is one of the things you don't want rewriting it." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Append-only, tamper-evident, kept apart">
+
+An audit log is **append-only**: entries are added, never changed. The **hash chain** makes it **tamper-evident**: each entry's hash covers its content and the previous hash.
+
+A chain alone can't catch someone who rewrites every entry after the change, or cuts off the end. So copy the latest hash, regularly, to storage the application **can't** write, or write the log itself to write-once storage. Give few people access, and keep it as long as your rules require. A tenant can be given a view of its own entries.
+
+<ObsSample name="audit" />
+
+</Step>
+
+<Step kind="game" title="Audit Trail">
+
+<Game id="audit-trail" />
+
+</Step>
+
+<Step kind="check" title="The model's reasoning">
+
+<Check
+  type="true-false"
+  question="The model's reasoning text is a good audit record."
+  answer={false}
+  why="False. It is the model's own text and needn't match what happened. Record the actions, the approvals and who they were for."
+/>
+
+</Step>
+
+<Step kind="check" title="Whose name goes on it">
+
+<Check
+  type="mcq"
+  question="The agent refunds an order for a user. Whom should the audit entry name?"
+  options={[
+    { text: "The agent, the user it acted for, and whoever approved", why: "Right. That is the chain of responsibility, and each link may be asked about." },
+    { text: "Only the agent, since it made the call", why: "Nobody can answer for an agent. Name the people behind the action." },
+    { text: "Only the approver", why: "The approver matters, and so does who asked and what carried it out." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Audit log", definition: "A record of who did what and when, kept as evidence." },
+    { term: "Append-only", definition: "Entries are added and never changed or removed." },
+    { term: "Tamper-evident", definition: "A change can't be hidden: checking the log shows it." },
+    { term: "Hash chain", definition: "Each entry stores a hash of its content and of the entry before it." },
+    { term: "On behalf of", definition: "The person an agent was acting for when it did something." },
+  ]}
+/>
+
+</Step>

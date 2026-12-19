@@ -2,6 +2,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import CodeBlock from "@/components/ui/CodeBlock";
 import { FACTS, formatAsOf } from "@/data/facts";
+import { LEVEL_LABEL, RULES, SPAN_TYPE_LABEL, type SpanType } from "@/lib/obs/semconv";
 import { OBS_SAMPLES } from "./obsSamples";
 
 export function ObsSample({ name }: { name: keyof typeof OBS_SAMPLES }) {
@@ -237,7 +238,7 @@ export function OtelPartsNotes() {
 export function CollectorNotes() {
   const c = FACTS.otel.collector;
   const rows: [string, string][] = [
-    [c.attributes.name, c.attributes.does],
+    [c.transform.name, `${c.transform.does} (it supersedes the older ${c.attributes.name} processor)`],
     [c.redaction.name, `${c.redaction.does} (in ${c.redaction.where})`],
     [c.filter.name, c.filter.does],
     [c.tailSampling.name, `decides which whole traces to keep, by policies such as ${c.tailSampling.policies.join(", ")} (in ${c.tailSampling.where}; it waits ${c.tailSampling.defaultWait} by default)`],
@@ -267,5 +268,175 @@ export function CaptureSettingNote() {
       {contentDefault} The conventions name the setting <code className="font-mono text-sm wrap-anywhere">{captureSetting.conventions}</code>; the OpenTelemetry instrumentation for the OpenAI Python SDK reads{" "}
       <code className="font-mono text-sm wrap-anywhere">{captureSetting.openaiPython}</code>. {captureSetting.note}
     </p>
+  );
+}
+
+const span = (type: SpanType) => (
+  <div className="rounded-control border border-line px-4 py-3">
+    <p className="font-semibold">{SPAN_TYPE_LABEL[type]}</p>
+    <dl className="mt-1 flex flex-col gap-1">
+      {(["required", "conditional", "recommended", "opt-in"] as const).map((level) => {
+        const keys = RULES[type].filter((r) => r.level === level).map((r) => r.key);
+        if (!keys.length) return null;
+        return (
+          <div key={level}>
+            <dt className="text-sm font-semibold text-soft">{LEVEL_LABEL[level]}</dt>
+            <dd className="font-mono text-sm wrap-anywhere">{keys.join(", ")}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  </div>
+);
+
+/** The attributes of a model call and a tool call, by requirement level. */
+export function GenAiRequirements() {
+  const { release, asOf, repository } = FACTS.genaiSemconv;
+  return (
+    <div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {span("inference")}
+        {span("tool")}
+      </div>
+      <p className="mt-2 text-sm text-soft">
+        A selection from release {release}, read in {formatAsOf(asOf)} from{" "}
+        <a href={repository} className="underline underline-offset-4" target="_blank" rel="noopener">
+          the conventions&apos; repository
+        </a>
+        . An error also needs <code className="font-mono">{FACTS.genaiSemconv.attributes.errorType}</code>.
+      </p>
+    </div>
+  );
+}
+
+/** Span names, the standard metrics and what changed in this release. */
+export function GenAiMetricNotes() {
+  const { spanNames, metrics, renames, retrieval, release } = FACTS.genaiSemconv;
+  return (
+    <div className="flex flex-col gap-2 text-base">
+      <p>
+        <strong className="font-semibold">Span names:</strong> a model call is <code className="font-mono text-sm wrap-anywhere">{spanNames.inference}</code>, a tool call{" "}
+        <code className="font-mono text-sm wrap-anywhere">{spanNames.tool}</code>.
+      </p>
+      <p>
+        <strong className="font-semibold">Metrics:</strong> histograms named <code className="font-mono text-sm wrap-anywhere">{metrics.inputTokens.name}</code>,{" "}
+        <code className="font-mono text-sm wrap-anywhere">{metrics.outputTokens.name}</code> and <code className="font-mono text-sm wrap-anywhere">{metrics.duration.name}</code> (in seconds).
+      </p>
+      <p>
+        <strong className="font-semibold">Retrieval:</strong> {retrieval}
+      </p>
+      <p>
+        <strong className="font-semibold">Changed in {release}:</strong>{" "}
+        {renames.map((r, i) => (
+          <span key={r.from}>
+            {i > 0 && "; "}
+            <code className="font-mono text-sm wrap-anywhere">{r.from}</code> became <code className="font-mono text-sm wrap-anywhere">{r.to}</code>
+            {r.what === "metric" && " (with a matching one for output tokens)"}
+          </span>
+        ))}
+        .
+      </p>
+    </div>
+  );
+}
+
+/** OpenTelemetry's own advice about custom names, and other AI conventions. */
+export function CustomNamesNote() {
+  const { customNames, otherConventions, statusNote } = FACTS.genaiSemconv;
+  return (
+    <div className="rounded-control border border-line bg-mist px-4 py-3 text-base">
+      <p>
+        OpenTelemetry&apos;s naming guide: &ldquo;{customNames.rule}&rdquo;{" "}
+        <a href={customNames.url} className="underline underline-offset-4" target="_blank" rel="noopener">
+          Read it
+        </a>
+        .
+      </p>
+      <p className="mt-1.5">{statusNote}</p>
+      <p className="mt-1.5">{otherConventions.note}</p>
+    </div>
+  );
+}
+
+const LOG_KINDS = [
+  { name: "Debug log", rows: ["What the code was doing", "Sampled or filtered by level", "Days to weeks", "Developers", "Rotated and deleted"] },
+  { name: "Tool log", rows: ["What the agent did, to debug and replay", "Every call, never sampled", "Weeks to months", "Developers and on-call", "Not edited; expires"] },
+  { name: "Audit log", rows: ["Evidence of who did what", "Every action that matters", "As long as your rules require", "Few people", "Append-only and tamper-evident"] },
+];
+const LOG_HEADINGS = ["For", "Completeness", "Kept", "Read by", "Changes"];
+
+/** Debug, tool and audit logs side by side. Retention periods are typical, not rules. */
+export function LogKinds() {
+  return (
+    <div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {LOG_KINDS.map((kind) => (
+          <div key={kind.name} className="rounded-control border border-line px-3 py-2">
+            <p className="font-semibold">{kind.name}</p>
+            <dl className="mt-1 flex flex-col gap-1">
+              {kind.rows.map((value, i) => (
+                <div key={LOG_HEADINGS[i]}>
+                  <dt className="text-sm text-soft">{LOG_HEADINGS[i]}</dt>
+                  <dd className="text-[15px]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-sm text-soft">How long to keep each depends on your contracts and the law that applies to you.</p>
+    </div>
+  );
+}
+
+/** The roadmap's four platforms, with the same facts about each and no ranking. */
+export function PlatformNotes() {
+  const p = FACTS.observabilityPlatforms;
+  return (
+    <div>
+      <ul className="grid gap-3">
+        {[p.langsmith, p.langfuse, p.phoenix].map((platform) => (
+          <li key={platform.name} className="rounded-control border border-line px-4 py-3">
+            <p className="font-semibold">
+              <a href={platform.docs} className="underline underline-offset-4" target="_blank" rel="noopener">
+                {platform.name}
+              </a>{" "}
+              <span className="font-normal text-soft">· {platform.maker}</span>
+            </p>
+            <dl className="mt-1 flex flex-col gap-1 text-base">
+              {(
+                [
+                  ["Source", platform.source],
+                  ["Runs", platform.hosting],
+                  ["OpenTelemetry", platform.otel],
+                  ["Beyond traces", platform.beyond],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-sm font-semibold text-soft">{label}</dt>
+                  <dd>{value}.</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+        <li className="rounded-control border border-line px-4 py-3">
+          <p className="font-semibold">
+            {p.cloud.name} <span className="font-normal text-soft">· AWS, Azure, Google Cloud</span>
+          </p>
+          <ul className="mt-1 flex flex-col gap-2 text-base">
+            {p.cloud.services.map((c) => (
+              <li key={c.cloud}>
+                <a href={c.docs} className="font-semibold underline underline-offset-4" target="_blank" rel="noopener">
+                  {c.cloud}
+                </a>
+                : traces in {c.traces}, metrics in {c.metrics}, logs in {c.logs}. {c.otel}.
+              </li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+      <p className="mt-2 text-sm text-soft">As of {formatAsOf(p.asOf)}, from each maker&apos;s own documentation, in the roadmap&apos;s order. Features and regions change: check before you choose.</p>
+    </div>
   );
 }

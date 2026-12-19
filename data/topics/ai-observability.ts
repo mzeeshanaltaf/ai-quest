@@ -103,6 +103,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["GenAI semantic conventions"],
     gameId: "attribute-fixer",
     animation: "SharedNames",
+    available: true,
   },
   {
     slug: "tool-logs",
@@ -112,6 +113,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["tool logs"],
     gameId: "replay-desk",
     animation: "ToolLedger",
+    available: true,
   },
   {
     slug: "audit-logs",
@@ -121,6 +123,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["audit logs"],
     gameId: "audit-trail",
     animation: "HashChain",
+    available: true,
   },
   {
     slug: "full-visibility",
@@ -130,6 +133,7 @@ const ADVANCED: Entry[] = [
     roadmapTopics: ["from black box to full visibility"],
     gameId: "night-shift",
     animation: "FullVisibility",
+    available: true,
   },
 ];
 

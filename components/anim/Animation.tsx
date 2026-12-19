@@ -107,6 +107,10 @@ export const ANIMATIONS = {
   TokenMeter: lazy(() => import("./TokenMeter")),
   OutcomeFunnel: lazy(() => import("./OutcomeFunnel")),
   CollectorPipeline: lazy(() => import("./CollectorPipeline")),
+  SharedNames: lazy(() => import("./SharedNames")),
+  ToolLedger: lazy(() => import("./ToolLedger")),
+  HashChain: lazy(() => import("./HashChain")),
+  FullVisibility: lazy(() => import("./FullVisibility")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

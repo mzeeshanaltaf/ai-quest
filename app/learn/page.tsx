@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import PathComplete from "@/components/learn/PathComplete";
 import SubtopicGroups from "@/components/learn/SubtopicGroups";
 import TopicProgress from "@/components/learn/TopicProgress";
 import TopicIconBadge from "@/components/TopicIconBadge";
@@ -35,6 +36,8 @@ export default function LearnPage() {
           <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </header>
+
+      <PathComplete />
 
       <ol className="mt-8 flex flex-col gap-4">
         {TOPICS.map((topic, i) => {

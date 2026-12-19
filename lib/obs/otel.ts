@@ -5,6 +5,7 @@
  * ideas, not the real SDK: the lesson's code samples use OpenTelemetry's own API.
  */
 import { redact } from "../evalsec/guardrails";
+import { renameAttributes } from "./semconv";
 import type { IdGenerator } from "./trace";
 import type { Attributes, AttrValue, Span, SpanKind, SpanStatus } from "./types";
 
@@ -209,6 +210,8 @@ export function tailKeeps(policies: readonly TailPolicy[], trace: TraceFacts): b
 }
 
 export interface CollectorConfig {
+  /** A service's own attribute names to the conventional ones, applied before anything else reads them. */
+  rename?: Readonly<Record<string, string>>;
   /** Attribute keys removed from every span. */
   deleteKeys: readonly string[];
   /** Attribute keys whose personal data is masked. */
@@ -240,7 +243,7 @@ export function collect(traces: readonly (readonly Span[])[], config: CollectorC
     }
     for (const span of kept) {
       const attributes: Record<string, AttrValue> = {};
-      for (const [key, value] of Object.entries(span.attributes)) {
+      for (const [key, value] of Object.entries(renameAttributes(span.attributes, config.rename ?? {}))) {
         if (config.deleteKeys.includes(key)) {
           out.redacted += 1;
           continue;

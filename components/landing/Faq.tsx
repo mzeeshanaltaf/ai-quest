@@ -17,7 +17,7 @@ const QUESTIONS = [
   },
   {
     q: "Which topics are open?",
-    a: "All seven topics of the AI Developer path are open. LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents, AI Application Engineering and AI Evaluation & Security are complete. AI Observability, the last topic, has its Beginner and Intermediate levels open, and its Advanced level follows.",
+    a: "The whole AI Developer path: LLM Fundamentals, Prompt Engineering, Retrieval-Augmented Generation, AI Agents, AI Application Engineering, AI Evaluation & Security and AI Observability are all complete, each with its Beginner, Intermediate and Advanced levels.",
   },
 ];
 

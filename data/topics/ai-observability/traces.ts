@@ -42,7 +42,7 @@ export const WATERFALL_DEMO: PlanNode = {
       name: "prepare",
       parallel: true,
       children: [
-        { name: "retrieval knowledge-base", kind: "client", before: 420, attributes: { "acme.retrieval.k": 3, "acme.retrieval.filters": "access=public, status=current" } },
+        { name: "retrieval", kind: "client", before: 420, attributes: { "acme.retrieval.k": 3, "acme.retrieval.filters": "access=public, status=current" } },
         { name: "load_history", kind: "client", before: 180, attributes: { "db.system": "postgresql", "acme.conversation": "c-12" } },
       ],
     },
@@ -96,7 +96,7 @@ export const DETECTIVE_TRACES: readonly DetectiveTrace[] = [
           parallel: true,
           children: [
             { name: "check_stock", kind: "client", resource: STOCK, before: 12_000, attributes: { "peer.service": "inventory" } },
-            { name: "answer", children: [{ name: "retrieval knowledge-base", kind: "client", before: 1800 }, chat(11_000)] },
+            { name: "answer", children: [{ name: "retrieval", kind: "client", before: 1800 }, chat(11_000)] },
           ],
         },
       ],

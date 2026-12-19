@@ -391,7 +391,7 @@ export function generateDay(config: DayConfig): Day {
           const message = timedOut
             ? `provider_timeout: ${primary.providerName} sent no first token within ${ms / 1000}s for ${id}`
             : `provider_error: ${primary.providerName} returned 500 for ${id}`;
-          const failed = llmPlan({ provider: primary.providerName, model: primary.model, input, output: 0, finishReason: "stop", status: "error", statusMessage: message });
+          const failed = llmPlan({ provider: primary.providerName, model: primary.model, input, output: 0, finishReason: "stop", status: "error", statusMessage: message, errorType: errorType });
           children.push({ ...failed, before: ms, events: [{ name: "exception", at: ms, attributes: { "exception.message": message } }] });
           log(at + elapsed + ms, "error", message, { error_type: errorType, provider: primary.providerName, model: primary.model });
           elapsed += ms;

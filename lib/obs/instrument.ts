@@ -5,8 +5,9 @@
  * `lib/latency.ts` with seeded jitter and are Illustrative; what happened in each step (the tool
  * results, the retrieval ranks, the status codes) is computed by the engine that ran it.
  *
- * Attribute names for model, tool and agent spans are OpenTelemetry's GenAI conventions, read from
- * `FACTS.genaiSemconv`. Retrieval attributes are in the app's own namespace (`acme.retrieval.*`).
+ * Attribute names for model, tool, agent and retrieval spans are OpenTelemetry's GenAI conventions,
+ * read from `FACTS.genaiSemconv`. What the conventions have no name for is in the app's own namespace
+ * (`acme.*`), retrieval's filters, versions and ranks among them.
  */
 import { FACTS } from "@/data/facts";
 import type { PipelineRun } from "../appeng/api";
@@ -202,6 +203,8 @@ export interface LlmCall {
   conversationId?: string;
   status?: SpanStatus;
   statusMessage?: string;
+  /** What kind of failure, for `error.type`. */
+  errorType?: string;
 }
 
 /** Time to first token and total, in ms, for one call (Illustrative: `lib/latency.ts` plus jitter). */
@@ -226,16 +229,19 @@ export function llmPlan(call: LlmCall, rng?: Rng): PlanNode {
     [A.outputTokens]: call.output,
     [A.finishReasons]: [call.finishReason],
   };
-  // Our own namespace: the standard name for cached tokens is the GenAI conventions lesson's.
-  if (call.cached) put(attrs, "acme.usage.cached_input_tokens", call.cached);
+  if (call.cached) put(attrs, A.cacheReadTokens, call.cached);
   put(attrs, A.maxTokens, call.maxTokens);
   put(attrs, A.temperature, call.temperature);
   put(attrs, A.conversationId, call.conversationId);
-  put(attrs, "acme.prompt_version", call.promptVersion);
+  // "reply-v7" is the prompt named "reply", version "v7".
+  const prompt = call.promptVersion?.match(/^(.*)-(v\d+)$/);
+  put(attrs, A.promptName, prompt?.[1]);
+  put(attrs, A.promptVersion, prompt?.[2]);
   const policy = call.capture ?? "off";
   if (call.messages?.input !== undefined) put(attrs, A.inputMessages, captureText(call.messages.input, policy));
   if (call.messages?.output !== undefined) put(attrs, A.outputMessages, captureText(call.messages.output, policy));
   const failed = call.status === "error";
+  if (failed) attrs[A.errorType] = call.errorType ?? "_OTHER";
   return {
     name: `${OP.chat} ${call.model}`,
     kind: "client",
@@ -299,6 +305,7 @@ export function toolPlan(
   const timedOut = !result.ok && /timeout/i.test(result.content);
   const base = options.ms ?? (timedOut ? TIMEOUT_MS : (TOOL_MS[call.name] ?? 100));
   const attrs: Record<string, AttrValue> = { [A.operation]: OP.tool, [A.toolName]: call.name, [A.toolCallId]: call.id };
+  if (!result.ok) attrs[A.errorType] = timedOut ? "timeout" : "tool_error";
   put(attrs, A.toolArguments, captureText(JSON.stringify(call.args), policy));
   put(attrs, A.toolResult, captureText(result.content, policy));
   return {
@@ -523,10 +530,10 @@ export const RETRIEVAL_MS = { search: 45, rerank: 180, rerankTimeout: 1500 };
 export function retrievalPlan(rec: RetrievalRecord, rng?: Rng): PlanNode {
   const ms = RETRIEVAL_MS.search + (rec.setup.rerank === "on" ? RETRIEVAL_MS.rerank : rec.setup.rerank === "timeout" ? RETRIEVAL_MS.rerankTimeout : 0);
   return {
-    name: `${OP.retrieval} knowledge-base`,
+    name: OP.retrieval,
     kind: "client",
     before: rng ? jitter(rng, ms) : ms,
-    attributes: retrievalAttributes(rec),
+    attributes: { [A.operation]: OP.retrieval, [A.retrievalTopK]: rec.setup.k, ...retrievalAttributes(rec) },
     events: rec.setup.rerank === "timeout" ? [{ name: "rerank timeout: used the first stage's order", at: ms - 1 }] : [],
   };
 }
