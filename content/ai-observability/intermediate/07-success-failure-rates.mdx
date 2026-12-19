@@ -1,0 +1,111 @@
+import { ObsSample, SloNotes } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Loud failures and quiet ones">
+
+A request can fail loudly: an error, a timeout or a 429. Or it can fail quietly. It returned **200**, but the reply was a refusal, or “I don't know” when the answer existed, or JSON that failed validation and needed a retry, or a fallback to a weaker model, or an agent run that hit its step limit, or a customer who clicked thumbs-down and asked for a person.
+
+Count both. The loud ones are the [error taxonomy](/learn/ai-app-engineering/beginner/error-handling) and [retries](/learn/ai-agents/intermediate/retries) you already know. The quiet ones are what this lesson is about.
+
+</Step>
+
+<Step kind="explain" title="Define success, per feature">
+
+Write success as a rule code can check on every request:
+
+- **Reply drafting:** a 2xx, validated, no refusal, no fallback, not handed to a person, no thumbs-down.
+- **Refund agent:** it stopped because it was done, and the ledger matches what was asked ([agent task success](/learn/ai-eval-security/advanced/agent-task-success)).
+
+Then watch the **rates** over time and by slice (route, model, tenant, prompt version), before and after each deploy. User feedback is sparse and skewed, since most people never click, so treat it as a signal and not as the rate.
+
+</Step>
+
+<Step kind="animation" title="Down the funnel">
+
+<Animation name="OutcomeFunnel" />
+
+</Step>
+
+<Step kind="check" title="A 200 that isn't a success">
+
+<Check
+  type="mcq"
+  question="A reply returns 200 but is a refusal. Is it a success?"
+  options={[
+    { text: "No: a soft failure. Success is defined per feature, not by the status code", why: "Right. The customer didn't get help, and only a rule about the content can see it." },
+    { text: "Yes: the server did its job", why: "The server did; the product didn't. An objective is about what the user got." },
+    { text: "No: it is a server error", why: "Nothing errored. That is why it is easy to miss." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="The quality you can't count">
+
+Some failures leave no signal at all: when a reranker silently falls back, answers just get worse. For those, score a small **sample** of live traffic with the same judge and rubric you use offline ([LLM-as-a-judge](/learn/ai-eval-security/beginner/llm-as-a-judge)), with the privacy rules of that lesson and a budget for the judge's calls. Sample small slices harder, or they never show up. This is the continuous evaluation that [regression testing](/learn/ai-eval-security/advanced/regression-testing) left to production, and every failure you find becomes a new test case.
+
+</Step>
+
+<Step kind="explain" title="Objectives and error budgets">
+
+A target such as “99% success over 28 days” is a **service level objective** (SLO). The 1% you allow to fail is the **error budget**, and **burn rate** says how fast you are using it up. Page someone when it burns fast; open a ticket when it burns slowly.
+
+<SloNotes />
+
+Every alert needs a dashboard and a runbook: alerts nobody can act on get ignored. A spike of guardrail blocks from one user ([jailbreak attempts](/learn/ai-eval-security/beginner/jailbreaks)) deserves one too. A tenant hitting its **own** rate limit was refused on purpose, so it shouldn't burn your budget.
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+Outcome is one function over the log record, and a rate is a group by:
+
+<ObsSample name="outcome" />
+
+</Step>
+
+<Step kind="check" title="No errors at all">
+
+<Check
+  type="true-false"
+  question="If the error rate is zero, the AI is working."
+  answer={false}
+  why="False. Refusals, weak fallback answers and wrong refunds can all return 200."
+/>
+
+</Step>
+
+<Step kind="game" title="Alert Desk">
+
+<Game id="alert-desk" />
+
+</Step>
+
+<Step kind="check" title="Without judging everything">
+
+<Check
+  type="mcq"
+  question="How do you watch answer quality in production without judging every request?"
+  options={[
+    { text: "Judge a sample of live traffic", why: "Right. A sample shows the quality trend for a fraction of the cost, if small slices are sampled enough." },
+    { text: "Wait for thumbs-down", why: "Most users never click, and a confident wrong answer often gets no complaint." },
+    { text: "Watch the server error rate", why: "Quality can fall with no errors at all." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Success rate", definition: "The share of requests that meet the feature's success rule." },
+    { term: "Soft failure", definition: "A request that returned fine and still didn't do the job." },
+    { term: "SLO", definition: "A target for a measure of service, such as 99% success over 28 days." },
+    { term: "Error budget", definition: "The failures the objective allows. Burn rate is how fast they are being used." },
+    { term: "Online evaluation", definition: "Scoring a sample of live replies with a judge, to see quality in production." },
+  ]}
+/>
+
+</Step>

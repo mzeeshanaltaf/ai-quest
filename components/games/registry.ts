@@ -101,6 +101,10 @@ import { MAX_SCORE as DETECTIVE_TRACE_MAX } from "./trace-detective/max";
 import { MAX_SCORE as SPAN_INSPECTOR_MAX } from "./span-inspector/max";
 import { MAX_SCORE as TRAIL_MAX } from "./chunk-trail/max";
 import { MAX_SCORE as SLEUTH_MAX } from "./log-sleuth/max";
+import { MAX_SCORE as P95_MAX } from "./p95-hunter/max";
+import { MAX_SCORE as SPEND_MAX } from "./spend-watch/max";
+import { MAX_SCORE as ALERT_MAX } from "./alert-desk/max";
+import { MAX_SCORE as COLLECTOR_MAX } from "./collector-config/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -710,5 +714,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["5 lines: pick the problem, 1 point each.", "3 questions: build a query from chips and run it once, 1 point each."],
     max: SLEUTH_MAX,
     Component: lazy(() => import("./log-sleuth/Game")),
+  },
+  "p95-hunter": {
+    intro: "Read four latency panels, then find the slice behind three slow spells in a day of traffic.",
+    howTo: ["4 panels: one question each, 1 point.", "3 slow spells: group and pick the slice (1 point), then the fix (1 point)."],
+    max: P95_MAX,
+    Component: lazy(() => import("./p95-hunter/Game")),
+  },
+  "spend-watch": {
+    intro: "Say why five windows cost more, then set spend alerts and replay two weeks with three cost incidents.",
+    howTo: ["5 spikes: read the breakdown and pick the cause, 1 point each.", "Alerts: 1 point for each of 3 targets, best of 3 runs."],
+    max: SPEND_MAX,
+    Component: lazy(() => import("./spend-watch/Game")),
+  },
+  "alert-desk": {
+    intro: "Decide which requests really succeeded, then tune alerts against a day with four incidents.",
+    howTo: ["6 requests: success, hard failure or soft failure, 1 point each.", "Alerts: 1 point for each of 3 targets, best of 3 runs."],
+    max: ALERT_MAX,
+    Component: lazy(() => import("./alert-desk/Game")),
+  },
+  "collector-config": {
+    intro: "Decide what belongs in the app and what in the Collector, then sample a day of traces on a budget.",
+    howTo: ["8 jobs: app or Collector, 1 point each.", "Sampling: 1 point for each of 3 targets, best of 3 runs."],
+    max: COLLECTOR_MAX,
+    Component: lazy(() => import("./collector-config/Game")),
   },
 };

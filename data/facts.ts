@@ -29,6 +29,8 @@ export const FACTS = {
       stopNormal: "status: completed",
       stopLength: "incomplete_details.reason: max_output_tokens",
       usage: "usage.input_tokens, usage.output_tokens",
+      cachedUsage: "usage.input_tokens_details.cached_tokens, part of input_tokens",
+      reasoningUsage: "usage.output_tokens_details.reasoning_tokens, part of output_tokens",
       /** The documented top of the range, or `null` where new models don't take temperature. */
       maxTemperature: 2,
       /** Why this provider's request carries no temperature. */
@@ -45,6 +47,8 @@ export const FACTS = {
       stopNormal: "stop_reason: end_turn",
       stopLength: "stop_reason: max_tokens",
       usage: "usage.input_tokens, usage.output_tokens",
+      cachedUsage: "usage.cache_read_input_tokens and usage.cache_creation_input_tokens, not part of input_tokens: add them",
+      reasoningUsage: "No separate field documented: thinking is billed as output tokens",
       maxTemperature: null,
       samplingNote: "No temperature here: Claude 5.5 models don't take it, and sending it can return an error.",
       apiNote: null,
@@ -58,6 +62,8 @@ export const FACTS = {
       stopNormal: "finishReason: STOP",
       stopLength: "finishReason: MAX_TOKENS",
       usage: "usageMetadata.promptTokenCount, usageMetadata.candidatesTokenCount",
+      cachedUsage: "usageMetadata.cachedContentTokenCount, part of promptTokenCount",
+      reasoningUsage: "usageMetadata.thoughtsTokenCount, counted apart from candidatesTokenCount",
       maxTemperature: null,
       samplingNote: "No temperature here: Gemini 3.6 and newer models ignore it.",
       apiNote: "Google's newer guides use its Interactions API. generateContent is still in the reference.",
@@ -1488,6 +1494,67 @@ export const FACTS = {
       instrumentation: "https://opentelemetry.io/docs/languages/python/instrumentation/",
       exporters: "https://opentelemetry.io/docs/languages/python/exporters/",
       config: "https://opentelemetry.io/docs/languages/sdk-configuration/general/",
+      processors: "https://opentelemetry.io/docs/collector/components/processor/",
+      tailSampling: "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md",
+      batching: "https://github.com/open-telemetry/opentelemetry-collector/blob/main/processor/batchprocessor/README.md",
+      sampling: "https://opentelemetry.io/docs/concepts/sampling/",
+    },
+    /** Python for a tracer provider, metric instruments and samplers. */
+    sdkCode: {
+      imports: [
+        "from opentelemetry import metrics, trace",
+        "from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter",
+        "from opentelemetry.sdk.resources import Resource",
+        "from opentelemetry.sdk.trace import TracerProvider",
+        "from opentelemetry.sdk.trace.export import BatchSpanProcessor",
+      ],
+      resource: "Resource.create",
+      provider: "TracerProvider",
+      processor: "BatchSpanProcessor",
+      exporter: "OTLPSpanExporter()",
+      addProcessor: "provider.add_span_processor",
+      setProvider: "trace.set_tracer_provider",
+      getMeter: 'metrics.get_meter("acme.assist")',
+      histogram: "meter.create_histogram",
+      counter: "meter.create_counter",
+    },
+    /** The values of OTEL_TRACES_SAMPLER a lesson needs; OTEL_TRACES_SAMPLER_ARG holds the ratio. */
+    samplers: { alwaysOn: "always_on", ratio: "traceidratio", parentRatio: "parentbased_traceidratio", argument: "OTEL_TRACES_SAMPLER_ARG" },
+    /** The Collector's processors, from the components table and their READMEs. */
+    collector: {
+      attributes: { name: "attributes", does: "adds, changes or deletes attributes" },
+      redaction: { name: "redaction", does: "removes attributes that aren't allowed and masks values that match", where: "the contrib and Kubernetes distributions" },
+      filter: { name: "filter", does: "drops spans, metrics or logs that match a condition" },
+      tailSampling: {
+        name: "tail_sampling",
+        where: "the contrib and Kubernetes distributions, beta for traces",
+        policies: ["status_code", "latency", "numeric_attribute", "probabilistic", "string_attribute"],
+        defaultWait: "30s",
+        caveat: "All spans of a trace must reach the same Collector instance.",
+      },
+      batching: "The batch processor is deprecated: enable batching on each exporter instead (sending_queue.batch).",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * Service level objectives, read on 2026-12-19 (Phase 22) from Google's SRE books: chapter 4 of
+   * the SRE book and "Alerting on SLOs" in the SRE Workbook.
+   */
+  slo: {
+    sli: "a carefully defined quantitative measure of some aspect of the level of service that is provided",
+    slo: "a target value or range of values for a service level that is measured by an SLI",
+    errorBudget: "the number of allowed bad events",
+    burnRate: "how fast, relative to the SLO, the service consumes the error budget",
+    /** The workbook's recommended starting alerts for a 99.9% SLO. */
+    alerts: [
+      { severity: "Page", window: "1 hour", burnRate: 14.4, budgetUsed: "2%" },
+      { severity: "Page", window: "6 hours", burnRate: 6, budgetUsed: "5%" },
+      { severity: "Ticket", window: "3 days", burnRate: 1, budgetUsed: "10%" },
+    ],
+    percentiles: "Google's SRE book: \"We generally prefer to work with percentiles rather than the mean\".",
+    docs: {
+      objectives: "https://sre.google/sre-book/service-level-objectives/",
+      alerting: "https://sre.google/workbook/alerting-on-slos/",
     },
     asOf: "2026-12",
   },

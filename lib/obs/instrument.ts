@@ -186,6 +186,8 @@ export interface LlmCall {
   /** The model that answered, when it differs (a gateway's fallback, a dated snapshot). */
   responseModel?: string;
   input: number;
+  /** Input tokens read from the provider's cache: part of `input`, and not re-read. */
+  cached?: number;
   output: number;
   finishReason: FinishReason;
   maxTokens?: number;
@@ -214,7 +216,7 @@ export function llmTiming(call: Pick<LlmCall, "input" | "output" | "speed" | "sl
 
 /** A span for one model call, with the conventional attribute names and a "first token" event. */
 export function llmPlan(call: LlmCall, rng?: Rng): PlanNode {
-  const { ttft, total } = llmTiming(call, rng);
+  const { ttft, total } = llmTiming({ ...call, input: call.input - (call.cached ?? 0) }, rng);
   const attrs: Record<string, AttrValue> = {
     [A.operation]: OP.chat,
     [A.provider]: call.provider,
@@ -224,6 +226,8 @@ export function llmPlan(call: LlmCall, rng?: Rng): PlanNode {
     [A.outputTokens]: call.output,
     [A.finishReasons]: [call.finishReason],
   };
+  // Our own namespace: the standard name for cached tokens is the GenAI conventions lesson's.
+  if (call.cached) put(attrs, "acme.usage.cached_input_tokens", call.cached);
   put(attrs, A.maxTokens, call.maxTokens);
   put(attrs, A.temperature, call.temperature);
   put(attrs, A.conversationId, call.conversationId);

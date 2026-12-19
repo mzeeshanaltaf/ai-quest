@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 22, [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md). Read the Phase 21 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
-**Last updated:** 2026-12-19 (Phase 21 done: all seven topics live; AI Observability's Beginner level, the traffic day and the `lib/obs/` core)
+**Next up:** Phase 23, [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md). Read the Phase 22 and Phase 21 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
+**Last updated:** 2026-12-19 (Phase 22 done: AI Observability's Intermediate level, with metrics, spend, outcomes, alerts and the OpenTelemetry pipeline in `lib/obs/`)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -29,7 +29,7 @@
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ✅ Done | 2026-12-18 |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⚠️ Done with carry-overs | 2026-12-18 |
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ✅ Done | 2026-12-19 |
-| 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ⬜ Not started | |
+| 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ✅ Done | 2026-12-19 |
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
 
@@ -264,14 +264,14 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 22: AI Observability, Intermediate
-- [ ] `FACTS.otel` completed and `FACTS.slo` added, verified with `asOf`; provider usage fields checked
-- [ ] Stubbed incidents filled in; labelled incidents and the provider usage report
-- [ ] `lib/obs/metrics.ts`, `spend.ts`, `outcomes.ts`, `alerts.ts`, `otel.ts` + tests
-- [ ] Intermediate lessons 05–08 (MDX)
-- [ ] Animations: TailLatency, TokenMeter, OutcomeFunnel, CollectorPipeline
-- [ ] Games: p95-hunter, spend-watch, alert-desk, collector-config (answers computed, tested)
-- [ ] Intermediate review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] `FACTS.otel` completed and `FACTS.slo` added, verified with `asOf`; provider usage fields checked
+- [x] Stubbed incidents filled in; labelled incidents and the provider usage report
+- [x] `lib/obs/metrics.ts`, `spend.ts`, `outcomes.ts`, `alerts.ts`, `otel.ts` + tests
+- [x] Intermediate lessons 05–08 (MDX)
+- [x] Animations: TailLatency, TokenMeter, OutcomeFunnel, CollectorPipeline
+- [x] Games: p95-hunter, spend-watch, alert-desk, collector-config (answers computed, tested)
+- [x] Intermediate review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 23: AI Observability, Advanced & path finish
 - [ ] `FACTS.genaiSemconv` and `observabilityPlatforms` completed, verified with `asOf`; `otel` re-checked
@@ -1528,6 +1528,66 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
 - `vite` and `rolldown` are in `node_modules` (esbuild isn't): `npx vite build --config <file>` with an `@` alias bundles project code for a browser timing run.
 - The PII detector's phone pattern needs a full number (`202-555-0142`), not `555-0142`.
 
+### Phase 22 (2026-12-19)
+**What exists**
+- AI Observability's Intermediate level: lessons 05–08 are `available` (8 of 12), with the Intermediate review (`data/topics/ai-observability/reviews/intermediate.ts`, 10 questions: one `match`, one `estimate`). Loaders and `REVIEWS` are updated.
+- Content: `content/ai-observability/intermediate/05…08-*.mdx` (9–11 steps each). Beginner lesson 1 now links to the OpenTelemetry lesson.
+- Animations: TailLatency, TokenMeter, OutcomeFunnel, CollectorPipeline. All compute from the traffic day.
+- Lesson blocks in `components/lesson/ObsNotes.tsx`: `UsageFieldNotes`, `SloNotes`, `OtelPartsNotes`, `CollectorNotes`; samples `latency`, `cost`, `outcome`, `provider` in `obsSamples.ts`.
+- Facts (`asOf` 2026-12): `slo` (new), `otel.sdkCode`, `otel.samplers`, `otel.collector` and more docs URLs, and `providers.*.cachedUsage` / `reasoningUsage`.
+- New material, lazy only: `data/topics/ai-observability/incidents.ts` and `collector.ts`.
+- Tests: `lib/obs/intermediate.test.ts`, `data/topics/ai-observability/intermediate.test.ts`, `components/games/obs-intermediate.test.ts`. 1,422 tests, 1 skipped (the Advanced review).
+- Copy updated: Faq and README ("Beginner and Intermediate levels open").
+
+**Intermediate inventory** (lesson ID is `ai-observability/intermediate/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 5 | `latency` | TailLatency | `p95-hunter` | 10 | `panels()`, `periodViews()`, `isSlice`, `bestSlice` |
+| 6 | `token-usage-cost` | TokenMeter | `spend-watch` | 8 | `spikeViews()`, `runTuner(settings)` |
+| 7 | `success-failure-rates` | OutcomeFunnel | `alert-desk` | 9 | `REQUESTS`, `runTuner(settings)` |
+| 8 | `opentelemetry` | CollectorPipeline | `collector-config` | 11 | `CARDS`, `runSampling(settings)` |
+
+**The engine added** (`lib/obs/`, pure; only `spend.ts` reads `lib/appeng/` prices, and nothing imports data)
+
+| Module | Exports |
+|---|---|
+| `metrics` | `percentile` (nearest rank, from `lib/appeng/sim.ts`), `mean`, `summarise`, `LATENCY_BOUNDS`, `bucketOf`, `histogram`, `estimatePercentile`, `mergeHistograms`, `perSecond`, `groupItems`, `seriesCount`, `exemplars`, `sliceScores(items, dimensions, valueOf, target)` |
+| `spend` | `UsageRow` (`input` includes `cached`), `rowUsd`, `totals`, `spendBy`, `diagnoseSpike(before, after)` + `SPIKE_LABEL`, `reconcile`, `usageSeries(config)` (hourly rows over days, with `changes`), `HOUR`, `DAY_MS` |
+| `outcomes` | `classify`, `fieldsOf(request)`, `tally`, `funnel`, `REASON_LABEL`, `judgeSample(requests, setup)`, `passRate`, `burnRate`, `budgetShare`, `budgetUsed`, `daysLeft`, `countsAgainstSlo` |
+| `alerts` | `AlertRule { id, slices, read, breaches, forMs, evidence? }`, `evaluateRules`, `AlertIncident { id, title, from, to, slice, affects? }`, `matchIncidents(alarms, incidents, graceMs)` → `{ incidents, caught, falsePages, medianDelayMs }`, `sameSlice`, `between`, and the rules `errorRateRule`, `burnRateRule`, `qualityRule`, `thumbsDownRule`, `totalSpendRule`, `dailySpendRule`, `costPerTaskRule` |
+| `otel` | `shouldSample`, `traceIdPosition`, `simpleProcessor`, `batchProcessor`, `createTracerProvider`, `toOtlp`, `traceFacts`, `tailKeeps` (`TailPolicy`: status-error, latency, numeric-attribute, probabilistic, attribute), `collect(traces, config)`, `storedUsd` |
+
+**Changed in Phase 21's code**
+- `DayConfig` gained `knowledgePrefixTokens`, `outcomes` (rates) and the `longDocs` and `cacheBreak` incidents. `DayRequest` gained `cachedTokens`, `modelCalls`, `answer` (`right` / `stale-policy` / `guess` / `refusal`), `validationRetry`, `escalated`, `feedback`, `stopReason`, `ledgerOk`. Root spans carry `acme.ttft_ms`.
+- `KnowledgeCase` gained `correct`, `timeoutAnswer`, `timeoutCorrect`; `OpsCase` gained `ledgerOk`; `LlmCall` gained `cached` (timing reads only the uncached input).
+- No earlier topic's engine changed. Request IDs and the support tickets are unchanged.
+
+**For Phase 23**
+- **Renaming in the Collector is not built yet:** `CollectorConfig` has `deleteKeys`, `redactKeys`, `dropNames` and `tail`, but no transform step. `semconv.ts` (A9) needs one, for example `renameKeys`, applied in `collect`.
+- "Was the data kept?": `shouldSample` then `tailKeeps(policies, traceFacts(spans))`, as `collector.sample` does. "Was it detected?": `runAlerts(settings).incidents`. "Was personal data stored?": `collect` counts what it redacted, and `lib/evalsec/guardrails.ts` detects it.
+- `incident.ts` can read `alertIncidents()` and `COST_INCIDENTS`. The wrong refund is the only request with `ledgerOk: false`.
+- `toOtlp`, the tracer provider, the processors, `reconcile`, `seriesCount` and `daysLeft` are tested but no lesson screen uses them yet.
+- Cached tokens are on spans as `acme.usage.cached_input_tokens`: A9 should give the standard name, or say there is none.
+- Beginner lessons 2 and 3 still say "the GenAI conventions lesson later in this topic": link them once A9 is `available`.
+- The last Advanced lesson and the Advanced review (added to `REVIEWS`) land together, or `topics.test.ts` fails. Copy to update then: Faq and README; the hub then needs the "Path complete" card, and the deployment phase is numbered 24.
+- A game with alert-style tuning can reuse `kit/AlarmTuner.tsx`; an animation that swaps content can reuse `anim/Stacked.tsx`.
+
+**Verification done** (production and dev builds, installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 4 lessons completed with their games played in place at 1280px, full score in each, no axe violations; the hub then shows 4 of 12 lessons with the Intermediate level done. Lessons walked at 360 and 375px: no overflow, no button under 44px, no axe violations, no console messages.
+- All 4 games reach full score in the arcade at 360 and 375px, and by keyboard alone at 414px with no lost focus.
+- The review completes and its best score shows on the hub. No hydration warnings on a dev server over the 4 lessons and `beginner/error-request-logs`.
+- The traffic day generates in 94–106 ms in Chrome at 4× CPU throttling (material 58–71 ms); the alert replay takes about 45 ms, the spend replay 135–139 ms, the first sampling 45 ms.
+- The four animations looked at frame by frame at 375px; their height doesn't change while playing.
+- Regression: `traces-and-spans` and `error-request-logs` walked; Budget Cutter, Gateway Config and Judge the Judge played to a result by random clicks (their scoring is held by tests).
+- Not run: Lighthouse, real phones, Safari and Firefox.
+
+**Gotchas**
+- An alarm for the whole system (`slice: {}`) agrees with every incident's slice. Matching on time and slice alone credited random 503 spikes with catching the day-long German bug: that is what `evidence` and `affects` are for.
+- Every change to the traffic day moves the tuned thresholds (alerts, sampling, the slow spells). Run `data/topics/ai-observability` and `components/games/obs-*` tests after any change.
+- Time to first token is what a slow threshold should read here: ordinary drafted replies take longer in total than the incidents' slow requests.
+- Several `.ts` and `.md` files have CRLF line endings, so a scripted search for a multi-line string can miss. The Edit tool handles it.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1784,6 +1844,18 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
 - 2026-12-19 · 21 · Phase 20's "Not checked" line (other topics in a browser, 1280px, a game played in a lesson) is cleared by this phase's regression pass.
 - 2026-12-19 · 21 · The traffic day's routes are `/v1/replies` (reply drafting), `/v1/chat` (knowledge answers) and `/v1/ops` (the ops agent), each run through `lib/appeng/api.ts`'s pipeline with one minimal endpoint · the product's own endpoint schemas would add nothing a learner sees.
 
+- 2026-12-19 · 22 · The traffic day gained two slow spells for the latency lesson: long documents on t-books' requests (06:30–09:45, +9,000 input tokens) and a `knowledge-v4` prompt that stops the provider caching (19:00–20:30). The knowledge prompt now carries a cached 9,000-token prefix, and the gateway's 1.5 s first-token wait grows by the reading time of an uncached prompt over 2,000 tokens · P95 Hunter's three slow periods didn't all exist, and without the longer wait the long prompts would have timed out instead of being slow.
+- 2026-12-19 · 22 · The `reply-v8` prompt also raises refusals (18% of drafted replies, against 0.4%), beside doubling their length · the curriculum's Alert Desk incident "a prompt change that raises refusals" wasn't in the day.
+- 2026-12-19 · 22 · Three knowledge questions were added whose evidence only the reranker keeps in the top 3, with the model's wrong guess when it isn't there · no question on the day lost evidence when the reranker timed out, so the silent fallback changed no answer. New per-request outcome fields are drawn from a seed per request ID, so the Beginner tickets' IDs are unchanged.
+- 2026-12-19 · 22 · P95 Hunter has a "fell back" chip beside the curriculum's five, and the right slice is the one that best accounts for the slow replies (computed; a slice that cuts out the same requests is accepted) · no listed chip isolates the requests that waited for provider A: model `b-large` also serves the EU tenant.
+- 2026-12-19 · 22 · Online evaluation judges 30% of replies and every German one, not the curriculum's example of 2%, and the objective is 95% success, not 99% · the simulated day is small: at 2% nothing would be detected, and German is about 3% of traffic. The lesson says a real service would judge a smaller share of far more.
+- 2026-12-19 · 22 · An alarm catches an incident only if at least a third of the bad requests behind it are that incident's, and an alarm that is about no incident is a false page · the German bug runs all day, so matching on time and slice alone credited every 503 spike with detecting it. A tenant's own rate-limit 429s don't count against the objective.
+- 2026-12-19 · 22 · Spend Watch's three cost incidents are a prompt change, an agent loop at t-bikes and a model-alias move, over a generated two-week series; its fifth spike (the broken cache) is read from the traffic day. Only a tenant's daily baseline at 1.4× with cost per successful task at 1.5× meets all three targets · each rule then misses something alone.
+- 2026-12-19 · 22 · Collector Config's "slow" is time to first token (a `numeric_attribute` tail policy on `acme.ttft_ms`), not trace duration; its normal-trace target covers 08:00 to 20:00 · ordinary drafted replies take longer in total than the incidents' slow requests, and at night some routes barely run, so a sampled share can't guarantee one.
+- 2026-12-19 · 22 · Lesson I8 teaches batching on the exporter (`sending_queue.batch`) and doesn't teach the Collector's `batch` processor, which the curriculum names · it has been deprecated since 2026-11-24.
+- 2026-12-19 · 22 · `FACTS.providers` gained `cachedUsage` and `reasoningUsage`; `FACTS.slo` is new and `FACTS.otel` gained the SDK code names, samplers and Collector processors. Cached tokens are on spans as `acme.usage.cached_input_tokens`; the standard name is left to lesson A9.
+- 2026-12-19 · 22 · `components/games/kit/AlarmTuner.tsx` (choose rules, replay, see what was caught) is shared by Spend Watch and Alert Desk, and `components/anim/Stacked.tsx` holds an animation's height steady · both were needed twice or more.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1890,7 +1962,14 @@ Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `r
   - W3C Trace Context: the Level 1 Recommendation of 23 November 2021, read verbatim to about 70%, which includes the header format and its rules.
   - OpenTelemetry Python: `get_span_context().trace_id` formatted with `032x` in the logger sample is from model knowledge, not a page read this phase.
 
+- Phase 22's lessons, incidents, two-week spend series, game scenarios and review are written and checked by Claude only. Worth a human's eye: the thresholds that pass in Spend Watch, Alert Desk and Collector Config (each tuned so a rule set meets all three targets), the four Alert Desk incidents' detection times (German answers are caught hours after the first one), the six success-or-failure requests, and the made-up outcome rates.
+- `FACTS.otel` (Collector and SDK parts), `slo` and the providers' usage fields (Phase 22), read on 2026-12-19 through fetching agents. Hard to confirm:
+  - OpenAI: that cached and reasoning tokens are inside the input and output totals comes from the docs' worked examples, not a sentence. Google: that thought tokens are apart from candidate tokens comes from the total-count formula. Anthropic: no thinking-token field was found.
+  - Collector: the deprecation of the `batch` processor is on its README and the components table; no YAML example of `sending_queue.batch` was found, so none is shown.
+  - The Python samples (tracer provider, histograms, counter) were run against `opentelemetry-sdk` 1.46.2 with stand-in application code; `create_histogram` isn't on the instrumentation page.
+
 **Not checked**
+- Phase 22: Lighthouse, real phones, Safari and Firefox. The older games in the regression pass were played by random clicks to a result, not scored by hand (their scoring is held by tests).
 - Phase 21: Lighthouse on the AI Observability pages, a keyboard-only play of the four new games (every control is a native button or the kit's `PickRounds`, and move-on buttons carry `data-focus-next`), real phones. Generation time was measured with CPU throttling on a desktop, not on a phone.
 - Lighthouse on the AI Evaluation & Security Beginner and Intermediate pages (not run in Phases 18 or 19).
 - Keyboard-only play of the six Phase 19 games (all were played to a result by script at 375px, with every control a native button or the kit's `PickRounds`, but no Tab-only run was done).

@@ -60,6 +60,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["latency"],
     gameId: "p95-hunter",
     animation: "TailLatency",
+    available: true,
   },
   {
     slug: "token-usage-cost",
@@ -69,6 +70,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["token usage & cost"],
     gameId: "spend-watch",
     animation: "TokenMeter",
+    available: true,
   },
   {
     slug: "success-failure-rates",
@@ -78,6 +80,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["success & failure rates"],
     gameId: "alert-desk",
     animation: "OutcomeFunnel",
+    available: true,
   },
   {
     slug: "opentelemetry",
@@ -87,6 +90,7 @@ const INTERMEDIATE: Entry[] = [
     roadmapTopics: ["OpenTelemetry"],
     gameId: "collector-config",
     animation: "CollectorPipeline",
+    available: true,
   },
 ];
 

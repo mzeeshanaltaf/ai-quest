@@ -134,6 +134,131 @@ export function InstrumentationNotes() {
   );
 }
 
+/** Where each provider reports cached and reasoning tokens, and whether they are inside the totals. */
+export function UsageFieldNotes() {
+  const { openai, anthropic, google, asOf } = FACTS.providers;
+  return (
+    <div>
+      <ul className="grid gap-3">
+        {[openai, anthropic, google].map((p) => (
+          <li key={p.label} className="rounded-control border border-line px-4 py-3">
+            <p className="font-semibold">{p.label}</p>
+            <dl className="mt-1 flex flex-col gap-1">
+              {[
+                ["Tokens", p.usage],
+                ["Cached input", p.cachedUsage],
+                ["Reasoning", p.reasoningUsage],
+              ].map(([label, value]) => (
+                <div key={label} className="flex flex-wrap gap-x-3">
+                  <dt className="w-28 shrink-0 text-soft">{label}</dt>
+                  <dd className="min-w-0 flex-1 basis-52 font-mono text-sm wrap-anywhere">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-soft">From each provider&apos;s API docs, {formatAsOf(asOf)}.</p>
+    </div>
+  );
+}
+
+/** The terms of a service level objective, and the workbook's starting alerts, from Google's SRE books. */
+export function SloNotes() {
+  const s = FACTS.slo;
+  const terms: [string, string][] = [
+    ["SLI", s.sli],
+    ["SLO", s.slo],
+    ["Error budget", s.errorBudget],
+    ["Burn rate", s.burnRate],
+  ];
+  return (
+    <div className="rounded-card border border-line px-4 py-3">
+      <dl className="flex flex-col gap-1.5 text-base">
+        {terms.map(([term, meaning]) => (
+          <div key={term} className="flex flex-wrap gap-x-3">
+            <dt className="w-28 shrink-0 font-semibold">{term}</dt>
+            <dd className="min-w-0 flex-1 basis-56">{meaning}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-sm font-semibold">The SRE Workbook&apos;s starting alerts for a 99.9% objective</p>
+      <ul className="mt-1 flex flex-col gap-1 text-base">
+        {s.alerts.map((a) => (
+          <li key={a.window}>
+            <span className="font-semibold">{a.severity}</span> when {a.burnRate}× over {a.window} ({a.budgetUsed} of the budget gone)
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-soft">
+        Quoted from{" "}
+        <a href={s.docs.objectives} className="underline underline-offset-4" target="_blank" rel="noopener">
+          the SRE book
+        </a>{" "}
+        and{" "}
+        <a href={s.docs.alerting} className="underline underline-offset-4" target="_blank" rel="noopener">
+          the SRE Workbook
+        </a>
+        , read in {formatAsOf(s.asOf)}.
+      </p>
+    </div>
+  );
+}
+
+/** The parts of OpenTelemetry, how stable each signal is in Python, and the settings read at start-up. */
+export function OtelPartsNotes() {
+  const { parts, pythonStatus, env, asOf } = FACTS.otel;
+  return (
+    <div className="rounded-card border border-line px-4 py-3">
+      <dl className="flex flex-col gap-1.5 text-base">
+        {parts.map((p) => (
+          <div key={p.name} className="flex flex-wrap gap-x-3">
+            <dt className="w-24 shrink-0 font-semibold">{p.name}</dt>
+            <dd className="min-w-0 flex-1 basis-56">{p.what}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-base">
+        In Python, traces are <strong>{pythonStatus.traces.toLowerCase()}</strong>, metrics <strong>{pythonStatus.metrics.toLowerCase()}</strong> and logs still in <strong>{pythonStatus.logs.toLowerCase()}</strong>.
+      </p>
+      <ul className="mt-2 flex flex-col gap-1 font-mono text-sm">
+        {[env.serviceName, env.endpoint, env.sampler].map((e) => (
+          <li key={e.name} className="wrap-anywhere">
+            {e.name} <span className="text-soft">(default: {e.default})</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm text-soft">From opentelemetry.io, {formatAsOf(asOf)}.</p>
+    </div>
+  );
+}
+
+/** The Collector processors the lesson names, and where each one ships. */
+export function CollectorNotes() {
+  const c = FACTS.otel.collector;
+  const rows: [string, string][] = [
+    [c.attributes.name, c.attributes.does],
+    [c.redaction.name, `${c.redaction.does} (in ${c.redaction.where})`],
+    [c.filter.name, c.filter.does],
+    [c.tailSampling.name, `decides which whole traces to keep, by policies such as ${c.tailSampling.policies.join(", ")} (in ${c.tailSampling.where}; it waits ${c.tailSampling.defaultWait} by default)`],
+  ];
+  return (
+    <div className="rounded-card border border-line px-4 py-3">
+      <dl className="flex flex-col gap-1.5 text-base">
+        {rows.map(([name, what]) => (
+          <div key={name} className="flex flex-wrap gap-x-3">
+            <dt className="w-32 shrink-0 font-mono text-sm font-semibold wrap-anywhere">{name}</dt>
+            <dd className="min-w-0 flex-1 basis-56">{what}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-base">{c.tailSampling.caveat}</p>
+      <p className="mt-1 text-base">{c.batching}</p>
+      <p className="mt-2 text-sm text-soft">From the Collector&apos;s component docs, {formatAsOf(FACTS.otel.asOf)}.</p>
+    </div>
+  );
+}
+
 /** How content capture is switched on, and why the default is off. */
 export function CaptureSettingNote() {
   const { contentDefault, captureSetting } = FACTS.genaiSemconv;

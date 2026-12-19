@@ -72,7 +72,7 @@ The API calls the agent service, and the agent service calls the model. For all 
 
 A background job runs later, in a trace of its own. It points back to the request that queued it with a **span link**, so you can still get from one to the other.
 
-Busy systems keep only a share of traces (that is **sampling**, in the OpenTelemetry lesson later in this topic). Errors and slow requests are the ones worth keeping.
+Busy systems keep only a share of traces (that is **sampling**, in the [OpenTelemetry](/learn/ai-observability/intermediate/opentelemetry) lesson). Errors and slow requests are the ones worth keeping.
 
 </Step>
 
@@ -97,7 +97,7 @@ You create spans with OpenTelemetry's API. Nesting the code nests the spans:
 
 <ObsSample name="spans" />
 
-The standard behind this API, and how spans get from your service to a platform, comes later in this topic. Traces are one of three signals: **logs** record events, **metrics** count things over time, and **traces** show how one request flowed. The roadmap puts them together like this:
+The standard behind this API, and how spans get from your service to a platform, is the [OpenTelemetry](/learn/ai-observability/intermediate/opentelemetry) lesson. Traces are one of three signals: **logs** record events, **metrics** count things over time, and **traces** show how one request flowed. The roadmap puts them together like this:
 
 <SignalMap />
 

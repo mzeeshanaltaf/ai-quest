@@ -5,11 +5,12 @@
  * day from it. Simulated and Illustrative: replies, token counts, timings and the provider's bad
  * morning. Import it only from lazily loaded code.
  *
- * Phase 21 runs the request flow, the German-questions retrieval bug, the provider slowdown and the
- * errors it causes, the bike shop's loop (as rate-limited requests), the reply prompt change, the
- * reranker timeouts (as a silent fallback) and the wrong refund. What Phase 22 adds on top: user
- * feedback labels and judged quality on sampled traffic (the reranker incident's signal), the spend
- * view of the loop and of the prompt change, and the labelled incidents in `incidents.ts`.
+ * The day runs the request flow, the German-questions retrieval bug, the provider slowdown and the
+ * errors it causes, the bike shop's loop (as rate-limited requests), the reply prompt change (longer
+ * and more often a refusal), the reranker timeouts (a silent fallback that drops evidence) and the
+ * wrong refund, plus two slow spells for the latency lesson: a tenant's long documents and a
+ * knowledge prompt version that breaks the provider's cache. Outcomes (refusals, retries,
+ * escalations, feedback) are drawn per request. The labelled incidents are in `incidents.ts`.
  */
 import { ACME } from "@/data/scenarios/acme";
 import { PLANS } from "@/data/topics/ai-app-engineering/product";
@@ -57,7 +58,15 @@ export const retrievalSetup = (question: string, concepts: Concepts, filter: Fil
 /** The system prompt and question around the retrieved chunks, in tokens (Illustrative). */
 const PROMPT_OVERHEAD = 320;
 
-function knowledgeCase(id: string, weight: number, language: "en" | "de", question: string, concepts: Concepts, answer: string): KnowledgeCase {
+/** What the model wrote when the chunks it needed weren't in the prompt, or were the wrong ones. */
+interface Miss {
+  /** The usual answer is wrong too (the German route's archived policy). */
+  alwaysWrong?: boolean;
+  /** What it guessed when the reranker timed out and the evidence fell out of the prompt. */
+  guess?: string;
+}
+
+function knowledgeCase(id: string, weight: number, language: "en" | "de", question: string, concepts: Concepts, answer: string, miss: Miss = {}): KnowledgeCase {
   const chunks = language === "de" ? KNOWLEDGE_DE : KNOWLEDGE_EN;
   const filter = language === "de" ? FILTER_DE_BROKEN : FILTER_EN;
   const record = runRetrieval(chunks, retrievalSetup(question, concepts, filter));
@@ -69,6 +78,9 @@ function knowledgeCase(id: string, weight: number, language: "en" | "de", questi
     record,
     timeoutRecord: runRetrieval(chunks, retrievalSetup(question, concepts, filter, "timeout")),
     answer,
+    correct: !miss.alwaysWrong,
+    timeoutAnswer: miss.guess ?? answer,
+    timeoutCorrect: !miss.alwaysWrong && !miss.guess,
     input: PROMPT_OVERHEAD + estimateTokens(question) + record.prompt.reduce((s, h) => s + h.item.tokens, 0),
     output: estimateTokens(answer) + 8,
   };
@@ -91,10 +103,25 @@ const KNOWLEDGE: KnowledgeCase[] = [
   fromBank("pitch", 2),
   fromBank("weight", 2),
   knowledgeCase("kayaks", 1, "en", questionById("kayaks").text, questionById("kayaks").concepts, NOT_FOUND),
-  knowledgeCase("de-returns", 1, "de", GERMAN_RETURNS.question, GERMAN_RETURNS.concepts, GERMAN_RETURNS.wrongAnswer),
+  // Three everyday questions whose evidence only the reranker keeps in the top 3.
+  knowledgeCase("boot-returns", 5, "en", "Are returns of boots accepted within days of delivery?", { boots: 1, returns: 0.45, outdoors: 0.3 }, `Yes. Returns are accepted within ${ACME.returnWindowDays} days of delivery.`, {
+    guess: "Boots can be returned within 14 days if you haven't walked in them.",
+  }),
+  knowledgeCase("unused-box", 5, "en", "Does it have to be unused and in the original box?", { boots: 0.5, tents: 0.5, returns: 0.4 }, "Yes, it must be unused and in its original box.", {
+    guess: "No, a used item is fine as long as you clean it first.",
+  }),
+  knowledgeCase("guy-lines", 5, "en", "Should I tighten the guy lines in strong wind?", { outdoors: 1, time: 0.3, tents: 0.3 }, "Yes. Tighten the guy lines before you sleep, especially in strong wind.", {
+    guess: "There's no need: the poles hold the tent up on their own.",
+  }),
+  knowledgeCase("de-returns", 1, "de", GERMAN_RETURNS.question, GERMAN_RETURNS.concepts, GERMAN_RETURNS.wrongAnswer, { alwaysWrong: true }),
 ];
 
-const ops = (id: string, weight: number): OpsCase => ({ id, weight, goal: OPS_TASKS[id].goal, trace: opsRun(id) });
+const ops = (id: string, weight: number): OpsCase => {
+  const goal = OPS_TASKS[id].goal;
+  const trace = opsRun(id);
+  const refunded = trace.steps.flatMap((s) => s.calls.filter((c) => c.name === "issue_refund").map((c) => String((c.args as { order_id?: string }).order_id)));
+  return { id, weight, goal, trace, ledgerOk: refunded.every((order) => goal.includes(order)) };
+};
 
 const OPS: OpsCase[] = [ops("order-status", 4), ops("order-delivered", 3), ops("in-transit", 2), ops("refund-bottle", 2), ops("wrong-refund", 0)];
 
@@ -149,6 +176,15 @@ export const DAY: DayConfig = {
   replies: REPLIES,
   knowledge: KNOWLEDGE,
   ops: OPS,
+  knowledgePrefixTokens: 9000,
+  outcomes: {
+    refusal: { default: 0.004, "reply-v8": 0.18 },
+    validationRetry: 0.006,
+    escalation: 0.008,
+    thumbsDown: { right: 0.008, wrong: 0.2, slow: 0.04 },
+    thumbsUp: 0.05,
+    slowMs: 2000,
+  },
   gatewayTimeoutMs: 1500,
   providerErrorRate: 0.004,
   maxTokens: OPS_MAX_TOKENS,
@@ -158,6 +194,8 @@ export const DAY: DayConfig = {
     loop: { tenant: "t-bikes", user: "u-106", from: at(14, 30), to: at(14, 50), everyMs: 3000, caseId: "order-status" },
     rerankTimeout: { from: at(15), to: at(16, 30) },
     wrongRefund: { at: at(17, 20, 12), tenant: "t-acme", user: "u-101", caseId: "wrong-refund" },
+    longDocs: { tenant: "t-books", from: at(6, 30), to: at(9, 45), extraTokens: 9000 },
+    cacheBreak: { from: at(19), to: at(20, 30), version: "knowledge-v4" },
   },
 };
 

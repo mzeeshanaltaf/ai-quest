@@ -103,6 +103,10 @@ export const ANIMATIONS = {
   AgentTraceTree: lazy(() => import("./AgentTraceTree")),
   RetrievalSpan: lazy(() => import("./RetrievalSpan")),
   LogTrail: lazy(() => import("./LogTrail")),
+  TailLatency: lazy(() => import("./TailLatency")),
+  TokenMeter: lazy(() => import("./TokenMeter")),
+  OutcomeFunnel: lazy(() => import("./OutcomeFunnel")),
+  CollectorPipeline: lazy(() => import("./CollectorPipeline")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

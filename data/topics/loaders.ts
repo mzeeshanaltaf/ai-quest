@@ -15,6 +15,7 @@ import { BEGINNER_REVIEW as EVAL_BEGINNER_REVIEW } from "./ai-eval-security/revi
 import { INTERMEDIATE_REVIEW as EVAL_INTERMEDIATE_REVIEW } from "./ai-eval-security/reviews/intermediate";
 import { ADVANCED_REVIEW as EVAL_ADVANCED_REVIEW } from "./ai-eval-security/reviews/advanced";
 import { BEGINNER_REVIEW as OBS_BEGINNER_REVIEW } from "./ai-observability/reviews/beginner";
+import { INTERMEDIATE_REVIEW as OBS_INTERMEDIATE_REVIEW } from "./ai-observability/reviews/intermediate";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -142,6 +143,10 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "beginner/llm-tool-call-tracing": () => import("@/content/ai-observability/beginner/02-llm-tool-call-tracing.mdx"),
     "beginner/retrieval-tracing": () => import("@/content/ai-observability/beginner/03-retrieval-tracing.mdx"),
     "beginner/error-request-logs": () => import("@/content/ai-observability/beginner/04-error-request-logs.mdx"),
+    "intermediate/latency": () => import("@/content/ai-observability/intermediate/05-latency.mdx"),
+    "intermediate/token-usage-cost": () => import("@/content/ai-observability/intermediate/06-token-usage-cost.mdx"),
+    "intermediate/success-failure-rates": () => import("@/content/ai-observability/intermediate/07-success-failure-rates.mdx"),
+    "intermediate/opentelemetry": () => import("@/content/ai-observability/intermediate/08-opentelemetry.mdx"),
   },
 };
 
@@ -161,5 +166,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW, advanced: AGENTS_ADVANCED_REVIEW },
   "ai-app-engineering": { beginner: APP_BEGINNER_REVIEW, intermediate: APP_INTERMEDIATE_REVIEW, advanced: APP_ADVANCED_REVIEW },
   "ai-eval-security": { beginner: EVAL_BEGINNER_REVIEW, intermediate: EVAL_INTERMEDIATE_REVIEW, advanced: EVAL_ADVANCED_REVIEW },
-  "ai-observability": { beginner: OBS_BEGINNER_REVIEW },
+  "ai-observability": { beginner: OBS_BEGINNER_REVIEW, intermediate: OBS_INTERMEDIATE_REVIEW },
 };

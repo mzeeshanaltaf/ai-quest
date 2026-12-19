@@ -5,7 +5,8 @@
  */
 import { FACTS } from "@/data/facts";
 
-const { code } = FACTS.otel;
+const { code, sdkCode: sdk } = FACTS.otel;
+const price = FACTS.examplePrice;
 const A = FACTS.genaiSemconv.attributes;
 const OP = FACTS.genaiSemconv.operations;
 
@@ -75,5 +76,66 @@ def log_request(request, status, error_type=None):
         "status": status, "error_type": error_type,
         "message": EMAIL.sub("[email]", request.summary),
     }))`,
+  ],
+  latency: [
+    "Time to first token and total time, each in a histogram",
+    `import time
+from opentelemetry import metrics
+
+meter = ${sdk.getMeter}
+ttft = ${sdk.histogram}("acme.reply.ttft", unit="s")
+total = ${sdk.histogram}("acme.reply.duration", unit="s")
+
+def stream_reply(request):
+    labels = {"http.route": request.route, "${A.requestModel}": MODEL}
+    start = time.monotonic()
+    for i, piece in enumerate(model.stream(request.question)):
+        if i == 0:
+            ttft.record(time.monotonic() - start, labels)
+        yield piece
+    total.record(time.monotonic() - start, labels)`,
+  ],
+  cost: [
+    "Cost from a span's token attributes, counted per tenant and feature",
+    `from opentelemetry import metrics
+
+meter = ${sdk.getMeter}
+spend = ${sdk.counter}("acme.llm.cost", unit="{usd}")
+PRICE = {"a-large": (${price.inputPerMillion}e-6, ${price.outputPerMillion}e-6)}  # dollars a token
+
+def record_cost(span, tenant, feature, cached=0):
+    model = span["${A.requestModel}"]
+    per_in, per_out = PRICE[model]
+    fresh = span["${A.inputTokens}"] - cached
+    usd = fresh * per_in + cached * per_in * 0.1 + span["${A.outputTokens}"] * per_out
+    spend.add(usd, {"acme.tenant": tenant, "acme.feature": feature})
+    return usd`,
+  ],
+  outcome: [
+    "Success as a rule code can check, and its rate per prompt version",
+    `SOFT = ("refused", "fallback", "validation_retry", "escalated", "thumbs_down")
+
+def outcome(log):
+    if log["status"] >= 400:
+        return "hard failure"
+    if any(log.get(field) for field in SOFT):
+        return "soft failure"
+    return "success"
+
+def success_rate(logs, version):
+    rows = [log for log in logs if log["prompt_version"] == version]
+    good = sum(outcome(log) == "success" for log in rows)
+    return good / len(rows) if rows else None`,
+  ],
+  provider: [
+    `Setting up tracing (the exporter reads ${FACTS.otel.env.endpoint.name})`,
+    `${sdk.imports.join("\n")}
+
+resource = ${sdk.resource}({"service.name": "acme-assist-api", "service.version": "1.4.0"})
+provider = ${sdk.provider}(resource=resource)
+${sdk.addProcessor}(${sdk.processor}(${sdk.exporter}))
+${sdk.setProvider}(provider)
+
+tracer = trace.get_tracer("acme.assist")`,
   ],
 } as const;

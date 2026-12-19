@@ -1,0 +1,100 @@
+import { ObsSample, UsageFieldNotes } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Watch the money as it is spent">
+
+Every LLM span reports tokens: input, output and often cached input. Multiply by the model's prices and you have the cost of the call. Add up a trace and you have the cost of the request. Add up a day by tenant, feature, model and prompt version, and you know the bill before the provider sends it.
+
+[Cost optimization](/learn/ai-app-engineering/advanced/cost-optimization) used these numbers to **cut** cost. Here you **watch** them, because cost changes without anyone deciding it should: a prompt change doubles the reply length, an agent starts looping, a script hammers one tenant's key, a model alias moves to a pricier model.
+
+</Step>
+
+<Step kind="explain" title="Count what the provider counted">
+
+Take token counts from the usage in each response. Your own estimate (about 4 characters per token) is fine for budgeting a request, not for the bill. Providers report cached and reasoning tokens in their own fields, and **don't all count them the same way**:
+
+<UsageFieldNotes />
+
+Keep prices in one dated place, so costs can be recomputed when they change.
+
+</Step>
+
+<Step kind="animation" title="From tokens to the bill">
+
+<Animation name="TokenMeter" />
+
+</Step>
+
+<Step kind="check" title="Where the numbers come from">
+
+<Check
+  type="mcq"
+  question="Where should the token counts in your cost figures come from?"
+  options={[
+    { text: "The usage the provider returns with each response", why: "Right. It is what you are billed for, including cached and reasoning tokens." },
+    { text: "Counting characters and dividing by four", why: "That is an estimate, fine for a rough budget. It won't match the bill." },
+    { text: "The model's context window", why: "That is the limit of one request, not what a request used." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Attribute, compare, reconcile">
+
+Attribute every call to a **tenant**, a **feature**, a route, a model, a prompt version and an agent run. Then watch three things:
+
+- **Cost per successful task.** Cheap calls that fail and get retried aren't cheap.
+- **Change against a baseline.** “Today t-bikes is spending 6× its usual” catches a loop in hours. A monthly total catches it when the money is gone. Budgets in the [gateway](/learn/ai-app-engineering/advanced/llm-gateways) stop spend; alerts tell you about it.
+- **Reconciliation.** Compare your totals with the provider's usage report. A gap means calls nobody instrumented: a nightly summarising job, embeddings, retries.
+
+User IDs belong on traces and logs, not on metrics: aggregate cost metrics by tenant and feature.
+
+<ObsSample name="cost" />
+
+</Step>
+
+<Step kind="check" title="A budget alert alone">
+
+<Check
+  type="true-false"
+  question="A monthly budget alert is enough to catch a runaway agent."
+  answer={false}
+  why="False. It fires once the month's money is already gone. Alert on change against a baseline, per tenant and feature."
+/>
+
+</Step>
+
+<Step kind="game" title="Spend Watch">
+
+<Game id="spend-watch" />
+
+</Step>
+
+<Step kind="check" title="Flat cost, bigger bill">
+
+<Check
+  type="mcq"
+  question="Cost per request is flat, but the bill doubled. Why?"
+  options={[
+    { text: "There was twice as much traffic", why: "Right. Each request costs what it did; there are more of them. Check whether they are real users." },
+    { text: "Replies got longer", why: "Longer replies raise the cost of each request." },
+    { text: "The model alias moved to a pricier model", why: "That raises the cost of each request too." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Token usage", definition: "The input, output, cached and reasoning tokens a provider reports for a call." },
+    { term: "Cost attribution", definition: "Tying each call's cost to a tenant, feature, model and prompt version." },
+    { term: "Cost per successful task", definition: "Spend divided by the tasks that actually ended well." },
+    { term: "Spend anomaly", definition: "Cost that jumps without anyone deciding it should." },
+    { term: "Baseline", definition: "What is usual, such as the same hour on earlier days, to compare against." },
+  ]}
+/>
+
+</Step>

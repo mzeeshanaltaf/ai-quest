@@ -1,0 +1,117 @@
+/** The Intermediate review (docs/curriculum/ai-observability.md, "Intermediate review"). */
+import type { ReviewQuestion } from "../../../types";
+
+export const INTERMEDIATE_REVIEW: ReviewQuestion[] = [
+  {
+    id: "percentile",
+    lesson: "latency",
+    type: "mcq",
+    question: "95 requests take 1 second and 5 take 20 seconds. Which statement is true?",
+    options: [
+      { text: "p95 is 1 second, and the slow 5% only shows in p99 or the maximum", why: "Right. The 95th value of 100 is still 1 second. Look further into the tail as well." },
+      { text: "The average is about 1 second", why: "The average is 1.95 seconds, which no request took." },
+      { text: "p50 is over 10 seconds", why: "Half the requests took 1 second or less." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "merge",
+    lesson: "latency",
+    type: "true-false",
+    question: "The overall p95 is the average of each server's p95.",
+    answer: false,
+    why: "False. Percentiles don't average. Merge the servers' histograms and read the percentile from the result.",
+  },
+  {
+    id: "cost-breakdown",
+    lesson: "token-usage-cost",
+    type: "mcq",
+    question: "Today's bill for one feature doubled. Requests and output tokens per call are unchanged, the model is the same, and the share of input read from the cache fell from 90% to 0%. What happened?",
+    options: [
+      { text: "The start of the prompt stopped being identical, so nothing is reused", why: "Right. Something like a timestamp at the top breaks the cached prefix, and every token is billed at full price." },
+      { text: "An agent is looping", why: "A loop raises the number of model calls per request." },
+      { text: "A model alias moved to a pricier model", why: "The model is the same." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "baseline",
+    lesson: "token-usage-cost",
+    type: "mcq",
+    question: "Which alert catches a looping script at one small tenant soonest?",
+    options: [
+      { text: "That tenant's spend today against its usual by this time of day", why: "Right. A jump at one tenant is large against its own baseline, however small it is in the total." },
+      { text: "The whole month's total passing a budget", why: "The loop barely moves the total until the money is gone." },
+      { text: "The average cost per request across all tenants", why: "A small tenant's extra calls are lost in everyone else's." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "soft-failure",
+    lesson: "success-failure-rates",
+    type: "mcq",
+    question: "The reranker times out and the pipeline carries on without it. Replies return 200 and are worse. How do you find out?",
+    options: [
+      { text: "Judged quality on a sample of live traffic drops", why: "Right. Nothing errors, so only reading the answers shows it (and the span records that the reranker timed out)." },
+      { text: "The server error rate rises", why: "No request fails." },
+      { text: "The latency percentiles fall", why: "They rise a little, but slowness alone doesn't say answers got worse." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "burn",
+    lesson: "success-failure-rates",
+    type: "estimate",
+    question: "The objective is 95% success, so 5% of requests may fail. In the last hour 30% failed. What is the burn rate (how many times the sustainable rate)?",
+    min: 1,
+    max: 30,
+    answer: 6,
+    tolerance: 0.5,
+    why: "30% failed against a 5% budget: 30 ÷ 5 = 6. At that rate a 28-day budget is gone in under 5 days.",
+  },
+  {
+    id: "sampling",
+    lesson: "opentelemetry",
+    type: "mcq",
+    question: "You must keep every error trace and every slow trace, but storing everything costs too much. What do you set up?",
+    options: [
+      { text: "Tail sampling in the Collector: keep errors, slow traces and a share of the rest", why: "Right. It decides once the trace is complete, when it knows what happened." },
+      { text: "Head sampling at 10% in every service", why: "It decides before the request fails, so most error traces are lost." },
+      { text: "No sampling and a shorter retention", why: "You would still pay to take in and store everything." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "cardinality",
+    lesson: "opentelemetry",
+    type: "true-false",
+    question: "Adding the request ID as an attribute on a latency metric is harmless.",
+    answer: false,
+    why: "False. Every distinct combination of attribute values is a new series, so this makes one per request. Put request IDs on traces and logs.",
+  },
+  {
+    id: "collector",
+    lesson: "opentelemetry",
+    type: "mcq",
+    question: "One service forgot to redact email addresses from its spans. Where do you fix it for every service at once?",
+    options: [
+      { text: "In the Collector, with a processor that removes or masks the attribute", why: "Right. Everything passes through it, so one rule covers them all." },
+      { text: "In the backend, after the data is stored", why: "By then the addresses are already stored." },
+      { text: "In the browser that shows the traces", why: "Hiding them on screen leaves them in storage." },
+    ],
+    answer: 0,
+  },
+  {
+    id: "symptoms",
+    lesson: "success-failure-rates",
+    type: "match",
+    question: "Match each symptom to the signal that shows it.",
+    pairs: [
+      { left: "Users wait before anything appears", right: "The time-to-first-token histogram" },
+      { left: "The bill doubles with flat traffic", right: "Cost per request by prompt version" },
+      { left: "Answers get worse with no errors", right: "Judged quality on sampled traffic" },
+      { left: "An error trace is missing from the backend", right: "The head sampling ratio" },
+    ],
+    why: "Each problem leaves its mark in a different signal: watching only errors would catch none of the first three.",
+  },
+];

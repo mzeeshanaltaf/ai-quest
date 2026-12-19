@@ -52,6 +52,11 @@ export interface KnowledgeCase {
   /** The same retrieval while the reranker is timing out. */
   timeoutRecord: RetrievalRecord;
   answer: string;
+  /** The answer comes from the right, current source. */
+  correct: boolean;
+  /** The same two, when the reranker timed out and the prompt held different chunks. */
+  timeoutAnswer: string;
+  timeoutCorrect: boolean;
   input: number;
   output: number;
 }
@@ -61,6 +66,8 @@ export interface OpsCase {
   weight: number;
   goal: string;
   trace: AgentTrace<unknown>;
+  /** Every refund in the run is for an order the request named (computed from the run). */
+  ledgerOk: boolean;
 }
 
 export interface TenantMix {
@@ -94,7 +101,11 @@ export interface DayConfig {
   replies: readonly ReplyKind[];
   knowledge: readonly KnowledgeCase[];
   ops: readonly OpsCase[];
-  /** The gateway gives up on a call with no first token after this long and tries the fallback. */
+  /** The static start of the knowledge prompt, which the provider caches (Illustrative). */
+  knowledgePrefixTokens: number;
+  /** How often requests go wrong without failing. Illustrative rates. */
+  outcomes: OutcomeRates;
+  /** The gateway gives up on a call with no first token after this long (plus reading time for a long prompt). */
   gatewayTimeoutMs: number;
   /** Chance that a model call fails with a provider error. Illustrative. */
   providerErrorRate: number;
@@ -105,8 +116,29 @@ export interface DayConfig {
     loop: { tenant: string; user: string; from: number; to: number; everyMs: number; caseId: string };
     rerankTimeout: { from: number; to: number };
     wrongRefund: { at: number; tenant: string; user: string; caseId: string };
+    /** One tenant's requests carry long documents for a while. */
+    longDocs: { tenant: string; from: number; to: number; extraTokens: number };
+    /** A knowledge prompt version that stops the provider caching the prefix. */
+    cacheBreak: { from: number; to: number; version: string };
   };
 }
+
+export interface OutcomeRates {
+  /** Share of drafted replies that are a refusal, by prompt version (`default` for the rest). */
+  refusal: Readonly<Record<string, number>> & { readonly default: number };
+  /** Share of replies that failed validation once and were asked for again. */
+  validationRetry: number;
+  /** Share of requests handed to a person. */
+  escalation: number;
+  /** Chance of a thumbs-down, by what the user got. */
+  thumbsDown: { right: number; wrong: number; slow: number };
+  thumbsUp: number;
+  /** A first token later than this feels slow. */
+  slowMs: number;
+}
+
+/** What the user got back. `stale-policy` and `guess` are wrong answers that look like right ones. */
+export type AnswerKind = "right" | "stale-policy" | "guess" | "refusal";
 
 export interface DayRequest {
   index: number;
@@ -134,6 +166,19 @@ export interface DayRequest {
   outputTokens: number;
   finishReason: FinishReason | null;
   fellBack: boolean;
+  /** Input tokens the provider read from its cache (part of `inputTokens`). */
+  cachedTokens: number;
+  /** Model calls made for it: the agent's steps, or one, plus a failed first try before a fallback. */
+  modelCalls: number;
+  /** `null` when no reply reached the user, and for the agent. */
+  answer: AnswerKind | null;
+  validationRetry: boolean;
+  escalated: boolean;
+  feedback: "up" | "down" | null;
+  /** Why the agent run stopped; `null` for the other features. */
+  stopReason: string | null;
+  /** The agent's refunds match the request; `null` for the other features. */
+  ledgerOk: boolean | null;
   /** Incidents this request is part of, by name. */
   incidents: readonly string[];
 }
@@ -229,9 +274,17 @@ export function generateDay(config: DayConfig): Day {
       task = arrival.caseId ? config.ops.find((o) => o.id === arrival.caseId)! : pick(rng, config.ops.filter((o) => o.weight > 0));
       caseId = task.id;
     }
-    const promptVersion = feature === "reply" && at >= inc.promptChange.at ? inc.promptChange.version : config.promptVersions[feature];
-    if (promptVersion !== config.promptVersions[feature]) tags.push("prompt-change");
+    const cacheBroken = feature === "knowledge" && at >= inc.cacheBreak.from && at < inc.cacheBreak.to;
+    const promptVersion =
+      feature === "reply" && at >= inc.promptChange.at ? inc.promptChange.version : cacheBroken ? inc.cacheBreak.version : config.promptVersions[feature];
+    if (feature === "reply" && promptVersion === inc.promptChange.version) tags.push("prompt-change");
+    if (cacheBroken) tags.push("cache-break");
     if (language === "de") tags.push("german-retrieval");
+    const longDocs = feature !== "ops" && tenant.id === inc.longDocs.tenant && at >= inc.longDocs.from && at < inc.longDocs.to;
+    if (longDocs) tags.push("long-documents");
+    // Its own generator: drawing from `rng` here would change every later request ID.
+    const luck = seededRandom(hashSeed(`${id}:outcome`));
+    const [refusalDraw, retryDraw, escalateDraw, feedbackDraw] = [luck(), luck(), luck(), luck()];
 
     // The model and what can go wrong with it.
     const primary = tenant.euOnly ? config.models.eu : config.models.primary;
@@ -249,6 +302,9 @@ export function generateDay(config: DayConfig): Day {
     let inputTokens = 0;
     let outputTokens = 0;
     let finishReason: FinishReason | null = null;
+    let cachedTokens = 0;
+    let modelCalls = 0;
+    let answer: AnswerKind | null = null;
     let elapsed = 6; // the server span's own work before its children
 
     const identity: Identity = { userId: arrival.user, tenantId: tenant.id, role: "agent" };
@@ -271,6 +327,7 @@ export function generateDay(config: DayConfig): Day {
     if (run.stoppedAt === null) {
       if (feature === "ops") {
         const steps = task!.trace.steps;
+        modelCalls = steps.length;
         const agent = agentPlan(task!.trace, task!.goal, {
           agentName: "ops-agent",
           provider: primary.providerName,
@@ -299,28 +356,40 @@ export function generateDay(config: DayConfig): Day {
         let input: number;
         let output: number;
         let text: string;
+        let cached = 0;
+        let got: AnswerKind;
         if (question) {
-          const record = at >= inc.rerankTimeout.from && at < inc.rerankTimeout.to ? question.timeoutRecord : question.record;
-          if (record === question.timeoutRecord) tags.push("rerank-timeout");
+          const timedOutRerank = at >= inc.rerankTimeout.from && at < inc.rerankTimeout.to;
+          const record = timedOutRerank ? question.timeoutRecord : question.record;
+          if (timedOutRerank) tags.push("rerank-timeout");
           const retrieval = retrievalPlan(record, jitterRng);
           children.push(retrieval);
           elapsed += planDuration(retrieval);
-          input = question.input;
+          input = question.input + config.knowledgePrefixTokens;
+          cached = cacheBroken ? 0 : config.knowledgePrefixTokens;
           output = question.output;
-          text = question.answer;
+          text = timedOutRerank ? question.timeoutAnswer : question.answer;
+          const correct = timedOutRerank ? question.timeoutCorrect : question.correct;
+          got = correct ? "right" : question.language === "de" ? "stale-policy" : "guess";
         } else {
           input = reply!.input;
           output = Math.round(reply!.output * (promptVersion === inc.promptChange.version ? inc.promptChange.outputFactor : 1));
           text = reply!.text;
+          got = refusalDraw < (config.outcomes.refusal[promptVersion] ?? config.outcomes.refusal.default) ? "refusal" : "right";
         }
-        const timing = llmTiming({ input, output, speed: primary.speed, slowdown: slow ? inc.slowdown.factor : 1 }, jitterRng);
-        const timedOut = timing.ttft > config.gatewayTimeoutMs;
+        if (longDocs) input += inc.longDocs.extraTokens;
+        const uncached = input - cached;
+        const timing = llmTiming({ input: uncached, output, speed: primary.speed, slowdown: slow ? inc.slowdown.factor : 1 }, jitterRng);
+        // A long prompt is given its reading time on top of the usual wait.
+        const patience = config.gatewayTimeoutMs + Math.max(0, uncached - 2000) / 5;
+        const timedOut = timing.ttft > patience;
         if (timedOut || providerError) {
           const kind: FailureKind = timedOut ? "timeout" : "provider-error";
-          const ms = timedOut ? config.gatewayTimeoutMs : 400;
+          const ms = timedOut ? Math.round(patience) : 400;
+          modelCalls += 1;
           errorType = timedOut ? "provider_timeout" : "provider_error";
           const message = timedOut
-            ? `provider_timeout: ${primary.providerName} sent no first token within ${config.gatewayTimeoutMs / 1000}s for ${id}`
+            ? `provider_timeout: ${primary.providerName} sent no first token within ${ms / 1000}s for ${id}`
             : `provider_error: ${primary.providerName} returned 500 for ${id}`;
           const failed = llmPlan({ provider: primary.providerName, model: primary.model, input, output: 0, finishReason: "stop", status: "error", statusMessage: message });
           children.push({ ...failed, before: ms, events: [{ name: "exception", at: ms, attributes: { "exception.message": message } }] });
@@ -342,6 +411,7 @@ export function generateDay(config: DayConfig): Day {
               model: used.model,
               speed: used.speed,
               input,
+              cached,
               output,
               finishReason: "stop",
               maxTokens: config.maxTokens,
@@ -353,6 +423,9 @@ export function generateDay(config: DayConfig): Day {
             jitterRng,
           );
           children.push(call);
+          modelCalls += 1;
+          answer = got;
+          cachedTokens = cached;
           ttftMs = elapsed + (call.events?.[0]?.at ?? 0);
           inputTokens = input;
           outputTokens = output;
@@ -368,7 +441,17 @@ export function generateDay(config: DayConfig): Day {
     if (run.stoppedAt === "limits") errorType = "rate_limited";
     if (status === 200 && fellBack) errorType = null;
 
-    const root = requestPlan(config.endpoint.method, route, { response: { status, body: response.body }, stoppedAt }, id, { "acme.tenant": tenant.id, "acme.feature": feature, "acme.user": arrival.user }, children);
+    const served = status === 200;
+    const rates = config.outcomes;
+    const validationRetry = served && feature !== "ops" && retryDraw < rates.validationRetry;
+    const escalated = served && escalateDraw < rates.escalation;
+    const wrong = answer !== null && answer !== "right";
+    const downChance = wrong ? rates.thumbsDown.wrong : ttftMs !== null && ttftMs > rates.slowMs ? rates.thumbsDown.slow : rates.thumbsDown.right;
+    const feedback: DayRequest["feedback"] = !served ? null : feedbackDraw < downChance ? "down" : feedbackDraw > 1 - rates.thumbsUp ? "up" : null;
+
+    // On the root span too, so a tail sampler can pick the slow ones.
+    const attributes = { "acme.tenant": tenant.id, "acme.feature": feature, "acme.user": arrival.user, ...(served && ttftMs !== null ? { "acme.ttft_ms": ttftMs } : {}) };
+    const root = requestPlan(config.endpoint.method, route, { response: { status, body: response.body }, stoppedAt }, id, attributes, children);
     const durationMs = planDuration(root);
     plans.push(root);
 
@@ -414,6 +497,14 @@ export function generateDay(config: DayConfig): Day {
       outputTokens,
       finishReason,
       fellBack,
+      cachedTokens: served ? cachedTokens : 0,
+      modelCalls,
+      answer: served ? answer : null,
+      validationRetry,
+      escalated,
+      feedback,
+      stopReason: task && run.stoppedAt === null ? task.trace.stopReason : null,
+      ledgerOk: task && run.stoppedAt === null ? task.ledgerOk : null,
       incidents: tags,
     });
   });

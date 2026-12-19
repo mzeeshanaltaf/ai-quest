@@ -1,0 +1,125 @@
+import { CollectorNotes, ObsSample, OtelPartsNotes } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="One standard for every signal">
+
+So far the spans, metrics and logs simply appeared. In a real system every service has to produce them, in a format your tools can read, and there are many tools. **OpenTelemetry** (OTel) is the open standard for that. Instrument once with it, and changing or adding a platform is a configuration change, not a code change.
+
+<Callout type="remember">
+
+Instrument with OpenTelemetry, then pick a platform: LangSmith, Langfuse, Arize Phoenix or your cloud.
+
+</Callout>
+
+<Analogy>
+
+The shipping container. One standard box fits every ship, train and truck, so you can change carriers without repacking.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="The parts">
+
+<OtelPartsNotes />
+
+Each service also declares **resource attributes**: who it is (`service.name`), its version and its environment. Many libraries already have instrumentation, including provider SDKs and agent frameworks, so a few lines turn tracing on. For your own steps you create spans by hand.
+
+</Step>
+
+<Step kind="animation" title="From your services to a backend">
+
+<Animation name="CollectorPipeline" />
+
+</Step>
+
+<Step kind="check" title="What the Collector changes">
+
+<Check
+  type="mcq"
+  question="What can the Collector change without touching application code?"
+  options={[
+    { text: "Where telemetry goes, what is redacted and what is sampled", why: "Right. One place covers every service, including one that forgot to redact." },
+    { text: "Which spans the code creates", why: "Spans are created in the app. The Collector only sees what arrives." },
+    { text: "The request ID a user sees", why: "That is the API's business." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="The Collector">
+
+The **Collector** is a separate service that receives telemetry, processes it and exports it to one or more backends. The processors you will meet first:
+
+<CollectorNotes />
+
+Telemetry must never break or slow a request: export in the background from a bounded queue, and count what was dropped.
+
+</Step>
+
+<Step kind="explain" title="Sampling: what you keep">
+
+At scale you can't keep every trace.
+
+- **Head sampling** decides when a request starts. A trace-ID ratio sampler makes every service take the same decision for the same trace, and a parent-based one follows the caller. It is cheap and **blind**: it can't know the request will fail.
+- **Tail sampling**, in the Collector, decides once the trace is complete, so it can keep every error and every slow trace, plus a few percent of the rest. It has to hold spans in memory while it waits.
+
+Also watch **cardinality**: every distinct combination of metric attributes is its own series. A user ID or request ID on a metric creates one per user. Put those on traces and logs.
+
+</Step>
+
+<Step kind="check" title="Head sampling and errors">
+
+<Check
+  type="true-false"
+  question="Head sampling at 10% keeps every error trace."
+  answer={false}
+  why="False. The decision is made before the request has failed, so about 9 in 10 error traces are lost."
+/>
+
+</Step>
+
+<Step kind="explain" title="In code">
+
+A tracer provider names the service, batches spans and exports them over OTLP. The exporter's address comes from an environment variable, so the code is the same everywhere:
+
+<ObsSample name="provider" />
+
+The W3C `traceparent` header from [Traces & spans](/learn/ai-observability/beginner/traces-and-spans) is propagated by default, and a span link ties a background job to the request that queued it.
+
+</Step>
+
+<Step kind="game" title="Collector Config">
+
+<Game id="collector-config" />
+
+</Step>
+
+<Step kind="check" title="Why not the user ID">
+
+<Check
+  type="mcq"
+  question="Why not put the user ID on a metric?"
+  options={[
+    { text: "Each user becomes a separate series, so cardinality explodes", why: "Right. Keep the user ID on traces and logs, and aggregate metrics by tenant and feature." },
+    { text: "Metrics can't hold strings", why: "Attributes can be strings. The cost is the number of distinct values." },
+    { text: "User IDs make histograms wrong", why: "The numbers stay right; there are just far too many of them to store." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "OpenTelemetry", definition: "The open standard and SDKs for emitting traces, metrics and logs." },
+    { term: "OTLP", definition: "The protocol exporters use to send telemetry to a Collector or platform." },
+    { term: "Collector", definition: "A separate service that receives, processes and exports telemetry." },
+    { term: "Sampling", definition: "Keeping a share of traces: at the start (head) or once complete (tail)." },
+    { term: "Cardinality", definition: "The number of distinct series a metric's attributes create." },
+  ]}
+/>
+
+</Step>

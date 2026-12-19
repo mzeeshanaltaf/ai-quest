@@ -1,0 +1,120 @@
+import { ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Which “slow” do you mean?">
+
+“Acme Assist is slow” can mean different things. For a streamed reply, what people feel first is **time to first token** (TTFT): how long before anything appears. Then the reply streams, and the **total time** is when it finishes. A reply can start at once and take ten seconds to end, or sit blank for five seconds and finish in six.
+
+For an agent, the total is the sum of the model calls and tool calls on the critical path, plus any time spent waiting in a queue before a call could start.
+
+<Callout type="remember">
+
+Watch the numbers: latency, tokens, cost, and success and failure rates.
+
+</Callout>
+
+<Analogy>
+
+A restaurant's “average wait” looks fine while one table in twenty waits an hour. Those are the reviews you'll read.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="Percentiles, not averages">
+
+If 95 requests take 2 seconds and 5 take 30, the average is 3.4 seconds. No request took 3.4 seconds: the average describes nobody.
+
+A **percentile** does better. **p50** is the time half the requests beat: the typical wait. **p95** is the time 95% beat, and **p99** the time 99% beat. The slow end, past p95, is the **tail**, where your unhappiest users are. An agent makes several calls, and each one brings its own tail.
+
+Set a target on a percentile, such as “p95 TTFT under 2 seconds”, per route, model, tenant and prompt version. The total for everyone can hide one tenant with very long documents.
+
+</Step>
+
+<Step kind="animation" title="Watch the tail stretch">
+
+<Animation name="TailLatency" />
+
+</Step>
+
+<Step kind="check" title="Reading p95">
+
+<Check
+  type="mcq"
+  question="What does a p95 latency of 3 seconds mean?"
+  options={[
+    { text: "95% of requests were at least this fast", why: "Right. The other 5% were slower: some perhaps much slower." },
+    { text: "The average request took 3 seconds", why: "That is the mean, a different number. p95 is about the slow end." },
+    { text: "Every request took under 3 seconds 95% of the time", why: "It is a statement about requests, not about moments in time: 95 in 100 requests were this fast." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="What moves each number">
+
+- **Time to first token** grows with input length (the model reads the whole prompt first; that was [prefill and decode](/learn/llm-fundamentals/intermediate/inference)), and shrinks when the start of the prompt is cached. A slow provider raises it too.
+- **Total time** grows with output length and model size.
+- **Retries and fallbacks** add their own time: a request that waits 1.5 seconds for one provider before asking a second one has already spent 1.5 seconds.
+
+You can't keep every value forever, so latency is stored in **histograms**: counts per bucket, such as “under 500 ms”. A percentile read from a histogram is an estimate, only as precise as its buckets. Never average two servers' p95s: **merge their histograms** and read the percentile from the result.
+
+A point on a latency chart can carry a **trace ID**. That is an **exemplar**, and it turns “the p99 is high” into one slow trace you can open.
+
+</Step>
+
+<Step kind="check" title="The average trap">
+
+<Check
+  type="true-false"
+  question="If the average latency is fine, users are fine."
+  answer={false}
+  why="False. A fifth of a second more on average can hide 1 user in 20 waiting half a minute. Watch p95 and p99 as well."
+/>
+
+</Step>
+
+<Step kind="explain" title="Recording it">
+
+Record time to first token and total time in two histograms, with the route and the model as attributes:
+
+<ObsSample name="latency" />
+
+The simulator from [Async processing](/learn/ai-app-engineering/intermediate/async-processing) and [Rate limiting](/learn/ai-app-engineering/intermediate/rate-limiting) reported p50 and p95 the same way: waiting behind a limit is latency too. How these measurements travel from your service to a chart is the [OpenTelemetry](/learn/ai-observability/intermediate/opentelemetry) lesson.
+
+</Step>
+
+<Step kind="game" title="P95 Hunter">
+
+<Game id="p95-hunter" />
+
+</Step>
+
+<Step kind="check" title="It feels frozen">
+
+<Check
+  type="mcq"
+  question="Users say the chat “feels frozen”, but replies finish on time. Which measure do you look at?"
+  options={[
+    { text: "Time to first token", why: "Right. A long wait before anything appears reads as a hang, even if the whole reply is quick to finish." },
+    { text: "Total time", why: "They say replies finish on time. The problem is the silence before the first words." },
+    { text: "Output tokens per reply", why: "Length changes when a reply ends, not how long the screen stays blank." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Time to first token", definition: "How long a user waits before anything appears." },
+    { term: "Percentile", definition: "The value a given share of requests beat: p95 is beaten by 95%." },
+    { term: "Tail latency", definition: "The slow end of the distribution, past p95 or p99." },
+    { term: "Histogram", definition: "Counts per bucket. Merge histograms, never average percentiles." },
+    { term: "Exemplar", definition: "A measurement that carries a trace ID, so a chart can open a trace." },
+  ]}
+/>
+
+</Step>
