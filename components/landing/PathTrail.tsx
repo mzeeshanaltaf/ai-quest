@@ -7,6 +7,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { TOPICS } from "@/data/curriculum";
 import type { TopicMeta } from "@/data/types";
 
+const ALL_LIVE = TOPICS.every((t) => t.status === "live");
+
 function Stop({ topic, index }: { topic: TopicMeta; index: number }) {
   const live = topic.status === "live";
   const body = (
@@ -18,9 +20,12 @@ function Stop({ topic, index }: { topic: TopicMeta; index: number }) {
           {topic.islandName}
           {topic.duration && ` · ${topic.duration}`}
         </span>
-        <span className="mt-2 flex items-center gap-2">
-          {live ? <Pill tone="brand">Open now</Pill> : <Pill>Coming soon</Pill>}
-        </span>
+        {/* With every topic open, a pill on every stop says nothing. */}
+        {!ALL_LIVE && (
+          <span className="mt-2 flex items-center gap-2">
+            {live ? <Pill tone="brand">Open now</Pill> : <Pill>Coming soon</Pill>}
+          </span>
+        )}
       </span>
     </>
   );
@@ -29,7 +34,7 @@ function Stop({ topic, index }: { topic: TopicMeta; index: number }) {
   return live ? (
     <Link
       href={`/learn/${topic.id}`}
-      className={`group ${base} border-brand-dark bg-white shadow-lift ring-4 ring-brand-light`}
+      className={`group ${base} border-brand-dark bg-white shadow-lift ${ALL_LIVE ? "" : "ring-4 ring-brand-light"}`}
     >
       {body}
       <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform motion-safe:group-hover:translate-x-1" />
@@ -44,9 +49,8 @@ export default function PathTrail() {
     <section aria-labelledby="path" className="border-t border-line bg-mist py-16 sm:py-24">
       <Container>
         <SectionHeading id="path" eyebrow="AI Developer path" title="Seven stops on the trail">
-          The topics come from Pathfinder&apos;s AI Developer roadmap, in order. LLM Fundamentals, Prompt Engineering,
-          Retrieval-Augmented Generation, AI Agents, AI Application Engineering and AI Evaluation &amp; Security are open;
-          the rest arrive one at a time.
+          The topics come from Pathfinder&apos;s AI Developer roadmap, in order, and all seven are open. Start at the
+          first stop, or jump to the one you need.
         </SectionHeading>
         {/* One dashed trail: down the left on phones, down the middle with stops on either side on wide screens. */}
         <ol className="relative mt-12 flex flex-col gap-4 lg:gap-0">

@@ -1,0 +1,122 @@
+import { ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Where you search first">
+
+Traces show the shape of a request. **Logs** are the written record of events, and they're usually where you search first when a ticket says “it failed at 14:32”.
+
+A **request log** line per request gives you a searchable record of everything that happened. An **error log** line adds the error type, the message, and where it came from.
+
+<Callout type="remember">
+
+Keep logs of errors, requests and tool calls.
+
+</Callout>
+
+<Analogy>
+
+A ship's log: one dated entry per event, in the same format every time, so anyone can find what happened at 14:32.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="Structured, not sentences">
+
+Good logs are **structured**: one JSON object per event with fixed fields, not a sentence you'll try to search later.
+
+- **Every line:** time, **level**, request ID, trace ID, tenant, user, route.
+- **Request lines:** model, prompt version, status, duration, token counts, finish reason, whether a fallback or the cache answered, and guardrail decisions.
+- **Error lines:** the error type, the message, and where it came from.
+
+Levels keep production readable: **debug** for development, **info** for normal events, **warning** for something odd that worked out (a refused request, a fallback), **error** for something that failed. Keep field names the same everywhere: `tenant` in one service and `tenantId` in another can't be searched together.
+
+</Step>
+
+<Step kind="animation" title="From a wall of text to one row">
+
+<Animation name="LogTrail" />
+
+</Step>
+
+<Step kind="explain" title="The request ID ties it together">
+
+The **request ID** is in the error the user sees ([error handling](/learn/ai-app-engineering/beginner/error-handling)), in every log line, and on the trace. So a support ticket leads straight to the right log lines, and a log line opens its trace. The trace ID on the line does the same from the other side.
+
+</Step>
+
+<Step kind="check" title="Why show the request ID?">
+
+<Check
+  type="mcq"
+  question="Why put the request ID in the error the user sees?"
+  options={[
+    { text: "It leads support straight to the log lines and the trace", why: "Right. The customer quotes it, and one query finds everything about that request." },
+    { text: "It proves to the user that the error is real", why: "It doesn't prove anything to them. It's a key for your own search." },
+    { text: "It tells the user what went wrong", why: "The message does that. The ID is for whoever investigates." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Logs are data too">
+
+- **Redact before writing**: personal data in a message gets masked on its way in ([guardrails](/learn/ai-eval-security/beginner/guardrails), [leakage](/learn/ai-eval-security/intermediate/sensitive-data-leakage)). An order ID is not personal data; a card number is.
+- **Never log keys, tokens or passwords**, not even in an error message.
+- Log what you'll need, not everything the model said, and set a **retention period**.
+
+<ObsSample name="logger" />
+
+</Step>
+
+<Step kind="check" title="Log everything, to be safe?">
+
+<Check
+  type="true-false"
+  question="Logging every prompt and reply in full is the safest choice."
+  answer={false}
+  why="False. Logs then hold personal data, kept for as long as the logs are, readable by everyone who can read logs. Log what you need, redacted."
+/>
+
+</Step>
+
+<Step kind="explain" title="3,000 lines, one problem">
+
+When a provider has a bad hour, the same error fills the log thousands of times, each line with its own request ID. Group errors by **fingerprint**: the error type plus the message with IDs and numbers taken out. Then 3,000 identical timeouts show up as one problem with a count, and a new kind of error stands out instead of drowning.
+
+</Step>
+
+<Step kind="game" title="Log Sleuth">
+
+<Game id="log-sleuth" />
+
+</Step>
+
+<Step kind="check" title="Too many timeouts">
+
+<Check
+  type="mcq"
+  question="3,000 identical timeout errors fill the log. What helps?"
+  options={[
+    { text: "Grouping errors by fingerprint", why: "Right. They become one group with a count, and anything different stands out." },
+    { text: "Turning the log level down to warning", why: "Errors would still be logged, and you'd lose the warnings that explain them." },
+    { text: "Deleting the old lines", why: "You'd lose the evidence, and the next 3,000 arrive anyway." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Structured log", definition: "One JSON object per event with fixed, searchable fields." },
+    { term: "Request ID", definition: "An ID for one request, shown in its error and on every log line and its trace." },
+    { term: "Log level", definition: "How serious an event is: debug, info, warning or error." },
+    { term: "Error fingerprint", definition: "The error type plus its message with IDs and numbers removed, to group repeats." },
+    { term: "Redaction", definition: "Masking personal data before a line is written." },
+  ]}
+/>
+
+</Step>

@@ -3,6 +3,7 @@ import type { LessonMeta, LevelId, TopicId } from "../types";
 import { AI_AGENTS } from "./ai-agents";
 import { AI_APP_ENGINEERING } from "./ai-app-engineering";
 import { AI_EVAL_SECURITY } from "./ai-eval-security";
+import { AI_OBSERVABILITY } from "./ai-observability";
 import { LLM_FUNDAMENTALS } from "./llm-fundamentals";
 import { PROMPT_ENGINEERING } from "./prompt-engineering";
 import { RAG } from "./rag";
@@ -14,6 +15,7 @@ export const TOPIC_LESSONS: Record<TopicId, readonly LessonMeta[]> = {
   "ai-agents": AI_AGENTS,
   "ai-app-engineering": AI_APP_ENGINEERING,
   "ai-eval-security": AI_EVAL_SECURITY,
+  "ai-observability": AI_OBSERVABILITY,
 };
 
 export const lessonsFor = (topicId: TopicId): readonly LessonMeta[] => TOPIC_LESSONS[topicId] ?? [];

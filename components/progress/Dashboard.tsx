@@ -56,8 +56,10 @@ export default function Dashboard({ stepCounts }: { stepCounts: Record<LessonId,
             <div className="min-w-0 flex-1 basis-52">
               <h2 className="text-xl font-semibold tracking-tight">AI Developer path</h2>
               <p className="text-soft tabular-nums">
-                {path.completed} of {path.total} lessons complete. {LIVE_TOPICS.length} of {TOPICS.length} topics{" "}
-                {LIVE_TOPICS.length === 1 ? "is" : "are"} open so far.
+                {path.completed} of {path.total} lessons complete.{" "}
+                {LIVE_TOPICS.length === TOPICS.length
+                  ? `All ${TOPICS.length} topics are open.`
+                  : `${LIVE_TOPICS.length} of ${TOPICS.length} topics ${LIVE_TOPICS.length === 1 ? "is" : "are"} open so far.`}
               </p>
             </div>
           </Card>

@@ -163,8 +163,14 @@ export const TOPICS: readonly TopicMeta[] = [
       { title: "Logs", topics: ["error & request logs", "tool logs", "audit logs"] },
       { title: "OpenTelemetry", topics: ["OpenTelemetry", "GenAI semantic conventions"] },
     ],
+    levelTaglines: {
+      beginner: "What happened on this one request?",
+      intermediate: "Is it fast, affordable and working, for everyone?",
+      advanced: "Can you replay it, prove who did it, and see it anywhere?",
+    },
     icon: "watch",
-    status: "soon",
+    status: "live",
+    lessonCount: 12,
   },
 ];
 

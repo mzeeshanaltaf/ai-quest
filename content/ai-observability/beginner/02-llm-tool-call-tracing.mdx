@@ -1,0 +1,132 @@
+import { CaptureSettingNote, GenAiNames, InstrumentationNotes, ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Where did the agent go wrong?">
+
+An agent run is a loop of model calls and tool calls ([agent loops](/learn/ai-agents/beginner/agent-loops)), and when it goes wrong, the answer is in the sequence. AI Agents said observability uses traces of the actions, not the model's reasoning ([ReAct](/learn/ai-agents/beginner/react)). This is how.
+
+Give each step its own span. An **LLM span** for every model call, a **tool span** for every tool call, and an **agent span** around the whole run. Now “the agent refunded the wrong order” becomes readable: the model saw `get_order` return A-10234, then called `issue_refund` with A-10243.
+
+<Analogy>
+
+An aircraft's flight recorder: what was said in the cockpit and what the controls did, all on one timeline.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="What an LLM span records">
+
+- The provider, the **model you asked for** and the **model that answered** (a gateway's fallback or a dated snapshot can differ).
+- The parameters: temperature, the maximum number of tokens.
+- **Input, cached and output token counts**, as the provider reported them ([LLM APIs](/learn/llm-fundamentals/intermediate/llm-apis)).
+- The **finish reason**: finished, hit the token limit, called a tool, or filtered.
+- The **time to first token**, as an event. A streamed call is still one span ([streaming](/learn/ai-app-engineering/beginner/streaming-responses)); the event marks when the first token arrived.
+- The **prompt version** ([prompt versioning](/learn/prompt-engineering/advanced/prompt-versioning)), so a change in behaviour can be traced to a change in prompt.
+
+OpenTelemetry has agreed names for most of these, covered properly in the GenAI conventions lesson later in this topic. The ones in this lesson:
+
+<GenAiNames />
+
+</Step>
+
+<Step kind="animation" title="Watch an agent trace grow">
+
+<Animation name="AgentTraceTree" />
+
+</Step>
+
+<Step kind="explain" title="Tool spans and agent spans">
+
+A **tool span** records the tool's name, its arguments, its result, and how long it took. If the tool fails, the error goes on the span's status, and the next LLM span shows what the model did with it.
+
+An **agent span** wraps one agent's turn. When one agent hands the conversation to another, the second agent's span appears inside the first, so a wrong handoff is as visible as a wrong argument. Frameworks such as the [OpenAI Agents SDK](/learn/ai-agents/advanced/openai-agents-sdk) trace this for you.
+
+Wrapping a tool call by hand:
+
+<ObsSample name="tool" />
+
+</Step>
+
+<Step kind="check" title="The refund that never happened">
+
+<Check
+  type="mcq"
+  question="The agent says “Refund issued”, but no refund exists. Where do you look first?"
+  options={[
+    { text: "The tool spans: was issue_refund called, and what did it return?", why: "Right. The tool span records the call, its arguments and its result, whatever the model said afterwards." },
+    { text: "The final reply's wording", why: "The reply is what's wrong. The tool spans show what actually happened." },
+    { text: "The model's token counts", why: "Token counts tell you about cost and length, not about whether a refund was made." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="What to capture">
+
+Recording prompts and replies is what makes AI traces useful, and what makes them risky: they hold customer messages, personal data and sometimes secrets ([sensitive data leakage](/learn/ai-eval-security/intermediate/sensitive-data-leakage)). So decide what to capture on purpose:
+
+- **Off** or **redacted** by default in production: keep the message with email addresses and phone numbers masked, or keep only counts and IDs.
+- **Full** content in development, and for sampled, approved debugging.
+- Limit who can read traces and how long they are kept, like any other production data.
+- Never store keys or tokens a tool received, even masked.
+
+<CaptureSettingNote />
+
+</Step>
+
+<Step kind="check" title="Full prompts in production?">
+
+<Check
+  type="true-false"
+  question="Production traces should always store full prompts and replies."
+  answer={false}
+  why="False. They hold customer messages and personal data. Capture on purpose: redacted or off by default, full only where it is approved and sampled."
+/>
+
+</Step>
+
+<Step kind="explain" title="Let a library make the spans">
+
+You rarely wrap every model call by hand. Instrumentation libraries for provider SDKs and agent frameworks create these spans for you, with the agreed names:
+
+<InstrumentationNotes />
+
+Check what a library captures by default before turning it on in production.
+
+</Step>
+
+<Step kind="game" title="Span Inspector">
+
+<Game id="span-inspector" />
+
+</Step>
+
+<Step kind="check" title="A reply that stops mid-sentence">
+
+<Check
+  type="mcq"
+  question="A reply stops mid-sentence. Which attribute explains it?"
+  options={[
+    { text: "The finish reason: it hit the token limit", why: "Right. The finish reason says the model stopped because it ran out of room, not because it was done." },
+    { text: "The time to first token", why: "That says when the reply started, not why it stopped." },
+    { text: "The input token count", why: "A long prompt costs more, but the output limit is what cuts a reply short." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "LLM span", definition: "A span for one model call: model, parameters, token counts, finish reason, time to first token." },
+    { term: "Tool span", definition: "A span for one tool call: the tool, its arguments, its result or error, and how long it took." },
+    { term: "Agent span", definition: "A span around one agent's turn; a handoff opens the next agent's span inside it." },
+    { term: "Finish reason", definition: "Why the model stopped: finished, hit the token limit, called a tool, or filtered." },
+    { term: "Content capture", definition: "What a trace keeps of prompts, replies and arguments: off, redacted or full." },
+  ]}
+/>
+
+</Step>

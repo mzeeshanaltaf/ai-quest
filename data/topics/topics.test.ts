@@ -22,6 +22,7 @@ const SIZES: Record<string, [number, number, number]> = {
   "ai-agents": [5, 6, 5],
   "ai-app-engineering": [5, 5, 5],
   "ai-eval-security": [5, 6, 6],
+  "ai-observability": [4, 4, 4],
 };
 
 const LEVEL_IDS = LEVELS.map((l) => l.id);

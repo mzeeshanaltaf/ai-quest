@@ -99,6 +99,10 @@ export const ANIMATIONS = {
   HijackedAgent: lazy(() => import("./HijackedAgent")),
   BlastRadius: lazy(() => import("./BlastRadius")),
   ReleaseGate: lazy(() => import("./ReleaseGate")),
+  SpanWaterfall: lazy(() => import("./SpanWaterfall")),
+  AgentTraceTree: lazy(() => import("./AgentTraceTree")),
+  RetrievalSpan: lazy(() => import("./RetrievalSpan")),
+  LogTrail: lazy(() => import("./LogTrail")),
 };
 
 export default function Animation({ name }: { name: keyof typeof ANIMATIONS }) {

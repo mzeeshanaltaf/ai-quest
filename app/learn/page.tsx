@@ -10,6 +10,8 @@ import Pill from "@/components/ui/Pill";
 import { TOPICS } from "@/data/curriculum";
 import { PATHFINDER_DEVELOPER_URL } from "@/lib/seo";
 
+const ALL_LIVE = TOPICS.every((t) => t.status === "live");
+
 export const metadata: Metadata = {
   title: "AI Developer path",
   description: "Seven topics for building applications powered by LLMs, starting with LLM Fundamentals.",
@@ -39,7 +41,7 @@ export default function LearnPage() {
           const live = topic.status === "live";
           return (
             <li key={topic.id}>
-              <Card className={`p-5 sm:p-7 ${live ? "border-brand-dark ring-4 ring-brand-light" : ""}`}>
+              <Card className={`p-5 sm:p-7 ${live && !ALL_LIVE ? "border-brand-dark ring-4 ring-brand-light" : ""}`}>
                 <div className="flex flex-wrap items-start gap-4">
                   <TopicIconBadge icon={topic.icon} index={i} />
                   <div className="min-w-0 flex-1 basis-52">
@@ -49,7 +51,8 @@ export default function LearnPage() {
                     </p>
                     <h2 className="text-2xl leading-tight font-semibold tracking-tight">{topic.title}</h2>
                   </div>
-                  {live ? <Pill tone="brand">Open now</Pill> : <Pill>Coming soon</Pill>}
+                  {/* With every topic open, a pill on every card says nothing. */}
+                  {!ALL_LIVE && (live ? <Pill tone="brand">Open now</Pill> : <Pill>Coming soon</Pill>)}
                 </div>
                 <p className="mt-4 mb-5 max-w-[68ch] leading-relaxed">{topic.summary}</p>
                 <SubtopicGroups groups={topic.groups} />

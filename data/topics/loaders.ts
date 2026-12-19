@@ -14,6 +14,7 @@ import { INTERMEDIATE_REVIEW as APP_INTERMEDIATE_REVIEW } from "./ai-app-enginee
 import { BEGINNER_REVIEW as EVAL_BEGINNER_REVIEW } from "./ai-eval-security/reviews/beginner";
 import { INTERMEDIATE_REVIEW as EVAL_INTERMEDIATE_REVIEW } from "./ai-eval-security/reviews/intermediate";
 import { ADVANCED_REVIEW as EVAL_ADVANCED_REVIEW } from "./ai-eval-security/reviews/advanced";
+import { BEGINNER_REVIEW as OBS_BEGINNER_REVIEW } from "./ai-observability/reviews/beginner";
 import { ADVANCED_REVIEW } from "./llm-fundamentals/reviews/advanced";
 import { BEGINNER_REVIEW } from "./llm-fundamentals/reviews/beginner";
 import { INTERMEDIATE_REVIEW } from "./llm-fundamentals/reviews/intermediate";
@@ -136,6 +137,12 @@ const LESSON_LOADERS: Record<TopicId, Loaders> = {
     "advanced/least-privilege": () => import("@/content/ai-eval-security/advanced/16-least-privilege.mdx"),
     "advanced/regression-testing": () => import("@/content/ai-eval-security/advanced/17-regression-testing.mdx"),
   },
+  "ai-observability": {
+    "beginner/traces-and-spans": () => import("@/content/ai-observability/beginner/01-traces-and-spans.mdx"),
+    "beginner/llm-tool-call-tracing": () => import("@/content/ai-observability/beginner/02-llm-tool-call-tracing.mdx"),
+    "beginner/retrieval-tracing": () => import("@/content/ai-observability/beginner/03-retrieval-tracing.mdx"),
+    "beginner/error-request-logs": () => import("@/content/ai-observability/beginner/04-error-request-logs.mdx"),
+  },
 };
 
 /** Which lessons have a file registered, for the tests. */
@@ -154,4 +161,5 @@ export const REVIEWS: Record<TopicId, Partial<Record<LevelId, ReviewQuestion[]>>
   "ai-agents": { beginner: AGENTS_BEGINNER_REVIEW, intermediate: AGENTS_INTERMEDIATE_REVIEW, advanced: AGENTS_ADVANCED_REVIEW },
   "ai-app-engineering": { beginner: APP_BEGINNER_REVIEW, intermediate: APP_INTERMEDIATE_REVIEW, advanced: APP_ADVANCED_REVIEW },
   "ai-eval-security": { beginner: EVAL_BEGINNER_REVIEW, intermediate: EVAL_INTERMEDIATE_REVIEW, advanced: EVAL_ADVANCED_REVIEW },
+  "ai-observability": { beginner: OBS_BEGINNER_REVIEW },
 };

@@ -1439,6 +1439,151 @@ export const FACTS = {
     note: "Metric names and match modes differ between tools. Read the page of the one you use before comparing numbers.",
     asOf: "2026-12",
   },
+  /**
+   * OpenTelemetry for Python, read on 2026-12-19 (Phase 21) from opentelemetry.io: the Python status
+   * table, the instrumentation and exporter pages, and the SDK configuration pages. Phase 22 adds the
+   * Collector processors and the sampler settings the lessons use.
+   */
+  otel: {
+    parts: [
+      { name: "API", what: "what your code calls to make spans, metrics and logs; it does nothing until an SDK is installed" },
+      { name: "SDK", what: "the implementation: tracer provider, span processors, samplers and exporters" },
+      { name: "OTLP", what: "the OpenTelemetry Protocol that exporters use to send telemetry" },
+      { name: "Collector", what: "a separate service that receives, processes and exports telemetry" },
+    ],
+    pythonStatus: { traces: "Stable", metrics: "Stable", logs: "Development" },
+    pythonMinimum: "3.10",
+    packages: {
+      api: "opentelemetry-api",
+      sdk: "opentelemetry-sdk",
+      otlpHttp: "opentelemetry-exporter-otlp-proto-http",
+      otlpGrpc: "opentelemetry-exporter-otlp-proto-grpc",
+    },
+    code: {
+      importTrace: "from opentelemetry import trace",
+      getTracer: 'tracer = trace.get_tracer("acme.assist")',
+      startSpan: "tracer.start_as_current_span",
+      setAttribute: "span.set_attribute",
+      addEvent: "span.add_event",
+      recordException: "span.record_exception",
+      statusImport: "from opentelemetry.trace import Status, StatusCode",
+      setError: "span.set_status(Status(StatusCode.ERROR))",
+      defaultStatus: "By default, all spans are Unset, which means a span completed without error.",
+    },
+    env: {
+      serviceName: { name: "OTEL_SERVICE_NAME", default: "unknown_service" },
+      propagators: { name: "OTEL_PROPAGATORS", default: "tracecontext,baggage" },
+      sampler: { name: "OTEL_TRACES_SAMPLER", default: "parentbased_always_on" },
+      endpoint: { name: "OTEL_EXPORTER_OTLP_ENDPOINT", default: "http://localhost:4317 (gRPC) or http://localhost:4318 (HTTP)" },
+    },
+    /** W3C Trace Context Level 1, a W3C Recommendation of 23 November 2021. */
+    traceContext: {
+      spec: "W3C Trace Context",
+      status: "W3C Recommendation, 23 November 2021",
+      example: "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+      url: "https://www.w3.org/TR/trace-context/",
+    },
+    docs: {
+      python: "https://opentelemetry.io/docs/languages/python/",
+      instrumentation: "https://opentelemetry.io/docs/languages/python/instrumentation/",
+      exporters: "https://opentelemetry.io/docs/languages/python/exporters/",
+      config: "https://opentelemetry.io/docs/languages/sdk-configuration/general/",
+    },
+    asOf: "2026-12",
+  },
+  /**
+   * OpenTelemetry's GenAI semantic conventions, read on 2026-12-19 (Phase 21). They have moved out of
+   * the main semantic-conventions repository into their own, whose first standalone release is v0.1.0
+   * (depends on semantic-conventions v1.45.0). The opentelemetry.io pages now only say "moved". Read:
+   * client-inference.md, execute-tool.md, invoke-agent.md, retrieval.md and the registry, partly as
+   * summaries (see Known issues). Phase 23 completes this entry.
+   */
+  genaiSemconv: {
+    release: "v0.1.0",
+    status: "Development",
+    statusNote: "The GenAI conventions are marked Development: names have changed before and may change again. Pin the release you follow.",
+    repository: "https://github.com/open-telemetry/semantic-conventions-genai",
+    spanNames: {
+      inference: "{gen_ai.operation.name} {gen_ai.request.model}",
+      tool: "{gen_ai.operation.name} {gen_ai.tool.name}",
+    },
+    operations: { chat: "chat", tool: "execute_tool", agent: "invoke_agent", retrieval: "retrieval", embeddings: "embeddings" },
+    attributes: {
+      operation: "gen_ai.operation.name",
+      provider: "gen_ai.provider.name",
+      requestModel: "gen_ai.request.model",
+      responseModel: "gen_ai.response.model",
+      maxTokens: "gen_ai.request.max_tokens",
+      temperature: "gen_ai.request.temperature",
+      inputTokens: "gen_ai.usage.input_tokens",
+      outputTokens: "gen_ai.usage.output_tokens",
+      finishReasons: "gen_ai.response.finish_reasons",
+      conversationId: "gen_ai.conversation.id",
+      agentName: "gen_ai.agent.name",
+      toolName: "gen_ai.tool.name",
+      toolCallId: "gen_ai.tool.call.id",
+      toolArguments: "gen_ai.tool.call.arguments",
+      toolResult: "gen_ai.tool.call.result",
+      inputMessages: "gen_ai.input.messages",
+      outputMessages: "gen_ai.output.messages",
+    },
+    /** Opt-in: instrumentations should not capture them by default. */
+    optIn: ["gen_ai.input.messages", "gen_ai.output.messages", "gen_ai.tool.call.arguments", "gen_ai.tool.call.result"],
+    contentDefault: "Message content is opt-in: instrumentations should not capture it by default, but should offer a setting to turn it on.",
+    /**
+     * The conventions name the setting OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT (default NO_CONTENT);
+     * the OpenAI instrumentation for Python reads OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT.
+     */
+    captureSetting: {
+      conventions: "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+      openaiPython: "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT",
+      note: "The conventions and the Python instrumentation for OpenAI name the setting differently. Check the one your library reads.",
+    },
+    retrieval: "The release defines a retrieval span (gen_ai.retrieval), so retrieval can use standard names too.",
+    asOf: "2026-12",
+  },
+  /** Examples only, read on 2026-12-19 (Phase 21) from each project's own page. Not ranked, not recommended. */
+  otelGenaiInstrumentation: {
+    examples: [
+      {
+        name: "OpenTelemetry GenAI instrumentations",
+        maker: "OpenTelemetry",
+        what: "Python packages for provider SDKs and agent frameworks, such as opentelemetry-instrumentation-openai-v2 and opentelemetry-instrumentation-google-genai; new development has moved to the opentelemetry-python-genai repository",
+        docs: "https://github.com/open-telemetry/opentelemetry-python-genai",
+      },
+      {
+        name: "OpenLLMetry",
+        maker: "Traceloop",
+        what: "a set of extensions built on top of OpenTelemetry for LLM applications (Apache 2.0)",
+        docs: "https://github.com/traceloop/openllmetry",
+      },
+      {
+        name: "OpenInference",
+        maker: "Arize",
+        what: "a specification and instrumentations that record an AI application as OpenTelemetry traces: LLM calls, tool use and retrieval (Apache 2.0)",
+        docs: "https://github.com/Arize-ai/openinference",
+      },
+    ],
+    asOf: "2026-12",
+  },
+  /**
+   * The roadmap's four platforms, names and one line each, read on 2026-12-19 (Phase 21). Phase 23
+   * completes the entry (ingestion, conventions read, features beyond traces).
+   */
+  observabilityPlatforms: {
+    langsmith: { name: "LangSmith", maker: "LangChain", line: "instrument an LLM application, investigate traces and monitor performance in production", docs: "https://docs.langchain.com/langsmith/home" },
+    langfuse: { name: "Langfuse", maker: "Langfuse", line: "an open-source, self-hostable AI engineering platform that captures traces through its SDKs or OpenTelemetry", docs: "https://langfuse.com/docs" },
+    phoenix: { name: "Arize Phoenix", maker: "Arize AI", line: "an open-source platform to trace and evaluate AI agents, which accepts traces over OpenTelemetry", docs: "https://arize.com/docs/phoenix" },
+    cloud: {
+      name: "Cloud observability",
+      services: [
+        { cloud: "AWS", traces: "AWS X-Ray", docs: "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html" },
+        { cloud: "Azure", traces: "Azure Monitor Application Insights", docs: "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview" },
+        { cloud: "Google Cloud", traces: "Cloud Trace", docs: "https://docs.cloud.google.com/trace/docs/overview" },
+      ],
+    },
+    asOf: "2026-12",
+  },
 } as const;
 
 export type ProviderId = "openai" | "anthropic" | "google";

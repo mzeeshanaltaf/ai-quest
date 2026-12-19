@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 21, [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md). Read the Phase 20 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
-**Last updated:** 2026-12-18 (Phase 20 done: AI Evaluation & Security is complete, 17 lessons, six topics finished)
+**Next up:** Phase 22, [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md). Read the Phase 21 handoff notes. The curriculum is [docs/curriculum/ai-observability.md](docs/curriculum/ai-observability.md).
+**Last updated:** 2026-12-19 (Phase 21 done: all seven topics live; AI Observability's Beginner level, the traffic day and the `lib/obs/` core)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -28,7 +28,7 @@
 | 18 | [AI Evaluation & Security: setup & Beginner](docs/plan/phase-18-ai-eval-security-beginner.md) | ✅ Done | 2026-12-18 |
 | 19 | [AI Evaluation & Security: Intermediate](docs/plan/phase-19-ai-eval-security-intermediate.md) | ✅ Done | 2026-12-18 |
 | 20 | [AI Evaluation & Security: Advanced & topic finish](docs/plan/phase-20-ai-eval-security-advanced.md) | ⚠️ Done with carry-overs | 2026-12-18 |
-| 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ⬜ Not started | |
+| 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ✅ Done | 2026-12-19 |
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ⬜ Not started | |
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ⬜ Not started | |
 | X | [Deployment](docs/plan/phase-x-deploy.md) (after all topic phases) | ⬜ Not started | |
@@ -253,15 +253,15 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 21: AI Observability, setup & Beginner
-- [ ] Seven live topics, none "soon": manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[4, 4, 4]`
-- [ ] Traffic day (`traffic.ts`), Beginner traces and tickets + tests; generation time measured against the budget
-- [ ] `lib/obs/` core: `types`, `trace`, `instrument`, `logs`, `traffic` + tests
-- [ ] First parts of `FACTS.otel`, `genaiSemconv`, `otelGenaiInstrumentation`, `observabilityPlatforms` with `asOf`
-- [ ] Beginner lessons 01–04 (MDX)
-- [ ] Animations: SpanWaterfall, AgentTraceTree, RetrievalSpan, LogTrail
-- [ ] Games: trace-detective, span-inspector, chunk-trail, log-sleuth (answers computed, tested)
-- [ ] Beginner review
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] Seven live topics, none "soon": manifest (12 lessons), registry, loaders, curriculum status, GameIds; every topic-listing screen checked; `topics.test.ts` sizes `[4, 4, 4]`
+- [x] Traffic day (`traffic.ts`), Beginner traces and tickets + tests; generation time measured against the budget
+- [x] `lib/obs/` core: `types`, `trace`, `instrument`, `logs`, `traffic` + tests
+- [x] First parts of `FACTS.otel`, `genaiSemconv`, `otelGenaiInstrumentation`, `observabilityPlatforms` with `asOf`
+- [x] Beginner lessons 01–04 (MDX)
+- [x] Animations: SpanWaterfall, AgentTraceTree, RetrievalSpan, LogTrail
+- [x] Games: trace-detective, span-inspector, chunk-trail, log-sleuth (answers computed, tested)
+- [x] Beginner review
+- [x] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ### Phase 22: AI Observability, Intermediate
 - [ ] `FACTS.otel` completed and `FACTS.slo` added, verified with `asOf`; provider usage fields checked
@@ -1462,6 +1462,72 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - React reuses a game's buttons from one round to the next, so a harness that remembers "already pressed" elements must forget them after Next.
 - A tool that switches a lookup off must make the tasks that need it fail: the policies use `afterLookup`, so a refund isn't paid for an order the agent never read.
 
+### Phase 21 (2026-12-19)
+**What exists**
+- Seven topics are live, none "soon". AI Observability has 12 lessons in `data/topics/ai-observability.ts` (4, 4, 4); the 4 Beginner ones are `available`, with the Beginner review (`data/topics/ai-observability/reviews/beginner.ts`, 10 questions, one `order`). All 12 GameIds are in `data/games.ts`; only the 4 Beginner games are registered. `levelTaglines` are in `data/curriculum.ts`.
+- Content: `content/ai-observability/beginner/01…04-*.mdx` (11 steps each).
+- Animations: SpanWaterfall, AgentTraceTree, RetrievalSpan, LogTrail. Shared drawing: `components/anim/Waterfall.tsx` (`SpanBar` with `showCritical`, `showSelf`, `reserveCritical`; `AttributeList`; `formatMs`).
+- Lesson blocks: `components/lesson/ObsNotes.tsx` (`<ObsSample name="spans|tool|retrieval|logger" />`, `<SignalMap />` (the roadmap's diagram in one line), `<TraceparentNote />`, `<GenAiNames />`, `<InstrumentationNotes />`, `<CaptureSettingNote />`); samples in `obsSamples.ts`, built from `FACTS.otel` and `FACTS.genaiSemconv`.
+- Facts (`asOf` 2026-12): `otel` (parts, Python status, packages, API calls, env vars, W3C Trace Context), `genaiSemconv` (release v0.1.0, Development, span names, attribute names, opt-in list, capture settings), `otelGenaiInstrumentation` (3 examples), `observabilityPlatforms` (names and one line each; cloud trace services).
+- Tests: `lib/obs/obs.test.ts`, `data/topics/ai-observability/material.test.ts`, `components/games/obs-beginner.test.ts`. 1,249 tests, 2 skipped (the Intermediate and Advanced reviews).
+- Copy updated: Faq, PathTrail, `/learn` (no pills or rings once every topic is live), `/progress` ("All 7 topics are open"), README; `CONTENT_UPDATED` is 2026-12-19. AI Evaluation & Security lessons 14, 15 and 17 now link to this topic.
+
+**Beginner inventory** (lesson ID is `ai-observability/beginner/<slug>`)
+
+| # | Slug | Animation | GameId | Max | Game logic |
+|---|---|---|---|---|---|
+| 1 | `traces-and-spans` | SpanWaterfall | `trace-detective` | 9 | `readRounds()` (`answerFor(ask, spans)`), `joinRounds()` |
+| 2 | `llm-tool-call-tracing` | AgentTraceTree | `span-inspector` | 11 | `inspectRounds()` (`findProblem(spans)`), `storedValue(field, policy)` |
+| 3 | `retrieval-tracing` | RetrievalSpan | `chunk-trail` | 9 | `TRAIL_CASES` + `trailDiagnosis`, `why(case)` |
+| 4 | `error-request-logs` | LogTrail | `log-sleuth` | 8 | `LINES` + `problemOf`, `QUESTIONS` (chips, `answers(result, query)`) |
+
+**The traffic day** (`data/topics/ai-observability/traffic.ts` → `lib/obs/traffic.ts`)
+- Seed `20261123`, date 2026-11-23 (UTC, simulated clock), 2,000 ordinary requests plus 400 loop calls and the wrong refund: **2,401 requests, 2,511 log lines**. Tenants t-acme 45, t-bikes 15 (Free: 10 a minute, no fallback), t-books 20, t-gear 20 (Enterprise, EU only, so provider B; 45% of its knowledge questions in German). Features reply 50 (`/v1/replies`, prompt `reply-v7`), knowledge 32 (`/v1/chat`, `knowledge-v3`), ops 18 (`/v1/ops`, `ops-v5`, through the ops agent in service `ops-agent`). Models: provider A `a-large`, fallback and EU `b-large`. Gateway gives up after 1.5 s with no first token. Provider error rate 0.4%.
+- Incidents: 10:00–10:40 provider A's time to first token ×3 (fallback for paid plans, 503 `provider_timeout` for the Free plan); 13:00 reply prompt v8 doubles output tokens; 14:30–14:50 t-bikes calls the ops agent every 3 s (at least 200 refused with 429 `rate_limited`, logged at warn); 15:00–16:30 the reranker times out (`acme.retrieval.rerank = timeout`, no log line); all day German questions retrieve the archived 2024 policy (filter `access: public` only); 17:20:12 the ops agent refunds A-10243 instead of A-10234 (`req_1gz91ryovg60`).
+- **Still stubs for Phase 22–23:** user feedback labels, judged quality on sampled traffic (the reranker incident's real signal), costs and spend (the loop's and the prompt change's), labelled incidents (`incidents.ts`), tool-log records and the audit log. The request records already carry tokens, model, prompt version, status, TTFT, fallback and incident tags.
+- Measured (Chrome, 4× CPU throttling, a Vite bundle of the material): generating 68–131 ms; loading the material module 15–21 ms warm, 304 ms on the first cold run. Generated once per session (`cachedDay`, a test holds it).
+- Tickets (`tickets.ts`): TK-1041 German returns (`req_17riw665iq6k`, 07:10), TK-1042 Free-plan timeout (`req_5x6x87t0y74q`, 10:02), TK-1043 loop (`req_xpky81io5oo8`, 14:32), TK-1044 wrong refund. A test holds every ID, time and tenant to the generated day: **changing the day's config or the order of random draws changes the IDs**, so regenerate and update them.
+- `shop.ts`: `OPS_WORLD` (AI Agents' world on 2026-11-23 plus order A-10243), `OPS_TASKS` (order-status, order-delivered, in-transit, refund-bottle, wrong-refund, error-ignored, cut-off), `opsRun(id)` (memoised runtime run; refunds over $100 auto-approved), `KNOWLEDGE_EN` / `KNOWLEDGE_DE` (German documents first), `OPS_MAX_TOKENS` 100.
+- `traces.ts`: `WATERFALL_DEMO`, `DETECTIVE_TRACES`, `BROKEN_TRACES`, `agentSpans(taskId, capture)`, `CAPTURE_FIELDS`, `TRAIL_CASES`, `germanBroken()` / `germanFixed()`, `INVESTIGATIONS`, `spansOf(id, plan)`.
+
+**The engine so far** (`lib/obs/`, pure, nothing reads the clock; a test checks the source)
+
+| Module | Exports |
+|---|---|
+| `types` | `Span` (times are ms since the day's midnight; `end` null if never ended), `SpanEvent`, `SpanLink`, `Resource { service, host }`, `Trace`, `LogRecord { time, level, message, fields }`, `MetricPoint`, `Histogram`, `ToolLogRecord`, `AuditEntry`, `Incident` (the last five are shapes only), `SIMULATED_TRAFFIC_LABEL` |
+| `trace` | `createIds(seed)`, `encodeTraceparent`, `parseTraceparent` (W3C rules), `buildTree`, `childrenOf`, `validateTrace` (orphan, no-root, several-roots, clock-skew, unended), `selfTime`, `parallelWith`, `criticalPath`, `traceBounds`, `waterfall` → rows `{ span, depth, offset, width, durationMs, selfMs, critical }`, `diagnoseSpans` (separate-trace, unlinked-trace, linked-trace + validation issues) |
+| `instrument` | `PlanNode` (before/after ms, children, `parallel`, `remote: { propagate }`, `job: { link, delay }`, `skewMs`, `unended`), `planDuration`, `realize(plan, ids, start, resource, traceId?)`, `jitter`, `captureText`, `storeFields`, `llmTiming` / `llmPlan` (from `lib/latency.ts`), `TOOL_MS`, `toolPlan`, `agentPlan(trace, goal, options)` (from `lib/agents/runtime.ts`), `teamPlan(run, names, options)` (from `handoffs.ts`), `cutReply`, `finalReply`, `runRetrieval(chunks, setup)` → `RetrievalRecord` (from `lib/rag/`), `retrievalAttributes`, `retrievalPlan`, `diagnoseTrail` + `TRAIL_LABEL` (extends `lib/evalsec/ragEval.ts`), `breaksFilter`, `requestPlan` (wraps a `lib/appeng/api.ts` pipeline run) |
+| `logs` | `clock`, `toJson`, `toLine`, `redactRecord` (PII via `lib/evalsec/guardrails.ts`, credential fields dropped), `createLog`, `lintLine` + `LINE_PROBLEM_LABEL`, `runQuery` (where, level, from/to, groupBy), `groupBy`, `fieldOf`, `normaliseMessage`, `fingerprint`, `errorGroups` |
+| `traffic` | `DayConfig`, `DayRequest`, `Day`, `generateDay(config)`, `traceOf(day, request)` (spans built on demand, same IDs every time), `cachedDay(config)`, `API_SERVICE`, `AGENT_SERVICE` |
+
+Earlier engines it calls: `lib/latency.ts`, `lib/appeng/api.ts`, `errors.ts`, `ratelimit.ts`, `lib/agents/runtime.ts` (through `shop.ts`), `handoffs.ts` (types), `tokens.ts`, `lib/rag/search.ts`, `rerank.ts`, `filter.ts`, `pipeline.ts` (`judgeResults`), `lib/evalsec/guardrails.ts`, `ragEval.ts`, `claims.ts` (types). `gateway.ts` is not used: the day's gateway (timeout, fallback) is in `traffic.ts`, simple enough not to need it.
+
+**For Phase 22**
+- `metrics.ts`, `spend.ts`, `outcomes.ts` and `alerts.ts` can read `day.requests` directly (status, durationMs, ttftMs, input/output tokens, model, promptVersion, tenant, feature, fellBack, incidents) and open spans only for exemplars (`traceOf`).
+- Adding fields to `DayRequest` is safe; adding random draws inside `generateDay` changes every request ID after that point. Draw new randomness from `seededRandom(hashSeed(id))` per request (as the jitter does) to keep the IDs.
+- The incident window constants are in `DAY.incidents` (`at(h, m, s)` gives ms).
+- The last Intermediate lesson and the Intermediate review (in `REVIEWS`) land together, or `topics.test.ts` fails. Copy to update then: Faq ("Beginner level open") and README.
+- Lessons say "the OpenTelemetry lesson later in this topic" and "the GenAI conventions lesson later in this topic" without links: link them once they are `available`.
+
+**Verification done** (production build on port 3100 and a dev server on 3200; installed Chrome via `playwright-core` and `axe-core` from the session scratchpad; the scripts were not committed)
+- All 4 lessons completed at 375px with each game played in place (last-option clicks: 3/9, 4/11, 1/9, 1/8), on the production build and on the dev server: no console messages, no hydration warnings, no axe violations, no overflow.
+- All 4 games in the arcade at 375px: result reached, best score kept after a reload, Play again restarts round 1. Full scores are proved by the tests, not played.
+- The review completes and "Best score" shows on the hub. Hub: 4 lesson links, 8 "Coming in a later update", the Watchtower link, the review link. `/learn` and `/`: no "Coming soon", 7 open topics. Arcade lists 4 games. Sitemap, share images (200) and the Course JSON-LD include the topic; Intermediate lessons and reviews 404. Lesson text is in the server HTML.
+- With one lesson done in each of the seven topics: `/progress`, `/learn`, the header (7%) and the landing Continue card agree; export → reset → import restores lessons, the review and the game best exactly.
+- No traffic material or `lib/obs` code in the first-load scripts of the 4 lessons, the hub or `/` (17 scripts, 861 KB on a lesson page).
+- The four animations looked at as still pictures and moving at 360px; heights hold within about 40px while playing.
+- Regression at 1280px, each with its game played: `tokens`, `user-prompts`, `chunking`, `tool-calling`, `caching`, `trajectory-evaluation`. This covers Phase 20's carry-overs (other topics in a browser, 1280px, a game played in a lesson).
+- Not run: Lighthouse, a keyboard-only play of the four games, real phones.
+
+**Gotchas**
+- A lesson's hidden steps are in the DOM: select `figure:visible` (or `[data-lesson-step]:visible`) in browser scripts, not the last element.
+- A game loads lazily after "Start the game": a driver must wait for its buttons rather than give up on the first empty look.
+- `axe` flags `label-content-name-mismatch` when a button's `aria-label` differs from its visible text: let the content name it.
+- Git Bash rewrites a leading `/` in arguments too: use `MSYS_NO_PATHCONV=1` when passing URL paths to a script.
+- Vitest here swallows `console.log` from tests: write exploration output to a file.
+- `vite` and `rolldown` are in `node_modules` (esbuild isn't): `npx vite build --config <file>` with an `@` alias bundles project code for a browser timing run.
+- The PII detector's phone pattern needs a full number (`202-555-0142`), not `555-0142`.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1699,6 +1765,25 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - 2026-12-18 · phase 20 · Release Gate Round 1 also shows what the learner's gates would decide for the four releases · so a wrong gate has a visible cost. A gate on `length` (a reported number) uses a 10% move as its threshold. The animation's v4 is the model upgrade plus one flaky quality case, and v4.1 its fix; the four Round 2 candidates are clean.
 - 2026-12-18 · phase 20 · The review's first question can be the `match` one · reviews shuffle their questions, as before.
 
+- 2026-12-19 · 21 · The material has a fourth file, `data/topics/ai-observability/shop.ts`, beside `traffic.ts`, `traces.ts` and `tickets.ts`: the ops world on the traffic day (AI Agents' world with today set to 2026-11-23 and one added order, A-10243), the scripted ops policies, the agent runs made once, and the knowledge index · the traffic day and the Beginner games both need them, and the earlier topics' data stays untouched. Nothing was moved to `data/scenarios/`: importing the other topics' data folders worked.
+- 2026-12-19 · 21 · The wrong refund is “my tent from A-10234”, not boots · A-10234 is the Trailhead 2 tent in AI Agents' world. A-10243 is another customer's tent, so the refund tool pays it without complaint; a refund over $100 is approved by staff on the traffic day (the approval rule in code auto-approves), so the approver didn't catch it either.
+- 2026-12-19 · 21 · The German route's filter is `access: public` only (the missing `status: current`), German questions search an index that lists German documents first, and the German question's words appear in no chunk · the archived 2024 chunk and the current policies' window sentences carry the same toy-embedding weights, so without these the toy reranker or a tie would decide instead of the filter. With the filter added, the current German policy comes first, as the curriculum says.
+- 2026-12-19 · 21 · Spans are built when a trace is opened (`traceOf(day, request)`) from a plan stored per request; request records and log lines are generated eagerly · keeps generation inside the budget. A request's root span always lasts its recorded duration (a test holds it).
+- 2026-12-19 · 21 · Generation time measured in Chrome at 4× CPU throttling (a Vite bundle of the material, the scripts not committed): 68–131 ms for the 2,401-request day, the 131 on the coldest run. Loading the material module first (corpus, ops world, the day's retrieval and agent runs) adds 15–21 ms warm, 304 ms on the very first run in a fresh browser. Under the 300 ms budget for generation, so the request count stays at 2,000 plus the incidents.
+- 2026-12-19 · 21 · The provider slowdown is the time to first token tripled on provider A from 10:00 to 10:40; the gateway gives up on a call with no first token after 1.5 s and falls back to provider B, except on the Free plan, which has no fallback (a 503). The EU retailer runs on provider B and isn't affected · the curriculum's “p95 TTFT, the fallback rate” needs both, and the 503s and `provider_timeout` errors are Phase 21's error incident.
+- 2026-12-19 · 21 · The bike shop's loop is an order-status call every 3 s from 14:30 to 14:50 (400 requests); the Free plan's 10-a-minute limit refuses at least half with 429 `rate_limited`, logged at warn · Log Sleuth's ticket is one of those refusals. Its spend view is Phase 22's.
+- 2026-12-19 · 21 · LogTrail shows the day's computed count of provider timeouts grouped by fingerprint (37), not the curriculum's 3,000 · every number on screen is computed from the day.
+- 2026-12-19 · 21 · The reranker incident (15:00–16:30) is recorded on the retrieval span (`acme.retrieval.rerank = timeout` and an event) and writes no log line · it is the silent fallback the curriculum describes; judged quality on sampled traffic comes in Phase 22. The reply prompt change (v8 at 13:00, output doubled) is in already, as an attribute and token counts.
+- 2026-12-19 · 21 · Model, tool and agent spans use the GenAI conventions' names from `FACTS.genaiSemconv` (release v0.1.0 of the conventions' new repository); retrieval spans use the app's own `acme.retrieval.*` namespace although the release defines a retrieval span · the curriculum's B3 asks for the app's namespace and leaves the standard names to A9.
+- 2026-12-19 · 21 · AgentTraceTree shows the content-capture switch as two frames (full, then redacted), not a button · a control inside the animation's hidden picture can't be reached by a screen reader.
+- 2026-12-19 · 21 · The ops agent's replies are cut at 100 tokens (`OPS_MAX_TOKENS`) · Span Inspector's cut-off run needs a real “length” finish reason, and at 120 the run landed exactly on the limit.
+- 2026-12-19 · 21 · Chunk Trail's diagnosis runs `ragEval.diagnose` on what reached the prompt, then: a prompt chunk outside the session's expected filter (status, access, language) is “wrong filter”; otherwise a generation failure is “ignored”; a retrieval miss is “trimmed” if the evidence was in the top k, “reranked out” if it was in the first stage's top k before reranking, and “not retrieved” otherwise · the curriculum's six outcomes, each computed from the spans.
+- 2026-12-19 · 21 · Log Sleuth's round 2 judges a query by its result (the same rows, count or top group as the right query) and allows one run per question; a 429 is logged at warn, so the `level = error` chip is a trap · “a wrong query shows its real (wrong) result”, with no free-text answer to grade.
+- 2026-12-19 · 21 · With every topic live, `/learn` and the landing PathTrail drop the “Open now” / “Coming soon” pills and the highlight ring, and `/progress` says “All 7 topics are open” · a pill on every card says nothing.
+- 2026-12-19 · 21 · `instrument.ts` doesn't wrap `lib/appeng/gateway.ts` yet: the traffic day's gateway (a first-token timeout and one fallback) is in `lib/obs/traffic.ts` · `replayDay` replays a whole day with quotas, budgets and a cache, which the Beginner level doesn't need. Phase 22's spend and alerts may bring it in.
+- 2026-12-19 · 21 · Phase 20's "Not checked" line (other topics in a browser, 1280px, a game played in a lesson) is cleared by this phase's regression pass.
+- 2026-12-19 · 21 · The traffic day's routes are `/v1/replies` (reply drafting), `/v1/chat` (knowledge answers) and `/v1/ops` (the ops agent), each run through `lib/appeng/api.ts`'s pipeline with one minimal endpoint · the product's own endpoint schemas would add nothing a learner sees.
+
 ## Known issues
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
@@ -1796,8 +1881,17 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
   - Anthropic's agent-evals article was read in full; the 42% example (75% over 3 trials) is in it, and the lesson uses its own 0.8 to the 5th instead.
   - OWASP LLM03:2026 and the two MCP pages were read in full. The MCP pages don't use "prompt injection" or "tool poisoning" and say nothing on whether a tool's description is trusted, so lessons 15–16 say a third-party description is untrusted text as advice, not as the spec's rule.
 
+- Phase 21's lessons, traffic day, traces, tickets, game scenarios and review are written and checked by Claude only. Worth a human's eye: the capture, redact or drop answer for Span Inspector's five fields, the six Chunk Trail diagnoses and the order of the rule that decides them, the three Trace Detective "broken" causes, the log-line problems in Log Sleuth (secret before personal data before shape), and the traffic day's made-up numbers (the 1.5 s gateway timeout, the 0.4% provider error rate, the request mix).
+- `FACTS.otel`, `genaiSemconv`, `otelGenaiInstrumentation` and `observabilityPlatforms` (Phase 21), read on 2026-12-19 through fetching agents. Hard to confirm:
+  - GenAI conventions: the opentelemetry.io pages now only say "moved"; the conventions live in `open-telemetry/semantic-conventions-genai` (first standalone release v0.1.0, status Development). The client-inference, execute-tool, invoke-agent and retrieval pages and the registry were read, partly as summaries: the Opt-In level of the message attributes, the list of well-known operation names, and the tool span name format came from summaries. The `invoke_agent` span name format wasn't found (the lessons write `invoke_agent <name>` as the instrumentation does), and whether `gen_ai.system` is deprecated wasn't found (the lessons use `gen_ai.provider.name`).
+  - The content-capture setting has two names: the conventions say `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` (default `NO_CONTENT`); the OpenAI Python instrumentation's PyPI page says `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`. The lesson shows both and says to check.
+  - Instrumentation: the contrib repository says GenAI instrumentations moved to `opentelemetry-python-genai`; that repository itself wasn't read.
+  - Platforms: LangSmith's maker (LangChain) is from its domain, and its home page names no OpenTelemetry support (not checked further). Langfuse's licence wasn't on the page read. Phoenix is Elastic License 2.0 (its OpenInference instrumentors are Apache 2.0). AWS's X-Ray page says nothing about OpenTelemetry; Cloud Logging and Cloud Monitoring weren't read on their own pages.
+  - W3C Trace Context: the Level 1 Recommendation of 23 November 2021, read verbatim to about 70%, which includes the header format and its rules.
+  - OpenTelemetry Python: `get_span_context().trace_id` formatted with `032x` in the logger sample is from model knowledge, not a page read this phase.
+
 **Not checked**
-- Phase 20: one lesson from each level of AI Application Engineering and from each earlier topic in a browser, the 1280px width, and a lesson completed with its game played (the games were played from the arcade).
+- Phase 21: Lighthouse on the AI Observability pages, a keyboard-only play of the four new games (every control is a native button or the kit's `PickRounds`, and move-on buttons carry `data-focus-next`), real phones. Generation time was measured with CPU throttling on a desktop, not on a phone.
 - Lighthouse on the AI Evaluation & Security Beginner and Intermediate pages (not run in Phases 18 or 19).
 - Keyboard-only play of the six Phase 19 games (all were played to a result by script at 375px, with every control a native button or the kit's `PickRounds`, but no Tab-only run was done).
 - Lighthouse on the AI Application Engineering Beginner pages (the Intermediate ones were run in Phase 16 on two lessons, the Advanced ones in Phase 17 on `model-routing` and `production-saas`: all 100).
@@ -1807,6 +1901,8 @@ It calls `lib/jsonSchema.ts` (the schema grader and the reply schema) and nothin
 - A real screen reader: the announcer and the focus moves were checked in the DOM only.
 
 **Minor**
+- SpanWaterfall is about 1,050px tall on a 360px phone (every span has its own row and a critical-path line). The other three new animations are 650–810px.
+- The traffic day's first load in a fresh browser took 304 ms at 4× CPU throttling for the material module, before 131 ms of generation; warm loads are about 90 ms in all.
 - The Advanced animations are tall on a 360px phone: TenantTower about 1,240px, GatewayHub 1,110px, ModelSwitchyard 1,020px, SaasStack 950px, CostWaterfall 860px.
 - Launch Day's "300-page manual" is ten jobs of 12 chunks each, with a crash on the fourth, not a real document.
 - The "Motion settings" link under a still animation is a link inside a sentence, so it is 18–38px tall, not 44. WCAG exempts inline links; it is the one exception to Phase 8's 44px check.

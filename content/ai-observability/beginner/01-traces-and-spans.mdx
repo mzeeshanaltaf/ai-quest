@@ -1,0 +1,139 @@
+import { ObsSample, SignalMap, TraceparentNote } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="What happened on this one request?">
+
+A customer writes: “Acme Assist took 14 seconds and then gave me the wrong return date.” Your server shows a request came in and a reply went out. What happened in between?
+
+A **trace** records the whole story of one request. It is made of **spans**, one per step: the API handler, the retrieval, each model call, each tool call. Drawn against a timeline, the spans form a **waterfall** that shows at a glance where the time went and where it broke.
+
+<Callout type="remember">
+
+Trace every request end to end: LLM calls, tool calls, retrieval and handoffs.
+
+</Callout>
+
+<Analogy>
+
+A parcel's tracking page. One tracking number (the trace ID), a scan at every stop (the spans) with times and places, and you can see where the parcel sat for three days.
+
+</Analogy>
+
+</Step>
+
+<Step kind="explain" title="What a span holds">
+
+Every span has:
+
+- a **name**, such as `POST /v1/chat` or `execute_tool get_order`;
+- the **trace ID** it belongs to, its own **span ID**, and its **parent span ID**: the span that started it;
+- a **start** and an **end**;
+- a **status**: ok, error, or unset (which means it finished without anyone saying it failed);
+- **attributes**: details such as the model, the tenant or the order ID;
+- **events**: timestamped notes inside the span, such as “first token received” or an exception.
+
+The span with no parent is the **root**: the request itself. Its children are the steps it ran. Two children that overlap in time ran **in parallel**; two that follow each other ran in sequence.
+
+</Step>
+
+<Step kind="animation" title="Watch a waterfall fill in">
+
+<Animation name="SpanWaterfall" />
+
+</Step>
+
+<Step kind="explain" title="Reading a waterfall">
+
+Three numbers answer most questions:
+
+- **Total duration**: the root span, from the request arriving to the reply leaving.
+- **Self time**: time in a span that isn't covered by any of its children. A handler that waits four seconds before calling anything has four seconds of self time.
+- **The critical path**: the chain of spans that decided the total. When two branches run side by side, the one that finishes last is on it.
+
+The critical path tells you what to fix. Speeding up a span that is off the path changes nothing: the request still waits for the longer branch beside it.
+
+</Step>
+
+<Step kind="check" title="Faster is not always shorter">
+
+<Check
+  type="true-false"
+  question="Making any slow span faster shortens the request."
+  answer={false}
+  why="False. Only spans on the critical path decide the total. A slow span running beside a longer branch can get faster and the request takes just as long."
+/>
+
+</Step>
+
+<Step kind="explain" title="When a request crosses services">
+
+The API calls the agent service, and the agent service calls the model. For all their spans to land in one trace, the trace ID has to travel with the call. That is **context propagation**: the caller sends a `traceparent` header, and the next service reads it and hangs its spans under the caller's span.
+
+<TraceparentNote />
+
+A background job runs later, in a trace of its own. It points back to the request that queued it with a **span link**, so you can still get from one to the other.
+
+Busy systems keep only a share of traces (that is **sampling**, in the OpenTelemetry lesson later in this topic). Errors and slow requests are the ones worth keeping.
+
+</Step>
+
+<Step kind="check" title="The connection between services">
+
+<Check
+  type="mcq"
+  question="A span's parent lives in another service. What carries the connection?"
+  options={[
+    { text: "The trace context header, traceparent", why: "Right. It carries the trace ID and the calling span's ID to the next service." },
+    { text: "Matching timestamps between the two services", why: "Clocks on different hosts disagree. The connection is an ID, not a time." },
+    { text: "The request body", why: "The body is the API's business. Trace context travels in its own header." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="In code, and the map of this topic">
+
+You create spans with OpenTelemetry's API. Nesting the code nests the spans:
+
+<ObsSample name="spans" />
+
+The standard behind this API, and how spans get from your service to a platform, comes later in this topic. Traces are one of three signals: **logs** record events, **metrics** count things over time, and **traces** show how one request flowed. The roadmap puts them together like this:
+
+<SignalMap />
+
+</Step>
+
+<Step kind="game" title="Trace Detective">
+
+<Game id="trace-detective" />
+
+</Step>
+
+<Step kind="check" title="What the trace ID is for">
+
+<Check
+  type="mcq"
+  question="What does the trace ID let you do?"
+  options={[
+    { text: "Find every span of one request, across services", why: "Right. Every span of the request carries the same trace ID, whichever service made it." },
+    { text: "Tell how long the request took", why: "Durations come from each span's start and end. The ID only groups them." },
+    { text: "Identify the customer who sent it", why: "A trace ID identifies a request, not a person. Keep customer details out of it." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Trace", definition: "The whole story of one request: every span, joined by one trace ID." },
+    { term: "Span", definition: "One timed step inside a trace, with a name, a parent, a status, attributes and events." },
+    { term: "Waterfall", definition: "A trace's spans drawn as bars against a timeline, nested under their parents." },
+    { term: "Critical path", definition: "The chain of spans that decided the total. Only speeding these up shortens the request." },
+    { term: "Context propagation", definition: "Passing the trace ID and parent span to the next service, in the traceparent header." },
+  ]}
+/>
+
+</Step>

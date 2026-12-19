@@ -96,6 +96,11 @@ import { MAX_SCORE as TRACE_MAX } from "./trace-review/max";
 import { MAX_SCORE as ABUSE_MAX } from "./abuse-drill/max";
 import { MAX_SCORE as TRIM_MAX } from "./permission-trim/max";
 import { MAX_SCORE as GATE_MAX } from "./release-gate/max";
+// The observability games read the traffic day, which stays lazy too.
+import { MAX_SCORE as DETECTIVE_TRACE_MAX } from "./trace-detective/max";
+import { MAX_SCORE as SPAN_INSPECTOR_MAX } from "./span-inspector/max";
+import { MAX_SCORE as TRAIL_MAX } from "./chunk-trail/max";
+import { MAX_SCORE as SLEUTH_MAX } from "./log-sleuth/max";
 import { PHRASES } from "./token-ninja/config";
 import { MAX_SCORE as DIAL_MAX } from "./turn-the-dial/config";
 
@@ -681,5 +686,29 @@ export const GAMES: Record<string, GameDefinition> = {
     howTo: ["4 checks: hard gate, soft gate or report only, 1 point each.", "4 releases: ship, block or rerun (1 point), then what decided it (1 point)."],
     max: GATE_MAX,
     Component: lazy(() => import("./release-gate/Game")),
+  },
+  "trace-detective": {
+    intro: "Read three slow or failing requests from their waterfalls, then work out why three traces came out broken.",
+    howTo: ["3 traces, 2 questions each: tap the span that answers, 1 point each.", "3 broken traces: pick the cause, 1 point each."],
+    max: DETECTIVE_TRACE_MAX,
+    Component: lazy(() => import("./trace-detective/Game")),
+  },
+  "span-inspector": {
+    intro: "Find where three agent runs went wrong in their traces, then decide what a production span should keep.",
+    howTo: ["3 runs: tap the span (1 point) and name the problem (1 point).", "5 fields: capture, redact or drop, 1 point each."],
+    max: SPAN_INSPECTOR_MAX,
+    Component: lazy(() => import("./span-inspector/Game")),
+  },
+  "chunk-trail": {
+    intro: "Trace six wrong or weak answers back through their retrieval spans, then pick what a retrieval span must record.",
+    howTo: ["6 traces: pick the stage that broke, 1 point each.", "3 investigations: pick the missing field, 1 point each."],
+    max: TRAIL_MAX,
+    Component: lazy(() => import("./chunk-trail/Game")),
+  },
+  "log-sleuth": {
+    intro: "Spot what's wrong with five log lines, then answer a support ticket with queries over a day of logs.",
+    howTo: ["5 lines: pick the problem, 1 point each.", "3 questions: build a query from chips and run it once, 1 point each."],
+    max: SLEUTH_MAX,
+    Component: lazy(() => import("./log-sleuth/Game")),
   },
 };

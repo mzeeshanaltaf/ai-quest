@@ -1,0 +1,123 @@
+import { ObsSample } from "@/components/lesson/ObsNotes";
+
+<Step kind="explain" title="Did the model have the right evidence?">
+
+When a RAG answer is wrong, the first question is: did the model have the right evidence? [RAG](/learn/rag/beginner/rag-pipeline) asked “which stage broke?”, and [RAG evaluation](/learn/ai-eval-security/intermediate/rag-evaluation) split retrieval failures from generation failures.
+
+Offline evaluation answers that for your test set. In production you need it for the question a real customer asked yesterday. A **retrieval span** records the search that answered it, so “the bot said returns are 14 days” takes a minute to explain instead of an afternoon.
+
+</Step>
+
+<Step kind="explain" title="What a retrieval span records">
+
+- The query as received, and the query actually searched, after any **query rewrite**.
+- The **filters** applied: tenant, access level, language, status ([metadata filtering](/learn/rag/intermediate/metadata-filtering)).
+- The index and embedding-model versions, k, and any score threshold.
+- The results: chunk and document IDs, **document versions**, scores and **ranks**, before and after reranking ([reranking](/learn/rag/advanced/reranking)).
+- Which chunks survived trimming into the prompt.
+
+</Step>
+
+<Step kind="animation" title="A German question, traced">
+
+<Animation name="RetrievalSpan" />
+
+</Step>
+
+<Step kind="explain" title="IDs and versions, not text">
+
+Store IDs and versions on the span, not the full chunk text:
+
+- The text is already in your index, so the span would only copy it.
+- Spans stay small, and safe: a chunk can hold a staff-only document or personal data.
+- The version tells you exactly what the model read, even after the document has changed or the index was rebuilt.
+
+The filters on the span do one more job: they prove a permission filter ran ([authorization](/learn/ai-eval-security/intermediate/authorization)). The results alone can't.
+
+</Step>
+
+<Step kind="check" title="What to record">
+
+<Check
+  type="mcq"
+  question="What should a retrieval span record to trace a wrong answer?"
+  options={[
+    { text: "The query, the filters, and the returned chunk IDs with versions and scores", why: "Right. That's enough to tell retrieval from generation, and to replay the search." },
+    { text: "Only the final answer", why: "The answer is what's wrong. The span has to show what the model was given." },
+    { text: "The full text of the documents in the index", why: "That copies the index into every trace. IDs and versions point to the same text." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="Reading the trail">
+
+With the retrieval span beside the LLM span, the failure usually names itself:
+
+- **Not retrieved**: no chunk that holds the answer came back.
+- **Wrong filter**: an archived, wrong-language or wrong-access document reached the prompt.
+- **Reranked out**: the evidence was in the first stage's top k, and the reranker pushed it below.
+- **Trimmed**: it was in the top k, but the prompt had no room for it.
+- **Ignored**: the evidence was in the prompt, and the model answered something else.
+- **A correct “I don't know”**: no document answers it, and the answer said so.
+
+An empty retrieval, with nothing above the threshold, is worth counting too: a spike means the index is missing something people ask about.
+
+</Step>
+
+<Step kind="check" title="Rank 1 and still wrong">
+
+<Check
+  type="mcq"
+  question="The right chunk is at rank 1 and in the prompt, but the answer is wrong. Where is the problem?"
+  options={[
+    { text: "Generation: the model had the evidence and didn't use it", why: "Right. Retrieval did its job; fix the prompt or the model." },
+    { text: "Retrieval: the search needs tuning", why: "The search found the right chunk first. Tuning it won't change the answer." },
+    { text: "The index is out of date", why: "The chunk that answers it was right there at rank 1." },
+  ]}
+  answer={0}
+/>
+
+</Step>
+
+<Step kind="explain" title="In code, and from a trace to a test">
+
+A retrieval span with its query, filters and k, and the returned IDs and scores, in the app's own namespace (the GenAI conventions lesson later in this topic explains namespaces):
+
+<ObsSample name="retrieval" />
+
+When a trace explains a wrong answer, add the question to your RAG test set ([test datasets](/learn/ai-eval-security/beginner/test-datasets)) so [regression testing](/learn/ai-eval-security/advanced/regression-testing) catches it next time.
+
+</Step>
+
+<Step kind="game" title="Chunk Trail">
+
+<Game id="chunk-trail" />
+
+</Step>
+
+<Step kind="check" title="Chunk text on the span?">
+
+<Check
+  type="true-false"
+  question="Store the full text of every retrieved chunk on the span."
+  answer={false}
+  why="False. IDs and versions are usually enough to know what the model read, and text adds size and risk to every trace."
+/>
+
+</Step>
+
+<Step kind="recap" title="Key terms">
+
+<KeyTerms
+  terms={[
+    { term: "Retrieval span", definition: "A span for one search: query, filters, versions, and each result's ID, score and rank." },
+    { term: "Query rewrite", definition: "Changing the question before searching it; the span keeps both versions." },
+    { term: "Document version", definition: "Which edition of a document a chunk came from, so you know exactly what the model read." },
+    { term: "Empty retrieval", definition: "A search where nothing clears the threshold: worth counting." },
+    { term: "Rank", definition: "A result's position in the list, before and after reranking." },
+  ]}
+/>
+
+</Step>
