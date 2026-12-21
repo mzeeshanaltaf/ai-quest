@@ -82,6 +82,7 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/learn/[topic]/[level]/review` | Level review quiz | 2 |
 | `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
+| `/about` | What AI Quest is, how a lesson works, data and analytics, accuracy note (linked from the footer, in the sitemap) | 24 |
 
 The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. All seven topics are live: `llm-fundamentals`, `prompt-engineering`, `rag`, `ai-agents`, `ai-app-engineering`, `ai-eval-security` and `ai-observability`, all complete. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
 

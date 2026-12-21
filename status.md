@@ -2,7 +2,7 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** finish Phase 24, [Deployment](docs/plan/phase-24-deploy.md). The site is **live at https://aiquest.zeeshanai.cloud**. Still open: push the Phase 24 commit to `main` and watch the Action go green, then create the Umami website and set its two variables in Coolify (see "Phase 24" in the handoff notes).
+**Next up:** finish Phase 24, [Deployment](docs/plan/phase-24-deploy.md). The site is **live at https://aiquest.zeeshanai.cloud**. The push to `main` triggered a green Action. Umami's variables are set in Coolify and `/about` is built; both go live with the next push. Then confirm in Umami that page views and `lesson-feedback` arrive (see "Phase 24" in the handoff notes).
 **Last updated:** 2026-12-21 (Phase 24: deployed to Coolify, DNS and certificate in place; Umami and the first Action run still open)
 
 ## Phase overview
@@ -290,8 +290,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Facts: all 46 entries carry `asOf: 2026-12` (read 2026-12-13 to 12-19); not re-fetched (see Decisions log)
 - [x] Coolify app `ai-quest` (Railpack), env vars, domain `aiquest.zeeshanai.cloud`, DNS `A` record, Let's Encrypt certificate
 - [x] `.github/workflows/deploy.yml` + repo secrets `COOLIFY_API_TOKEN`, `COOLIFY_APP_UUID`
-- [ ] Umami website for the new domain, and its two `NEXT_PUBLIC_UMAMI_*` variables in Coolify (needs the website ID: see Phase 24 notes)
-- [ ] The first push to `main` triggers a green GitHub Action and the change goes live (the commit was blocked in the session: see Phase 24 notes)
+- [x] Umami website for the new domain (created by the owner), its two `NEXT_PUBLIC_UMAMI_*` variables set in Coolify as build-time variables (2026-12-21); they take effect with the next deploy
+- [x] `/about` page (`app/about/page.tsx`), linked from the footer, in the sitemap, 100 in all four Lighthouse categories, no axe violations at 375 and 1280px
+- [x] The first push to `main` (commit `1653c9b`) triggered a green GitHub Action ("Attempt 1 -> HTTP 200", 12 s) and queued the Coolify deploy
 - [x] README (Deployment section) and CLAUDE.md updated
 - [ ] Acceptance criteria that need Umami and the Action run, on the live site
 
@@ -1702,9 +1703,10 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - First build on the server took about 3.5 minutes (Next build 201 s).
 
 **Open at the end of the session**
-1. **The Phase 24 commit was not pushed.** The session's permission check blocked `git commit` and `git push`. The files are changed in the working tree: `.github/workflows/deploy.yml`, `README.md`, `CLAUDE.md`, `lib/seo.ts`, `status.md`. Until a push lands, the Action has never run. The live site is already built from the same code (only docs and `CONTENT_UPDATED` differ), so nothing is out of date. After the push: `gh run list --repo mzeeshanaltaf/ai-quest` should show a green "Deploy to Coolify" run ("Attempt 1 -> HTTP 200"); a 401 means the token scope and a 404 the UUID.
-2. **Umami.** No admin login for `analytics.zeeshanai.cloud` was available to this session, so no website was created. To finish: in Umami add a website for `aiquest.zeeshanai.cloud`, then in Coolify set `NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://analytics.zeeshanai.cloud/script.js` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID=<the new ID>` (build time) and redeploy. Do not reuse Pathfinder's website ID. Then check that a page view and a `lesson-feedback` event arrive, including the one sent when leaving a lesson. Only a stubbed `window.umami` has been tested so far.
-3. Social-preview check of the share images with a real tool (the images return 200 and are built from the live domain).
+1. ~~The Phase 24 commit was not pushed.~~ Done: the session's permission check blocked the commit twice, then the owner approved it and `1653c9b` was pushed. The "Deploy to Coolify" run was green. (A 401 from that workflow means the token scope, a 404 the UUID.) This status edit about it is a later, small commit.
+2. **Umami.** The owner created the website and put the two values in `.env.local`; the session copied them to Coolify as build-time variables (the ID is not Pathfinder's). They are baked in at build, so the live site records nothing until the deploy that follows the `/about` push finishes. Then check in Umami that a page view and a `lesson-feedback` event arrive, including the one sent when leaving a lesson. Only a stubbed `window.umami` has been tested so far; a local production build with these values did put `https://analytics.zeeshanai.cloud/script.js` in the page.
+3. **`/about` page** (added after the first deploy, at the owner's request): what the site is, the five lesson parts, the topics and levels (counts come from `data/curriculum.ts`), what is saved and where, the Umami note, an accuracy note and feedback/source links. It says the content was written with Claude and has not been reviewed line by line by an AI specialist, which matches the Known issues list; the owner may want to reword that. The author line links to `https://zeeshanai.cloud` and the code link to the GitHub repo.
+4. Social-preview check of the share images with a real tool (the images return 200 and are built from the live domain).
 
 **Verification done** (production build locally, then the live site; Chrome through `playwright-core`, `lighthouse` from the session scratchpad; scripts not committed)
 - lint, typecheck, 1,351 tests, build pass (257 pages) before deploying.

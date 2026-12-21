@@ -24,6 +24,9 @@ export default function Footer() {
           <Link href="/progress" className={linkClass}>
             Progress
           </Link>
+          <Link href="/about" className={linkClass}>
+            About
+          </Link>
           <a href={PATHFINDER_URL} target="_blank" rel="noopener" className={linkClass}>
             Pathfinder AI ↗
           </a>

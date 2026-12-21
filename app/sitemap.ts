@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/learn", 0.9),
+    entry("/about", 0.5),
     ...LIVE_TOPICS.flatMap((topic) => [
       entry(`/learn/${topic.id}`, 0.9),
       ...lessonsFor(topic.id)
