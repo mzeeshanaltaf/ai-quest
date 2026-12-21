@@ -6,7 +6,7 @@
 
 AI Quest is an interactive learning site that teaches each topic of an AI career roadmap in depth. Every lesson explains a concept in plain words, shows it as an animation and lets the learner play with it in a mini-game, with inline checks along the way. Each topic has three levels: **Beginner**, **Intermediate** and **Advanced**. Progress is tracked in the browser.
 
-AI Quest is the companion to **Pathfinder AI** (https://pathfinder.zeeshanai.cloud, local repo `E:\Projects\Claude Code\4_Others\Roadmaps`). Pathfinder shows *what* to learn; AI Quest teaches it. v1 covered the **landing page** and the **LLM Fundamentals** topic of the **AI Developer** path. All seven topics of the path are now built, and the app is deployed next (Phase 24).
+AI Quest is the companion to **Pathfinder AI** (https://pathfinder.zeeshanai.cloud, local repo `E:\Projects\Claude Code\4_Others\Roadmaps`). Pathfinder shows *what* to learn; AI Quest teaches it. v1 covered the **landing page** and the **LLM Fundamentals** topic of the **AI Developer** path. All seven topics of the path are built and the app is live (Phase 24).
 
 ## Session workflow (read first)
 The project is built in phases, **one phase per Claude Code session**.
@@ -56,7 +56,7 @@ The project is built in phases, **one phase per Claude Code session**.
 - **Persistence:** localStorage only (zustand `persist`), with no accounts and no backend in v1. The data model must stay ready for accounts and sync later: stable IDs and timestamps on every entry.
 - **No live LLM calls** in v1. Every interactive runs in the browser, and illustrative numbers are labelled as illustrative.
 - **Look:** a sibling of Pathfinder. Light, friendly and rounded, using Pathfinder's palette with developer green as the main accent.
-- **Hosting:** the Coolify VPS on a subdomain (proposed `quest.zeeshanai.cloud`, confirmed in the deploy phase, after all topics are built), auto-deployed from GitHub Actions like Pathfinder.
+- **Hosting:** the Coolify VPS at **https://aiquest.zeeshanai.cloud** (live since Phase 24), auto-deployed from GitHub Actions like Pathfinder. See the README's Deployment section.
 - **Cross-links:** AI Quest links to Pathfinder. "Learn in depth →" links from Pathfinder to AI Quest are a later follow-up in the Pathfinder repo.
 
 ## Stack
