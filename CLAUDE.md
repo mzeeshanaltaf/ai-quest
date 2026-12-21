@@ -67,7 +67,7 @@ The project is built in phases, **one phase per Claude Code session**.
 - Vitest for logic tests.
 - Fonts: **Instrument Sans** for UI and **Geist Mono** for tokens and code, both through `next/font/google`.
 - Self-hosted Umami analytics, gated on `NEXT_PUBLIC_UMAMI_SCRIPT_URL` / `NEXT_PUBLIC_UMAMI_WEBSITE_ID`. Custom events go through `track()` in `lib/analytics.ts`.
-- Env vars are all optional: the two Umami ones, `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_FEEDBACK_EMAIL` (the footer's feedback link). `.env.example` is committed to a public repo, so its values stay blank; real values go in `.env.local`.
+- Env vars are all optional: the two Umami ones, `NEXT_PUBLIC_SITE_URL` and the four server-only feedback-form ones (`N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; never `NEXT_PUBLIC_`). `.env.example` is committed to a public repo, so its values stay blank; real values go in `.env.local`.
 - **Cache Components stays off** (`next.config.ts`): pages are statically generated and `/learn/[topic]` relies on `dynamicParams = false`.
 - Scripts: `npm run lint`, `npm run typecheck` (runs `next typegen` first), `npm test`, `npm run build`. Tests run in node; a test that needs the DOM starts with `// @vitest-environment jsdom`.
 - UI primitives are in `components/ui/` (`Button`, `Card`, `Pill`/`LevelPill`, `ProgressBar`, `ProgressRing`, `Container`, `SectionHeading`, `PathfinderLink`, `CodeBlock`, `Logo`, `Header`, `Footer`).
@@ -83,6 +83,7 @@ The project is built in phases, **one phase per Claude Code session**.
 | `/learn/[topic]/arcade` | Replay any mini-game outside its lesson | 4 |
 | `/progress` | Progress dashboard with export/import/reset | 4 (placeholder in 1) |
 | `/about` | What AI Quest is, how a lesson works, data and analytics, accuracy note (linked from the footer, in the sitemap) | 24 |
+| `/contact` | Feedback form (name, email, message) posted through `/api/contact` to an n8n webhook; the footer's "Send feedback". Dynamic, because it reads `searchParams` | post-24 |
 
 The routes are generic by `[topic]`. `generateStaticParams` builds only topics with `status: 'live'` in `data/curriculum.ts`; every other topic ID returns a 404. All seven topics are live: `llm-fundamentals`, `prompt-engineering`, `rag`, `ai-agents`, `ai-app-engineering`, `ai-eval-security` and `ai-observability`, all complete. A live topic may be partly written (`available: false` lessons): don't link to those, and don't call a topic complete until every planned lesson is.
 

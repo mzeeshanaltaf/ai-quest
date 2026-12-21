@@ -16,6 +16,8 @@
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "16.5.1",
     "@types/mdx": "^2.0.14",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "gpt-tokenizer": "^4.1.2",
     "lucide-react": "^1.91.0",
     "motion": "^15.0.2",

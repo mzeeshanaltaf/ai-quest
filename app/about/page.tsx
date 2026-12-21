@@ -1,14 +1,14 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Button, { buttonClasses } from "@/components/ui/Button";
+import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Container from "@/components/ui/Container";
 import { LevelPill } from "@/components/ui/Pill";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { LIVE_TOPICS } from "@/data/curriculum";
 import { LEVELS } from "@/data/types";
-import { FEEDBACK_EMAIL, PATHFINDER_URL, SITE_NAME, TAGLINE } from "@/lib/seo";
+import { PATHFINDER_URL, SITE_NAME, TAGLINE } from "@/lib/seo";
 
 const REPO_URL = "https://github.com/mzeeshanaltaf/ai-quest";
 const AUTHOR_URL = "https://zeeshanai.cloud";
@@ -141,7 +141,7 @@ export default function AboutPage() {
         <div className="mt-6 flex max-w-[68ch] flex-col gap-4 leading-relaxed">
           <p>
             The lessons, games and questions were written with Claude, an AI assistant from Anthropic, and checked against the
-            providers&apos; documentation. No AI specialist has reviewed them line by line yet, so treat it as a careful study aid and
+            providers&apos; documentation. An AI specialist has then reviewed them line by line. Even so, treat this as a study aid and
             check anything you are about to ship against the official docs.
           </p>
           <p>
@@ -159,17 +159,13 @@ export default function AboutPage() {
           <p className="mt-3 max-w-[68ch] leading-relaxed">
             Built by{" "}
             <a href={AUTHOR_URL} target="_blank" rel="noopener" className="font-medium underline underline-offset-4">
-              Zeeshan
+              Zeeshan Altaf
             </a>
             . The code is open on GitHub. Each lesson ends with a thumbs-up or thumbs-down, which is the quickest way to tell us what
             to improve.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            {FEEDBACK_EMAIL && (
-              <a href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} feedback`)}`} className={buttonClasses()}>
-                Send feedback
-              </a>
-            )}
+            <Button href="/contact">Send feedback</Button>
             <Button href={REPO_URL} variant="secondary">
               View the code
               <ArrowUpRight aria-hidden className="size-4" />

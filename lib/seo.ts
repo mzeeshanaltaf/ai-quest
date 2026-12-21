@@ -7,9 +7,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 /** When the content last changed, for the sitemap. Update it with the lessons. */
 export const CONTENT_UPDATED = "2026-12-21";
 
-/** Where the footer's "Send feedback" mail goes. Unset hides the link. */
-export const FEEDBACK_EMAIL = process.env.NEXT_PUBLIC_FEEDBACK_EMAIL?.trim() || null;
-
 export const SEO_TITLE = "AI Quest: Learn LLMs with animations and mini-games";
 
 /** Stays inside the ~160 character snippet limit. */

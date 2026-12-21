@@ -1706,7 +1706,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - Two pushes so far (`1653c9b`, `9653d8e`): both ran the "Deploy to Coolify" Action green (12–13 s, HTTP 200 on the first attempt). A build then takes about 3.5–7 minutes before it is live. A 401 from the workflow means the token scope, a 404 the UUID.
 
 **Carry-overs** (why this phase is ⚠️)
-1. **`lesson-feedback` in Umami is unverified.** A page view from the live site reaches Umami (`POST /api/send` returned 200), but no thumbs-up or thumbs-down was sent, to keep real data clean. Rate one lesson on the live site, then look under Events in Umami; also check the event sent when leaving a lesson. Only a stubbed `window.umami` was tested before.
+1. ~~**`lesson-feedback` in Umami is unverified.**~~ **Verified 2026-12-21:** the owner rated a lesson on the live site and the event shows under Events in Umami. Not checked: the event sent when leaving a lesson without picking a reason (`reason: "none"`).
 2. **Share images in a real social-preview tool.** They return 200 and their URLs are on the live domain, but no preview tool was run.
 3. Lesson flow on real phones, with a screen reader, keyboard-only and in Safari and Firefox (see Known issues).
 
@@ -1733,6 +1733,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - A human review of the lesson content (see the "For a human expert to review" list in Known issues).
 
 ## Decisions log
+- **2026-12-21, post-Phase 24:** the footer's and `/about`'s "Send feedback" now open a `/contact` form instead of a `mailto`. The form posts (JSON when hydrated, a native form post otherwise) to `app/api/contact/route.ts`, which checks a honeypot (`hp_field`) and the fields, applies a per-IP Upstash limit (5 per 10 minutes, fails open) and posts `{ name, email, message, source: "ai-quest", submittedAt }` to the n8n webhook with an `x-api-key` header. Server-only env vars `N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; they must also be set in Coolify (runtime). `NEXT_PUBLIC_FEEDBACK_EMAIL` and `FEEDBACK_EMAIL` were removed. `/contact` reads `searchParams`, so it is the one dynamic page; native-post redirects use `SITE_URL`, since behind the proxy `req.url` is the internal host. Not yet done: a real submission reaching the inbox, and a production build after the change.
 - **2026-12-21, Phase 24:** domain is `aiquest.zeeshanai.cloud`, chosen by the owner over the proposed `quest.zeeshanai.cloud`. Build pack is Railpack to match Pathfinder, not Nixpacks as the plan said.
 - **2026-12-21, Phase 24:** `data/facts.ts` was not re-fetched in the release check. Every entry carries `asOf: 2026-12`, and its sources were read 2–8 days before; the Known issues list says what was hard to confirm. Google's caching write charge starts 2027-01-12: re-check `FACTS.promptCaching` after that date.
 - **2026-12-21, Phase 24:** the plan's env list was extended with `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION` and `RAILPACK_INSTALL_CMD`. The two Umami variables were added once the owner had created the website.
@@ -2029,7 +2030,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - `GameShell`'s `onContinue` prop and its "Continue the lesson" button are now unused by lessons.
 
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
-- All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
+- All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. As of 2026-12-21 the owner states that an AI specialist has reviewed them line by line, and `/about` says so.
 - Provider facts were checked against the official docs through a summarising fetch. Still open:
   - No OpenAI page was found saying any model rejects `temperature` or `top_p`, so the lessons name only Anthropic and Google.
   - OpenAI's response-level `status` and `usage` fields were confirmed from guide examples, not the response schema.

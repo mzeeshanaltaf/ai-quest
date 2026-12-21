@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FEEDBACK_EMAIL, PATHFINDER_URL, SITE_NAME, TAGLINE } from "@/lib/seo";
+import { PATHFINDER_URL, SITE_NAME, TAGLINE } from "@/lib/seo";
 import Container from "./Container";
 import { LogoMark } from "./Logo";
 
@@ -30,11 +30,9 @@ export default function Footer() {
           <a href={PATHFINDER_URL} target="_blank" rel="noopener" className={linkClass}>
             Pathfinder AI ↗
           </a>
-          {FEEDBACK_EMAIL && (
-            <a href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${SITE_NAME} feedback`)}`} className={linkClass}>
-              Send feedback
-            </a>
-          )}
+          <Link href="/contact" className={linkClass}>
+            Send feedback
+          </Link>
         </nav>
       </Container>
     </footer>

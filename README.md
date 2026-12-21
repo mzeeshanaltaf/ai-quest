@@ -44,7 +44,12 @@ All are optional locally. Copy `.env.example` to `.env.local` to set them. `NEXT
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, share images, `sitemap.xml`, `robots.txt` | `http://localhost:3000` |
 | `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | Self-hosted [Umami](https://umami.is) script | No analytics |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID | No analytics |
-| `NEXT_PUBLIC_FEEDBACK_EMAIL` | The footer's "Send feedback" mail link | The link is hidden |
+| `N8N_WEBHOOK_URL` | The n8n webhook the feedback form (`/contact`) posts to; n8n sends the email | Sending fails with "not set up yet" |
+| `N8N_API_KEY` | Sent to that webhook as the `x-api-key` header | Same |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis for the form's per-IP limit (5 messages per 10 minutes) | No rate limit |
+| `UPSTASH_REDIS_REST_TOKEN` | Its token | No rate limit |
+
+The four feedback variables are read only on the server, so never prefix them with `NEXT_PUBLIC_`. The webhook receives JSON `{ name, email, message, source: "ai-quest", submittedAt }`.
 
 With Umami set up, each lesson rating is sent as a `lesson-feedback` event with `lessonId`, `rating` (`up` or `down`) and `reason` (`too-easy`, `too-hard`, `confusing`, `loved-game` or `none`). No personal data is sent.
 
@@ -55,7 +60,8 @@ The site runs on a Coolify VPS (the same one as Pathfinder) at https://aiquest.z
 - **Coolify app:** `ai-quest` in the project "AI Quest" (production). Public GitHub repo, branch `main`, Railpack build, port 3000, Let's Encrypt certificate through Coolify's Traefik proxy. The app's UUID is the `COOLIFY_APP_UUID` repo secret and is also shown in the app's URL in the Coolify dashboard.
 - **Auto-deploy:** every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which calls Coolify's deploy API with up to five retries. Coolify's own "Auto Deploy" is switched off, so this workflow is the only trigger. A build takes about four minutes. Run it by hand from the repo's Actions tab ("Run workflow") to redeploy without a commit.
 - **Repo secrets:** `COOLIFY_API_TOKEN` (a deploy-scoped Coolify token) and `COOLIFY_APP_UUID`. Never commit either.
-- **Build-time variables in Coolify:** `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FEEDBACK_EMAIL`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, plus `RAILPACK_NODE_VERSION=22` and `RAILPACK_INSTALL_CMD=npm install`. `NEXT_PUBLIC_*` values are baked into the pages, so changing one needs a new deploy.
+- **Runtime variables in Coolify:** `N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for the feedback form. `.env.local` is not deployed, so set them there.
+- **Build-time variables in Coolify:** `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL` and `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, plus `RAILPACK_NODE_VERSION=22` and `RAILPACK_INSTALL_CMD=npm install`. `NEXT_PUBLIC_*` values are baked into the pages, so changing one needs a new deploy.
 - **DNS:** an `A` record `aiquest` for `zeeshanai.cloud` pointing at the VPS (TTL 300), set in Hostinger DNS.
 - **Reading feedback:** in Umami, open the AI Quest website, then Events, then `lesson-feedback`, and break it down by `lessonId`, `rating` and `reason`. The share of `down` ratings per lesson shows which lessons to rework.
 
