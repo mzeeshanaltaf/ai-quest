@@ -6,7 +6,7 @@ export default defineConfig({
   test: {
     // Logic tests run in node; the store test opts into jsdom with a file comment.
     environment: "node",
-    include: ["**/*.test.ts"],
+    include: ["**/*.test.{ts,tsx}"],
     exclude: ["node_modules/**", ".next/**"],
   },
 });

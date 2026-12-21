@@ -11,7 +11,7 @@ export interface LessonContextValue {
   /** A check was answered, or a game finished: Continue can unlock. */
   resolve: (index: number) => void;
   /** Report a check's first try. Saved once per check, even across reloads. */
-  recordFirstTry: (index: number, correct: boolean) => void;
+  recordFirstTry: (index: number, correct: boolean, within?: number) => void;
   continueLesson: () => void;
 }
 

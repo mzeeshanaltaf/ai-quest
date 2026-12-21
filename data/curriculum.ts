@@ -1,7 +1,7 @@
 import { LEVELS, type LevelId, type TopicId, type TopicMeta } from "./types";
 
 /**
- * The AI Developer path in roadmap order. Names, summaries, durations, tools and subtopic
+ * The AI Developer path in roadmap order. Names, summaries, tools and subtopic
  * groups are copied from Pathfinder's `data/roadmap.ts`; don't reword them here.
  */
 export const TOPICS: readonly TopicMeta[] = [
@@ -12,7 +12,6 @@ export const TOPICS: readonly TopicMeta[] = [
     pathfinderPhaseId: "dev-llm-lighthouse",
     summary:
       "Learn what LLMs are and how they behave. Understand the basic Transformer architecture conceptually, and learn the APIs of major providers. Don't focus on memorizing SDKs: understand the concepts.",
-    duration: "1–2 weeks",
     tools: ["OpenAI API", "Anthropic API", "Google API"],
     groups: [
       { title: "How LLMs read", topics: ["what LLMs are", "tokens", "tokenization", "embeddings", "context window"] },
@@ -29,7 +28,6 @@ export const TOPICS: readonly TopicMeta[] = [
     islandName: "Prompt Workshop",
     pathfinderPhaseId: "dev-prompt-workshop",
     summary: "Learn to instruct models reliably and get structured, validated outputs, and learn what doesn't work.",
-    duration: "1–2 weeks",
     groups: [
       { title: "Instructing", topics: ["system instructions", "user prompts", "few-shot prompting", "context engineering"] },
       { title: "Structured outputs", topics: ["structured outputs", "JSON Schema", "Pydantic"] },
@@ -51,7 +49,6 @@ export const TOPICS: readonly TopicMeta[] = [
     pathfinderPhaseId: "dev-rag-library",
     summary:
       "This should be one of the developer's most important skills: find the right pieces of your own documents and give them to the LLM, so it answers from your data.",
-    duration: "2–8 weeks",
     tools: ["PostgreSQL + pgvector", "Qdrant", "Elasticsearch/OpenSearch"],
     groups: [
       { title: "Ingestion", topics: ["parsing & OCR", "chunking", "metadata", "embeddings"] },
@@ -77,7 +74,6 @@ export const TOPICS: readonly TopicMeta[] = [
     pathfinderPhaseId: "dev-agent-hq",
     summary:
       "Let LLMs take actions: call tools, loop, plan, remember and ask a human when it matters. Then learn the main agent frameworks and MCP.",
-    duration: "~1 month",
     groups: [
       { title: "Tools", topics: ["tool calling", "function calling"] },
       { title: "Reasoning", topics: ["agent loops", "ReAct", "planning"] },
@@ -100,7 +96,6 @@ export const TOPICS: readonly TopicMeta[] = [
     islandName: "App Factory",
     pathfinderPhaseId: "dev-app-factory",
     summary: "Turn AI features into a real product: fast, reliable, secure and ready for many users.",
-    duration: "~1 month",
     groups: [
       {
         title: "Speed & scale",

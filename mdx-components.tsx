@@ -4,6 +4,7 @@ import Animation from "@/components/anim/Animation";
 import Analogy from "@/components/lesson/Analogy";
 import Callout from "@/components/lesson/Callout";
 import Check from "@/components/lesson/Check";
+import CheckSet from "@/components/lesson/CheckSet";
 import Game from "@/components/lesson/Game";
 import KeyTerms from "@/components/lesson/KeyTerms";
 import Reveal from "@/components/lesson/Reveal";
@@ -15,6 +16,7 @@ const components: MDXComponents = {
   Animation,
   Callout,
   Check,
+  CheckSet,
   Game,
   KeyTerms,
   Reveal,

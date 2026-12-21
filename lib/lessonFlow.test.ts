@@ -71,4 +71,14 @@ describe("checkOrdinal", () => {
     expect(checkOrdinal(STEPS, 2)).toBe(0);
     expect(checkOrdinal(STEPS, 3)).toBe(1);
   });
+
+  it("counts every question of a merged check step", () => {
+    const merged: StepInfo[] = [
+      { kind: "explain", title: "a" },
+      { kind: "check", title: "b", checks: 3 },
+      { kind: "check", title: "c" },
+    ];
+    expect(checkOrdinal(merged, 1)).toBe(0);
+    expect(checkOrdinal(merged, 2)).toBe(3);
+  });
 });

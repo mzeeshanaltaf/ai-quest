@@ -8,6 +8,8 @@ export type StepKind = "explain" | "animation" | "game" | "check" | "recap";
 export interface StepInfo {
   kind: StepKind;
   title: string;
+  /** A check step that merged several questions (one at a time); absent means one. */
+  checks?: number;
 }
 
 export interface FlowState {
@@ -56,6 +58,6 @@ export function flowReducer(state: FlowState, action: FlowAction, steps: readonl
   }
 }
 
-/** A check step's position among the lesson's check steps, from 0. */
+/** A check step's first question's position among all the lesson's questions, from 0. */
 export const checkOrdinal = (steps: readonly StepInfo[], index: number) =>
-  steps.slice(0, index).filter((s) => s.kind === "check").length;
+  steps.slice(0, index).reduce((n, s) => n + (s.kind === "check" ? (s.checks ?? 1) : 0), 0);

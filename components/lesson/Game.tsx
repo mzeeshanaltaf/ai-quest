@@ -7,7 +7,7 @@ import { useLesson, useStep } from "./context";
 
 /** A lesson's game. Loaded only once its step is on screen. */
 export default function Game({ id }: { id: GameId }) {
-  const { flow, resolve, continueLesson } = useLesson();
+  const { resolve } = useLesson();
   const { index, revealed } = useStep();
   const game = GAMES[id];
   if (!game) throw new Error(`Unknown game "${id}"`);
@@ -18,8 +18,6 @@ export default function Game({ id }: { id: GameId }) {
       game={game}
       mode="lesson"
       onFinished={() => resolve(index)}
-      // Once the learner has moved on, Continue belongs to the step they are on, not to this game.
-      onContinue={flow.revealed === index ? continueLesson : undefined}
     />
   );
 }

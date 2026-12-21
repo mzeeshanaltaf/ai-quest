@@ -31,8 +31,6 @@ export interface TopicMeta {
   pathfinderPhaseId: string;
   /** Verbatim from Pathfinder's roadmap. */
   summary: string;
-  /** Pathfinder's suggested duration; some phases have none. */
-  duration?: string;
   groups: SubtopicGroup[];
   tools?: string[];
   icon: TopicIcon;

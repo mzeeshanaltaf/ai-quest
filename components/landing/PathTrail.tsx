@@ -16,10 +16,7 @@ function Stop({ topic, index }: { topic: TopicMeta; index: number }) {
       <TopicIconBadge icon={topic.icon} index={index} />
       <span className="min-w-0 flex-1 text-left">
         <span className="block text-lg leading-snug font-semibold">{topic.title}</span>
-        <span className="mt-0.5 block text-sm text-soft">
-          {topic.islandName}
-          {topic.duration && ` · ${topic.duration}`}
-        </span>
+        <span className="mt-0.5 block text-sm text-soft">{topic.islandName}</span>
         {/* With every topic open, a pill on every stop says nothing. */}
         {!ALL_LIVE && (
           <span className="mt-2 flex items-center gap-2">

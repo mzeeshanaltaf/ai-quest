@@ -70,7 +70,7 @@ export default async function TopicPage({ params }: PageProps<"/learn/[topic]">)
       </Link>
       <header className="mt-3">
         <h1 className="text-[clamp(34px,5vw,52px)] leading-[1.05] font-semibold tracking-tight">{topic.title}</h1>
-        <p className="mt-2 font-mono text-xs text-soft">{[topic.duration, topic.tools?.join(", ")].filter(Boolean).join(" · ")}</p>
+        {topic.tools && topic.tools.length > 0 && <p className="mt-2 font-mono text-xs text-soft">{topic.tools.join(", ")}</p>}
         <p className="mt-4 max-w-[68ch] text-lg leading-relaxed">{topic.summary}</p>
         <PathfinderLink islandName={topic.islandName} />
       </header>

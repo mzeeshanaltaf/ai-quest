@@ -55,9 +55,10 @@ export default function LessonPlayer({
   const last = steps.length - 1;
   const blocked = blockedBy(flow, steps);
 
+  /** Saves how far the learner got. `scroll` also brings the step into view (used when resuming). */
   const reach = useCallback(
-    (index: number) => {
-      scrollTo.current = index;
+    (index: number, scroll = false) => {
+      if (scroll) scrollTo.current = index;
       const { markStep, completeLesson } = useProgress.getState();
       markStep(lessonId, index);
       if (index === last) completeLesson(lessonId);
@@ -65,6 +66,7 @@ export default function LessonPlayer({
     [lessonId, last],
   );
 
+  /** Shows the next step in place, below the one just read. No scrolling: the page simply grows. */
   const continueLesson = useCallback(() => {
     if (!canContinue(flow, steps)) return;
     setBannerClosed(true);
@@ -75,19 +77,15 @@ export default function LessonPlayer({
   const skipGame = () => {
     setBannerClosed(true);
     dispatch({ type: "resolve", index: flow.revealed });
-    if (!isLastStep(flow, steps)) {
-      dispatch({ type: "continue" });
-      reach(flow.revealed + 1);
-    }
   };
 
   const resolve = useCallback((index: number) => dispatch({ type: "resolve", index }), []);
 
   const recordFirstTry = useCallback(
-    (index: number, correct: boolean) => {
+    (index: number, correct: boolean, within = 0) => {
       const { lessons, recordCheck } = useProgress.getState();
       // Checks are answered in order, so the saved total says which ones already counted.
-      if (checkOrdinal(steps, index) >= (lessons[lessonId]?.checksTotal ?? 0)) recordCheck(lessonId, correct);
+      if (checkOrdinal(steps, index) + within >= (lessons[lessonId]?.checksTotal ?? 0)) recordCheck(lessonId, correct);
     },
     [lessonId, steps],
   );
@@ -100,25 +98,43 @@ export default function LessonPlayer({
     section?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   }, [flow.revealed, reducedMotion]);
 
-  // Enter or Space continues when focus is on the page or a step, never on a control.
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      const target = e.target as HTMLElement;
-      if (target !== document.body && !target.hasAttribute("data-lesson-step")) return;
-      if (!canContinue(flow, steps)) return;
-      e.preventDefault();
-      continueLesson();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [flow, steps, continueLesson]);
-
   const offerResume =
     hydrated && !bannerClosed && flow.revealed === 0 && entry && (entry.completedAt || entry.stepReached > 0);
   const resumeAt = Math.min(last, entry?.stepReached ?? 0);
   const finished = isLastStep(flow, steps);
+
+  // The next step appears by itself once the end of the current one is on screen, so reading is
+  // just scrolling. A check or a game holds it back until it is answered or finished, then it waits
+  // a moment so the answer's explanation can be read.
+  const sentinel = useRef<HTMLDivElement>(null);
+  const afterGate = steps[flow.revealed]?.kind === "check" || steps[flow.revealed]?.kind === "game";
+  useEffect(() => {
+    if (!hydrated || offerResume || !canContinue(flow, steps)) return;
+    const el = sentinel.current;
+    if (!el) return;
+    const delay = afterGate ? 1100 : 300;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      timer ??= setTimeout(continueLesson, delay);
+    };
+    const disarm = () => {
+      clearTimeout(timer);
+      timer = undefined;
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      arm();
+      return disarm;
+    }
+    // Fires once when observing starts, so a step that ends above the fold continues at once.
+    const observer = new IntersectionObserver(([hit]) => (hit.isIntersecting ? arm() : disarm()), {
+      rootMargin: "0px 0px 80px 0px",
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      disarm();
+    };
+  }, [hydrated, offerResume, flow, steps, afterGate, continueLesson]);
 
   return (
     <LessonContext value={{ lessonId, steps, flow, resolve, recordFirstTry, continueLesson }}>
@@ -144,7 +160,7 @@ export default function LessonPlayer({
                   dispatch({ type: "showAll" });
                 } else {
                   dispatch({ type: "restore", to: resumeAt });
-                  reach(resumeAt);
+                  reach(resumeAt, true);
                 }
               }}
             >
@@ -161,25 +177,28 @@ export default function LessonPlayer({
       <div className="mt-2">{children}</div>
 
       {!finished ? (
-        <div className="flex flex-col items-start gap-2 border-t border-line py-6">
-          <div className="flex flex-wrap gap-3">
-            <Button size="lg" onClick={continueLesson} disabled={blocked !== null}>
-              Continue
-              <ChevronDown aria-hidden className="size-5" />
-            </Button>
-            {blocked === "game" && (
-              <Button size="lg" variant="secondary" onClick={skipGame}>
-                Skip for now
-              </Button>
-            )}
-          </div>
-          <p className="text-sm text-soft" aria-live="polite">
-            {blocked === "check"
-              ? "Answer the question to continue."
-              : blocked === "game"
-                ? "Finish the game to continue, or skip it for now."
-                : "Press Enter to continue."}
-          </p>
+        <div className="border-t border-line py-6">
+          {/* The next step opens by itself when this marker scrolls into view. */}
+          <div ref={sentinel} aria-hidden className="h-px" />
+          {blocked ? (
+            <div className="flex flex-col items-start gap-3">
+              <p className="text-sm text-soft" aria-live="polite">
+                {blocked === "check"
+                  ? "Answer the question to go on."
+                  : "Finish the game to go on, or skip it for now."}
+              </p>
+              {blocked === "game" && (
+                <Button size="lg" variant="secondary" onClick={skipGame}>
+                  Skip for now
+                </Button>
+              )}
+            </div>
+          ) : (
+            <p aria-hidden className="flex items-center gap-1.5 text-sm text-soft">
+              <ChevronDown className="size-4 motion-safe:animate-bounce" />
+              Keep scrolling: the next step opens by itself.
+            </p>
+          )}
         </div>
       ) : (
         <Card className="mt-2 border-brand-dark bg-brand-light/30 p-5 sm:p-7 motion-safe:animate-rise">

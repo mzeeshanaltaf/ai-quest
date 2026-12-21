@@ -48,10 +48,7 @@ export default function LearnPage() {
                 <div className="flex flex-wrap items-start gap-4">
                   <TopicIconBadge icon={topic.icon} index={i} />
                   <div className="min-w-0 flex-1 basis-52">
-                    <p className="font-mono text-xs text-soft">
-                      Topic {i + 1}
-                      {topic.duration && ` · ${topic.duration}`}
-                    </p>
+                    <p className="font-mono text-xs text-soft">Topic {i + 1}</p>
                     <h2 className="text-2xl leading-tight font-semibold tracking-tight">{topic.title}</h2>
                   </div>
                   {/* With every topic open, a pill on every card says nothing. */}

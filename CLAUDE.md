@@ -122,7 +122,7 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - Lesson files use these without importing: `Step`, `Check`, `Callout`, `Analogy`, `KeyTerms`, `Reveal`, `<Animation name="…" />`, `<Game id="…" />` (registered in `mdx-components.tsx`). Markdown links work too: internal ones go through `next/link`.
 - A `check` step holds exactly one `<Check>`; other steps hold none. `data/topics/topics.test.ts` enforces the lesson anatomy for every live topic (a new topic adds its level sizes to `SIZES`).
 - `LessonPlayer` reveals the steps one after another: Continue shows the next step and scrolls to it, and earlier steps stay readable.
-- A `check` step has to be answered correctly before Continue unlocks. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
+- There is no Continue button: the next step opens by itself (after a short pause) once the end of the current one scrolls into view, with no scrolling jump. A `check` step has to be answered correctly before the next step opens. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
 - A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
 - The lesson counts as complete when the last step is reached.
 - The "Lesson complete" card asks for feedback, sent as the Umami event `lesson-feedback { lessonId, rating: 'up' | 'down', reason }`, where `reason` is `too-easy`, `too-hard`, `confusing`, `loved-game` or `none`. One event per rating.
@@ -209,4 +209,5 @@ When porting, remove Pathfinder's `MiniGameProps`, `PhaseId` and track coupling,
 - Don't use shell heredocs to write files. Use the Write/Edit tools.
 - Vitest fails every test file ("failed to find the runner") when the working directory has a lowercase drive letter. Run `npm test` from `E:\…`.
 - Turbopack needs MDX remark/rehype plugins given by **string name** with serializable options in `next.config.ts`.
+- After editing `lib/mdx/remark-step-index.mjs`, the dev server keeps serving lessons compiled by the old plugin, even after a restart: Turbopack's dev cache is keyed on the lesson files, not the plugin. Stop the server, delete `.next`, and start it again. A production build is not affected.
 - Next.js 16 has breaking changes compared with older versions. When in doubt, check the bundled guides in `node_modules/next/dist/docs/` (see `AGENTS.md`, which arrives with the Phase 1 scaffold) rather than memory.
