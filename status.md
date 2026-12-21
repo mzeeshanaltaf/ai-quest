@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 24, [Deployment](docs/plan/phase-24-deploy.md). Every topic is built. Read the Phase 23 handoff notes, all of Known issues and the quality bar in the Phase 5 notes.
-**Last updated:** 2026-12-19 (Phase 23 done: AI Observability is complete, and with it the whole AI Developer path)
+**Next up:** Phase 24, [Deployment](docs/plan/phase-24-deploy.md). Every topic is built. Read the Phase 23 handoff notes, the "Lesson-flow polish session" notes after them, all of Known issues and the quality bar in the Phase 5 notes. Before deploying, check the new lesson flow in a real browser (see Known issues).
+**Last updated:** 2026-12-21 (a lesson-flow polish session after Phase 23: steps open on scroll, checks merged into one stepped section, topic durations removed; see "Lesson-flow polish session" in the handoff notes)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -1663,6 +1663,30 @@ Earlier engines it calls now also include `lib/agents/runtime.ts` for replay (`r
 - Phase 22's note of 1,422 tests was wrong: the suite had 1,311 at the start of this phase.
 - In a browser driver, a step's "Play it" label is also monospace: select a game's prompt by more than `.font-mono`.
 
+### Lesson-flow polish session (2026-12-21, after Phase 23, commit `2e1b4bb`)
+Not a numbered phase: three changes the owner asked for after using the lessons. Phase 24 is still next.
+
+**What changed**
+- **No Continue button.** `components/lesson/LessonPlayer.tsx` puts a 1px sentinel under the last revealed step. An `IntersectionObserver` (`rootMargin` 80px below) fires `continueLesson` after 300 ms once the sentinel is on screen; after a check or game step it waits 1,100 ms so the explanation can be read. It is paused while the resume banner shows and until `useHydrated()`. Without `IntersectionObserver` it continues after the delay. The page grows in place and never scrolls by itself, except "Resume at step N" (`reach(index, true)`). The Enter/Space handler, the Continue button and the game result's "Continue the lesson" button are gone (`components/lesson/Game.tsx` no longer passes `onContinue`; `GameShell` still accepts it, unused by lessons). While blocked, the bottom shows a hint and, for a game, "Skip for now" (which now only resolves the step; auto-advance does the rest).
+- **Checks merged into one section.** `lib/mdx/remark-step-index.mjs` (`mergeChecks`) turns each run of two or more consecutive `<Step kind="check">` into one step titled "Check your understanding" holding `<CheckSet>` around the original `<Check>` elements. Lesson MDX is untouched (still 2–3 check steps each, one `<Check>` per step). A lone check step is left alone. The exported `steps` entry for a merged step carries `checks: n`.
+- **`components/lesson/CheckSet.tsx`** (registered in `mdx-components.tsx`): "Question i of n", numbered tabs (locked until the one before is answered, ticks when answered, answered ones can be revisited), one question visible, all kept mounted (`hidden`, so state survives), "Next question" (`data-focus-next`) once the current one is solved. When all are solved it calls `resolve(stepIndex)` once; nothing happens when the step was restored from saved progress.
+- **`Check.tsx`** reads `CheckSlotContext` (`{ position, onSolved }`, exported from `Check.tsx`). In a set it reports `recordFirstTry(index, correct, position)` and calls the slot's `onSolved`; alone it behaves as before.
+- **Durations removed** from the data and the type (`TopicMeta.duration` is gone), the landing trail (`PathTrail`), `/learn` and the topic hub. The hub still shows a topic's tools.
+- `vitest.config.mts` now includes `**/*.test.{ts,tsx}`.
+
+**Contracts added or changed** (also in CLAUDE.md's lesson section)
+- `StepInfo.checks?: number` (`lib/lessonFlow.ts`): how many questions a check step holds; absent means one.
+- `checkOrdinal(steps, index)` is now the position of the step's first question among **all questions**, so it sums `checks ?? 1`. `LessonContext.recordFirstTry(index, correct, within = 0)` counts `checkOrdinal + within` against the saved `checksTotal`, so reloads still don't double count.
+- A lesson's step count is now lower by one or two (for example "What LLMs are" went from 10 to 8). `data/topics/topics.test.ts` still checks the **source** (kinds, one `<Check>` per source check step), so a lesson author keeps writing one check step per question.
+
+**Tests added:** `lib/mdx/remark-step-index.test.ts` (merging, a lone check, the exported `checks`), `components/lesson/CheckSet.test.tsx` (jsdom with `react-dom/client` and `act`; one question at a time, locked tabs, first tries by position, one `resolve`), and a `checkOrdinal` case in `lib/lessonFlow.test.ts`. 1,351 tests pass.
+
+**Gotchas**
+- **Stale dev cache.** After editing `lib/mdx/remark-step-index.mjs`, `next dev` kept serving the old compiled lessons even after a restart, and a fresh incognito window showed the old layout: Turbopack's persistent dev cache (`.next/dev/cache/turbopack`) is keyed on the lesson files, not on the plugin. A production build was right (8 steps, "Check your understanding"). Fix: stop the server, delete `.next`, start again. Recorded in CLAUDE.md's gotchas.
+- `next dev` refuses a second dev server in the same folder, and a build writes `.next`, so to build beside a running dev server I temporarily set `distDir` from an env var. It was reverted; `next build` also rewrote `tsconfig.json` (formatting and the extra `distDir` types include), so run `git checkout tsconfig.json` after any build with a different `distDir`.
+- jsdom has no `innerText`, which `Feedback` reads: the component test defines it on `HTMLElement.prototype`.
+- A check's tab for question i is open when i is solved, current, or i−1 is solved. The old "Continue" order rule (questions answered in order) is what keeps the first-try accounting correct, so don't let a future change open later tabs early.
+
 ## Decisions log
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
@@ -1942,8 +1966,19 @@ Earlier engines it calls now also include `lib/agents/runtime.ts` for replay (`r
 - 2026-12-19 · 23 · The last topic's "Topic complete" card says the AI Developer path is complete only when all seven topics are; otherwise it says this was the last topic and lists what is left. `/learn` shows a "Path complete" card when everything is done (`components/learn/PathComplete.tsx`) · the plan's wording would be untrue for a learner who finished only this topic.
 - 2026-12-19 · 23 · The deployment phase is numbered 24 and its plan renamed to `phase-24-deploy.md`, with its links updated in CLAUDE.md, this file, the overview and the Phase 5 plan; the Phase 23 plan still names the old file · the Phase 23 plan asks for it.
 - 2026-12-19 · 23 · The Collector model gained a `rename` step (`CollectorConfig.rename`), and `FACTS.otel.collector` the `transform` processor, which lesson I8's list now shows instead of `attributes` · the attributes processor's README says it is superseded.
+- 2026-12-21 · polish · The lesson player has no Continue button: the next step opens by itself when the end of the current one scrolls into view (300 ms; 1,100 ms after a check or game), with no automatic scrolling · too many button presses per lesson. This changes CLAUDE.md's "Continue" wording (updated). Checks and games still hold the next step back; "Skip for now" stays for games; Enter/Space no longer does anything.
+- 2026-12-21 · polish · Consecutive check steps are merged at build time into one "Check your understanding" step with a stepped `CheckSet`; lesson MDX is not rewritten, and the lesson anatomy test keeps checking the source · the questions are visible up front and nothing scrolls endlessly. "A check step holds exactly one `<Check>`" now holds for the source files only; a compiled merged step holds several, and `StepInfo.checks` says how many.
+- 2026-12-21 · polish · `TopicMeta.duration` and the duration shown on the landing trail, `/learn` and the topic hub were removed, though Pathfinder's roadmap has them · the owner found them noise. The curriculum file's header no longer lists durations among the things copied from Pathfinder.
 
 ## Known issues
+**Lesson flow (2026-12-21), not yet checked in a real browser**
+- Auto-advance (sentinel + `IntersectionObserver`) and `CheckSet` were checked only by unit and jsdom tests and by the server HTML of a production build. Nobody has scrolled a lesson on a phone, with a screen reader, with keyboard only, or with reduced motion. Do this before deploying: does a short step open the next one too eagerly, does the 1.1 s wait feel right after a check, does focus land well after "Next question".
+- The owner's dev server still showed the old layout after a restart (stale Turbopack cache, see the gotcha above). Deleting `.next` was suggested but not confirmed to have worked on their machine.
+- A lesson saved partway under the old step numbering resumes a step or two off (clamped to the last step). Completed lessons are unaffected.
+- The "Step X of N" bar now counts a merged check section as one step.
+- Lighthouse, axe and the 44px checks from earlier phases were not re-run for the new check tabs (44px circles) or the "Keep scrolling" cue.
+- `GameShell`'s `onContinue` prop and its "Continue the lesson" button are now unused by lessons.
+
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
 - All lesson text, game scenarios, feedback and review questions were written by Claude and checked by Claude against the curriculum. No person with AI expertise has reviewed them.
 - Provider facts were checked against the official docs through a summarising fetch. Still open:
