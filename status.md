@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** finish Phase 24, [Deployment](docs/plan/phase-24-deploy.md). The site is **live at https://aiquest.zeeshanai.cloud**. The push to `main` triggered a green Action. Umami's variables are set in Coolify and `/about` is built; both go live with the next push. Then confirm in Umami that page views and `lesson-feedback` arrive (see "Phase 24" in the handoff notes).
-**Last updated:** 2026-12-21 (Phase 24: deployed to Coolify, DNS and certificate in place; Umami and the first Action run still open)
+**Next up:** no numbered phase is left. All 24 phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Pick from the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-21 (Phase 24 done with carry-overs: live with Umami and `/about`; the deploy Action has run green on every push)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -31,7 +31,7 @@
 | 21 | [AI Observability: setup & Beginner](docs/plan/phase-21-ai-observability-beginner.md) | ✅ Done | 2026-12-19 |
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ✅ Done | 2026-12-19 |
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ✅ Done | 2026-12-19 |
-| 24 | [Deployment](docs/plan/phase-24-deploy.md) | 🟨 In progress | 2026-12-21 |
+| 24 | [Deployment](docs/plan/phase-24-deploy.md) | ⚠️ Done with carry-overs | 2026-12-21 |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
 
@@ -294,7 +294,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] `/about` page (`app/about/page.tsx`), linked from the footer, in the sitemap, 100 in all four Lighthouse categories, no axe violations at 375 and 1280px
 - [x] The first push to `main` (commit `1653c9b`) triggered a green GitHub Action ("Attempt 1 -> HTTP 200", 12 s) and queued the Coolify deploy
 - [x] README (Deployment section) and CLAUDE.md updated
-- [ ] Acceptance criteria that need Umami and the Action run, on the live site
+- [x] Second push (`9653d8e`): Action green, build live after about 7 minutes; the live HTML has the Umami script, `/about` is in the sitemap (140 URLs), and a page view from the live site reaches Umami (`POST /api/send` returned 200, no console messages). Lighthouse 100 in all four categories on `/about` and on `tokens`.
+- [x] Release-end verification: lint, typecheck, 1,351 tests and build pass; all 140 sitemap URLs return 200 on the live domain; canonicals and share-image URLs use the live domain
+- [ ] Carry-over: a `lesson-feedback` event arriving in Umami (deliberately not sent, to keep real data clean), and the share images in a real social-preview tool
 
 ## Handoff notes
 <!-- One subsection per phase, newest last. Record: what exists and where, contracts and props added,
@@ -1696,20 +1698,21 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **What exists**
 - **Live site:** https://aiquest.zeeshanai.cloud (all routes over HTTPS, `http` redirects with 307, certificate by Let's Encrypt, valid until 2027-03-21 and renewed by Coolify's Traefik).
 - **Coolify:** project "AI Quest" (`uxdgl311nhfvfiiqng9asin6`), app `ai-quest`, UUID `cz3a9eprjku90kr4kquzeuc2` (also the `COOLIFY_APP_UUID` repo secret). Railpack, port 3000, repo `mzeeshanaltaf/ai-quest` branch `main`, server `localhost` (`j1234smx72kcb6aeovlaa9f7`). Coolify's own "Auto Deploy" is off.
-- **Env vars in Coolify** (all build time and runtime): `NEXT_PUBLIC_SITE_URL=https://aiquest.zeeshanai.cloud`, `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION=22`, `RAILPACK_INSTALL_CMD=npm install` (the same as Pathfinder). The two Umami variables are **not set yet**.
+- **Env vars in Coolify** (all build time and runtime): `NEXT_PUBLIC_SITE_URL=https://aiquest.zeeshanai.cloud`, `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION=22`, `RAILPACK_INSTALL_CMD=npm install` (the same as Pathfinder), and `NEXT_PUBLIC_UMAMI_SCRIPT_URL` (`https://analytics.zeeshanai.cloud/script.js`) and `NEXT_PUBLIC_UMAMI_WEBSITE_ID` (AI Quest's own Umami website, not Pathfinder's). The Umami values were first written by the owner in `.env.local`.
 - **DNS:** one `A` record added in Hostinger DNS: `aiquest` → `76.13.7.106`, TTL 300. Nothing else changed. To roll back, delete that record.
 - **Auto-deploy:** `.github/workflows/deploy.yml` (a copy of Pathfinder's: POST to Coolify's deploy API, 5 tries), repo secrets `COOLIFY_API_TOKEN` (the deploy-scoped token) and `COOLIFY_APP_UUID`. No repo webhooks exist.
+- **`/about` page** (`app/about/page.tsx`, added at the owner's request after the first deploy): what the site is, the five lesson parts, the topics and levels (counts come from `data/curriculum.ts`), what is saved and where, the Umami note, an accuracy note and feedback/source links. It is a server component built from the UI primitives, linked from the footer, in `app/sitemap.ts` and in CLAUDE.md's routes table. It says the content was written with Claude and has not been reviewed line by line by an AI specialist, which matches the Known issues list; the owner may want to reword that. The author line links to `https://zeeshanai.cloud`, the code link to the GitHub repo.
 - `CONTENT_UPDATED` is 2026-12-21; README has a Deployment section; CLAUDE.md's hosting line says the domain is confirmed.
-- First build on the server took about 3.5 minutes (Next build 201 s).
+- Two pushes so far (`1653c9b`, `9653d8e`): both ran the "Deploy to Coolify" Action green (12–13 s, HTTP 200 on the first attempt). A build then takes about 3.5–7 minutes before it is live. A 401 from the workflow means the token scope, a 404 the UUID.
 
-**Open at the end of the session**
-1. ~~The Phase 24 commit was not pushed.~~ Done: the session's permission check blocked the commit twice, then the owner approved it and `1653c9b` was pushed. The "Deploy to Coolify" run was green. (A 401 from that workflow means the token scope, a 404 the UUID.) This status edit about it is a later, small commit.
-2. **Umami.** The owner created the website and put the two values in `.env.local`; the session copied them to Coolify as build-time variables (the ID is not Pathfinder's). They are baked in at build, so the live site records nothing until the deploy that follows the `/about` push finishes. Then check in Umami that a page view and a `lesson-feedback` event arrive, including the one sent when leaving a lesson. Only a stubbed `window.umami` has been tested so far; a local production build with these values did put `https://analytics.zeeshanai.cloud/script.js` in the page.
-3. **`/about` page** (added after the first deploy, at the owner's request): what the site is, the five lesson parts, the topics and levels (counts come from `data/curriculum.ts`), what is saved and where, the Umami note, an accuracy note and feedback/source links. It says the content was written with Claude and has not been reviewed line by line by an AI specialist, which matches the Known issues list; the owner may want to reword that. The author line links to `https://zeeshanai.cloud` and the code link to the GitHub repo.
-4. Social-preview check of the share images with a real tool (the images return 200 and are built from the live domain).
+**Carry-overs** (why this phase is ⚠️)
+1. **`lesson-feedback` in Umami is unverified.** A page view from the live site reaches Umami (`POST /api/send` returned 200), but no thumbs-up or thumbs-down was sent, to keep real data clean. Rate one lesson on the live site, then look under Events in Umami; also check the event sent when leaving a lesson. Only a stubbed `window.umami` was tested before.
+2. **Share images in a real social-preview tool.** They return 200 and their URLs are on the live domain, but no preview tool was run.
+3. Lesson flow on real phones, with a screen reader, keyboard-only and in Safari and Firefox (see Known issues).
 
 **Verification done** (production build locally, then the live site; Chrome through `playwright-core`, `lighthouse` from the session scratchpad; scripts not committed)
-- lint, typecheck, 1,351 tests, build pass (257 pages) before deploying.
+- lint, typecheck, 1,351 tests and build pass (258 pages with `/about`), at the start and again at the end of the session. All 140 sitemap URLs return 200 on the live domain; a lesson's `og:image` and canonical use `https://aiquest.zeeshanai.cloud`; the root and per-topic share images, `robots.txt` and the manifest return 200.
+- `/about`: axe 0 violations, no overflow, no console messages at 375 and 1280px, Lighthouse 100 in all four categories (locally and live). A live page view reaches Umami.
 - **Lesson flow, in Chrome at 375px with touch and reduced motion** (locally and on the live site): "Tokens" opens its steps as the page scrolls (a short step opens the next within about 0.5 s), the game blocks and "Skip for now" opens the next step, the check section holds three tabs, "Next question" moves on, and the lesson ends on "Lesson complete" at step 8 of 8. No console messages or hydration warnings. Not checked: real phones, a screen reader, keyboard-only through the new flow, Safari, Firefox.
 - **Lighthouse (desktop-less default, mobile profile), 100 in all four categories** on `/`, `/learn`, a lesson from each of the seven topics (locally, plus `tokens`, `prompt-versioning`, `chunking`, `tool-calling`, `api-design`, `test-datasets`, `full-visibility` on the live site) and `/learn/rag/arcade`. `/progress` is 89 performance (a local run) and 66 SEO on purpose: it is `noindex`.
 - Live checks: `robots.txt` and `sitemap.xml` (139 URLs) and the canonical use `https://aiquest.zeeshanai.cloud`; `/opengraph-image` and a topic's share image return 200; an unknown topic returns 404; Pathfinder, Coolify and Umami still answered 200/302 after the proxy restart.
@@ -1720,6 +1723,9 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - Traefik tried the certificate when the app was created, before the DNS record existed, and backed off (`NXDOMAIN`). `docker restart coolify-proxy` fixed it (about 40 s, every app on the box blips). Next time add the DNS record **before** the first deploy to avoid the restart.
 - This Coolify's build pack is `railpack` (not `nixpacks`), and its env API fields are `is_buildtime` / `is_runtime`.
 - The root API token in `.env.local` expires 30 days after issue (about 2027-01-20); it was only needed for provisioning.
+- `NEXT_PUBLIC_*` values are baked in at build: setting the Umami variables in Coolify changed nothing on the live site until the next deploy finished.
+- In this session the permission check blocked `git commit` and `git push` until the owner approved the exact command, so a deploy push may need that approval in a later session too.
+- A Coolify API client for sessions to reuse is easy to write: a few lines of Python reading `COOLIFY_API_TOKEN_ROOT` from `.env.local` and sending a bearer token to `https://coolify.zeeshanai.cloud/api/v1`. `GET /deployments/<uuid>` returns the deployment's own `status` at the top level; `GET /applications/<uuid>/deployments` has a different shape, so poll the site instead.
 
 **Follow-ups**
 - Refine the feedback questions once Umami has data.
@@ -1729,7 +1735,8 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 ## Decisions log
 - **2026-12-21, Phase 24:** domain is `aiquest.zeeshanai.cloud`, chosen by the owner over the proposed `quest.zeeshanai.cloud`. Build pack is Railpack to match Pathfinder, not Nixpacks as the plan said.
 - **2026-12-21, Phase 24:** `data/facts.ts` was not re-fetched in the release check. Every entry carries `asOf: 2026-12`, and its sources were read 2–8 days before; the Known issues list says what was hard to confirm. Google's caching write charge starts 2027-01-12: re-check `FACTS.promptCaching` after that date.
-- **2026-12-21, Phase 24:** the plan's env list was extended with `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION` and `RAILPACK_INSTALL_CMD`. The Umami variables wait for the website ID.
+- **2026-12-21, Phase 24:** the plan's env list was extended with `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION` and `RAILPACK_INSTALL_CMD`. The two Umami variables were added once the owner had created the website.
+- **2026-12-21, Phase 24:** an `/about` page was added, which the plan didn't list, at the owner's request. It adds a route to CLAUDE.md's table.
 <!-- Date · phase · decision · why. Any deviation from a plan file or a CLAUDE.md contract goes here. -->
 - 2026-12-12 · planning · Animations are built in code (SVG + motion), not GIF files · sharper, smaller, on-theme, and they support reduced motion.
 - 2026-12-12 · planning · Routes are generic by `[topic]` · future topics then need only data and content, not new routes.
@@ -2013,12 +2020,12 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - 2026-12-21 · polish · `TopicMeta.duration` and the duration shown on the landing trail, `/learn` and the topic hub were removed, though Pathfinder's roadmap has them · the owner found them noise. The curriculum file's header no longer lists durations among the things copied from Pathfinder.
 
 ## Known issues
-**Lesson flow (2026-12-21), not yet checked in a real browser**
-- Auto-advance (sentinel + `IntersectionObserver`) and `CheckSet` were checked only by unit and jsdom tests and by the server HTML of a production build. Nobody has scrolled a lesson on a phone, with a screen reader, with keyboard only, or with reduced motion. Do this before deploying: does a short step open the next one too eagerly, does the 1.1 s wait feel right after a check, does focus land well after "Next question".
+**Lesson flow (2026-12-21), partly checked in a real browser**
+- Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
 - The owner's dev server still showed the old layout after a restart (stale Turbopack cache, see the gotcha above). Deleting `.next` was suggested but not confirmed to have worked on their machine.
 - A lesson saved partway under the old step numbering resumes a step or two off (clamped to the last step). Completed lessons are unaffected.
 - The "Step X of N" bar now counts a merged check section as one step.
-- Lighthouse, axe and the 44px checks from earlier phases were not re-run for the new check tabs (44px circles) or the "Keep scrolling" cue.
+- Lighthouse now scores 100 on lessons of every topic with the new flow (Phase 24). axe and the 44px checks were not re-run for the new check tabs (44px circles) or the "Keep scrolling" cue.
 - `GameShell`'s `onContinue` prop and its "Continue the lesson" button are now unused by lessons.
 
 **For a human expert to review** (from the Phase 5 accuracy pass, 2026-12-13)
