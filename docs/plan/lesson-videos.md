@@ -47,6 +47,8 @@ Run explainroo from its own folder: `node bin/explainroo.js <command> videos/<to
 - Long rows of chips running into the number beside them. Check the widest row first.
 - Text drawn with `s.draw` is invisible to `check`. Look at stills for overflow.
 - `s.box` puts an icon above its label, so a button with an icon needs more height.
+- **"API" is written `{API|eigh P eye}`** in `script.md`, which the owner chose by ear from audio samples. `A P I` is read as "uh P I", and `A, P, I` loses the last letter. For other acronyms, avoid a bare "A" or "I": spell those letters "eigh" and "eye". When a pronunciation is in doubt, voice a few spellings in a throwaway project and let the owner pick from the audio before rendering; the speech check does not catch this.
+- `verify` warned about a true peak above 0 dBFS although the mix was fine: the AAC encoder overshot. Don't change the scenes or render again. Encode `build/mix-norm.wav` with `-c:a aac -b:a 256k` and put it in the MP4 with `-c copy` (keep the chapters with `-map_chapters 0`), then run `verify`.
 
 ## Hand-over and review
 1. Give the owner a table: video, length, full path to the MP4, `verify` result, and anything not checked.

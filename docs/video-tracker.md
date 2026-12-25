@@ -18,12 +18,12 @@ The YouTube column stays empty until the owner decides to publish.
 ## LLM Fundamentals, Intermediate (Phase 27)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Inference | `llm-fundamentals/inference` | To do |  |  |
-| Embeddings | `llm-fundamentals/embeddings` | To do |  |  |
-| Temperature | `llm-fundamentals/temperature` | To do |  |  |
-| Top-p | `llm-fundamentals/top-p` | To do |  |  |
-| Model limitations | `llm-fundamentals/model-limitations` | To do |  |  |
-| Talking to LLM APIs | `llm-fundamentals/llm-apis` | To do |  |  |
+| Inference | `llm-fundamentals/inference` | Made | 3:03 |  |
+| Embeddings | `llm-fundamentals/embeddings` | Made | 3:00 |  |
+| Temperature | `llm-fundamentals/temperature` | Made | 3:01 |  |
+| Top-p | `llm-fundamentals/top-p` | Made | 3:05 |  |
+| Model limitations | `llm-fundamentals/model-limitations` | Made | 2:55 |  |
+| Talking to LLM APIs | `llm-fundamentals/llm-apis` | Made | 3:03 |  |
 
 ## LLM Fundamentals, Advanced (Phase 28)
 | Lesson | Folder | Status | Length | YouTube link |

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 27, [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md): run `/start-phase 27`. Phase 29 (Prompt Engineering, Beginner) may run alongside it, with the rules in the guide. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-25 (Phase 26 done: four LLM Fundamentals Beginner videos)
+**Next up:** Phase 28, [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md): run `/start-phase 28`. Phase 29 (Prompt Engineering, Beginner) may run alongside it, with the rules in the guide. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-25 (Phase 27 done: six LLM Fundamentals Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -34,7 +34,7 @@
 | 24 | [Deployment](docs/plan/phase-24-deploy.md) | ⚠️ Done with carry-overs | 2026-12-21 |
 | 25 | [Lesson videos: setup](docs/plan/phase-25-lesson-videos-setup.md) | ✅ Done | 2026-12-25 |
 | 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ✅ Done | 2026-12-25 |
-| 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ⬜ Not started | |
+| 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ✅ Done | 2026-12-25 |
 | 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ⬜ Not started | |
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ⬜ Not started | |
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ⬜ Not started | |
@@ -331,9 +331,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 27: Videos: LLM Fundamentals, Intermediate
-- [ ] Videos made: Inference, Embeddings, Temperature, Top-p, Model limitations, Talking to LLM APIs
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Inference, Embeddings, Temperature, Top-p, Model limitations, Talking to LLM APIs
+- [x] Batch reviewed by the owner and notes fixed (one note: how "API" is pronounced)
+- [x] Tracker updated
 
 ### Phase 28: Videos: LLM Fundamentals, Advanced
 - [ ] Videos made: Inside the Transformer, Open models, Multimodal models, Model selection
@@ -1941,7 +1941,40 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Not checked by Claude:** motion and sound, which only the owner has watched and heard.
 
+### Phase 27 (2026-12-25)
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `inference` | 3:03 | Weights that move, then lock; the prompt read at once, the answer one token at a time; a race of two requests on one time scale |
+| `embeddings` | 3:00 | Words drift into neighbourhoods on a map, then "kitten" lands and finds its neighbours |
+| `temperature` | 3:01 | A dial beside next-word bars that move with it, and ten words drawn at 0.2 and at 2 |
+| `top-p` | 3:05 | The same bars with a running total up to p; the rest is struck out |
+| `model-limitations` | 2:55 | Four numbered limits, each with its fix |
+| `llm-apis` | 3:03 | A request filled in field by field, the reply and its receipt |
+
+**Owner's review:** one note, on how "API" is pronounced. The owner chose a spelling from audio samples, and `llm-apis` and `inference` were rendered again with it. No other notes.
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README): `dial.js` (`dial`, `keyed`), `dist.js` (`dist`, `softmax`, `nucleus`), `map.js` (`wordMap`), `apicard.js` (`apiCard`). Phase 32's embedding and similarity videos can use `wordMap`; the structured-output videos (Phase 30) can use `apiCard`.
+
+**Gotchas**
+- **"API" is `{API|eigh P eye}` in `script.md`.** `A P I` is read as "uh P I", and `A, P, I` loses the last letter. `A, P, I` is what explainroo's own guide suggests, and it is wrong for this voice.
+- The speech check can pass a word the owner hears as wrong. For a doubtful word, voice a few spellings in a throwaway project and let the owner pick from the audio **before** rendering.
+- `verify` may warn about a true peak above 0 dBFS. That is the AAC encoder, not the mix. The fix takes seconds and is in the guide.
+- In `s.draw`, `ctx.restore()` also puts the fill colour back. The dial's number was white on white until a still showed it.
+- The computed numbers came from a throwaway test in `lib/`, deleted afterwards. Run vitest from `E:\`: from `e:\` every file fails.
+
+**How long it takes:** voice for six videos under 3 minutes at four at a time, 69 scene sheets 11 s, a render about 40 s each, one at a time.
+
+**Verification done:** `check` has 0 errors on all six; `verify` passes on the final files with no warnings (-14 LUFS, 98 to 100% of the narration understood); frames of every scene and of the final MP4s were looked at; the five Beginner videos are unchanged. lint, typecheck, 1,351 tests and build pass; no app code changed.
+
+**Not checked by Claude:** motion and sound, which only the owner can judge.
+
+**Left over:** `C:\Users\Zeeshan\.explainroo\videos\_api-samples\` holds the pronunciation samples and can be deleted.
+
 ## Decisions log
+- **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
+- **2026-12-25, Phase 27:** the kit got four pieces: `dial`, `dist` (next-word chances computed live with the same softmax and nucleus cut as `lib/sampling.ts`), `map` and `apicard`. Temperature and Top-p use `dist` instead of `oddsBars`, because their bars have to move with the dial. Two changes from the plan's visuals: the Inference video shows its timer in the race scene and not beside the token drip, and no video names the models that refuse temperature or top-p, because that changes; they say "check the docs". The LLM APIs video does show the three providers' field names, dated December 2026, because the lesson depends on them.
 - **2026-12-25, Phase 26:** the kit got four pieces (`odds`, `window`, `scan`, `budget`), a `slots` option on `cardRow` (dashed empty places, so a scene does not open blank), and `threads.mjs`, which limits the threads of each `voice` process so four can run at once. Without it, four parallel `voice` runs were about 20 times slower. The Context window video leaves out the real window sizes from `data/facts.ts` because they change.
 - **2026-12-25, Phase 25:** the video kit has a few things the plan did not list: `verdict` (tick or cross), the text helpers `fitSize`, `textWidth`, `wrapText` and `later`, and optional `--title` and `--game` flags for `new-video.mjs`. Text that cannot shrink to fit 32 px stops with an error, because `check` does not see text that overflows its card; the first stills had two such cases that `check` had passed.
 - **2026-12-25, lesson videos planning:** new work continues as Phases 25 to 46 (videos for every lesson) and 47 (publishing them, on hold until the owner decides). The video phases share one guide, `docs/plan/lesson-videos.md`, instead of repeating the workflow in 21 files.
@@ -2235,6 +2268,8 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 ## Known issues
 **Lesson videos (2026-12-25)**
 - The video kit and all video projects are only on the owner's computer, with no backup.
+- The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
+- The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
