@@ -9,11 +9,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## LLM Fundamentals, Beginner (Phase 26)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| What LLMs are | `llm-fundamentals/what-llms-are` | To do |  |  |
+| What LLMs are | `llm-fundamentals/what-llms-are` | Made | 3:09 |  |
 | Tokens | `llm-fundamentals/tokens` | Made | 3:42 |  |
-| Tokenization | `llm-fundamentals/tokenization` | To do |  |  |
-| Context window | `llm-fundamentals/context-window` | To do |  |  |
-| Hallucination | `llm-fundamentals/hallucination` | To do |  |  |
+| Tokenization | `llm-fundamentals/tokenization` | Made | 3:14 |  |
+| Context window | `llm-fundamentals/context-window` | Made | 2:53 |  |
+| Hallucination | `llm-fundamentals/hallucination` | Made | 3:10 |  |
 
 ## LLM Fundamentals, Intermediate (Phase 27)
 | Lesson | Folder | Status | Length | YouTube link |

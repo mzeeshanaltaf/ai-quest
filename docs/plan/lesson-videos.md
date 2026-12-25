@@ -33,7 +33,7 @@ Video projects are outside this repo and have no backup, because explainroo's gi
 1. **Read** the lesson's MDX, its curriculum section and any facts it uses.
 2. **Get the numbers.** For anything in `lib/` or `data/`, write a throwaway test file (vitest resolves the `@/` imports), print the values, then delete the file. Tokenizer splits can be checked with `gpt-tokenizer/encoding/o200k_base` in plain Node. Save the values in `facts.md` in the video project.
 3. **Create the project:** `node C:/Users/Zeeshan/.explainroo/videos/_ai-quest/new-video.mjs <topic> <lesson-slug>`.
-4. **Write `script.md`:** about 400 to 600 words, with a `[#marker]` wherever a picture changes, and 4 to 6 chapters. Then run `voice`, and fix words the speech check couldn't confirm.
+4. **Write `script.md`:** about 400 to 600 words, with a `[#marker]` wherever a picture changes, and 4 to 6 chapters. Then run `voice`, and fix words the speech check couldn't confirm. To voice several videos at once, use `threads.mjs` as the kit's README shows; plain parallel runs are far slower.
 5. **Write `scenes.js`** with the kit, then run `check`. Fix every error and warning, unless it is a speech check that only heard a number written differently.
 6. **Look at the frames:** a `sheet --scene <id>` for every scene, and full-size stills of the busy moments. Up to four scene sheets can run at once.
 7. **Render** the final video, one at a time because it uses every processor core. Then run `verify`.

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 26, [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md): run `/start-phase 26`. It runs on its own, as the first real test of the video workflow. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-25 (Phase 25 done: the shared video kit and `new-video.mjs`)
+**Next up:** Phase 27, [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md): run `/start-phase 27`. Phase 29 (Prompt Engineering, Beginner) may run alongside it, with the rules in the guide. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-25 (Phase 26 done: four LLM Fundamentals Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -33,7 +33,7 @@
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ✅ Done | 2026-12-19 |
 | 24 | [Deployment](docs/plan/phase-24-deploy.md) | ⚠️ Done with carry-overs | 2026-12-21 |
 | 25 | [Lesson videos: setup](docs/plan/phase-25-lesson-videos-setup.md) | ✅ Done | 2026-12-25 |
-| 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ⬜ Not started | |
+| 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ✅ Done | 2026-12-25 |
 | 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ⬜ Not started | |
 | 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ⬜ Not started | |
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ⬜ Not started | |
@@ -326,9 +326,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Acceptance criteria verified; pilot unchanged
 
 ### Phase 26: Videos: LLM Fundamentals, Beginner
-- [ ] Videos made: What LLMs are, Tokenization, Context window, Hallucination
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: What LLMs are, Tokenization, Context window, Hallucination
+- [x] Batch reviewed by the owner and approved without notes
+- [x] Tracker updated
 
 ### Phase 27: Videos: LLM Fundamentals, Intermediate
 - [ ] Videos made: Inference, Embeddings, Temperature, Top-p, Model limitations, Talking to LLM APIs
@@ -1907,7 +1907,42 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Not checked:** no MP4 was rendered with the new kit, so `render`, `verify` and the sounds the pieces make are first tried in Phase 26. Nobody has watched the motion; it was judged from still frames.
 
+### Phase 26 (2026-12-25)
+**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `what-llms-are` | 3:09 | Read, score, pick, add, with bars; then a paragraph of 52 guesses |
+| `tokenization` | 3:14 | Four words glued together over six rounds while the vocabulary fills |
+| `context-window` | 2:53 | A chat scrolling out of a window for four messages; a token budget bar |
+| `hallucination` | 3:10 | A fact check sweeping over an answer about the Eiffel Tower |
+
+**Added to the kit** (`_ai-quest/`, options in its README)
+- Pieces: `odds.js` (`oddsBars`), `window.js` (`chatWindow`), `scan.js` (`factScan`), `budget.js` (`budgetBar`). Temperature and Top-p (Phase 27) can use `oddsBars`.
+- `cardRow` has `slots: true`: dashed empty places until each card arrives.
+- `threads.mjs`: limits the threads of a `voice` run, so four can run at once.
+
+**How a batch goes quickly**
+1. Create all the projects, then **read or delete the starter `script.md`, `scenes.js` and `facts.md` before writing them**: the Write tool refuses files it has not read. The first voice run here voiced the starter text because of this.
+2. `voice` needs a `scenes.js` to exist, even an empty `export default {};`.
+3. Voice four projects at once with `threads.mjs` (command in the kit's README): about 100 s for 12 minutes of speech. Without it, four at once took over 4 minutes for 4 minutes of speech.
+4. `check` on all projects at once takes seconds, and 51 scene sheets took 9 s at four at a time.
+5. A final render takes about 40 s per video. Keep renders one at a time; the four `verify` runs can go together.
+
+**Gotchas**
+- `s.mark('name')` has no `#`; `at: '#name'` and `later(s, '#name', 0.5)` do.
+- The speech check mishears single letters in a row ("L and O"). "The letter L and the letter O" works. Words that sound alike (write/right, four/for) stay as warnings and are fine.
+- A scene whose first card waits for a cue opens blank for 2 to 4 seconds. Use `slots`, or show the question first.
+- When the opening shows an example that a later scene examines, use the same wording in both.
+- Mark a chapter only where it lasts 10 seconds or more; the hook is often too short on its own, so let it run into the next scene.
+- `grep -P` and `<( )` with ffmpeg don't work in this Git Bash: use `sed` and a real list file.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes (-14 LUFS, 99 to 100% of the narration understood); frames of every scene and of the final MP4s were looked at. The pilot's files are unchanged. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion and sound, which only the owner has watched and heard.
+
 ## Decisions log
+- **2026-12-25, Phase 26:** the kit got four pieces (`odds`, `window`, `scan`, `budget`), a `slots` option on `cardRow` (dashed empty places, so a scene does not open blank), and `threads.mjs`, which limits the threads of each `voice` process so four can run at once. Without it, four parallel `voice` runs were about 20 times slower. The Context window video leaves out the real window sizes from `data/facts.ts` because they change.
 - **2026-12-25, Phase 25:** the video kit has a few things the plan did not list: `verdict` (tick or cross), the text helpers `fitSize`, `textWidth`, `wrapText` and `later`, and optional `--title` and `--game` flags for `new-video.mjs`. Text that cannot shrink to fit 32 px stops with an error, because `check` does not see text that overflows its card; the first stills had two such cases that `check` had passed.
 - **2026-12-25, lesson videos planning:** new work continues as Phases 25 to 46 (videos for every lesson) and 47 (publishing them, on hold until the owner decides). The video phases share one guide, `docs/plan/lesson-videos.md`, instead of repeating the workflow in 21 files.
 - **2026-12-21, post-Phase 24:** the footer's and `/about`'s "Send feedback" now open a `/contact` form instead of a `mailto`. The form posts (JSON when hydrated, a native form post otherwise) to `app/api/contact/route.ts`, which checks a honeypot (`hp_field`) and the fields, applies a per-IP Upstash limit (5 per 10 minutes, fails open) and posts `{ name, email, message, source: "ai-quest", submittedAt }` to the n8n webhook with an `x-api-key` header. Server-only env vars `N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; they must also be set in Coolify (runtime). `NEXT_PUBLIC_FEEDBACK_EMAIL` and `FEEDBACK_EMAIL` were removed. `/contact` reads `searchParams`, so it is the one dynamic page; native-post redirects use `SITE_URL`, since behind the proxy `req.url` is the internal host. The four variables are set in Coolify (runtime) and a test message sent from the live `/contact` reached the inbox (owner-confirmed 2026-12-21). Not checked: the rate limit on the live site.
@@ -2200,7 +2235,6 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 ## Known issues
 **Lesson videos (2026-12-25)**
 - The video kit and all video projects are only on the owner's computer, with no backup.
-- The kit has not been through a full `render` yet; its motion and sounds have not been watched or heard.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
