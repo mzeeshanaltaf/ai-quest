@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 28, [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md): run `/start-phase 28`. Phase 29 (Prompt Engineering, Beginner) may run alongside it, with the rules in the guide. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-25 (Phase 27 done: six LLM Fundamentals Intermediate videos)
+**Next up:** Phase 29, [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md): run `/start-phase 29`. Run it on its own: it creates the Acme Outdoor look that Phases 30 to 46 share. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-25 (Phase 28 done: four LLM Fundamentals Advanced videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -35,7 +35,7 @@
 | 25 | [Lesson videos: setup](docs/plan/phase-25-lesson-videos-setup.md) | ✅ Done | 2026-12-25 |
 | 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ✅ Done | 2026-12-25 |
 | 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ✅ Done | 2026-12-25 |
-| 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ⬜ Not started | |
+| 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ✅ Done | 2026-12-25 |
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ⬜ Not started | |
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ⬜ Not started | |
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ⬜ Not started | |
@@ -336,9 +336,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 28: Videos: LLM Fundamentals, Advanced
-- [ ] Videos made: Inside the Transformer, Open models, Multimodal models, Model selection
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Inside the Transformer, Open models, Multimodal models, Model selection
+- [x] Batch reviewed by the owner and approved without notes
+- [x] Tracker updated
 
 ### Phase 29: Videos: Prompt Engineering, Beginner
 - [ ] Videos made: User prompts, System instructions, Few-shot prompting, Prompt templates
@@ -1972,7 +1972,36 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Left over:** `C:\Users\Zeeshan\.explainroo\videos\_api-samples\` holds the pronunciation samples and can be deleted.
 
+### Phase 28 (2026-12-25)
+**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. LLM Fundamentals now has all 15 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `transformer` | 3:45 | One sentence that keeps its place while it becomes numbers, looks back along weighted lines, passes three layers and gets its next word |
+| `open-models` | 3:23 | Two routes for a request, over the internet or inside the company; then a comparison board and a cost sketch |
+| `multimodal` | 3:21 | A chart cut into 12 patches that line up beside the question's tokens |
+| `model-selection` | 3:43 | Eight models dropping out at four filters, then a 20-photo test between the last two |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README): `filters.js` (`filterGrid`) and `meters.js` (`meterBoard`). RAG's metadata filtering (Phase 33) can use the first; any "A or B" comparison can use the second.
+
+**For the next phase:** Phase 29 creates the Acme Outdoor look that later topics share. `model-selection` ends by announcing Prompt Engineering, so its first video can pick up from there.
+
+**Gotchas**
+- **Read the stub `scenes.js` before replacing it:** the Write tool refuses a file it has not read, and `voice` needs a `scenes.js` to exist. So write a one-line stub for `voice`, then Read it before writing the real scenes.
+- A box with an icon and a label needs about 200 px of height; at 150 to 190 the label sits on the bottom edge. `check` does not see this.
+- `*stars*` colour whole words only. Inside a number (`7*3*0`) they are printed; draw the digits as separate texts.
+- In shrunken contact sheets thin vertical lines can vanish. Look at a full-size still before "fixing" a missing grid.
+- `s.group({ x: 120, y: 0, at: -1 }, ...)` moves a row that is laid out from fixed positions, and cues still work inside it.
+- A long opening sentence before the first cue leaves a scene nearly empty for 3 to 7 seconds. Show the first object at 0.2 s.
+
+**How long it takes:** 49 scene sheets 8 s at four at a time; the four renders ran one after another in the background.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes with no warnings (-14 LUFS, 99 to 100% of the narration understood); frames of every scene and of the final MP4s were looked at. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion and sound, which only the owner can judge.
+
 ## Decisions log
+- **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
 - **2026-12-25, Phase 27:** the kit got four pieces: `dial`, `dist` (next-word chances computed live with the same softmax and nucleus cut as `lib/sampling.ts`), `map` and `apicard`. Temperature and Top-p use `dist` instead of `oddsBars`, because their bars have to move with the dial. Two changes from the plan's visuals: the Inference video shows its timer in the race scene and not beside the token drip, and no video names the models that refuse temperature or top-p, because that changes; they say "check the docs". The LLM APIs video does show the three providers' field names, dated December 2026, because the lesson depends on them.
 - **2026-12-25, Phase 26:** the kit got four pieces (`odds`, `window`, `scan`, `budget`), a `slots` option on `cardRow` (dashed empty places, so a scene does not open blank), and `threads.mjs`, which limits the threads of each `voice` process so four can run at once. Without it, four parallel `voice` runs were about 20 times slower. The Context window video leaves out the real window sizes from `data/facts.ts` because they change.
@@ -2270,6 +2299,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - The video kit and all video projects are only on the owner's computer, with no backup.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
+- The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".

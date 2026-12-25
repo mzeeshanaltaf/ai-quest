@@ -28,10 +28,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## LLM Fundamentals, Advanced (Phase 28)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Inside the Transformer | `llm-fundamentals/transformer` | To do |  |  |
-| Open models | `llm-fundamentals/open-models` | To do |  |  |
-| Multimodal models | `llm-fundamentals/multimodal` | To do |  |  |
-| Model selection | `llm-fundamentals/model-selection` | To do |  |  |
+| Inside the Transformer | `llm-fundamentals/transformer` | Made | 3:45 |  |
+| Open models | `llm-fundamentals/open-models` | Made | 3:23 |  |
+| Multimodal models | `llm-fundamentals/multimodal` | Made | 3:21 |  |
+| Model selection | `llm-fundamentals/model-selection` | Made | 3:43 |  |
 
 ## Prompt Engineering, Beginner (Phase 29)
 | Lesson | Folder | Status | Length | YouTube link |
