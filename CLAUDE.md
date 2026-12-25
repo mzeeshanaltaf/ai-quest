@@ -42,6 +42,9 @@ The project is built in phases, **one phase per Claude Code session**.
 | 22 | [phase-22-ai-observability-intermediate.md](docs/plan/phase-22-ai-observability-intermediate.md) |
 | 23 | [phase-23-ai-observability-advanced.md](docs/plan/phase-23-ai-observability-advanced.md): Advanced + topic quality pass + path complete |
 | 24 | [phase-24-deploy.md](docs/plan/phase-24-deploy.md): deployment |
+| 25 | [phase-25-lesson-videos-setup.md](docs/plan/phase-25-lesson-videos-setup.md): lesson videos, the shared kit |
+| 26–46 | `docs/plan/phase-<N>-<topic>-<level>-videos.md`: one topic level of lesson videos per phase, in roadmap order. All follow [lesson-videos.md](docs/plan/lesson-videos.md); progress is in [docs/video-tracker.md](docs/video-tracker.md) |
+| 47 | [phase-47-publish-lesson-videos.md](docs/plan/phase-47-publish-lesson-videos.md): YouTube and the player in the app, on hold until the owner decides to publish |
 
 **Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md), [ai-app-engineering.md](docs/curriculum/ai-app-engineering.md), [ai-eval-security.md](docs/curriculum/ai-eval-security.md), [ai-observability.md](docs/curriculum/ai-observability.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 

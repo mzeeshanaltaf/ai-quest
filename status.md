@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** no numbered phase is left. All 24 phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Pick from the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-21 (Phase 24 done with carry-overs: live with Umami and `/about`; the deploy Action has run green on every push)
+**Next up:** Phase 26, [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md): run `/start-phase 26`. It runs on its own, as the first real test of the video workflow. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-25 (Phase 25 done: the shared video kit and `new-video.mjs`)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -32,6 +32,29 @@
 | 22 | [AI Observability: Intermediate](docs/plan/phase-22-ai-observability-intermediate.md) | ✅ Done | 2026-12-19 |
 | 23 | [AI Observability: Advanced & path finish](docs/plan/phase-23-ai-observability-advanced.md) | ✅ Done | 2026-12-19 |
 | 24 | [Deployment](docs/plan/phase-24-deploy.md) | ⚠️ Done with carry-overs | 2026-12-21 |
+| 25 | [Lesson videos: setup](docs/plan/phase-25-lesson-videos-setup.md) | ✅ Done | 2026-12-25 |
+| 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ⬜ Not started | |
+| 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ⬜ Not started | |
+| 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ⬜ Not started | |
+| 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ⬜ Not started | |
+| 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ⬜ Not started | |
+| 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ⬜ Not started | |
+| 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ⬜ Not started | |
+| 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ⬜ Not started | |
+| 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ⬜ Not started | |
+| 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ⬜ Not started | |
+| 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
+| 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
+| 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ⬜ Not started | |
+| 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ⬜ Not started | |
+| 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ⬜ Not started | |
+| 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ⬜ Not started | |
+| 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ⬜ Not started | |
+| 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
+| 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ⬜ Not started | |
+| 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ⬜ Not started | |
+| 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ⬜ Not started | |
+| 47 | [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started (waits for the owner's decision to publish) | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
 
@@ -297,6 +320,120 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Second push (`9653d8e`): Action green, build live after about 7 minutes; the live HTML has the Umami script, `/about` is in the sitemap (140 URLs), and a page view from the live site reaches Umami (`POST /api/send` returned 200, no console messages). Lighthouse 100 in all four categories on `/about` and on `tokens`.
 - [x] Release-end verification: lint, typecheck, 1,351 tests and build pass; all 140 sitemap URLs return 200 on the live domain; canonicals and share-image URLs use the live domain
 - [ ] Carry-over: a `lesson-feedback` event arriving in Umami (deliberately not sent, to keep real data clean), and the share images in a real social-preview tool
+
+### Phase 25: Lesson videos, setup
+- [x] Shared kit in `C:\Users\Zeeshan\.explainroo\videos\_ai-quest\`, with `new-video.mjs` tried on a throwaway project
+- [x] Acceptance criteria verified; pilot unchanged
+
+### Phase 26: Videos: LLM Fundamentals, Beginner
+- [ ] Videos made: What LLMs are, Tokenization, Context window, Hallucination
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 27: Videos: LLM Fundamentals, Intermediate
+- [ ] Videos made: Inference, Embeddings, Temperature, Top-p, Model limitations, Talking to LLM APIs
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 28: Videos: LLM Fundamentals, Advanced
+- [ ] Videos made: Inside the Transformer, Open models, Multimodal models, Model selection
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 29: Videos: Prompt Engineering, Beginner
+- [ ] Videos made: User prompts, System instructions, Few-shot prompting, Prompt templates
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 30: Videos: Prompt Engineering, Intermediate
+- [ ] Videos made: Structured outputs, JSON Schema, Pydantic, Validating LLM output
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 31: Videos: Prompt Engineering, Advanced
+- [ ] Videos made: Context engineering, Prompt versioning, Business logic belongs in code, AI Customer Support Assistant
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 32: Videos: RAG, Beginner
+- [ ] Videos made: The RAG pipeline, Chunking, Embeddings for retrieval, Similarity search, Grounding
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 33: Videos: RAG, Intermediate
+- [ ] Videos made: Parsing & OCR, Metadata, Vector databases, Vector search at scale, Metadata filtering
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 34: Videos: RAG, Advanced
+- [ ] Videos made: Hybrid search, Reranking, Citations, Retrieval evaluation, Company Knowledge Assistant
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 35: Videos: AI Agents, Beginner
+- [ ] Videos made: Tool calling, Function calling, Agent loops, ReAct, State
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 36: Videos: AI Agents, Intermediate
+- [ ] Videos made: Planning, Memory, Workflow patterns, Routing, Retries, Human approval
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 37: Videos: AI Agents, Advanced
+- [ ] Videos made: LangGraph, OpenAI Agents SDK, MCP, MCP primitives, AI Research Agent
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 38: Videos: AI Application Engineering, Beginner
+- [ ] Videos made: API design, Streaming responses, Error handling, Authentication, Authorization
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 39: Videos: AI Application Engineering, Intermediate
+- [ ] Videos made: Async processing, Background jobs, Caching, Semantic caching, Rate limiting
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 40: Videos: AI Application Engineering, Advanced
+- [ ] Videos made: Multi-tenancy, Model routing, LLM gateways, Cost optimization, Production AI SaaS
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 41: Videos: AI Evaluation & Security, Beginner
+- [ ] Videos made: Test datasets, LLM-as-a-judge, Prompt injection, Jailbreaks, Input & output guardrails
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 42: Videos: AI Evaluation & Security, Intermediate
+- [ ] Videos made: Hallucination testing, RAG evaluation, Indirect prompt injection, Sensitive data leakage, Authorization for AI, Tenant isolation
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 43: Videos: AI Evaluation & Security, Advanced
+- [ ] Videos made: Agent task success, Tool-call accuracy, Trajectory evaluation, Tool abuse, Least privilege, Regression testing
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 44: Videos: AI Observability, Beginner
+- [ ] Videos made: Traces & spans, LLM & tool call tracing, Retrieval tracing, Error & request logs
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 45: Videos: AI Observability, Intermediate
+- [ ] Videos made: Latency, Token usage & cost, Success & failure rates, OpenTelemetry
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 46: Videos: AI Observability, Advanced
+- [ ] Videos made: GenAI semantic conventions, Tool logs, Audit logs, From black box to full visibility
+- [ ] Batch reviewed by the owner and notes fixed
+- [ ] Tracker updated
+
+### Phase 47: Publish the lesson videos (waits for the owner)
+- [ ] Player on the lesson page, `data/videos.ts` + test, `video-play` event, `/about` note
+- [ ] Titles, descriptions and playlists written; videos uploaded by the owner and linked
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
 
 ## Handoff notes
 <!-- One subsection per phase, newest last. Record: what exists and where, contracts and props added,
@@ -1732,8 +1869,48 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - Add "Learn in depth" links from Pathfinder to AI Quest, in the Pathfinder repo.
 - A human review of the lesson content (see the "For a human expert to review" list in Known issues).
 
+### Lesson videos planning session (2026-12-25)
+- Every lesson gets a short animated video. Phases 25 to 46: one setup phase, then one topic level (4 to 6 videos) per session, 101 videos in all.
+- Agreed with the owner: roadmap order; the owner reviews each batch at the end of its phase. For now the videos are only made; uploading to YouTube and the player in the app (click-to-load, plus an "Open on YouTube" link) are Phase 47, when the owner decides to publish.
+- After Phase 26, phases from different topics can run in parallel sessions, with the rules in the guide.
+- The shared workflow is [docs/plan/lesson-videos.md](docs/plan/lesson-videos.md). Progress is in [docs/video-tracker.md](docs/video-tracker.md).
+- The pilot, Tokens (3:42), is made and approved, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`. Video projects live outside this repo and have no backup.
+- The Phase 24 carry-overs and follow-ups are still open and are not part of these phases.
+
+### Phase 25 (2026-12-25)
+**What exists**, in `C:\Users\Zeeshan\.explainroo\videos\_ai-quest\` (outside this repo, no backup)
+- `README.md`: every function and piece with its options. **Read it before writing a scene.**
+- `kit.js`: the pilot's kit (`robot`, `tokenRow`, `layoutTokens`, `brick`, `flow`, `logoMark`, colours) plus:
+  - whole scenes: `quiz(s, { from, answer, unit, work, ... })`, `recap(s, [[icon, text, color?, at?], ...], { title })`, `endCard(s, { game })`. Their default cues are `#answer`, `#work`, `#r1` to `#r3`, `#game` and `#url`;
+  - parts: `heading`, `source`, `badge`, `verdict` (tick or cross), `countdown`;
+  - helpers: `fitSize`, `textWidth`, `wrapText`, `later`.
+- `pieces/`: `chat` (chat.js), `documentCard` (document.js), `cardRow` (cards.js), `pipeline` (pipeline.js), `table` (table.js). Each describes its options in a comment at the top.
+- `template/`: `video.json`, `script.md`, `scenes.js` and `facts.md`. The starter runs as it is.
+- `new-video.mjs`, `ai-quest-look.json`, `assets/fonts/` with the licences.
+
+**Starting a video** (from `C:\Users\Zeeshan\.explainroo`)
+1. `node videos/_ai-quest/new-video.mjs <topic> <lesson-slug> --title "..." --game "..."`. The two flags are optional: they fill in the title and the end card. An existing project is refused.
+2. Fill in `facts.md`, write `script.md`, run `voice`, write `scenes.js`, then follow "Making one video" in the guide.
+3. After changing the shared kit, run the command with `--update-kit` for each project that needs it. It replaces the project's `kit.js`, look, pieces and fonts, so never edit those copies: change `_ai-quest` instead. Files that exist only in the project are kept.
+
+**Adding a piece:** its own file in `pieces/`, importing from `../kit.js`, with an options comment at the top and a line in the README. Look at it in a still with the longest text it will hold.
+
+**Gotchas**
+- `check` does not notice text that spills out of its card. The kit's fitted text now stops with `"..." does not fit in N pixels`, which `check` reports as an error. Text placed directly with `s.text` or `s.draw` still needs a look at the stills.
+- A scene that throws makes `still` and `sheet` fail for every scene of that call, or for a neighbouring scene through the transition. Run `check` first.
+- `quiz` needs `from: s.cueEnd('last word of the question')`. A word that is said twice in the scene needs the second argument, `s.cueEnd('word', 2)`.
+- `voice` must finish before `check`, `still` or `sheet` start. After that, up to four of them can run at once.
+- Scenes with only `{min=5}` and no narration need no voice time, which makes a quick test project for new pieces.
+- `check` hints that are fine to leave: the end card's long hold, and chapters under 10 seconds while the script is still the starter text.
+
+**Verification done:** a throwaway starter project ran `voice` (100% of words confirmed), `check` (0 errors) and a `sheet`. A second one showed every function and piece in 14 scenes with long text (`check`: no problems), and the stills were looked at. Both were deleted. All 83 files of the pilot have the same hashes as before. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked:** no MP4 was rendered with the new kit, so `render`, `verify` and the sounds the pieces make are first tried in Phase 26. Nobody has watched the motion; it was judged from still frames.
+
 ## Decisions log
-- **2026-12-21, post-Phase 24:** the footer's and `/about`'s "Send feedback" now open a `/contact` form instead of a `mailto`. The form posts (JSON when hydrated, a native form post otherwise) to `app/api/contact/route.ts`, which checks a honeypot (`hp_field`) and the fields, applies a per-IP Upstash limit (5 per 10 minutes, fails open) and posts `{ name, email, message, source: "ai-quest", submittedAt }` to the n8n webhook with an `x-api-key` header. Server-only env vars `N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; they must also be set in Coolify (runtime). `NEXT_PUBLIC_FEEDBACK_EMAIL` and `FEEDBACK_EMAIL` were removed. `/contact` reads `searchParams`, so it is the one dynamic page; native-post redirects use `SITE_URL`, since behind the proxy `req.url` is the internal host. Not yet done: a real submission reaching the inbox, and a production build after the change.
+- **2026-12-25, Phase 25:** the video kit has a few things the plan did not list: `verdict` (tick or cross), the text helpers `fitSize`, `textWidth`, `wrapText` and `later`, and optional `--title` and `--game` flags for `new-video.mjs`. Text that cannot shrink to fit 32 px stops with an error, because `check` does not see text that overflows its card; the first stills had two such cases that `check` had passed.
+- **2026-12-25, lesson videos planning:** new work continues as Phases 25 to 46 (videos for every lesson) and 47 (publishing them, on hold until the owner decides). The video phases share one guide, `docs/plan/lesson-videos.md`, instead of repeating the workflow in 21 files.
+- **2026-12-21, post-Phase 24:** the footer's and `/about`'s "Send feedback" now open a `/contact` form instead of a `mailto`. The form posts (JSON when hydrated, a native form post otherwise) to `app/api/contact/route.ts`, which checks a honeypot (`hp_field`) and the fields, applies a per-IP Upstash limit (5 per 10 minutes, fails open) and posts `{ name, email, message, source: "ai-quest", submittedAt }` to the n8n webhook with an `x-api-key` header. Server-only env vars `N8N_WEBHOOK_URL`, `N8N_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; they must also be set in Coolify (runtime). `NEXT_PUBLIC_FEEDBACK_EMAIL` and `FEEDBACK_EMAIL` were removed. `/contact` reads `searchParams`, so it is the one dynamic page; native-post redirects use `SITE_URL`, since behind the proxy `req.url` is the internal host. The four variables are set in Coolify (runtime) and a test message sent from the live `/contact` reached the inbox (owner-confirmed 2026-12-21). Not checked: the rate limit on the live site.
 - **2026-12-21, Phase 24:** domain is `aiquest.zeeshanai.cloud`, chosen by the owner over the proposed `quest.zeeshanai.cloud`. Build pack is Railpack to match Pathfinder, not Nixpacks as the plan said.
 - **2026-12-21, Phase 24:** `data/facts.ts` was not re-fetched in the release check. Every entry carries `asOf: 2026-12`, and its sources were read 2–8 days before; the Known issues list says what was hard to confirm. Google's caching write charge starts 2027-01-12: re-check `FACTS.promptCaching` after that date.
 - **2026-12-21, Phase 24:** the plan's env list was extended with `NEXT_PUBLIC_FEEDBACK_EMAIL`, `RAILPACK_NODE_VERSION` and `RAILPACK_INSTALL_CMD`. The two Umami variables were added once the owner had created the website.
@@ -2021,6 +2198,10 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - 2026-12-21 · polish · `TopicMeta.duration` and the duration shown on the landing trail, `/learn` and the topic hub were removed, though Pathfinder's roadmap has them · the owner found them noise. The curriculum file's header no longer lists durations among the things copied from Pathfinder.
 
 ## Known issues
+**Lesson videos (2026-12-25)**
+- The video kit and all video projects are only on the owner's computer, with no backup.
+- The kit has not been through a full `render` yet; its motion and sounds have not been watched or heard.
+
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
 - The owner's dev server still showed the old layout after a restart (stale Turbopack cache, see the gotcha above). Deleting `.next` was suggested but not confirmed to have worked on their machine.

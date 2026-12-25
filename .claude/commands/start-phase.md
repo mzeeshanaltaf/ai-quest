@@ -8,7 +8,7 @@ You are starting a new implementation session for **AI Quest**. Each phase runs 
 1. **Read the project state**
    - CLAUDE.md is already loaded. Re-read its Contracts and Hydration rule.
    - Read `status.md` in full: Next up, phase overview, all handoff notes, the decisions log and known issues.
-2. **Pick the phase:** use `$ARGUMENTS` if it is given; otherwise use the phase named in status.md's "Next up". If an earlier phase is not ✅ or ⚠️, stop and tell the user before going further.
+2. **Pick the phase:** use `$ARGUMENTS` if it is given; otherwise use the phase named in status.md's "Next up". If an earlier phase is not ✅ or ⚠️, stop and tell the user before going further. Exception: video phases (26 to 46) may start out of order or alongside another one when "Order, and running phases in parallel" in `docs/plan/lesson-videos.md` allows it; follow its rules.
 3. **Read the phase plan:** read `docs/plan/phase-<N>-*.md` in full, then **every file in its "Read first" list**, including the relevant sections of `docs/curriculum/*.md` and the Pathfinder files it names (under `E:\Projects\Claude Code\4_Others\Roadmaps\`).
 4. **Check the repo** (skip what doesn't exist yet in Phase 1):
    - `git status` and `git log --oneline -10`
