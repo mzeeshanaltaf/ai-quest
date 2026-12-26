@@ -342,7 +342,7 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 
 ### Phase 29: Videos: Prompt Engineering, Beginner
 - [x] Videos made: User prompts, System instructions, Few-shot prompting, Prompt templates
-- [x] Batch handed to the owner, who closed the phase without notes
+- [x] Batch reviewed by the owner and approved without notes
 - [x] Tracker updated
 
 ### Phase 30: Videos: Prompt Engineering, Intermediate
@@ -2001,7 +2001,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Not checked by Claude:** motion and sound, which only the owner can judge.
 
 ### Phase 29 (2026-12-26)
-**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). The owner sent no notes and closed the phase. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). The owner watched and approved all four on 2026-12-26 without notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2031,7 +2031,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Verification done:** `check` has 0 errors on all four; `verify` passes on the final files (-14 LUFS, 99 to 100% of the narration understood); frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
 
-**Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "zero-shot" in `few-shot-prompting`; the owner was told.
+**Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "zero-shot" in `few-shot-prompting`, but the owner listened and it is correct, so later videos can write it as it is.
 
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
@@ -2335,7 +2335,6 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - The video kit and all video projects are only on the owner's computer, with no backup.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
-- The speech check did not confirm "zero-shot" in the `few-shot-prompting` video (0:16 to 0:39). The owner was told and closed the phase without notes.
 - The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
