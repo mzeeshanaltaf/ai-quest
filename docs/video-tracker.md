@@ -36,10 +36,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## Prompt Engineering, Beginner (Phase 29)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| User prompts | `prompt-engineering/user-prompts` | To do |  |  |
-| System instructions | `prompt-engineering/system-instructions` | To do |  |  |
-| Few-shot prompting | `prompt-engineering/few-shot-prompting` | To do |  |  |
-| Prompt templates | `prompt-engineering/prompt-templates` | To do |  |  |
+| User prompts | `prompt-engineering/user-prompts` | Made | 3:02 |  |
+| System instructions | `prompt-engineering/system-instructions` | Made | 3:16 |  |
+| Few-shot prompting | `prompt-engineering/few-shot-prompting` | Made | 3:06 |  |
+| Prompt templates | `prompt-engineering/prompt-templates` | Made | 3:03 |  |
 
 ## Prompt Engineering, Intermediate (Phase 30)
 | Lesson | Folder | Status | Length | YouTube link |

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 29, [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md): run `/start-phase 29`. Run it on its own: it creates the Acme Outdoor look that Phases 30 to 46 share. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-25 (Phase 28 done: four LLM Fundamentals Advanced videos)
+**Next up:** Phase 30, [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md): run `/start-phase 30`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-26 (Phase 29 done: four Prompt Engineering Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -36,7 +36,7 @@
 | 26 | [Videos: LLM Fundamentals, Beginner](docs/plan/phase-26-llm-fundamentals-beginner-videos.md) | ✅ Done | 2026-12-25 |
 | 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ✅ Done | 2026-12-25 |
 | 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ✅ Done | 2026-12-25 |
-| 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ⬜ Not started | |
+| 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ⬜ Not started | |
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ⬜ Not started | |
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ⬜ Not started | |
@@ -341,9 +341,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 29: Videos: Prompt Engineering, Beginner
-- [ ] Videos made: User prompts, System instructions, Few-shot prompting, Prompt templates
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: User prompts, System instructions, Few-shot prompting, Prompt templates
+- [x] Batch handed to the owner, who closed the phase without notes
+- [x] Tracker updated
 
 ### Phase 30: Videos: Prompt Engineering, Intermediate
 - [ ] Videos made: Structured outputs, JSON Schema, Pydantic, Validating LLM output
@@ -2000,6 +2000,39 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Not checked by Claude:** motion and sound, which only the owner can judge.
 
+### Phase 29 (2026-12-26)
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). The owner sent no notes and closed the phase. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `user-prompts` | 3:02 | A vague prompt that gains four details while the answer sharpens; the Acme shop front is introduced here |
+| `system-instructions` | 3:16 | Three requests drawn as stacks with the system card pinned on top, then the same question without it; the tokens of each request |
+| `few-shot-prompting` | 3:06 | Three solved tickets and a new one that copies them; three billing examples that mislead; two example sets tested on 8 tickets |
+| `prompt-templates` | 3:03 | One template filled from three rows, the third stopped by a check |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `acme.js`: `acmeShop` (the shop front), `acmeTag` (logo and name), `acmeMark` (logo only). Blue with an orange tent; the colours are in `ACME`. **Phases 30 to 46 use this look; don't redraw it.** The shop is introduced in `user-prompts`, so later videos only need `acmeTag`.
+- `promptcard.js`: `promptCard`, a prompt whose details snap on.
+- `stack.js`: `requestStack`, what one request sends (system, history, user). Context engineering (Phase 31) and the agent videos can use it.
+- `slots.js`: `slotText`, template lines whose `{placeholders}` fill up or turn red. Phases 30 and 31 can use it.
+
+**For the next phase**
+- End cards now also name the next lesson, in a line at `y: 985` on a `[#next]` marker in the `cta` scene. `prompt-templates` ends by announcing Structured outputs.
+- Colours used so far: user purple, model green, system orange, wrong red; tickets: billing orange, shipping blue, returns purple.
+
+**Gotchas**
+- `s.box` wraps its label well before the text reaches the edge, and a wrapped label spills out of a 100 px box. `check` does not see it. Leave about 150 px of spare width, and look at a still.
+- Two or more panels that wait for their cues look empty for 3 to 5 seconds. Give them a grey number, a dashed place or the object the scene is about.
+- In a quiz, don't colour the options before the answer: red and green letters gave it away.
+- Every template line in `slotText` must fit with its widest values, or it throws.
+- A throwaway vitest file should write its results to a file: the config hides `console.log` when tests pass.
+
+**How long it takes:** voice for four videos about 3 minutes at four at a time, 40 scene sheets 8 s, renders one after another in the background.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files (-14 LUFS, 99 to 100% of the narration understood); frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "zero-shot" in `few-shot-prompting`; the owner was told.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2294,11 +2327,15 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - 2026-12-21 · polish · Consecutive check steps are merged at build time into one "Check your understanding" step with a stepped `CheckSet`; lesson MDX is not rewritten, and the lesson anatomy test keeps checking the source · the questions are visible up front and nothing scrolls endlessly. "A check step holds exactly one `<Check>`" now holds for the source files only; a compiled merged step holds several, and `StepInfo.checks` says how many.
 - 2026-12-21 · polish · `TopicMeta.duration` and the duration shown on the landing trail, `/learn` and the topic hub were removed, though Pathfinder's roadmap has them · the owner found them noise. The curriculum file's header no longer lists durations among the things copied from Pathfinder.
 
+- 2026-12-26 · 29 · The few-shot video adds a test the phase plan does not list: Example Picker's toy model run on two example sets (3 and 6 of 8 right), labelled as a toy model · it shows the effect of balanced labels with computed results.
+- 2026-12-26 · 29 · Lesson videos' end cards also name the next lesson · each video leads into the next, as the plan asks.
+
 ## Known issues
 **Lesson videos (2026-12-25)**
 - The video kit and all video projects are only on the owner's computer, with no backup.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
+- The speech check did not confirm "zero-shot" in the `few-shot-prompting` video (0:16 to 0:39). The owner was told and closed the phase without notes.
 - The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
