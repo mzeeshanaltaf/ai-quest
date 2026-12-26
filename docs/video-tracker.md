@@ -69,11 +69,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## RAG, Intermediate (Phase 33)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Parsing & OCR | `rag/parsing-ocr` | To do |  |  |
-| Metadata | `rag/metadata` | To do |  |  |
-| Vector databases | `rag/vector-databases` | To do |  |  |
-| Vector search at scale | `rag/vector-search` | To do |  |  |
-| Metadata filtering | `rag/metadata-filtering` | To do |  |  |
+| Parsing & OCR | `rag/parsing-ocr` | Made | 2:59 |  |
+| Metadata | `rag/metadata` | Made | 2:47 |  |
+| Vector databases | `rag/vector-databases` | Made | 3:09 |  |
+| Vector search at scale | `rag/vector-search` | Made | 2:57 |  |
+| Metadata filtering | `rag/metadata-filtering` | Made | 2:52 |  |
 
 ## RAG, Advanced (Phase 34)
 | Lesson | Folder | Status | Length | YouTube link |

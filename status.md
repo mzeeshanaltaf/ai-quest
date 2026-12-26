@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 33, [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md): run `/start-phase 33`. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-26 (Phase 32 done: five RAG Beginner videos)
+**Next up:** Phase 34, [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md): run `/start-phase 34`. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-26 (Phase 33 done: five RAG Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -40,7 +40,7 @@
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ✅ Done | 2026-12-26 |
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ✅ Done | 2026-12-26 |
-| 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ⬜ Not started | |
+| 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ⬜ Not started | |
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ⬜ Not started | |
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
@@ -361,9 +361,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 33: Videos: RAG, Intermediate
-- [ ] Videos made: Parsing & OCR, Metadata, Vector databases, Vector search at scale, Metadata filtering
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Parsing & OCR, Metadata, Vector databases, Vector search at scale, Metadata filtering
+- [x] Batch watched and approved by the owner, without notes
+- [x] Tracker updated
 
 ### Phase 34: Videos: RAG, Advanced
 - [ ] Videos made: Hybrid search, Reranking, Citations, Retrieval evaluation, Company Knowledge Assistant
@@ -2134,6 +2134,37 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
+### Phase 33 (2026-12-26)
+**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\rag\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `parsing-ocr` | 2:59 | A two-column page whose right column slides into the left one, then is read column by column; a photo of a delivery note under OCR |
+| `metadata` | 2:47 | The archived 14-day rule ranks above the current 30-day one; a chunk collects six tags; a header moves a chunk from 8th to 2nd of 25 |
+| `vector-databases` | 3:09 | A record filled in part by part; a table whose four old rows are struck out and replaced; the query, then the same in SQL |
+| `vector-search` | 2:57 | A search that hops over 60 linked points (14 measured, 4 of 5 found), then wider (27 measured, 5 of 5) |
+| `metadata-filtering` | 2:52 | Five results of which two survive the filter; then 15 of 30 chunks let in first, and five good results |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `tagcard.js`: `tagCard`, a chunk that collects `key: value` tags, which can change colour later. Fits citations (34) and trace attributes (44 to 46).
+- `records.js`: `recordTable`, rows that arrive, change colour, are struck out with a reason, leave, and are replaced in the same slot. Fits multi-tenancy, semantic caching, memory and logs, and any result list where single rows drop out.
+
+**For the next phase:** `metadata-filtering` ends by announcing Hybrid search, "what to do when the exact word matters", so Phase 34's first video can pick up from there. `rankedList` cuts everything below a line; use `recordTable` when rows in the middle drop out.
+
+**Gotchas**
+- A quoted key line can be misheard as something else: "Wrap it in tape" was heard as "Rapid and Tape", and a lone "No." as "now". Both were reworded. What the check heard is in `build/voice/<scene>.json`, under `transcript`.
+- `s.text` collapses repeated spaces, so a Markdown table loses its columns. Draw such lines with `ctx.fillText` inside `s.draw`.
+- `*stars*` inside a word (`*0*rder`) are printed. Draw the letter as its own text.
+- `source(s)` lines belong at `y: 1015`, the default. Lower than that and `check` warns; keep the content above about 985.
+- `still` takes each time as its own argument. Two times in one pair of quotes is an error, and the old image stays in `out/stills`.
+- A picture of a method must follow the method: the first city route did not take the closest road at each crossing. Check such paths by hand.
+
+**How long it takes:** voice for five videos a few minutes at four at a time, 48 scene sheets 9 s, renders 38 to 54 s each, one at a time.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2438,6 +2469,11 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 32 · The kit got four pieces: `ranked`, `chunks`, `dotmap` and `sources` · the later RAG videos show ranked lists, chunks, a vector map and cited sources too.
 - 2026-12-26 · 32 · The Chunking video's table has a made-up second tent, "Trailhead 4", which is not in the app's corpus · one row can't show why a row needs its column headings.
 - 2026-12-26 · 32 · The Grounding video shows 6 of 20 wrong answers without sources and 1 of 20 with grounding, labelled "Illustrative numbers, not a measurement" · the lesson says "less often" without a figure, and the point needed a picture.
+- 2026-12-26 · 33 · The kit got two pieces: `tagcard` and `records` · the later RAG, multi-tenancy, caching and observability videos show tagged chunks and changing rows too. The linked map of the Vector search video stays in its own project, because no later video needs it.
+- 2026-12-26 · 33 · The Metadata video opens with search scores the phase plan does not list: the archived policy at 0.97, above the current one at 0.89 · computed with the app's toy embedding, it shows why a status tag is needed.
+- 2026-12-26 · 33 · The Metadata filtering video opens with pay bands (managers only) instead of a staff handbook · the app's documents have no staff handbook. No pay figures are shown.
+- 2026-12-26 · 33 · The old tent manual's advice in the Vector databases video, "Put strong tape around the break", is made up · the app never says what the old manual said, and a stale answer needed an example.
+- 2026-12-26 · 33 · The Metadata filtering video leaves out that a very strict filter can starve an approximate index · it did not fit; the lesson covers it.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
@@ -2448,6 +2484,8 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - The speech check did not confirm "a schema" in `structured-outputs` (1:05 to 1:36), "field" in `pydantic` (first 14 s) and "text" in `json-schema` (1:07 to 1:32). The owner was told and approved the batch.
 - The `pydantic` video uses a ticket field, `days_late`, that the lesson does not have.
 - The `context-engineering` and `prompt-versioning` videos show answers to parts of their games (Prompt Diet's second round, one scenario of Ship or Roll Back). The quiz numbers in `prompt-versioning` are made up and have no label on screen. The speech check misheard "rule sprawl" in `context-engineering` (about 1:15). The owner was told and approved the batch.
+- The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. Check them again before publishing (Phase 47).
+- The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
