@@ -8,16 +8,16 @@
 - [status.md](../../status.md): the handoff notes of Phase 25 (the kit), of this topic's earlier video phases, and of the latest finished video phase.
 - [docs/curriculum/ai-app-engineering.md](../curriculum/ai-app-engineering.md): "The running example: Acme Assist", and sections I6 to I10.
 - The lessons themselves: `content/ai-app-engineering/intermediate/`, all 5 listed below. The video must agree with the published lesson; where the curriculum and the lesson differ, follow the lesson.
-- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`.
+- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\tokens`.
 
 ## Videos
 | # | Lesson and output folder | Section | Opening question | Main visual | Game on the end card |
 |---|---|---|---|---|---|
-| 1 | **Async processing**<br>`ai-app-engineering/async-processing` | I6 | Your server is doing nothing, and it is still full. | Four lanes blocked by waiting, beside one lane juggling eight waiting calls. Then one blocking line of code freezes the lane. | Concurrency Lab |
-| 2 | **Background jobs**<br>`ai-app-engineering/background-jobs` | I7 | A 300-page upload takes four minutes. Should the browser wait? | A job card rides a conveyor while the browser polls. A worker crashes and the job is picked up again; a corrupt file ends in the dead-letter bin. | Job Board |
-| 3 | **Caching**<br>`ai-app-engineering/caching` | I8 | Why pay twice for the same answer, and when is reusing it dangerous? | A cache key is built from chips. Same key, instant hit; another tenant, different key; an updated policy strikes out the old entries. | Cache Key |
-| 4 | **Semantic caching**<br>`ai-app-engineering/semantic-caching` | I9 | Two questions mean the same but share few words. Can one answer serve both? | Stored questions are dots on a map with a circle around the new one. Too wide a circle serves the wrong answer; shrink it and the mistake goes away. | Close Enough |
-| 5 | **Rate limiting**<br>`ai-app-engineering/rate-limiting` | I10 | One customer's script sends a thousand requests a minute. What about everyone else? | A bucket of permits drains and refills while a burst bounces. Beside it, a fixed window lets ten through at its edge. | Limit Setter |
+| 1 | **Async processing**<br>`ai-app-engineering/intermediate/async-processing` | I6 | Your server is doing nothing, and it is still full. | Four lanes blocked by waiting, beside one lane juggling eight waiting calls. Then one blocking line of code freezes the lane. | Concurrency Lab |
+| 2 | **Background jobs**<br>`ai-app-engineering/intermediate/background-jobs` | I7 | A 300-page upload takes four minutes. Should the browser wait? | A job card rides a conveyor while the browser polls. A worker crashes and the job is picked up again; a corrupt file ends in the dead-letter bin. | Job Board |
+| 3 | **Caching**<br>`ai-app-engineering/intermediate/caching` | I8 | Why pay twice for the same answer, and when is reusing it dangerous? | A cache key is built from chips. Same key, instant hit; another tenant, different key; an updated policy strikes out the old entries. | Cache Key |
+| 4 | **Semantic caching**<br>`ai-app-engineering/intermediate/semantic-caching` | I9 | Two questions mean the same but share few words. Can one answer serve both? | Stored questions are dots on a map with a circle around the new one. Too wide a circle serves the wrong answer; shrink it and the mistake goes away. | Close Enough |
+| 5 | **Rate limiting**<br>`ai-app-engineering/intermediate/rate-limiting` | I10 | One customer's script sends a thousand requests a minute. What about everyone else? | A bucket of permits drains and refills while a burst bounces. Beside it, a fixed window lets ten through at its edge. | Limit Setter |
 
 The opening questions and visuals are starting points. Improve on them if the lesson suggests something better. The in-app animations they are based on are `EventLoopJuggle`, `JobConveyor`, `CacheShelf`, `MeaningMatch`, `TokenBucket` in `components/anim/`.
 
@@ -34,7 +34,7 @@ The opening questions and visuals are starting points. Improve on them if the le
 5. **Tracker:** set each video to Made, with its length.
 
 ## Acceptance criteria
-- 5 folders in `C:\Users\Zeeshan\.explainroo\videos\ai-app-engineering\`, each with `out/video.mp4`, subtitles, chapters and a cover.
+- 5 folders in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-app-engineering\intermediate\`, each with `out/video.mp4`, subtitles, chapters and a cover.
 - Every video meets the quality bar in the guide: `check` has no errors, `verify` passes, and frames from the final MP4 have been looked at.
 - Every number, split, score or result on screen has been checked against the app's code or data, and simulated ones say "Illustrative".
 - The owner has watched the batch and their notes are fixed, or are listed as carry-overs.

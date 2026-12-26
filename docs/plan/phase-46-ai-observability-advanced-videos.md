@@ -8,15 +8,15 @@
 - [status.md](../../status.md): the handoff notes of Phase 25 (the kit), of this topic's earlier video phases, and of the latest finished video phase.
 - [docs/curriculum/ai-observability.md](../curriculum/ai-observability.md): "The running example: Acme Assist in production", and sections A9 to A12.
 - The lessons themselves: `content/ai-observability/advanced/`, all 4 listed below. The video must agree with the published lesson; where the curriculum and the lesson differ, follow the lesson.
-- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`.
+- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\tokens`.
 
 ## Videos
 | # | Lesson and output folder | Section | Opening question | Main visual | Game on the end card |
 |---|---|---|---|---|---|
-| 1 | **GenAI semantic conventions**<br>`ai-observability/genai-semantic-conventions` | A9 | The dashboard says unknown model and zero tokens. The data is there. | Three services use three sets of names and the tiles stay blank. A rename step runs and the dashboard fills in. | Attribute Fixer |
-| 2 | **Tool logs**<br>`ai-observability/tool-logs` | A10 | Could you replay exactly what your agent did last Tuesday? | Each tool call stamps a row in a ledger; then the run is replayed with recorded results, the bug appears again, and a fix is proven. | Replay Desk |
-| 3 | **Audit logs**<br>`ai-observability/audit-logs` | A11 | If someone changed the refund record, would you know? | Linked blocks carry fingerprints. One amount is edited and the chain breaks at that exact block; a deleted one leaves a gap. | Audit Trail |
-| 4 | **From black box to full visibility**<br>`ai-observability/full-visibility` | A12 | It is 2 a.m. and the AI is misbehaving. Can you see inside it? | Capstone and path finale: a black box turns transparent as signals flow out, then one incident is followed from alert to trace to fix. End by looking back over all seven topics. | Night Shift |
+| 1 | **GenAI semantic conventions**<br>`ai-observability/advanced/genai-semantic-conventions` | A9 | The dashboard says unknown model and zero tokens. The data is there. | Three services use three sets of names and the tiles stay blank. A rename step runs and the dashboard fills in. | Attribute Fixer |
+| 2 | **Tool logs**<br>`ai-observability/advanced/tool-logs` | A10 | Could you replay exactly what your agent did last Tuesday? | Each tool call stamps a row in a ledger; then the run is replayed with recorded results, the bug appears again, and a fix is proven. | Replay Desk |
+| 3 | **Audit logs**<br>`ai-observability/advanced/audit-logs` | A11 | If someone changed the refund record, would you know? | Linked blocks carry fingerprints. One amount is edited and the chain breaks at that exact block; a deleted one leaves a gap. | Audit Trail |
+| 4 | **From black box to full visibility**<br>`ai-observability/advanced/full-visibility` | A12 | It is 2 a.m. and the AI is misbehaving. Can you see inside it? | Capstone and path finale: a black box turns transparent as signals flow out, then one incident is followed from alert to trace to fix. End by looking back over all seven topics. | Night Shift |
 
 The opening questions and visuals are starting points. Improve on them if the lesson suggests something better. The in-app animations they are based on are `SharedNames`, `ToolLedger`, `HashChain`, `FullVisibility` in `components/anim/`.
 
@@ -37,7 +37,7 @@ The opening questions and visuals are starting points. Improve on them if the le
    - Compare the recap and end card of one video per topic, and note any that look out of step.
 
 ## Acceptance criteria
-- 4 folders in `C:\Users\Zeeshan\.explainroo\videos\ai-observability\`, each with `out/video.mp4`, subtitles, chapters and a cover.
+- 4 folders in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-observability\advanced\`, each with `out/video.mp4`, subtitles, chapters and a cover.
 - Every video meets the quality bar in the guide: `check` has no errors, `verify` passes, and frames from the final MP4 have been looked at.
 - Every number, split, score or result on screen has been checked against the app's code or data, and simulated ones say "Illustrative".
 - The owner has watched the batch and their notes are fixed, or are listed as carry-overs.

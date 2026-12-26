@@ -8,17 +8,17 @@
 - [status.md](../../status.md): the handoff notes of Phase 25 (the kit), of this topic's earlier video phases, and of the latest finished video phase.
 - [docs/curriculum/ai-agents.md](../curriculum/ai-agents.md): "The running example: Acme Outdoor's ops agent", and sections I6 to I11.
 - The lessons themselves: `content/ai-agents/intermediate/`, all 6 listed below. The video must agree with the published lesson; where the curriculum and the lesson differ, follow the lesson.
-- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`.
+- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\tokens`.
 
 ## Videos
 | # | Lesson and output folder | Section | Opening question | Main visual | Game on the end card |
 |---|---|---|---|---|---|
-| 1 | **Planning**<br>`ai-agents/planning` | I6 | What happens when step two of the plan turns out to be impossible? | A goal splits into sticky notes joined by arrows. No stock is found, one note is struck out and a new one takes its place. | Plan It |
-| 2 | **Memory**<br>`ai-agents/memory` | I7 | Should an agent remember everything about you? | A filling context window folds old turns into a summary; a shelf keeps long-term cards. A new session recalls one card, and another customer's shelf stays locked. | Remember This |
-| 3 | **Workflow patterns**<br>`ai-agents/workflow-patterns` | I8 | Do you need an agent at all? | Five small diagrams light up in turn with a dot running through each: chain, parallel, branch, loop, trigger. An agent comes last as the most flexible and least predictable. | Pattern Picker |
-| 4 | **Routing**<br>`ai-agents/routing` | I9 | Should a joke and a legal threat go to the same place? | Requests drop into a router and slide onto labelled tracks. One unclear request comes back out as a question. | Switchboard |
-| 5 | **Retries**<br>`ai-agents/retries` | I10 | The refund call timed out. If you try again, does the customer get paid twice? | Three timelines: backoff that succeeds, an error that must not be retried, and a timed-out refund with and without an idempotency key. | Retry Tuner |
-| 6 | **Human approval**<br>`ai-agents/human-approval` | I11 | Which actions should an AI never take alone? | A gate closes in front of a refund and the run waits, saved. A person edits the amount and approves. A small refund passes straight through. | Approval Desk |
+| 1 | **Planning**<br>`ai-agents/intermediate/planning` | I6 | What happens when step two of the plan turns out to be impossible? | A goal splits into sticky notes joined by arrows. No stock is found, one note is struck out and a new one takes its place. | Plan It |
+| 2 | **Memory**<br>`ai-agents/intermediate/memory` | I7 | Should an agent remember everything about you? | A filling context window folds old turns into a summary; a shelf keeps long-term cards. A new session recalls one card, and another customer's shelf stays locked. | Remember This |
+| 3 | **Workflow patterns**<br>`ai-agents/intermediate/workflow-patterns` | I8 | Do you need an agent at all? | Five small diagrams light up in turn with a dot running through each: chain, parallel, branch, loop, trigger. An agent comes last as the most flexible and least predictable. | Pattern Picker |
+| 4 | **Routing**<br>`ai-agents/intermediate/routing` | I9 | Should a joke and a legal threat go to the same place? | Requests drop into a router and slide onto labelled tracks. One unclear request comes back out as a question. | Switchboard |
+| 5 | **Retries**<br>`ai-agents/intermediate/retries` | I10 | The refund call timed out. If you try again, does the customer get paid twice? | Three timelines: backoff that succeeds, an error that must not be retried, and a timed-out refund with and without an idempotency key. | Retry Tuner |
+| 6 | **Human approval**<br>`ai-agents/intermediate/human-approval` | I11 | Which actions should an AI never take alone? | A gate closes in front of a refund and the run waits, saved. A person edits the amount and approves. A small refund passes straight through. | Approval Desk |
 
 The opening questions and visuals are starting points. Improve on them if the lesson suggests something better. The in-app animations they are based on are `PlanBoard`, `MemoryShelves`, `FlowShapes`, `RouterSwitch`, `BackoffClock`, `ApprovalGate` in `components/anim/`.
 
@@ -35,7 +35,7 @@ The opening questions and visuals are starting points. Improve on them if the le
 5. **Tracker:** set each video to Made, with its length.
 
 ## Acceptance criteria
-- 6 folders in `C:\Users\Zeeshan\.explainroo\videos\ai-agents\`, each with `out/video.mp4`, subtitles, chapters and a cover.
+- 6 folders in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\intermediate\`, each with `out/video.mp4`, subtitles, chapters and a cover.
 - Every video meets the quality bar in the guide: `check` has no errors, `verify` passes, and frames from the final MP4 have been looked at.
 - Every number, split, score or result on screen has been checked against the app's code or data, and simulated ones say "Illustrative".
 - The owner has watched the batch and their notes are fixed, or are listed as carry-overs.

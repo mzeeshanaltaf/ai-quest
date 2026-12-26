@@ -48,6 +48,8 @@ The project is built in phases, **one phase per Claude Code session**.
 
 **Content source of truth:** one file per topic in [docs/curriculum/](docs/curriculum/) has every lesson's explanation, animation, game and checks: [llm-fundamentals.md](docs/curriculum/llm-fundamentals.md), [prompt-engineering.md](docs/curriculum/prompt-engineering.md), [rag.md](docs/curriculum/rag.md), [ai-agents.md](docs/curriculum/ai-agents.md), [ai-app-engineering.md](docs/curriculum/ai-app-engineering.md), [ai-eval-security.md](docs/curriculum/ai-eval-security.md), [ai-observability.md](docs/curriculum/ai-observability.md). [docs/curriculum/ai-developer-path.md](docs/curriculum/ai-developer-path.md) lists the path's topics, which come from Pathfinder's `data/roadmap.ts`.
 
+**Lesson video folders:** every lesson video project is saved in `C:\Users\Zeeshan\.explainroo\videos\aiquest\<topic>\<level>\<lesson-slug>\`, for example `C:\Users\Zeeshan\.explainroo\videos\aiquest\rag\intermediate\metadata-filtering\`. `<topic>`, `<level>` (`beginner`, `intermediate` or `advanced`) and `<lesson-slug>` are the parts of the lesson's `LessonId`. Create projects with `node videos/_ai-quest/new-video.mjs <topic> <level> <lesson-slug>` from `C:\Users\Zeeshan\.explainroo`, which uses this structure; never put one directly in `videos\`. The shared kit stays in `videos\_ai-quest\`. The plans of Phases 25 to 33 still show the old `videos\<topic>\<lesson-slug>` paths.
+
 ## Locked decisions
 - **Name:** AI Quest.
 - **Scope:** the AI Developer path, without the foundation phases (Programming, Math, ML). v1 is the landing page plus LLM Fundamentals.

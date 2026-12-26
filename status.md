@@ -1874,7 +1874,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - Agreed with the owner: roadmap order; the owner reviews each batch at the end of its phase. For now the videos are only made; uploading to YouTube and the player in the app (click-to-load, plus an "Open on YouTube" link) are Phase 47, when the owner decides to publish.
 - After Phase 26, phases from different topics can run in parallel sessions, with the rules in the guide.
 - The shared workflow is [docs/plan/lesson-videos.md](docs/plan/lesson-videos.md). Progress is in [docs/video-tracker.md](docs/video-tracker.md).
-- The pilot, Tokens (3:42), is made and approved, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`. Video projects live outside this repo and have no backup.
+- The pilot, Tokens (3:42), is made and approved, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\tokens`. Video projects live outside this repo and have no backup.
 - The Phase 24 carry-overs and follow-ups are still open and are not part of these phases.
 
 ### Phase 25 (2026-12-25)
@@ -1889,7 +1889,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - `new-video.mjs`, `ai-quest-look.json`, `assets/fonts/` with the licences.
 
 **Starting a video** (from `C:\Users\Zeeshan\.explainroo`)
-1. `node videos/_ai-quest/new-video.mjs <topic> <lesson-slug> --title "..." --game "..."`. The two flags are optional: they fill in the title and the end card. An existing project is refused.
+1. `node videos/_ai-quest/new-video.mjs <topic> <level> <lesson-slug> --title "..." --game "..."`. The two flags are optional: they fill in the title and the end card. An existing project is refused.
 2. Fill in `facts.md`, write `script.md`, run `voice`, write `scenes.js`, then follow "Making one video" in the guide.
 3. After changing the shared kit, run the command with `--update-kit` for each project that needs it. It replaces the project's `kit.js`, look, pieces and fonts, so never edit those copies: change `_ai-quest` instead. Files that exist only in the project are kept.
 
@@ -1908,7 +1908,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Not checked:** no MP4 was rendered with the new kit, so `render`, `verify` and the sounds the pieces make are first tried in Phase 26. Nobody has watched the motion; it was judged from still frames.
 
 ### Phase 26 (2026-12-25)
-**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -1942,7 +1942,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Not checked by Claude:** motion and sound, which only the owner has watched and heard.
 
 ### Phase 27 (2026-12-25)
-**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\intermediate\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -1973,7 +1973,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Left over:** `C:\Users\Zeeshan\.explainroo\videos\_api-samples\` holds the pronunciation samples and can be deleted.
 
 ### Phase 28 (2026-12-25)
-**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. LLM Fundamentals now has all 15 videos.
+**What exists:** four videos, approved by the owner on 2026-12-25 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\advanced\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. LLM Fundamentals now has all 15 videos.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2001,7 +2001,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Not checked by Claude:** motion and sound, which only the owner can judge.
 
 ### Phase 29 (2026-12-26)
-**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). The owner watched and approved all four on 2026-12-26 without notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\prompt-engineering\beginner\` (outside this repo, no backup). The owner watched and approved all four on 2026-12-26 without notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2034,7 +2034,7 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 **Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "zero-shot" in `few-shot-prompting`, but the owner listened and it is correct, so later videos can write it as it is.
 
 ### Phase 30 (2026-12-26)
-**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\prompt-engineering\intermediate\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2068,7 +2068,7 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
 ### Phase 31 (2026-12-26)
-**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. Prompt Engineering now has all 12 videos.
+**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\prompt-engineering\advanced\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. Prompt Engineering now has all 12 videos.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2099,7 +2099,7 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
 ### Phase 32 (2026-12-26)
-**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\rag\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\rag\beginner\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2135,7 +2135,7 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
 ### Phase 33 (2026-12-26)
-**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\rag\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\rag\intermediate\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
 
 | Video | Length | Main visual |
 |---|---|---|
@@ -2474,6 +2474,7 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 33 · The Metadata filtering video opens with pay bands (managers only) instead of a staff handbook · the app's documents have no staff handbook. No pay figures are shown.
 - 2026-12-26 · 33 · The old tent manual's advice in the Vector databases video, "Put strong tape around the break", is made up · the app never says what the old manual said, and a stale answer needed an example.
 - 2026-12-26 · 33 · The Metadata filtering video leaves out that a very strict filter can starve an approximate index · it did not fit; the lesson covers it.
+- 2026-12-26 · after 33 · Lesson video projects moved from `videos\<topic>\<lesson-slug>` to `videos\aiquest\<topic>\<level>\<lesson-slug>`, and `new-video.mjs` now takes the level as its second argument · the owner asked for it. The guide, the tracker, the handoff notes and the plans of Phases 34 to 46 use the new paths; the plans of finished phases keep the old ones.
 
 ## Known issues
 **Lesson videos (2026-12-25)**

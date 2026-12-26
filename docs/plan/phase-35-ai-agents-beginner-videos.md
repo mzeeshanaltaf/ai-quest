@@ -8,16 +8,16 @@
 - [status.md](../../status.md): the handoff notes of Phase 25 (the kit), of this topic's earlier video phases, and of the latest finished video phase.
 - [docs/curriculum/ai-agents.md](../curriculum/ai-agents.md): "The running example: Acme Outdoor's ops agent", and sections B1 to B5.
 - The lessons themselves: `content/ai-agents/beginner/`, all 5 listed below. The video must agree with the published lesson; where the curriculum and the lesson differ, follow the lesson.
-- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\llm-fundamentals\tokens`.
+- One finished video project, to match its tone and structure: `C:\Users\Zeeshan\.explainroo\videos\aiquest\llm-fundamentals\beginner\tokens`.
 
 ## Videos
 | # | Lesson and output folder | Section | Opening question | Main visual | Game on the end card |
 |---|---|---|---|---|---|
-| 1 | **Tool calling**<br>`ai-agents/tool-calling` | B1 | A model can only write text. How does it look up your order? | The model hands a written request to a Your code lane, which reads the orders table and passes back a result. Stress that your code runs the tool. | Tool or Talk |
-| 2 | **Function calling**<br>`ai-agents/function-calling` | B2 | What is really sent back and forth when a model uses a tool? | Two lanes, app and model API, and two round trips. The call ID links the request to its result. | Call Builder |
-| 3 | **Agent loops**<br>`ai-agents/agent-loops` | B3 | What turns a single model call into an agent? | A circle: model, tool, observation. A step counter and token meter fill each lap. The second run gets stuck and is stopped by the step limit. | Loop Runner |
-| 4 | **ReAct**<br>`ai-agents/react` | B4 | How does an agent decide what to do next? | A trace unrolls in three repeating rows, thought, action and observation, to answer whether an order can still be returned. | Next Move |
-| 5 | **State**<br>`ai-agents/state` | B5 | The server crashed halfway through the task. Does the agent start again? | Steps on the left fill a state card on the right. A plug is pulled at step three, and the run resumes from the saved card. | State Keeper |
+| 1 | **Tool calling**<br>`ai-agents/beginner/tool-calling` | B1 | A model can only write text. How does it look up your order? | The model hands a written request to a Your code lane, which reads the orders table and passes back a result. Stress that your code runs the tool. | Tool or Talk |
+| 2 | **Function calling**<br>`ai-agents/beginner/function-calling` | B2 | What is really sent back and forth when a model uses a tool? | Two lanes, app and model API, and two round trips. The call ID links the request to its result. | Call Builder |
+| 3 | **Agent loops**<br>`ai-agents/beginner/agent-loops` | B3 | What turns a single model call into an agent? | A circle: model, tool, observation. A step counter and token meter fill each lap. The second run gets stuck and is stopped by the step limit. | Loop Runner |
+| 4 | **ReAct**<br>`ai-agents/beginner/react` | B4 | How does an agent decide what to do next? | A trace unrolls in three repeating rows, thought, action and observation, to answer whether an order can still be returned. | Next Move |
+| 5 | **State**<br>`ai-agents/beginner/state` | B5 | The server crashed halfway through the task. Does the agent start again? | Steps on the left fill a state card on the right. A plug is pulled at step three, and the run resumes from the saved card. | State Keeper |
 
 The opening questions and visuals are starting points. Improve on them if the lesson suggests something better. The in-app animations they are based on are `ToolHandshake`, `CallRoundTrip`, `LoopOrbit`, `ThinkActObserve`, `StateLedger` in `components/anim/`.
 
@@ -35,7 +35,7 @@ The opening questions and visuals are starting points. Improve on them if the le
 5. **Tracker:** set each video to Made, with its length.
 
 ## Acceptance criteria
-- 5 folders in `C:\Users\Zeeshan\.explainroo\videos\ai-agents\`, each with `out/video.mp4`, subtitles, chapters and a cover.
+- 5 folders in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\beginner\`, each with `out/video.mp4`, subtitles, chapters and a cover.
 - Every video meets the quality bar in the guide: `check` has no errors, `verify` passes, and frames from the final MP4 have been looked at.
 - Every number, split, score or result on screen has been checked against the app's code or data, and simulated ones say "Illustrative".
 - The owner has watched the batch and their notes are fixed, or are listed as carry-overs.
