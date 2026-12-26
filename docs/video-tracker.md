@@ -44,10 +44,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## Prompt Engineering, Intermediate (Phase 30)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Structured outputs | `prompt-engineering/structured-outputs` | To do |  |  |
-| JSON Schema | `prompt-engineering/json-schema` | To do |  |  |
-| Pydantic | `prompt-engineering/pydantic` | To do |  |  |
-| Validating LLM output | `prompt-engineering/output-validation` | To do |  |  |
+| Structured outputs | `prompt-engineering/structured-outputs` | Made | 3:24 |  |
+| JSON Schema | `prompt-engineering/json-schema` | Made | 3:10 |  |
+| Pydantic | `prompt-engineering/pydantic` | Made | 3:12 |  |
+| Validating LLM output | `prompt-engineering/output-validation` | Made | 3:05 |  |
 
 ## Prompt Engineering, Advanced (Phase 31)
 | Lesson | Folder | Status | Length | YouTube link |

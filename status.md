@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 30, [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md): run `/start-phase 30`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-26 (Phase 29 done: four Prompt Engineering Beginner videos)
+**Next up:** Phase 31, [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md): run `/start-phase 31`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-26 (Phase 30 done: four Prompt Engineering Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -37,7 +37,7 @@
 | 27 | [Videos: LLM Fundamentals, Intermediate](docs/plan/phase-27-llm-fundamentals-intermediate-videos.md) | ✅ Done | 2026-12-25 |
 | 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ✅ Done | 2026-12-25 |
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ✅ Done | 2026-12-26 |
-| 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ⬜ Not started | |
+| 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ⬜ Not started | |
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ⬜ Not started | |
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ⬜ Not started | |
@@ -346,9 +346,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 30: Videos: Prompt Engineering, Intermediate
-- [ ] Videos made: Structured outputs, JSON Schema, Pydantic, Validating LLM output
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Structured outputs, JSON Schema, Pydantic, Validating LLM output
+- [x] Batch watched and approved by the owner, without notes
+- [x] Tracker updated
 
 ### Phase 31: Videos: Prompt Engineering, Advanced
 - [ ] Videos made: Context engineering, Prompt versioning, Business logic belongs in code, AI Customer Support Assistant
@@ -2033,6 +2033,40 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 **Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "zero-shot" in `few-shot-prompting`, but the owner listened and it is correct, so later videos can write it as it is.
 
+### Phase 30 (2026-12-26)
+**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `structured-outputs` | 3:24 | Candidate tokens crossed out at each step while the ticket's JSON builds up |
+| `json-schema` | 3:10 | A schema and an answer side by side, ticked field by field; a second answer fails on two lines |
+| `pydantic` | 3:12 | Three answers ride a conveyor into a gate marked class Ticket: one passes, one is converted, one is stopped |
+| `output-validation` | 3:05 | Answers fall through four sieves; then a repair loop with a limit and a person |
+
+One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `A-10999` is the order that doesn't exist.
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `jsoncard.js`: `jsonCard`, a JSON object or a list of rules with a tick or cross per line. Any video that shows data can use it.
+- `gate.js`: `gate` and `rideX`, a conveyor with a checkpoint. Fits guardrails, approval and authorization.
+- `sieves.js`: `sieves`, two to four stacked checks that each catch something.
+
+**For the next phase:** `output-validation` ends by announcing Context engineering, "everything the model gets to see", so Phase 31's first video can pick up from there. `requestStack` (Phase 29) suits it.
+
+**Gotchas**
+- `check` does not see text hidden under a card drawn later, or a card that touches the box below it. Work out the bottom edge of a `jsonCard`, or look at a still.
+- `check` reports text that starts outside the frame, so something that rides in must start inside it and fade in.
+- `s.text` drops leading spaces: indent code by moving `x`.
+- Say "Pydantic" as `{Pydantic|pie-dantic}`; the owner heard it and approved. "A schema" at the end of a sentence may stay unconfirmed in the speech check; "the schema" is understood.
+- Don't use a word like "only X is on the list" when another candidate on screen is allowed too: check each candidate against the schema.
+- Real Pydantic (2.12.5) is installed in the system Python, so its results can be run instead of simulated.
+- A stray `cat` with no input hangs a command until it times out. Pass `< /dev/null` to explainroo and ffmpeg in scripts.
+
+**How long it takes:** the four renders ran one after another in the background; all scene sheets and checks for four videos take under 10 s at four at a time.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). `json-schema` needed the AAC true-peak fix from the guide. Frames of every scene and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2329,6 +2363,8 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 
 - 2026-12-26 · 29 · The few-shot video adds a test the phase plan does not list: Example Picker's toy model run on two example sets (3 and 6 of 8 right), labelled as a toy model · it shows the effect of balanced labels with computed results.
 - 2026-12-26 · 29 · Lesson videos' end cards also name the next lesson · each video leads into the next, as the plan asks.
+- 2026-12-26 · 30 · The Pydantic video adds a field `days_late: int` to the ticket, in place of the app animation's `priority_score` · it keeps one ticket through all four videos and still shows a conversion. Its results were run in real Pydantic 2.12.5.
+- 2026-12-26 · 30 · The kit got three pieces: `jsoncard`, `gate` and `sieves` · later guardrail, validation and evaluation videos can use them.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
@@ -2336,6 +2372,8 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
 - The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
+- The speech check did not confirm "a schema" in `structured-outputs` (1:05 to 1:36), "field" in `pydantic` (first 14 s) and "text" in `json-schema` (1:07 to 1:32). The owner was told and approved the batch.
+- The `pydantic` video uses a ticket field, `days_late`, that the lesson does not have.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
