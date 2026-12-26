@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 31, [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md): run `/start-phase 31`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-26 (Phase 30 done: four Prompt Engineering Intermediate videos)
+**Next up:** Phase 33, [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md): run `/start-phase 33` once Phase 32 (RAG, Beginner, started in a parallel session) is done. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-26 (Phase 31 done: four Prompt Engineering Advanced videos; that topic has all 12)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -38,7 +38,7 @@
 | 28 | [Videos: LLM Fundamentals, Advanced](docs/plan/phase-28-llm-fundamentals-advanced-videos.md) | ✅ Done | 2026-12-25 |
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ✅ Done | 2026-12-26 |
-| 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ⬜ Not started | |
+| 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ✅ Done | 2026-12-26 |
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ⬜ Not started | |
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ⬜ Not started | |
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ⬜ Not started | |
@@ -351,9 +351,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 31: Videos: Prompt Engineering, Advanced
-- [ ] Videos made: Context engineering, Prompt versioning, Business logic belongs in code, AI Customer Support Assistant
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Context engineering, Prompt versioning, Business logic belongs in code, AI Customer Support Assistant
+- [x] Batch watched and approved by the owner, without notes
+- [x] Tracker updated
 
 ### Phase 32: Videos: RAG, Beginner
 - [ ] Videos made: The RAG pipeline, Chunking, Embeddings for retrieval, Similarity search, Grounding
@@ -2067,6 +2067,37 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
+### Phase 31 (2026-12-26)
+**What exists:** four videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\prompt-engineering\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. Prompt Engineering now has all 12 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `context-engineering` | 3:43 | A prompt that grows patch by patch while tests rise and then fall; then a pile of context cut from 2,010 to 535 tokens |
+| `prompt-versioning` | 3:21 | Three versions with diffs and scores, and a live pointer that moves to v3 and rolls back to v2 |
+| `business-logic` | 3:27 | A die, then one refund with its rule in a prompt and in code |
+| `support-assistant` | 3:25 | Two messages travel through the five stages; the second fails the check once and is retried |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `versions.js`: `versionTrack`, versions with diffs, scores and a live pointer. Fits regression testing and release gates (Phase 43).
+- `stages.js`: `stageTrack`, a message that travels through a pipeline and may go back. Use it instead of `pipeline` when a stage is visited twice; the other capstones can use it.
+- `options.js`: `optionList`, the numbered answers of a "Your turn" scene.
+
+**For the next phase:** `support-assistant` ends by announcing RAG: the assistant learns to answer from the shop's own documents. Phase 32 ran at the same time as this phase, and its pieces are in the same kit folder.
+
+**Gotchas**
+- `new-video.mjs --update-kit` copies every piece in the kit, including unfinished ones of a parallel session. That did no harm here, because a project loads only the pieces it imports.
+- When the starter `script.md`, `scenes.js` and `facts.md` are deleted before writing, the Write tool does not ask to read them first. Keep `scenes.js` until `voice` has finished, and write the real one beside it as `scenes.new.js`.
+- An empty table or a row of dashed places is fine for 2 seconds, not for 6. Bring the rows in early and move a highlight over them on the cues.
+- A stray `cat` without input hung a command again. Pass `< /dev/null`.
+- `s.cue('word', 2)` fails in `check` when the word is said only once.
+- With a parallel session, stage `status.md` without the other phase's row (its line as in `HEAD`), so the commit holds only your phase.
+
+**How long it takes:** voice for four videos at four at a time took about 3 minutes, 31 scene sheets 5 s.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files (-14 LUFS, 99 to 100% of the narration understood). `context-engineering` needed the AAC true-peak fix from the guide. Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2365,6 +2396,9 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 29 · Lesson videos' end cards also name the next lesson · each video leads into the next, as the plan asks.
 - 2026-12-26 · 30 · The Pydantic video adds a field `days_late: int` to the ticket, in place of the app animation's `priority_score` · it keeps one ticket through all four videos and still shows a conversion. Its results were run in real Pydantic 2.12.5.
 - 2026-12-26 · 30 · The kit got three pieces: `jsoncard`, `gate` and `sieves` · later guardrail, validation and evaluation videos can use them.
+- 2026-12-26 · 31 · The kit got three pieces: `versions`, `stages` and `options` · regression testing, release gates and the later capstones can use them, and every "Your turn" with choices.
+- 2026-12-26 · 31 · The Context engineering video adds a worked example the phase plan does not list: Prompt Diet's second round, from 2,010 to 535 tokens, labelled Illustrative · the lesson's budget for each piece needed a picture. It shows one good answer to that round of the game.
+- 2026-12-26 · 31 · The Prompt versioning video opens with complaints that double in a made-up week (labelled Illustrative) and its quiz uses 4 of 5 against 5 of 5 cases · the numbers are not from the app; the reasoning is the game's "three cases are too few".
 
 ## Known issues
 **Lesson videos (2026-12-25)**
@@ -2374,6 +2408,7 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
 - The speech check did not confirm "a schema" in `structured-outputs` (1:05 to 1:36), "field" in `pydantic` (first 14 s) and "text" in `json-schema` (1:07 to 1:32). The owner was told and approved the batch.
 - The `pydantic` video uses a ticket field, `days_late`, that the lesson does not have.
+- The `context-engineering` and `prompt-versioning` videos show answers to parts of their games (Prompt Diet's second round, one scenario of Ship or Roll Back). The quiz numbers in `prompt-versioning` are made up and have no label on screen. The speech check misheard "rule sprawl" in `context-engineering` (about 1:15). The owner was told and approved the batch.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".

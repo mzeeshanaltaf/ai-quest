@@ -52,10 +52,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## Prompt Engineering, Advanced (Phase 31)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Context engineering | `prompt-engineering/context-engineering` | To do |  |  |
-| Prompt versioning | `prompt-engineering/prompt-versioning` | To do |  |  |
-| Business logic belongs in code | `prompt-engineering/business-logic` | To do |  |  |
-| AI Customer Support Assistant | `prompt-engineering/support-assistant` | To do |  |  |
+| Context engineering | `prompt-engineering/context-engineering` | Made | 3:43 |  |
+| Prompt versioning | `prompt-engineering/prompt-versioning` | Made | 3:21 |  |
+| Business logic belongs in code | `prompt-engineering/business-logic` | Made | 3:27 |  |
+| AI Customer Support Assistant | `prompt-engineering/support-assistant` | Made | 3:25 |  |
 
 ## RAG, Beginner (Phase 32)
 | Lesson | Folder | Status | Length | YouTube link |
