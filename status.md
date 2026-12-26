@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 33, [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md): run `/start-phase 33` once Phase 32 (RAG, Beginner, started in a parallel session) is done. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-26 (Phase 31 done: four Prompt Engineering Advanced videos; that topic has all 12)
+**Next up:** Phase 33, [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md): run `/start-phase 33`. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-26 (Phase 32 done: five RAG Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -39,7 +39,7 @@
 | 29 | [Videos: Prompt Engineering, Beginner](docs/plan/phase-29-prompt-engineering-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 30 | [Videos: Prompt Engineering, Intermediate](docs/plan/phase-30-prompt-engineering-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ✅ Done | 2026-12-26 |
-| 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ⬜ Not started | |
+| 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ⬜ Not started | |
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ⬜ Not started | |
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ⬜ Not started | |
@@ -356,9 +356,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 32: Videos: RAG, Beginner
-- [ ] Videos made: The RAG pipeline, Chunking, Embeddings for retrieval, Similarity search, Grounding
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: The RAG pipeline, Chunking, Embeddings for retrieval, Similarity search, Grounding
+- [x] Batch watched and approved by the owner, without notes
+- [x] Tracker updated
 
 ### Phase 33: Videos: RAG, Intermediate
 - [ ] Videos made: Parsing & OCR, Metadata, Vector databases, Vector search at scale, Metadata filtering
@@ -2098,6 +2098,42 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
+### Phase 32 (2026-12-26)
+**What exists:** five videos, watched and approved by the owner on 2026-12-26 without notes, in `C:\Users\Zeeshan\.explainroo\videos\rag\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `rag-pipeline` | 2:56 | Four pages become 15 chunks with bar codes in a database; then a question pulls out three of them and the answer points back to its source |
+| `chunking` | 2:58 | The returns page cut every 40 tokens, along its headings, and with a shared sentence |
+| `embeddings` | 3:05 | 15 chunks as dots on a map; the question lands beside the right one, and somewhere meaningless with a second model |
+| `similarity-search` | 3:06 | A question arrow with chunk arrows at their real angles, and a ranked list that a line cuts |
+| `grounding` | 3:00 | One question asked three times: no sources, the returns chunk, a shipping chunk |
+
+"How long do I have to return a tent?" runs through all of them, with the Acme look. "Do you rent kayaks?" is the question without an answer.
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `ranked.js`: `rankedList`, search results with scores and a cut-off line that can move (top k or a minimum score). Fits filtering (33), hybrid search and reranking (34).
+- `chunks.js`: `chunkCards` and `richText`, chunks as cards and text whose parts light up or are cut. Fits metadata and parsing (33).
+- `dotmap.js`: `dotMap`, many chunks as dots with a question that glides among them. Fits vector search at scale (33).
+- `sources.js`: `sourceCard` (a numbered chunk, with optional `<source>` tags) and `vectorBars`. Fits citations (34).
+
+**For the next phase:** `grounding` ends by announcing Parsing & OCR, "how to get clean text out of messy files". `similarity-search` says that millions of chunks need an index, and `embeddings` says that exact-word search can be combined later, so Phases 33 and 34 can pick those up.
+
+**Gotchas**
+- **Read what the speech check heard, not only its percentage.** "That isn't Acme's rule" was heard as "that is an Acme's rule", the opposite meaning. It was reworded. "Code whole" ran together and was reworded too.
+- The check often hears "Acme's" as "Akma's". The owner listened and approved it.
+- `s.cue('gets')` lands on the first time the word is said. `check` gives a hint for repeated words: read those hints.
+- `chunks.js`, `ranked.js` and `dotmap.js` draw on the canvas, so `check` can't see their text. A list narrower than about 900 needs `bars: false`.
+- A logo or title that is replaced needs its `out` about 0.35 s before the new text's `at`, or the two overlap while they fade.
+- Two video sessions can start at the same moment: read `status.md` again before editing, and expect the other session's changes in `git diff`.
+- A throwaway test file in `lib/` is picked up by the other session's `npm test`. Delete it as soon as the values are printed.
+
+**How long it takes:** five voice tracks a few minutes at four at a time, 47 scene sheets 8 s, a render 42 to 67 s each, one at a time.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of every scene and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2399,6 +2435,9 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 31 · The kit got three pieces: `versions`, `stages` and `options` · regression testing, release gates and the later capstones can use them, and every "Your turn" with choices.
 - 2026-12-26 · 31 · The Context engineering video adds a worked example the phase plan does not list: Prompt Diet's second round, from 2,010 to 535 tokens, labelled Illustrative · the lesson's budget for each piece needed a picture. It shows one good answer to that round of the game.
 - 2026-12-26 · 31 · The Prompt versioning video opens with complaints that double in a made-up week (labelled Illustrative) and its quiz uses 4 of 5 against 5 of 5 cases · the numbers are not from the app; the reasoning is the game's "three cases are too few".
+- 2026-12-26 · 32 · The kit got four pieces: `ranked`, `chunks`, `dotmap` and `sources` · the later RAG videos show ranked lists, chunks, a vector map and cited sources too.
+- 2026-12-26 · 32 · The Chunking video's table has a made-up second tent, "Trailhead 4", which is not in the app's corpus · one row can't show why a row needs its column headings.
+- 2026-12-26 · 32 · The Grounding video shows 6 of 20 wrong answers without sources and 1 of 20 with grounding, labelled "Illustrative numbers, not a measurement" · the lesson says "less often" without a figure, and the point needed a picture.
 
 ## Known issues
 **Lesson videos (2026-12-25)**

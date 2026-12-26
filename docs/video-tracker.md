@@ -60,11 +60,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## RAG, Beginner (Phase 32)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| The RAG pipeline | `rag/rag-pipeline` | To do |  |  |
-| Chunking | `rag/chunking` | To do |  |  |
-| Embeddings for retrieval | `rag/embeddings` | To do |  |  |
-| Similarity search | `rag/similarity-search` | To do |  |  |
-| Grounding | `rag/grounding` | To do |  |  |
+| The RAG pipeline | `rag/rag-pipeline` | Made | 2:56 |  |
+| Chunking | `rag/chunking` | Made | 2:58 |  |
+| Embeddings for retrieval | `rag/embeddings` | Made | 3:05 |  |
+| Similarity search | `rag/similarity-search` | Made | 3:06 |  |
+| Grounding | `rag/grounding` | Made | 3:00 |  |
 
 ## RAG, Intermediate (Phase 33)
 | Lesson | Folder | Status | Length | YouTube link |
