@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 36, [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md): run `/start-phase 36`. While it is running, a phase of another topic can start instead: Phase 38, [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md), with `/start-phase 38`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 35 done: five AI Agents Beginner videos)
+**Next up:** Phase 37, [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md), with `/start-phase 37`, once Phase 36 (AI Agents, Intermediate; started 2026-12-27 in another session) is done. While Phase 36 is running, start Phase 39 instead, [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md), with `/start-phase 39`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 38 done: five AI Application Engineering Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -45,7 +45,7 @@
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
-| 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ⬜ Not started | |
+| 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ⬜ Not started | |
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ⬜ Not started | |
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ⬜ Not started | |
@@ -386,9 +386,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [ ] Tracker updated
 
 ### Phase 38: Videos: AI Application Engineering, Beginner
-- [ ] Videos made: API design, Streaming responses, Error handling, Authentication, Authorization
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: API design, Streaming responses, Error handling, Authentication, Authorization
+- [x] Batch reviewed by the owner and notes fixed
+- [x] Tracker updated
 
 ### Phase 39: Videos: AI Application Engineering, Intermediate
 - [ ] Videos made: Async processing, Background jobs, Caching, Semantic caching, Rate limiting
@@ -2233,7 +2233,44 @@ Order A-10234 runs through the first three; ReAct uses A-10377 and State uses A-
 
 **Not checked by Claude:** motion, sound and pronunciation ("ReAct" is spoken like "react").
 
+### Phase 38 (2026-12-27)
+**What exists:** five videos, approved by the owner on 2026-12-27 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-app-engineering\beginner\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `api-design` | 3:14 | An envelope rides past seven stations and gets a 200; a second one with a `system_prompt` field stops at the schema check with 422 |
+| `streaming-responses` | 3:10 | Two chat apps race for 6.6 seconds, one with a spinner; three packets cut in odd places, a buffer and the screen |
+| `error-handling` | 2:54 | A ladder of fallbacks on three days: the second provider answers, a help article answers, nothing answers |
+| `authentication` | 3:00 | A signed token as a badge that passes three lights: a good one, an edited one, an expired one |
+| `authorization` | 2:59 | A table of roles, then u-104 from the bookshop who gets a 404 for Acme's conversation c-77 |
+
+Authentication is purple (badge and lights), authorization is blue (table and lists). Keep that in later videos.
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `stations.js`: `stations`. Fits rate limiting (39) and gateways (40).
+- `stamp.js`: `statusStamp`, an HTTP status as a stamp. Fits 202 and 429 (39).
+- `ladder.js`: `ladder`. Fits model routing and gateways (40).
+- `idbadge.js`: `idBadge` and `lightRow`. Fits authorization for AI (42).
+- `roles.js`: `roleGrid`. Fits authorization for AI (42) and least privilege (43).
+- `textcard.js`: `textCard` and `slot`, the plain text card that every earlier video declared itself. It stops with an error when text is too high for its card.
+
+**For the next phase:** `authorization` ends by announcing Async processing, "keeping all of this fast when many people use it at once". Acme Assist is introduced in `api-design`, "a support assistant for small shops", so later videos can use the name.
+
+**Gotchas**
+- "The caller is known" was heard as "the color", "error text" as "arrow text", "its reply" as "a supply" and "Your tent ships" as "tense ships". All were reworded; read the transcripts in `build/voice/`.
+- Status codes are written `{401|four oh one}`, `{422|four twenty-two}`, `{200|two hundred}`. The speech check leaves some unconfirmed; the owner approved them.
+- White text on a coloured band drawn with `s.draw` gives a false low-contrast warning. Draw that text on the canvas too.
+- Rows of dashed places alone are too little for the first 5 to 9 seconds of a scene. Show a small example first and let the lists replace it.
+- The app's `streamReply` counts one token per piece of text, so the 170 of 300 tokens come from the timing model (0.62 s, then 50 a second).
+
+**How long it takes:** five voice tracks about 2 minutes side by side at 4 threads each, 47 scene sheets with all checks 10 to 17 s, renders 57 to 78 s each at 6 workers beside another session.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
+
 ## Decisions log
+- **2026-12-27, Phase 38:** started before Phases 36 and 37, as the guide allows for another topic. The kit got six pieces: `stations`, `stamp`, `idbadge` (badge and lights), `ladder`, `roles` and `textcard` (the plain text card that earlier videos each declared themselves). The Streaming video uses the app's 6.6 seconds, not the eight of the plan's opening question. The Authentication video adds an office-badge comparison that the lesson does not have, based on its `BadgeCheckpoint` animation.
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
 - **2026-12-25, Phase 27:** the kit got four pieces: `dial`, `dist` (next-word chances computed live with the same softmax and nucleus cut as `lib/sampling.ts`), `map` and `apicard`. Temperature and Top-p use `dist` instead of `oddsBars`, because their bars have to move with the dial. Two changes from the plan's visuals: the Inference video shows its timer in the race scene and not beside the token drip, and no video names the models that refuse temperature or top-p, because that changes; they say "check the docs". The LLM APIs video does show the three providers' field names, dated December 2026, because the lesson depends on them.

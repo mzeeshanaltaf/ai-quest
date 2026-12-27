@@ -115,11 +115,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Application Engineering, Beginner (Phase 38)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| API design | `ai-app-engineering/beginner/api-design` | To do |  |  |
-| Streaming responses | `ai-app-engineering/beginner/streaming-responses` | To do |  |  |
-| Error handling | `ai-app-engineering/beginner/error-handling` | To do |  |  |
-| Authentication | `ai-app-engineering/beginner/authentication` | To do |  |  |
-| Authorization | `ai-app-engineering/beginner/authorization` | To do |  |  |
+| API design | `ai-app-engineering/beginner/api-design` | Made | 3:14 |  |
+| Streaming responses | `ai-app-engineering/beginner/streaming-responses` | Made | 3:10 |  |
+| Error handling | `ai-app-engineering/beginner/error-handling` | Made | 2:54 |  |
+| Authentication | `ai-app-engineering/beginner/authentication` | Made | 3:00 |  |
+| Authorization | `ai-app-engineering/beginner/authorization` | Made | 2:59 |  |
 
 ## AI Application Engineering, Intermediate (Phase 39)
 | Lesson | Folder | Status | Length | YouTube link |
