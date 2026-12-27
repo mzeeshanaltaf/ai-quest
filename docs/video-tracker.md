@@ -78,11 +78,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## RAG, Advanced (Phase 34)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Hybrid search | `rag/advanced/hybrid-search` | To do |  |  |
-| Reranking | `rag/advanced/reranking` | To do |  |  |
-| Citations | `rag/advanced/citations` | To do |  |  |
-| Retrieval evaluation | `rag/advanced/retrieval-evaluation` | To do |  |  |
-| Company Knowledge Assistant | `rag/advanced/knowledge-assistant` | To do |  |  |
+| Hybrid search | `rag/advanced/hybrid-search` | Made | 3:10 |  |
+| Reranking | `rag/advanced/reranking` | Made | 3:02 |  |
+| Citations | `rag/advanced/citations` | Made | 2:58 |  |
+| Retrieval evaluation | `rag/advanced/retrieval-evaluation` | Made | 3:09 |  |
+| Company Knowledge Assistant | `rag/advanced/knowledge-assistant` | Made | 3:15 |  |
 
 ## AI Agents, Beginner (Phase 35)
 | Lesson | Folder | Status | Length | YouTube link |

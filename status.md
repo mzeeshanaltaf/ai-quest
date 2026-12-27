@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 34, [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md): run `/start-phase 34`. While it is still running, a phase of another topic can start instead: Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md). The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-26 (Phase 33 done: five RAG Intermediate videos)
+**Next up:** Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md), was started in a session of its own on 2026-12-26: finish it there. After it comes Phase 36, [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md). While Phase 35 is still running, a phase of another topic can start instead: Phase 38, [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md), with `/start-phase 38`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 34 done: five RAG Advanced videos; RAG has all 15)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -41,7 +41,7 @@
 | 31 | [Videos: Prompt Engineering, Advanced](docs/plan/phase-31-prompt-engineering-advanced-videos.md) | ✅ Done | 2026-12-26 |
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ✅ Done | 2026-12-26 |
-| 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ⬜ Not started | |
+| 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ⬜ Not started | |
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
@@ -366,9 +366,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 34: Videos: RAG, Advanced
-- [ ] Videos made: Hybrid search, Reranking, Citations, Retrieval evaluation, Company Knowledge Assistant
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Hybrid search, Reranking, Citations, Retrieval evaluation, Company Knowledge Assistant
+- [x] Batch approved by the owner, without notes
+- [x] Tracker updated
 
 ### Phase 35: Videos: AI Agents, Beginner
 - [ ] Videos made: Tool calling, Function calling, Agent loops, ReAct, State
@@ -2165,6 +2165,38 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
+### Phase 34 (2026-12-27)
+**What exists:** five videos, approved by the owner on 2026-12-27 without notes, in `C:\Users\Zeeshan\.explainroo\videos\aiquest\rag\advanced\` (outside this repo, no backup). Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen. RAG now has all 15 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `hybrid-search` | 3:10 | A keyword list and a vector list for one question, then the rank scores that merge them; a parcel question that falls from 1st to 6th |
+| `reranking` | 3:02 | Ten cards read one by one with the question beside them, then reordered: 6th becomes 1st |
+| `citations` | 2:58 | Lines from each citation to its source; the third one breaks |
+| `retrieval-evaluation` | 3:09 | Six test questions run one by one, then old and new search compared by type of question |
+| `knowledge-assistant` | 3:15 | A document goes in, a staff question gets a cited answer, a customer's question finds the restricted chunks filtered out |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `citetrail.js`: `citeTrail`, an answer whose sentences point to their sources, with lines that hold or break. Fits RAG evaluation (Phase 42).
+- `testboard.js`: `testGrid` (a test set with ticks for the top k), `scoreMeters` (scores that follow along) and `compareBars` (two versions side by side). Fits the evaluation videos (Phases 41 to 43).
+
+**For the next phase:** `knowledge-assistant` ends by announcing AI Agents, "which can use tools". The grid of 30 chunks that a filter crosses out is in the `scenes.js` of `knowledge-assistant` and `metadata-filtering`; a third video that needs it (authorization, tenant isolation) should move it into the kit.
+
+**Gotchas**
+- **Don't say "Chunk A" or "Chunk B":** the speech check heard "Chonkor". Name things by colour, with the name on screen too.
+- Write "reranker" as `{reranker|re-ranker}`. "The best few" was heard as "the best view".
+- A line drawn to a word inside a card runs through the text before it. End it at the card's edge and light up the words.
+- With an `outBack` ease, `s.p()` can be slightly above 0 before its time. To switch something on, compare `s.t` with `s.time('#marker')`.
+- `s.annotate` on a word needs the word's own center and width: check it in a still.
+- A scene whose narration opens with a general sentence needs a picture of its own for those 4 to 8 seconds. Empty places alone are too little.
+- With a parallel session, render with `--workers 6`.
+
+**How long it takes:** voice for five videos a few minutes at four at a time, 49 scene sheets 8 s, renders 51 to 83 s each at 6 workers beside another session.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 98 to 100% of the narration understood). `reranking` needed the AAC true-peak fix from the guide. Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation, which the owner judged. The recap and end-card scenes were looked at only in the contact sheets of the final files.
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2475,6 +2507,10 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 33 · The old tent manual's advice in the Vector databases video, "Put strong tape around the break", is made up · the app never says what the old manual said, and a stale answer needed an example.
 - 2026-12-26 · 33 · The Metadata filtering video leaves out that a very strict filter can starve an approximate index · it did not fit; the lesson covers it.
 - 2026-12-26 · after 33 · Lesson video projects moved from `videos\<topic>\<lesson-slug>` to `videos\aiquest\<topic>\<level>\<lesson-slug>`, and `new-video.mjs` now takes the level as its second argument · the owner asked for it. The guide, the tracker, the handoff notes and the plans of Phases 34 to 46 use the new paths; the plans of finished phases keep the old ones.
+- 2026-12-26 · 34 · The Reranking video says the right passage was in **sixth** place, not seventh as the phase plan's opening question has it · the app's engine puts it sixth (`shuffleData.ts`), and the Hybrid search video ends on that same result.
+- 2026-12-26 · 34 · The kit got two pieces: `citetrail` and `testboard` · the evaluation videos (Phases 41 to 43) show claims against sources and test sets too. The card shuffle of the Reranking video and the list merge of the Hybrid search video stay in their own projects, because no later video needs them.
+- 2026-12-26 · 34 · The Citations video adds two claims that are not in the app: a used tent returned within 30 days, and gift cards refunded within 5 working days · both pass the two code checks and are still wrong, which is the lesson's point about supported claims. They are checked against the app's source text.
+- 2026-12-26 · 34 · The Company Knowledge Assistant video cites one source for the taxi answer, where the app's animation shows two, and leaves out its second sentence · only the first source supports the answer.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
@@ -2487,6 +2523,8 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - The `context-engineering` and `prompt-versioning` videos show answers to parts of their games (Prompt Diet's second round, one scenario of Ship or Roll Back). The quiz numbers in `prompt-versioning` are made up and have no label on screen. The speech check misheard "rule sprawl" in `context-engineering` (about 1:15). The owner was told and approved the batch.
 - The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. Check them again before publishing (Phase 47).
 - The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
+- The `hybrid-search`, `reranking` and `retrieval-evaluation` videos show answers to parts of their games (Hybrid Blender's E-504 and parcel questions, the first round of Rerank Race, and the category that vector search fails in Retrieval Lab). This was only noticed after the owner had approved the batch.
+- The speech check did not confirm "BM25" and "E-504" in `hybrid-search`, or "bi-encoder" in `reranking`. The owner was told and approved the batch.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
