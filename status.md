@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 43, [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md): run `/start-phase 43`. Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), is being made in another session. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 42 done: six AI Evaluation & Security Intermediate videos)
+**Next up:** Phase 43, [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md): run `/start-phase 43`. A phase of another topic can run beside it: Phase 45, [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md), with `/start-phase 45`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 44 done: four AI Observability Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -51,7 +51,7 @@
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
-| 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ⬜ Not started | |
+| 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ⬜ Not started | |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ⬜ Not started | |
 | 47 | [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started (waits for the owner's decision to publish) | |
@@ -416,9 +416,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [ ] Tracker updated
 
 ### Phase 44: Videos: AI Observability, Beginner
-- [ ] Videos made: Traces & spans, LLM & tool call tracing, Retrieval tracing, Error & request logs
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Traces & spans, LLM & tool call tracing, Retrieval tracing, Error & request logs
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated
 
 ### Phase 45: Videos: AI Observability, Intermediate
 - [ ] Videos made: Latency, Token usage & cost, Success & failure rates, OpenTelemetry
@@ -2471,6 +2471,38 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "canary", "deputy", "data minimisation", "tents" and "four zero seven one".
 
+### Phase 44 (2026-12-27)
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-observability\beginner\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `traces-and-spans` | 3:07 | A nine-second question as a waterfall: a weather lookup times out after 4 seconds and is tried again. A search twice as fast changes nothing; giving up after 1 second makes it 6 |
+| `llm-tool-call-tracing` | 2:54 | A booking agent says Thursday and books Tuesday; each span is opened until the first wrong step. A phone number is masked, then no text is kept |
+| `retrieval-tracing` | 3:04 | "Can I send them back if I've walked in them?" is rewritten to "walking in Ridgeline boots" and finds the care guide; with "send back" in it, the returns policy comes first |
+| `error-request-logs` | 2:56 | 6,466 lines, 1,020, 28, then 1; its ID opens the trace; 268 errors fold into 3 problems |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `waterfall.js`: `waterfall`, nested bars that a clock uncovers, with a failed span, the critical path and "what if" times. Fits latency (45).
+- `spantree.js`: `spanTree`, a trace as an indented list; put a `stateCard` beside it for the open span. Fits conventions and tool logs (46).
+- `loglines.js`: `logWall` (scrolling log lines) and `filterSteps` (filters that narrow a count).
+- `daystrip.js`: `dayStrip` and `DAY_HOURS`, one made-up day as 24 bars. It can turn part of an hour red (`bad`) or keep some hours in colour (`window`); no video uses those two options yet, so look at a still first.
+
+**For the next phase:** `error-request-logs` ends by announcing "how long all your customers wait", which is Latency. The day is `generateDay` (`lib/obs/traffic.ts`) with the app's `DAY` configuration and these changes: seed 44044, 6,000 requests, the shops acme 50, bikes 20, plants 15 and toys 15 with a very high rate limit, and all incidents switched off. Phase 45 needs values per request, so it has to generate the day again; the throwaway test is not kept.
+
+**Gotchas**
+- This topic's in-app animations and the plan's examples are the games' own data (the refund of A-10243, the German returns question, ticket TK-1043), so make up cases and compute them with `lib/obs/`.
+- A card whose text does not fit throws, and that also makes the sheets of neighbouring scenes fail. Run `check` until it has 0 errors before making sheets.
+- `logWall` repeats its lines when `speed` × seconds plus the visible lines is more than the number of lines, and the times then jump back.
+- When a result text ("Still 9.0 seconds") describes the old state, take it away on the cue that changes the picture.
+- A scene that starts with one small thing needs dashed places or pale tracks for the rest. `spanTree` has `slots`, `waterfall` has `tracks` and `ghost`, and `slot` in `textcard.js` works alone.
+- "An assistant writes" at the start of a sentence was not understood; "An assistant tells a customer" was. "traceparent" is written `{traceparent|trace parent}`.
+
+**How long it takes:** four voice tracks side by side at 3 threads each a few minutes, 39 scene sheets about 10 s, renders 42 to 71 s each at 6 workers.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The speech check heard "Log Sleuth" as "Log Sloot" at the end of `error-request-logs`; the owner was told to listen for it and for "traceparent" and gave no notes.
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2801,10 +2833,14 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 41 · Phase 41 ran before Phase 40 was done · "Order, and running phases in parallel" in the guide allows it: they are different topics.
 - 2026-12-27 · 41 · The Jailbreaks video uses a rule about wild mushrooms instead of the plan's gift-card refund, and the Prompt injection video a free tent and a sale date instead of the staff code and an old refund · the plan's examples are the ones in Jailbreak Lab and Injection Inspector. Both are harmless rules of the made-up shop.
 - 2026-12-27 · 41 · The LLM-as-a-judge, Test datasets and Guardrails videos use made-up cases, verdicts and scores, computed with `lib/evalsec/`, instead of the in-app animations' · the animations show the games' own data.
+- 2026-12-27 · 44 · Started beside Phase 42, as the guide allows for another topic. The kit got four pieces: `waterfall`, `spantree`, `loglines` and `daystrip` · the later observability videos (45, 46) show traces, logs and the same day.
+- 2026-12-27 · 44 · The videos use other examples than the plan, because those are in the games: a boot fitting booked on the wrong day instead of the refund of the wrong order, a query rewrite that loses "send back" instead of the archived returns page, and a plant shop's failed order search instead of the bike shop's ticket.
+- 2026-12-27 · 44 · "The day" in the videos is not the app's traffic day, whose tickets and error groups are answers in Log Sleuth. It is made with `generateDay` from another seed, with 6,001 requests and errors of its own.
 - 2026-12-27 · phase 42 · In the Tenant isolation video the leak is a shared "popular questions" list, not the global cache the plan suggested · a shared semantic cache is an answer in both rounds of Isolation Suite. The invitation to a camping fair replaces the supplier PDF for the same reason: the PDF belongs to Hidden Orders' material.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The AI Observability Beginner videos teach some rules that their games ask about, because they are the lessons' content: the critical path and the missing `traceparent` (Trace Detective), a wrong argument and masking personal data (Span Inspector), versions on the span (Chunk Trail), and grouping by fingerprint (Log Sleuth). The examples are different. In `error-request-logs`, the bars behind "6,466 lines" show the day's 6,001 requests, not its lines.
 - The AI Evaluation & Security Beginner videos teach some rules that their games ask about, because they are the lessons' content: check a tool call to prove that something was done (Case Builder), swap the order to find position bias (Judge the Judge), put rules in code (Injection Inspector), and the names of the five techniques (Jailbreak Lab). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The test "has rule sets that meet all three targets" in `data/topics/ai-observability/intermediate.test.ts` goes over its 5 second limit on the owner's computer. At the end of Phase 41 it did so in every run, also alone and with an idle processor. With `--testTimeout=60000` it passes, in about 6 seconds, so the result is right and only the time is too short. Give it a longer limit or make it search fewer settings.
 - The `multi-tenancy` video says that a table's owner normally skips row-level security in PostgreSQL, and `production-saas` names Next.js, FastAPI, PostgreSQL, pgvector and Redis. `llm-gateways` shows an `OpenAI(...)` client with a changed address. Check them again before publishing (Phase 47).

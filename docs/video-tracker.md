@@ -171,10 +171,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Observability, Beginner (Phase 44)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Traces & spans | `ai-observability/beginner/traces-and-spans` | To do |  |  |
-| LLM & tool call tracing | `ai-observability/beginner/llm-tool-call-tracing` | To do |  |  |
-| Retrieval tracing | `ai-observability/beginner/retrieval-tracing` | To do |  |  |
-| Error & request logs | `ai-observability/beginner/error-request-logs` | To do |  |  |
+| Traces & spans | `ai-observability/beginner/traces-and-spans` | Made | 3:07 |  |
+| LLM & tool call tracing | `ai-observability/beginner/llm-tool-call-tracing` | Made | 2:54 |  |
+| Retrieval tracing | `ai-observability/beginner/retrieval-tracing` | Made | 3:04 |  |
+| Error & request logs | `ai-observability/beginner/error-request-logs` | Made | 2:56 |  |
 
 ## AI Observability, Intermediate (Phase 45)
 | Lesson | Folder | Status | Length | YouTube link |
