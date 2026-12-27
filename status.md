@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 40, [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md), with `/start-phase 40`, once Phase 39 (the Intermediate level of the same topic) is done. Until then, Phase 41, [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md), can start with `/start-phase 41`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 37 done: five AI Agents Advanced videos)
+**Next up:** Phase 40, [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md): run `/start-phase 40`. A phase of another topic can run beside it: Phase 41, [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md), with `/start-phase 41`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 39 done: five AI Application Engineering Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -46,7 +46,7 @@
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
-| 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ⬜ Not started | |
+| 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ⬜ Not started | |
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ⬜ Not started | |
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ⬜ Not started | |
@@ -391,9 +391,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 39: Videos: AI Application Engineering, Intermediate
-- [ ] Videos made: Async processing, Background jobs, Caching, Semantic caching, Rate limiting
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Async processing, Background jobs, Caching, Semantic caching, Rate limiting
+- [x] Batch reviewed by the owner and notes fixed
+- [x] Tracker updated
 
 ### Phase 40: Videos: AI Application Engineering, Advanced
 - [ ] Videos made: Multi-tenancy, Model routing, LLM gateways, Cost optimization, Production AI SaaS
@@ -2335,8 +2335,43 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "Graph Wire" at the end of `langgraph` (it heard one word, "GraphWire").
 
+### Phase 39 (2026-12-27)
+**What exists:** five videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-app-engineering\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `async-processing` | 3:18 | Three workers take nine questions in 12 seconds, one async server in 4; then reading a huge document holds up nine finished answers, and 30 calls meet a provider that takes 12 |
+| `background-jobs` | 3:05 | A recording as job 52, from the queue to a worker; the worker crashes after 4 minutes and a second one is done at 9; a broken file ends in the dead letter queue after 5 tries |
+| `caching` | 3:03 | A shelf with labelled boxes: "open on Sunday?" is a hit, the bike shop gets Acme's answer until the shop is in the key, new hours get a new version |
+| `semantic-caching` | 3:00 | A map with a circle around the new question: washing and cleaning a jacket match, ironing gets a wrong answer in the wide circle; then five test pairs with the limit at 0.80 and 0.95 |
+| `rate-limiting` | 3:04 | A bucket of six permits and a burst of eight; 20 requests in 2 seconds at the edge of a minute, and a sliding window that refuses the second ten |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `gantt.js`: `gantt`, bars on a line of seconds or minutes with a clock that runs on cues, and `running`, the value of a list of times right now. Fits latency in gateways (40) and traces (44, 45).
+- `jobcard.js`: `jobCard` and `queueBelt`. Fits the capstone (40).
+- `shelf.js`: `shelf` and `keyChips`. Fits cost optimization (40).
+- `bucket.js`: `bucket`. Fits gateways and the capstone (40).
+
+**For the next phase:** `rate-limiting` ends by announcing "many shops share one app, and each keeps its data to itself", which is Multi-tenancy. The bike shop next to Acme is already in `caching` and `semantic-caching`: Acme is blue with a tent, the bike shop orange with a bike.
+
+**Gotchas**
+- Two sessions that `verify` five videos each at the same time get stuck: the speech check uses every core. Run it through `threads.mjs` like `voice`, with `ORT_THREADS=3`. Then five finish side by side.
+- Only one `next build` can run in the repo. If the other session is building, it stops with "Another next build process is already running": wait and run it again. One slow test (`data/topics/ai-observability/intermediate.test.ts`) can hit its 5 second limit while the other session uses the processor; it passes on its own.
+- For semantic caching or thresholds, compute which settings win in the game first, then choose scores and limits outside that range.
+- "Redis" was heard as "Riddies": it is written `{Redis|Reddiss}`. "An Acme customer" was heard as "acne" and "text tokens" as "tax tokens"; both were reworded.
+- `textCard` needs about 24 px more height than its text: a card of 110 with an icon holds one line of about 20 letters at size 46 in 540 px.
+- A scene whose first cue comes after 3 to 5 seconds needs something on screen: a named card that leaves on the first cue works better than dashed places.
+- To commit only your own lines of `status.md` while the other session has edits in it, apply them to a copy of `HEAD` and put that in the index with `git hash-object -w` and `git update-index --cacheinfo`.
+
+**How long it takes:** five voice tracks a few minutes at 3 threads each, 49 scene sheets about 14 s, renders about 100 s each beside another session.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation ("Redis", "async", "idempotent"). The owner was told to listen for these three and gave no notes.
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
+- **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
 - **2026-12-27, Phase 38:** started before Phases 36 and 37, as the guide allows for another topic. The kit got six pieces: `stations`, `stamp`, `idbadge` (badge and lights), `ladder`, `roles` and `textcard` (the plain text card that earlier videos each declared themselves). The Streaming video uses the app's 6.6 seconds, not the eight of the plan's opening question. The Authentication video adds an office-badge comparison that the lesson does not have, based on its `BadgeCheckpoint` animation.
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2661,6 +2696,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The `caching` video names Redis as an example of a shared store. In `rate-limiting`, status 429 is also the answer to the last question of Limit Setter; the lesson and the Error handling video name it too.
 - The `langgraph`, `openai-agents-sdk`, `mcp` and `mcp-primitives` videos describe tools that change quickly (facts of December 2026; no version numbers on screen). `mcp` shows the method names `tools/list` and `tools/call`. Check them again before publishing (Phase 47).
 - The video kit and all video projects are only on the owner's computer, with no backup.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.

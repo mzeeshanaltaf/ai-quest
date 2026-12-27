@@ -124,11 +124,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Application Engineering, Intermediate (Phase 39)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Async processing | `ai-app-engineering/intermediate/async-processing` | To do |  |  |
-| Background jobs | `ai-app-engineering/intermediate/background-jobs` | To do |  |  |
-| Caching | `ai-app-engineering/intermediate/caching` | To do |  |  |
-| Semantic caching | `ai-app-engineering/intermediate/semantic-caching` | To do |  |  |
-| Rate limiting | `ai-app-engineering/intermediate/rate-limiting` | To do |  |  |
+| Async processing | `ai-app-engineering/intermediate/async-processing` | Made | 3:18 |  |
+| Background jobs | `ai-app-engineering/intermediate/background-jobs` | Made | 3:05 |  |
+| Caching | `ai-app-engineering/intermediate/caching` | Made | 3:03 |  |
+| Semantic caching | `ai-app-engineering/intermediate/semantic-caching` | Made | 3:00 |  |
+| Rate limiting | `ai-app-engineering/intermediate/rate-limiting` | Made | 3:04 |  |
 
 ## AI Application Engineering, Advanced (Phase 40)
 | Lesson | Folder | Status | Length | YouTube link |
