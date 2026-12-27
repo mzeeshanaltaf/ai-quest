@@ -2270,16 +2270,16 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
 ### Phase 36 (2026-12-27)
-**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes, then asked for new examples, because the first versions showed answers to the games. **All six were made again the same day; this table describes the second versions, which the owner has not reviewed yet.** Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
 
 | Video | Length | Main visual |
 |---|---|---|
-| `planning` | 2:52 | Four sticky notes joined by arrows; no tent in stock, so "Send the replacement" is struck out and "Offer a refund" takes its place |
-| `memory` | 2:42 | A context window that overflows and folds old messages into a summary that loses the order number; a box per customer, one of them locked |
-| `workflow-patterns` | 2:43 | Five small diagrams with a travelling dot (one by one 9 s, side by side 4 s), then the agent as a cloud of paths |
-| `routing` | 2:52 | A router that sends five requests down labelled lanes, the last one to "Not sure"; a confidence limit moved from 50% to 70% to 90% over six test requests |
-| `retries` | 2:56 | A timeline with waits of 1, 2 and 4 seconds, fifty retries with and without jitter, a refund paid twice and then once with a key, 27 calls |
-| `human-approval` | 2:42 | A gate that stops a $149 refund until a person changes it to $129 and approves; $24 goes straight through |
+| `planning` | 2:53 | Four sticky notes joined by arrows for a tent repair evening; the room is taken, so "Order the chairs" is struck out and "Set up a video call" takes its place |
+| `memory` | 2:41 | A customer who asked for Spanish; a context window that overflows and folds old messages into a summary that loses the part number; a box per customer, one of them locked |
+| `workflow-patterns` | 2:46 | Five small diagrams with a travelling dot (three couriers one by one 12 s, side by side 5 s), then the agent as a cloud of paths |
+| `routing` | 2:53 | A router that sends five requests down labelled lanes, the last one to "Not sure"; a confidence limit moved from 60% to 80% to 90% over six test requests |
+| `retries` | 2:58 | A timeline with waits of 1, 2 and 4 seconds, fifty retries with and without jitter, a sleeping bag sent twice and then once with a key, 27 calls |
+| `human-approval` | 2:42 | A gate that stops a $160 refund until a person changes it to $140 and approves; $18 goes straight through |
 
 **Added to the kit** (`_ai-quest/pieces/`, options in its README)
 - `graph.js`: `graph`, boxes or sticky notes with arrows and travelling dots. Fits LangGraph and the research agent (37).
@@ -2291,6 +2291,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Gotchas**
 - `check` and stills only look at some moments: a bar drawn with `roundRect` got a negative width on one frame, and the final render stopped there. Skip bars narrower than about 12 px.
+- **Read the game's data before writing a script** (rule in CLAUDE.md). The lessons and in-app animations share many examples with their games, so following the lesson's example can give an answer away. Compare settings too: the first Routing video recommended a limit that wins in Switchboard.
 - Look in each `render.log`. A loop of renders can end with exit code 0 although one of them failed.
 - A dot that travels between boxes is hidden while it rests behind one. `graph` lights up that box instead.
 - "Two." and "four." alone at the end of a sentence are heard as "too" and "for". Say the unit too ("two seconds").
@@ -2622,7 +2623,8 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-26 · 35 · The Agent loops video follows the app's damaged-tent task (7 steps) instead of the return question of the in-app animation · ReAct uses the return question, and order A-10234 stays the example across the first three videos.
 - 2026-12-26 · 35 · The State video refunds the water bottle on order A-10501, a run written for the video and computed with the app's engine · State Keeper's own refund run would give the game away, and a crash right after a payment shows why a checkpoint matters.
 - 2026-12-27 · 36 · The kit got three pieces: `graph`, `tracks` and `timeline` · later agent, app engineering and observability videos show graphs, routes and waits too. The approval gate reuses `gate`, and the memory shelf stays in its own video.
-- 2026-12-27 · 36 · The Memory video uses a window of 50 tokens and its own summary, not the 70 tokens and the summary of the in-app animation · the animation counts the summary's tokens before there is one, and its summary keeps the order number, while the lesson's point is that a summary can lose it. The numbers are computed with `trim`.
+- 2026-12-27 · 36 · The Memory video uses a chat, a summary and a window of 42 tokens of its own, not those of the in-app animation · the animation counts the summary's tokens before there is one, and its summary keeps the order number, while the lesson's point is that a summary can lose a detail. The numbers are computed with `trim`.
+- 2026-12-27 · 36 · All six videos were made again with examples that are not in their games, and the rule was added to CLAUDE.md · the owner asked for it. The new examples also differ from the plan's visuals and opening questions (a repair evening instead of the damaged tent, a journalist instead of a legal threat, a parcel instead of a refund that is paid twice).
 - 2026-12-27 · 36 · The Retries video shows waits without jitter (1, 2 and 4 seconds) and explains jitter in a scene of its own · one idea at a time; the in-app animation shows both together.
 
 ## Known issues
@@ -2638,8 +2640,8 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
 - The `hybrid-search`, `reranking` and `retrieval-evaluation` videos show answers to parts of their games (Hybrid Blender's E-504 and parcel questions, the first round of Rerank Race, and the category that vector search fails in Retrieval Lab). This was only noticed after the owner had approved the batch.
 - The speech check did not confirm "BM25" and "E-504" in `hybrid-search`, or "bi-encoder" in `reranking`. The owner was told and approved the batch.
-- The `planning`, `workflow-patterns`, `routing` and `human-approval` videos show answers to parts of their games (the sold-out tent in Plan It, Pattern Picker's first round, four requests like those in Switchboard, the tent refund in Approval Desk). Most of these examples are in the lessons too. The owner was told and closed the phase without notes.
-- The speech check heard "four" as "for" and "wait" as "weight" in `retries` (0:30 to 1:10), and "Retry Tuner" as one word at its end. The owner was told and closed the phase without notes.
+- The second versions of the six AI Agents Intermediate videos have not been reviewed by the owner. Three of them still teach a rule that their game asks about, because it is the lesson's content: which kinds of error to retry (Retry Tuner), pinning key facts (Remember This), and that refunds over $100 need a person (Approval Desk).
+- The speech check heard "four" as "for" and "wait" as "weight" in `retries` (about 0:30 to 1:10), and "Retry Tuner" as one word at its end. The owner was told.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".

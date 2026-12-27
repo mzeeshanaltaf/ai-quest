@@ -96,11 +96,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Agents, Intermediate (Phase 36)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Planning | `ai-agents/intermediate/planning` | Made | 2:52 |  |
-| Memory | `ai-agents/intermediate/memory` | Made | 2:42 |  |
-| Workflow patterns | `ai-agents/intermediate/workflow-patterns` | Made | 2:43 |  |
-| Routing | `ai-agents/intermediate/routing` | Made | 2:52 |  |
-| Retries | `ai-agents/intermediate/retries` | Made | 2:56 |  |
+| Planning | `ai-agents/intermediate/planning` | Made | 2:53 |  |
+| Memory | `ai-agents/intermediate/memory` | Made | 2:41 |  |
+| Workflow patterns | `ai-agents/intermediate/workflow-patterns` | Made | 2:46 |  |
+| Routing | `ai-agents/intermediate/routing` | Made | 2:53 |  |
+| Retries | `ai-agents/intermediate/retries` | Made | 2:58 |  |
 | Human approval | `ai-agents/intermediate/human-approval` | Made | 2:42 |  |
 
 ## AI Agents, Advanced (Phase 37)
