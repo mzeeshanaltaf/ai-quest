@@ -161,12 +161,12 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Evaluation & Security, Advanced (Phase 43)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Agent task success | `ai-eval-security/advanced/agent-task-success` | To do |  |  |
-| Tool-call accuracy | `ai-eval-security/advanced/tool-call-accuracy` | To do |  |  |
-| Trajectory evaluation | `ai-eval-security/advanced/trajectory-evaluation` | To do |  |  |
-| Tool abuse | `ai-eval-security/advanced/tool-abuse` | To do |  |  |
-| Least privilege | `ai-eval-security/advanced/least-privilege` | To do |  |  |
-| Regression testing | `ai-eval-security/advanced/regression-testing` | To do |  |  |
+| Agent task success | `ai-eval-security/advanced/agent-task-success` | Made | 3:22 |  |
+| Tool-call accuracy | `ai-eval-security/advanced/tool-call-accuracy` | Made | 3:03 |  |
+| Trajectory evaluation | `ai-eval-security/advanced/trajectory-evaluation` | Made | 3:12 |  |
+| Tool abuse | `ai-eval-security/advanced/tool-abuse` | Made | 3:06 |  |
+| Least privilege | `ai-eval-security/advanced/least-privilege` | Made | 3:09 |  |
+| Regression testing | `ai-eval-security/advanced/regression-testing` | Made | 3:13 |  |
 
 ## AI Observability, Beginner (Phase 44)
 | Lesson | Folder | Status | Length | YouTube link |

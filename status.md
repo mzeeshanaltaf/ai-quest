@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 43, [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md): run `/start-phase 43`. A phase of another topic can run beside it: Phase 45, [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md), with `/start-phase 45`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 44 done: four AI Observability Beginner videos)
+**Next up:** Phase 45, [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md): already started in another session on 2026-12-27, so finish it there with `/end-phase`. After it comes Phase 46, [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md), with `/start-phase 46`; it closes the series and has to wait for Phase 45. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 43 done: six AI Evaluation & Security Advanced videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -50,7 +50,7 @@
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ✅ Done | 2026-12-27 |
-| 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
+| 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ⬜ Not started | |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ⬜ Not started | |
@@ -411,9 +411,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 43: Videos: AI Evaluation & Security, Advanced
-- [ ] Videos made: Agent task success, Tool-call accuracy, Trajectory evaluation, Tool abuse, Least privilege, Regression testing
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Agent task success, Tool-call accuracy, Trajectory evaluation, Tool abuse, Least privilege, Regression testing
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated
 
 ### Phase 44: Videos: AI Observability, Beginner
 - [x] Videos made: Traces & spans, LLM & tool call tracing, Retrieval tracing, Error & request logs
@@ -2471,6 +2471,43 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "canary", "deputy", "data minimisation", "tents" and "four zero seven one".
 
+### Phase 43 (2026-12-27)
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-eval-security\advanced\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game. AI Evaluation & Security now has all 17 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `agent-task-success` | 3:22 | "Your refund has been issued" beside an empty refund book; three runs graded by what is in the book; two agents with five runs each, then 80% shrinking to 33% over five runs in a row |
+| `tool-call-accuracy` | 3:03 | A parcel for Austria (AT) sent to Australia (AU), compared field by field; a rule per field; 30 tests with a score per tool (12 of 12, 9 of 9, 6 of 9) |
+| `trajectory-evaluation` | 3:12 | Two hikers reach one hut, one along a cliff; two agents order 20 mugs; strict, in order and any order judged on a good run and on a mistake |
+| `tool-abuse` | 3:06 | A review that makes an agent send 40 vouchers ($2,000); limits in the tool bring that to $800, $60 and $0 |
+| `least-privilege` | 3:09 | A key ring and a red circle that shrinks from four attacks to none while six jobs still work; one key too few and three jobs fail |
+| `regression-testing` | 3:13 | 34 of 40 becomes 36 of 40, but one broken test gives an address away; five lights and a barrier that stays shut, then opens at 37 |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `ledger.js`: `ledger`, the book where the shop writes down what really happened. Fits audit logs (46).
+- `calldiff.js`: `callDiff`, the expected tool call beside the actual one. Fits tool logs (46).
+- `pathlanes.js`: `pathLanes`, an agent's steps as stops on a road, one road per run. Fits tool logs (46).
+- `releasegate.js`: `releaseGate` and `suiteLights`, a barrier with a van and a row of lamps. Fits the last observability video (46).
+- `keyring.js`: `keyRing` and `keyIcon`, permissions as keys that fall off or shrink.
+- Not in the kit: the red circle (`least-privilege/scenes.js`), the grid of 40 vouchers (`tool-abuse/scenes.js`) and the grid of 40 tests (`regression-testing/scenes.js`). Move them there if a second video needs them.
+
+**For the next phase:** `regression-testing` closes the topic and announces "In the next one, you watch your app while people use it", which is AI Observability. `tool-abuse` already shows a small log with a refused call, and `ledger` can carry the chained log of the Audit logs video.
+
+**Gotchas**
+- The plan's examples (194 for 149, the refund counter, the canary) are the games' own data. Made-up tools run well through `lib/agents/runtime.ts` in a throwaway test: a few `ToolDef`s and a policy that calls one tool per step.
+- `s.cue` finds a respelled word by its shown text without the signs: `{pass^k|...}` is `'passk'`, and `pass@k` is not found at all. Use `s.cueEnd` of the phrase before it.
+- Large white boxes (`fill: 'surface'`) that wait empty for ten seconds look like missing content. Draw a dashed `slot` until their cue.
+- In a "Your turn" scene, all options need the same colour. One in another colour gives the answer away.
+- A grid that shows the last result has to be cleared when the question changes.
+- `s.text` on a dark box is reported as low contrast, because `check` only knows the page. Use a light box.
+- A raised barrier in `releaseGate` needs `0.95 x w` of room above the post.
+
+**How long it takes:** six voice tracks side by side at 4 threads each a few minutes, 53 scene sheets well under a minute, renders 47 to 62 s each at 12 workers.
+
+**Verification done:** `check` has 0 errors on all six; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). `tool-abuse` needed the AAC true-peak fix from the guide. Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "pass at K", "pass to the power of K", "AT", "AU" and "Acme's" (heard as "Akma's" by the speech check) and gave no notes.
+
 ### Phase 44 (2026-12-27)
 **What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-observability\beginner\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
 
@@ -2836,6 +2873,9 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 44 · Started beside Phase 42, as the guide allows for another topic. The kit got four pieces: `waterfall`, `spantree`, `loglines` and `daystrip` · the later observability videos (45, 46) show traces, logs and the same day.
 - 2026-12-27 · 44 · The videos use other examples than the plan, because those are in the games: a boot fitting booked on the wrong day instead of the refund of the wrong order, a query rewrite that loses "send back" instead of the archived returns page, and a plant shop's failed order search instead of the bike shop's ticket.
 - 2026-12-27 · 44 · "The day" in the videos is not the app's traffic day, whose tickets and error groups are answers in Log Sleuth. It is made with `generateDay` from another seed, with 6,001 requests and errors of its own.
+- 2026-12-27 · 43 · Phase 45 started beside this phase, as the guide allows for another topic.
+- 2026-12-27 · 43 · The kit got five pieces: `ledger`, `calldiff`, `pathlanes`, `releasegate` and `keyring` · the first four can return in the Advanced observability videos (46).
+- 2026-12-27 · 43 · The videos use other examples than the plan, because the plan's are in the games: a parcel for AT sent to AU instead of 194 for 149, twenty mugs instead of a refund path, vouchers instead of refunds, a website agent instead of the ops agent, and a leaked address instead of a canary. Each was computed with `lib/evalsec/` or run through `lib/agents/runtime.ts`.
 - 2026-12-27 · phase 42 · In the Tenant isolation video the leak is a shared "popular questions" list, not the global cache the plan suggested · a shared semantic cache is an answer in both rounds of Isolation Suite. The invitation to a camping fair replaces the supplier PDF for the same reason: the PDF belongs to Hidden Orders' material.
 
 ## Known issues
