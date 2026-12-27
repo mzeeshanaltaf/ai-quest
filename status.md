@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 37, [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md), with `/start-phase 37`, once Phase 36 (AI Agents, Intermediate; started 2026-12-27 in another session) is done. While Phase 36 is running, start Phase 39 instead, [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md), with `/start-phase 39`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 38 done: five AI Application Engineering Beginner videos)
+**Next up:** Phase 37, [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md): run `/start-phase 37`. A phase of another topic can run beside it: Phase 39, [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md), with `/start-phase 39`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 36 done: six AI Agents Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -43,7 +43,7 @@
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ✅ Done | 2026-12-27 |
-| 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
+| 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ⬜ Not started | |
@@ -376,9 +376,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 36: Videos: AI Agents, Intermediate
-- [ ] Videos made: Planning, Memory, Workflow patterns, Routing, Retries, Human approval
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Planning, Memory, Workflow patterns, Routing, Retries, Human approval
+- [x] Batch handed over; the owner closed the phase without notes
+- [x] Tracker updated
 
 ### Phase 37: Videos: AI Agents, Advanced
 - [ ] Videos made: LangGraph, OpenAI Agents SDK, MCP, MCP primitives, AI Research Agent
@@ -2269,6 +2269,40 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged.
 
+### Phase 36 (2026-12-27)
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `planning` | 2:52 | Four sticky notes joined by arrows; no tent in stock, so "Send the replacement" is struck out and "Offer a refund" takes its place |
+| `memory` | 2:42 | A context window that overflows and folds old messages into a summary that loses the order number; a box per customer, one of them locked |
+| `workflow-patterns` | 2:43 | Five small diagrams with a travelling dot (one by one 9 s, side by side 4 s), then the agent as a cloud of paths |
+| `routing` | 2:52 | A router that sends five requests down labelled lanes, the last one to "Not sure"; a confidence limit moved from 50% to 70% to 90% over six test requests |
+| `retries` | 2:56 | A timeline with waits of 1, 2 and 4 seconds, fifty retries with and without jitter, a refund paid twice and then once with a key, 27 calls |
+| `human-approval` | 2:42 | A gate that stops a $149 refund until a person changes it to $129 and approves; $24 goes straight through |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `graph.js`: `graph`, boxes or sticky notes with arrows and travelling dots. Fits LangGraph and the research agent (37).
+- `tracks.js`: `tracks`, a router with labelled lanes. Fits model routing and gateways (40) and handoffs (37).
+- `timeline.js`: `timeline`, calls and waits on a line of seconds. Fits error handling, rate limits and latency.
+- For an approval gate, use the existing `gate.js` with a card in a `s.group` whose x moves on cues (see `human-approval/scenes.js`).
+
+**For the next phase:** `human-approval` ends by announcing "frameworks, and a common way to connect tools" (on screen: agent frameworks and MCP).
+
+**Gotchas**
+- `check` and stills only look at some moments: a bar drawn with `roundRect` got a negative width on one frame, and the final render stopped there. Skip bars narrower than about 12 px.
+- Look in each `render.log`. A loop of renders can end with exit code 0 although one of them failed.
+- A dot that travels between boxes is hidden while it rests behind one. `graph` lights up that box instead.
+- "Two." and "four." alone at the end of a sentence are heard as "too" and "for". Say the unit too ("two seconds").
+- `s.rand(i)` with consecutive numbers clumps. For an even spread of dots, hash the index (see the jitter scene in `retries/scenes.js`).
+- With a parallel session, `status.md` can hold the other phase's uncommitted edits. Commit only your own hunks.
+
+**How long it takes:** three voice tracks side by side take about 75 seconds, 28 scene sheets a few seconds, a render about a minute.
+
+**Verification done:** `check` has 0 errors on all six; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation ("idempotency", "Retry Tuner").
+
 ## Decisions log
 - **2026-12-27, Phase 38:** started before Phases 36 and 37, as the guide allows for another topic. The kit got six pieces: `stations`, `stamp`, `idbadge` (badge and lights), `ladder`, `roles` and `textcard` (the plain text card that earlier videos each declared themselves). The Streaming video uses the app's 6.6 seconds, not the eight of the plan's opening question. The Authentication video adds an office-badge comparison that the lesson does not have, based on its `BadgeCheckpoint` animation.
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
@@ -2587,6 +2621,9 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-26 · 35 · The kit got five pieces: `lanes`, `toolcard`, `loop`, `trace` and `statecard` · the later agent, evaluation and observability videos show tools, runs and state too.
 - 2026-12-26 · 35 · The Agent loops video follows the app's damaged-tent task (7 steps) instead of the return question of the in-app animation · ReAct uses the return question, and order A-10234 stays the example across the first three videos.
 - 2026-12-26 · 35 · The State video refunds the water bottle on order A-10501, a run written for the video and computed with the app's engine · State Keeper's own refund run would give the game away, and a crash right after a payment shows why a checkpoint matters.
+- 2026-12-27 · 36 · The kit got three pieces: `graph`, `tracks` and `timeline` · later agent, app engineering and observability videos show graphs, routes and waits too. The approval gate reuses `gate`, and the memory shelf stays in its own video.
+- 2026-12-27 · 36 · The Memory video uses a window of 50 tokens and its own summary, not the 70 tokens and the summary of the in-app animation · the animation counts the summary's tokens before there is one, and its summary keeps the order number, while the lesson's point is that a summary can lose it. The numbers are computed with `trim`.
+- 2026-12-27 · 36 · The Retries video shows waits without jitter (1, 2 and 4 seconds) and explains jitter in a scene of its own · one idea at a time; the in-app animation shows both together.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
@@ -2601,6 +2638,8 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
 - The `hybrid-search`, `reranking` and `retrieval-evaluation` videos show answers to parts of their games (Hybrid Blender's E-504 and parcel questions, the first round of Rerank Race, and the category that vector search fails in Retrieval Lab). This was only noticed after the owner had approved the batch.
 - The speech check did not confirm "BM25" and "E-504" in `hybrid-search`, or "bi-encoder" in `reranking`. The owner was told and approved the batch.
+- The `planning`, `workflow-patterns`, `routing` and `human-approval` videos show answers to parts of their games (the sold-out tent in Plan It, Pattern Picker's first round, four requests like those in Switchboard, the tent refund in Approval Desk). Most of these examples are in the lessons too. The owner was told and closed the phase without notes.
+- The speech check heard "four" as "for" and "wait" as "weight" in `retries` (0:30 to 1:10), and "Retry Tuner" as one word at its end. The owner was told and closed the phase without notes.
 
 **Lesson flow (2026-12-21), partly checked in a real browser**
 - Phase 24 walked "Tokens" in Chrome at 375px with touch and reduced motion (locally and live): steps opened as the page scrolled, the game blocked and "Skip for now" worked, the three check tabs and "Next question" worked, and the lesson reached "Lesson complete". A short step opens the next within about 0.5 s of scrolling, which may feel eager; judge it by hand. Still unchecked: real phones, a screen reader, keyboard-only through the new flow, Safari and Firefox, and where focus lands after "Next question".
