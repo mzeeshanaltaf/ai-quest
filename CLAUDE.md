@@ -50,6 +50,8 @@ The project is built in phases, **one phase per Claude Code session**.
 
 **Lesson video folders:** every lesson video project is saved in `C:\Users\Zeeshan\.explainroo\videos\aiquest\<topic>\<level>\<lesson-slug>\`, for example `C:\Users\Zeeshan\.explainroo\videos\aiquest\rag\intermediate\metadata-filtering\`. `<topic>`, `<level>` (`beginner`, `intermediate` or `advanced`) and `<lesson-slug>` are the parts of the lesson's `LessonId`. Create projects with `node videos/_ai-quest/new-video.mjs <topic> <level> <lesson-slug>` from `C:\Users\Zeeshan\.explainroo`, which uses this structure; never put one directly in `videos\`. The shared kit stays in `videos\_ai-quest\`. The plans of Phases 25 to 33 still show the old `videos\<topic>\<lesson-slug>` paths.
 
+**Lesson video examples:** a video must not show answers to its lesson's game. Before writing the script, read the game's config and data (`components/games/<gameId>/` and the topic's files in `data/topics/`), then use different examples in the video, the "Your turn" question included. This also applies when the lesson or its in-app animation uses the same example as the game: make up a new one and compute its values with the app's code. Note in the video's `facts.md` that the examples were checked against the game.
+
 ## Locked decisions
 - **Name:** AI Quest.
 - **Scope:** the AI Developer path, without the foundation phases (Programming, Math, ML). v1 is the landing page plus LLM Fundamentals.
