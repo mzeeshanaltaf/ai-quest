@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 45, [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md): already started in another session on 2026-12-27, so finish it there with `/end-phase`. After it comes Phase 46, [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md), with `/start-phase 46`; it closes the series and has to wait for Phase 45. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 43 done: six AI Evaluation & Security Advanced videos)
+**Next up:** Phase 46, [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md): run `/start-phase 46`. It is the last video phase and closes the series; after it, only Phase 47 is left, which waits for the owner's decision to publish. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 45 done: four AI Observability Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -52,7 +52,7 @@
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
-| 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ⬜ Not started | |
+| 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ⬜ Not started | |
 | 47 | [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started (waits for the owner's decision to publish) | |
 
@@ -421,9 +421,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 45: Videos: AI Observability, Intermediate
-- [ ] Videos made: Latency, Token usage & cost, Success & failure rates, OpenTelemetry
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Latency, Token usage & cost, Success & failure rates, OpenTelemetry
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated
 
 ### Phase 46: Videos: AI Observability, Advanced
 - [ ] Videos made: GenAI semantic conventions, Tool logs, Audit logs, From black box to full visibility
@@ -2540,6 +2540,39 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The speech check heard "Log Sleuth" as "Log Sloot" at the end of `error-request-logs`; the owner was told to listen for it and for "traceparent" and gave no notes.
 
+### Phase 45 (2026-12-27)
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-observability\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `latency` | 3:14 | Twenty customers in a line (p50 is number 10, p95 number 19); then a hundred dots, of which seven move far to the right: the average rises by a quarter of a second, p95 from 1.3 to 4.5 s. All seven have a photo |
+| `token-usage-cost` | 3:03 | A day in stacked bars. Hidden thinking tokens double the cost at one o'clock; split by shop, one endless chat makes the toy shop cost 4.2 times its usual |
+| `success-failure-rates` | 3:10 | A thousand dots drop out at five kinds of failure (98.8% without an error, 91.8% went well); a product search breaks, errors stay flat and judged quality falls to a third |
+| `opentelemetry` | 3:07 | Three programs, one Collector and a dashboard that is swapped; sixty requests sampled at the start (all six important ones lost) and at the end (none lost) |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `histodots.js`: `histoDots`, requests as dots in a histogram, with gliding lines for the average and percentiles, a goal, and bars with counts.
+- `daystack.js`: `dayStack`, a day of spend as stacked bars whose split changes, with the usual day as a dashed line.
+- `collector.js`: `collector`, `collectorSteps`, `signalShape` and `SIGNALS` (traces are purple circles, metrics orange squares, logs green triangles). Fits the last video of Phase 46.
+- Not in the kit: the line of customers (`latency/scenes.js`), the grid of a thousand dots and the four-week error budget (`success-failure-rates/scenes.js`), the sixty sampled requests (`opentelemetry/scenes.js`).
+
+**For the next phase:** `opentelemetry` ends with "In the next level, everyone uses the same names", which is GenAI semantic conventions. The shops are Acme, bikes, plants and toys; the programs are website, assistant and repair desk. The throwaway tests that computed the numbers are not kept; their settings are in each `facts.md`.
+
+**Gotchas**
+- `voice` stops when `scenes.js` is missing. Write a stub (`export default {};`) if the script is voiced before the scenes exist.
+- The Write tool refuses the starter files of a new project until they have been read. Remove or read them first.
+- Vitest hides `console.log` of a passing test. Write the values to a file outside the repo.
+- Compare the words with the computed data: the first script said the day looks "almost normal" where the cost was up to 77% above usual.
+- Don't show an "after" value before its cue. The cost bar "after" first stood at the old price.
+- An `annotate` box adds padding, and `check` does not see it cross a label.
+- "wait" is heard as "weight" and "Spend Watch" as one word. "there writes" was heard as "their rights" and was reworded.
+
+**How long it takes:** four voice tracks side by side at 4 threads each a few minutes, 36 scene sheets 7 s, renders 51 to 90 s each at 6 workers.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files with no warnings (-14 LUFS, 98 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "P ninety-five", "SDK", "OTLP" and "Spend Watch" and gave no notes.
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2877,9 +2910,13 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 43 · The kit got five pieces: `ledger`, `calldiff`, `pathlanes`, `releasegate` and `keyring` · the first four can return in the Advanced observability videos (46).
 - 2026-12-27 · 43 · The videos use other examples than the plan, because the plan's are in the games: a parcel for AT sent to AU instead of 194 for 149, twenty mugs instead of a refund path, vouchers instead of refunds, a website agent instead of the ops agent, and a leaked address instead of a canary. Each was computed with `lib/evalsec/` or run through `lib/agents/runtime.ts`.
 - 2026-12-27 · phase 42 · In the Tenant isolation video the leak is a shared "popular questions" list, not the global cache the plan suggested · a shared semantic cache is an answer in both rounds of Isolation Suite. The invitation to a camping fair replaces the supplier PDF for the same reason: the PDF belongs to Hidden Orders' material.
+- 2026-12-27 · 45 · Started beside Phase 43, as the guide allows for another topic. The kit got three pieces: `histodots`, `daystack` and `collector` · Phase 46 can show the same charts and the Collector again.
+- 2026-12-27 · 45 · The videos use other examples than the plan, because those are in the games: photos sent at full size instead of a slow provider, hidden thinking tokens and one endless chat instead of longer replies and a loop, a broken product search instead of the reranker, and swapping one dashboard for another instead of sending to two.
+- 2026-12-27 · 45 · The Latency video leaves out merging histograms and points to the lesson · it is a question in P95 Hunter.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The AI Observability Intermediate videos teach some rules that their games ask about, because they are the lessons' content: p50 is the typical wait and the average hides the tail (P95 Hunter), a monthly limit warns too late (Spend Watch), a refusal is a quiet failure (Alert Desk), and the Collector cleans data and samples at the end (Collector Config). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The AI Observability Beginner videos teach some rules that their games ask about, because they are the lessons' content: the critical path and the missing `traceparent` (Trace Detective), a wrong argument and masking personal data (Span Inspector), versions on the span (Chunk Trail), and grouping by fingerprint (Log Sleuth). The examples are different. In `error-request-logs`, the bars behind "6,466 lines" show the day's 6,001 requests, not its lines.
 - The AI Evaluation & Security Beginner videos teach some rules that their games ask about, because they are the lessons' content: check a tool call to prove that something was done (Case Builder), swap the order to find position bias (Judge the Judge), put rules in code (Injection Inspector), and the names of the five techniques (Jailbreak Lab). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The test "has rule sets that meet all three targets" in `data/topics/ai-observability/intermediate.test.ts` goes over its 5 second limit on the owner's computer. At the end of Phase 41 it did so in every run, also alone and with an idle processor. With `--testTimeout=60000` it passes, in about 6 seconds, so the result is right and only the time is too short. Give it a longer limit or make it search fewer settings.

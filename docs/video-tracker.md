@@ -179,10 +179,10 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Observability, Intermediate (Phase 45)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Latency | `ai-observability/intermediate/latency` | To do |  |  |
-| Token usage & cost | `ai-observability/intermediate/token-usage-cost` | To do |  |  |
-| Success & failure rates | `ai-observability/intermediate/success-failure-rates` | To do |  |  |
-| OpenTelemetry | `ai-observability/intermediate/opentelemetry` | To do |  |  |
+| Latency | `ai-observability/intermediate/latency` | Made | 3:14 |  |
+| Token usage & cost | `ai-observability/intermediate/token-usage-cost` | Made | 3:03 |  |
+| Success & failure rates | `ai-observability/intermediate/success-failure-rates` | Made | 3:10 |  |
+| OpenTelemetry | `ai-observability/intermediate/opentelemetry` | Made | 3:07 |  |
 
 ## AI Observability, Advanced (Phase 46)
 | Lesson | Folder | Status | Length | YouTube link |
