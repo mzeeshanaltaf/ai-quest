@@ -106,11 +106,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Agents, Advanced (Phase 37)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| LangGraph | `ai-agents/advanced/langgraph` | To do |  |  |
-| OpenAI Agents SDK | `ai-agents/advanced/openai-agents-sdk` | To do |  |  |
-| MCP | `ai-agents/advanced/mcp` | To do |  |  |
-| MCP primitives | `ai-agents/advanced/mcp-primitives` | To do |  |  |
-| AI Research Agent | `ai-agents/advanced/research-agent` | To do |  |  |
+| LangGraph | `ai-agents/advanced/langgraph` | Made | 3:03 |  |
+| OpenAI Agents SDK | `ai-agents/advanced/openai-agents-sdk` | Made | 2:46 |  |
+| MCP | `ai-agents/advanced/mcp` | Made | 2:48 |  |
+| MCP primitives | `ai-agents/advanced/mcp-primitives` | Made | 2:50 |  |
+| AI Research Agent | `ai-agents/advanced/research-agent` | Made | 2:54 |  |
 
 ## AI Application Engineering, Beginner (Phase 38)
 | Lesson | Folder | Status | Length | YouTube link |

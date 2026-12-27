@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 37, [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md): run `/start-phase 37`. A phase of another topic can run beside it: Phase 39, [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md), with `/start-phase 39`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 36 done: six AI Agents Intermediate videos)
+**Next up:** Phase 40, [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md), with `/start-phase 40`, once Phase 39 (the Intermediate level of the same topic) is done. Until then, Phase 41, [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md), can start with `/start-phase 41`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 37 done: five AI Agents Advanced videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -44,7 +44,7 @@
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ✅ Done | 2026-12-27 |
-| 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
+| 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ⬜ Not started | |
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ⬜ Not started | |
@@ -381,9 +381,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 37: Videos: AI Agents, Advanced
-- [ ] Videos made: LangGraph, OpenAI Agents SDK, MCP, MCP primitives, AI Research Agent
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: LangGraph, OpenAI Agents SDK, MCP, MCP primitives, AI Research Agent
+- [x] Batch handed over; the owner closed the phase without notes
+- [x] Tracker updated
 
 ### Phase 38: Videos: AI Application Engineering, Beginner
 - [x] Videos made: API design, Streaming responses, Error handling, Authentication, Authorization
@@ -2304,7 +2304,39 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation ("idempotency", "Retry Tuner").
 
+### Phase 37 (2026-12-27)
+**What exists:** five videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\advanced\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game. AI Agents now has all 16 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `langgraph` | 3:03 | A newsletter graph (write, check, ask a person, send) with a loop back, a state card, six saved points and a pause for a person |
+| `openai-agents-sdk` | 2:46 | A message about a stuck zip that moves from the front desk to repairs; a translator used as a tool; a guardrail that stops an essay request |
+| `mcp` | 2:48 | 16 wires between four apps and four services, replaced by one plug; then two requests and their answers with the same id |
+| `mcp-primitives` | 2:50 | A cabinet with three drawers, opened by the model, the app and the user |
+| `research-agent` | 2:54 | "Should we rent out tents?" split over three workers (4, 6 and 2 seconds), a page with a hidden order, a cited report with one sentence removed, approval |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `mesh.js`: `mesh`, two columns wired one by one, then through one bar in the middle. Fits LLM gateways (40).
+- Not in the kit: the cabinet drawers (`mcp-primitives/scenes.js`) and the numbered row of saved points (`langgraph/scenes.js`). Move them there if a second video needs them.
+
+**For the next phase:** `research-agent` closes the topic and announces "Next, we turn all of this into a real product", which is API design (Phase 38). Colours: tools orange, resources blue, prompts purple.
+
+**Gotchas**
+- `new-video.mjs` writes starter files that the Write tool refuses to overwrite unread. Delete them, and don't create a placeholder `scenes.js` in the shell before writing the real one: that is refused too. Write `scenes.js` first, then run `voice`.
+- `callTag` on the edge of a `travelCard` covers its text. Put the tag inside the card at the right end, on the card's own middle line.
+- An `s.annotate` box draws about 10 px outside the size you give. Leave room, or it runs through labels below it.
+- `s.cue('some words')` works for a longer phrase, so most extra pictures need no new marker and no new voice track.
+- `MCP`, `USB` and `SDK` are written `{MCP|M C P}`, `{USB|U S B}` and `{SDK|S D K}`; "LangGraph" is `{LangGraph|Lang Graph}`; "OpenAI" needs nothing. The speech check confirmed all of them.
+- The end stills of all scenes (`still <project>`), tiled into one picture per video with ffmpeg, show most layout faults at once.
+
+**How long it takes:** five voice tracks side by side at 3 threads each about 4 minutes, 37 scene sheets 10 s, renders 80 to 100 s each at 6 workers beside another session.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. The LangGraph, Agents SDK and MCP facts were compared with their official docs on 2026-12-27 and agree with the lessons. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The speech check did not confirm "Graph Wire" at the end of `langgraph` (it heard one word, "GraphWire").
+
 ## Decisions log
+- **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 38:** started before Phases 36 and 37, as the guide allows for another topic. The kit got six pieces: `stations`, `stamp`, `idbadge` (badge and lights), `ladder`, `roles` and `textcard` (the plain text card that earlier videos each declared themselves). The Streaming video uses the app's 6.6 seconds, not the eight of the plan's opening question. The Authentication video adds an office-badge comparison that the lesson does not have, based on its `BadgeCheckpoint` animation.
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2629,6 +2661,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The `langgraph`, `openai-agents-sdk`, `mcp` and `mcp-primitives` videos describe tools that change quickly (facts of December 2026; no version numbers on screen). `mcp` shows the method names `tools/list` and `tools/call`. Check them again before publishing (Phase 47).
 - The video kit and all video projects are only on the owner's computer, with no backup.
 - The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
