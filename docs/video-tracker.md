@@ -133,11 +133,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Application Engineering, Advanced (Phase 40)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Multi-tenancy | `ai-app-engineering/advanced/multi-tenancy` | To do |  |  |
-| Model routing | `ai-app-engineering/advanced/model-routing` | To do |  |  |
-| LLM gateways | `ai-app-engineering/advanced/llm-gateways` | To do |  |  |
-| Cost optimization | `ai-app-engineering/advanced/cost-optimization` | To do |  |  |
-| Production AI SaaS | `ai-app-engineering/advanced/production-saas` | To do |  |  |
+| Multi-tenancy | `ai-app-engineering/advanced/multi-tenancy` | Made | 3:32 |  |
+| Model routing | `ai-app-engineering/advanced/model-routing` | Made | 3:28 |  |
+| LLM gateways | `ai-app-engineering/advanced/llm-gateways` | Made | 3:18 |  |
+| Cost optimization | `ai-app-engineering/advanced/cost-optimization` | Made | 3:21 |  |
+| Production AI SaaS | `ai-app-engineering/advanced/production-saas` | Made | 3:13 |  |
 
 ## AI Evaluation & Security, Beginner (Phase 41)
 | Lesson | Folder | Status | Length | YouTube link |

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 40, [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md): run `/start-phase 40`. A phase of another topic can run beside it: Phase 41, [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md), with `/start-phase 41`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 39 done: five AI Application Engineering Intermediate videos)
+**Next up:** Phase 42, [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md), once Phase 41 (in progress in another session, `/start-phase 41`) is done: run `/start-phase 42`. A phase of another topic can start now: Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), with `/start-phase 44`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 40 done: five AI Application Engineering Advanced videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -47,7 +47,7 @@
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ✅ Done | 2026-12-27 |
-| 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ⬜ Not started | |
+| 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ⬜ Not started | |
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ⬜ Not started | |
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
@@ -396,9 +396,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 40: Videos: AI Application Engineering, Advanced
-- [ ] Videos made: Multi-tenancy, Model routing, LLM gateways, Cost optimization, Production AI SaaS
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Multi-tenancy, Model routing, LLM gateways, Cost optimization, Production AI SaaS
+- [x] Batch handed over; the owner closed the phase without notes
+- [x] Tracker updated
 
 ### Phase 41: Videos: AI Evaluation & Security, Beginner
 - [ ] Videos made: Test datasets, LLM-as-a-judge, Prompt injection, Jailbreaks, Input & output guardrails
@@ -2369,6 +2369,38 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation ("Redis", "async", "idempotent"). The owner was told to listen for these three and gave no notes.
 
+### Phase 40 (2026-12-27)
+**What exists:** five videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-app-engineering\advanced\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game. AI Application Engineering now has all 15 videos.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `multi-tenancy` | 3:32 | A building with a floor each for Acme, a bike shop and a plant shop. A query for open orders opens every door; with row-level security it opens only Acme's |
+| `model-routing` | 3:28 | A question about gas cans goes to the small model, fails the check and moves up; then 20 test questions with all large (19 good), all small (14) and a cascade (18, at 54% of the cost) |
+| `llm-gateways` | 3:18 | Three parts and three providers with nine keys, then one gateway; a usage log that shows the emails spent 62% of the money with 19% of the calls |
+| `cost-optimization` | 3:21 | A trip planner's request as a stacked bar, which doubled because the search went from 5 to 20 pieces of text; savings are tested one by one |
+| `production-saas` | 3:13 | One question travels down and up the seven parts of the stack, an upload takes the slow lane, and three surprises are held off |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `building.js`: `building`, a floor per customer with doors and items. Fits tenant isolation (42).
+- `costbar.js`: `costBars`, a request's cost as a stacked bar. Fits token usage and cost (45).
+- `layers.js`: `layers`, a product's parts as a stack with a travelling message. Fits the last observability video (46).
+- The row of 20 ticks and crosses (`testDots`) is written in both `model-routing/scenes.js` and `cost-optimization/scenes.js`. Move it to the kit if a third video needs it (41 to 43 may).
+
+**For the next phase:** `production-saas` closes the topic and announces "In the next topic, we attack what we have built, to see if it holds", which is AI Evaluation & Security. The plant shop is the third customer: green with a flower.
+
+**Gotchas**
+- `compareBars` takes CSS colours for `colors`, not the look's names: `'purple'` gives the browser's purple. Leave the option out for the usual colours.
+- A layer or card that lights up in red reads as an error. Keep red for errors.
+- Swapping two captions in one place needs `outDur: 0.15` and an `out` 0.2 s before the new one. The default fade of 0.45 s shows both on top of each other.
+- A lone "A" in "provider A" is swallowed: it is written `{A|eigh}`. `pgvector` is `{pgvector|P G vector}`.
+- `voice`, `check` and `still` make logs only if you redirect them; look in each one, because a loop hides which project failed.
+
+**How long it takes:** five voice tracks side by side at 3 threads each about 3 minutes, 52 scene sheets 13 s, renders 83 to 119 s each at 6 workers beside another session, five `verify` runs side by side 2 minutes.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation ("Redis", "pgvector", "provider A"). The owner was told to listen for these and gave no notes.
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2693,9 +2725,14 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 36 · The Memory video uses a chat, a summary and a window of 42 tokens of its own, not those of the in-app animation · the animation counts the summary's tokens before there is one, and its summary keeps the order number, while the lesson's point is that a summary can lose a detail. The numbers are computed with `trim`.
 - 2026-12-27 · 36 · All six videos were made again with examples that are not in their games, and the rule was added to CLAUDE.md · the owner asked for it. The new examples also differ from the plan's visuals and opening questions (a repair evening instead of the damaged tent, a journalist instead of a legal threat, a parcel instead of a refund that is paid twice).
 - 2026-12-27 · 36 · The Retries video shows waits without jitter (1, 2 and 4 seconds) and explains jitter in a scene of its own · one idea at a time; the in-app animation shows both together.
+- 2026-12-27 · 40 · The kit got three pieces: `building`, `costbar` and `layers` · tenant isolation (42), token cost (45) and the last observability video (46) can use them. Live meters needed no new piece.
+- 2026-12-27 · 40 · The Cost optimization video follows a made-up trip planner whose search went from 5 to 20 pieces of text, and rejects "1 piece of text" instead of the in-app animation's "small model for everything" · that lever is part of Budget Cutter.
+- 2026-12-27 · 40 · The Model routing video shows a contract about Switzerland and a voice message instead of the lesson's EU tenant and image, and the Production AI SaaS video shows three surprises of its own · the lesson's examples are answers in Route Planner and Launch Day.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The `multi-tenancy` video says that a table's owner normally skips row-level security in PostgreSQL, and `production-saas` names Next.js, FastAPI, PostgreSQL, pgvector and Redis. `llm-gateways` shows an `OpenAI(...)` client with a changed address. Check them again before publishing (Phase 47).
+- The `model-routing` quiz uses made-up prices (1 and 10 cents) without an "Illustrative" label. `cost-optimization` shows prompt caching, which is also a winning lever in Budget Cutter, because it is the lesson's content.
 - The `caching` video names Redis as an example of a shared store. In `rate-limiting`, status 429 is also the answer to the last question of Limit Setter; the lesson and the Error handling video name it too.
 - The `langgraph`, `openai-agents-sdk`, `mcp` and `mcp-primitives` videos describe tools that change quickly (facts of December 2026; no version numbers on screen). `mcp` shows the method names `tools/list` and `tools/call`. Check them again before publishing (Phase 47).
 - The video kit and all video projects are only on the owner's computer, with no backup.
