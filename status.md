@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 35, [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md), was started in a session of its own on 2026-12-26: finish it there. After it comes Phase 36, [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md). While Phase 35 is still running, a phase of another topic can start instead: Phase 38, [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md), with `/start-phase 38`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 34 done: five RAG Advanced videos; RAG has all 15)
+**Next up:** Phase 36, [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md): run `/start-phase 36`. While it is running, a phase of another topic can start instead: Phase 38, [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md), with `/start-phase 38`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 35 done: five AI Agents Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -42,7 +42,7 @@
 | 32 | [Videos: RAG, Beginner](docs/plan/phase-32-rag-beginner-videos.md) | ✅ Done | 2026-12-26 |
 | 33 | [Videos: RAG, Intermediate](docs/plan/phase-33-rag-intermediate-videos.md) | ✅ Done | 2026-12-26 |
 | 34 | [Videos: RAG, Advanced](docs/plan/phase-34-rag-advanced-videos.md) | ✅ Done | 2026-12-27 |
-| 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ⬜ Not started | |
+| 35 | [Videos: AI Agents, Beginner](docs/plan/phase-35-ai-agents-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 36 | [Videos: AI Agents, Intermediate](docs/plan/phase-36-ai-agents-intermediate-videos.md) | ⬜ Not started | |
 | 37 | [Videos: AI Agents, Advanced](docs/plan/phase-37-ai-agents-advanced-videos.md) | ⬜ Not started | |
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ⬜ Not started | |
@@ -371,9 +371,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 35: Videos: AI Agents, Beginner
-- [ ] Videos made: Tool calling, Function calling, Agent loops, ReAct, State
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Tool calling, Function calling, Agent loops, ReAct, State
+- [x] Batch handed over; the owner closed the phase without notes
+- [x] Tracker updated
 
 ### Phase 36: Videos: AI Agents, Intermediate
 - [ ] Videos made: Planning, Memory, Workflow patterns, Routing, Retries, Human approval
@@ -2197,6 +2197,42 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 
 **Not checked by Claude:** motion, sound and pronunciation, which the owner judged. The recap and end-card scenes were looked at only in the contact sheets of the final files.
 
+### Phase 35 (2026-12-27)
+**What exists:** five videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-agents\beginner\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `tool-calling` | 2:54 | Three lanes, model, your code and orders table: a written request goes over, a result comes back |
+| `function-calling` | 2:47 | Two lanes, app and model API: two round trips, a wrong ID sent back as an error, three parallel calls; `call_1` keeps its colour |
+| `agent-loops` | 2:46 | A ring that a dot travels around, with a step counter and running tokens: 7 steps for a damaged tent, then a stuck call stopped at 6 |
+| `react` | 2:45 | A trace of thoughts, actions and observations: 54 days is past the 30-day window |
+| `state` | 2:36 | A state card that fills up, a plug that is pulled after the refund, and a new run that doesn't pay again |
+
+Order A-10234 runs through the first three; ReAct uses A-10377 and State uses A-10501.
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `lanes.js`: `lanes`, `travelCard`, `callTag`. Fits MCP (37), API design and gateways (38 to 40).
+- `toolcard.js`: `toolCard`, with a read or write label. Fits approval (36) and least privilege (43).
+- `loop.js`: `loopRing` and `stepMeter`. Fits planning and retries (36).
+- `trace.js`: `traceRows`. Fits trajectory evaluation (43) and tracing (44).
+- `statecard.js`: `stateCard`. Fits memory and human approval (36) and LangGraph (37).
+
+**For the next phase:** `state` ends by announcing "agents that plan, remember, and ask for approval". It mentions that a checkpoint also helps while the agent waits for a person, which Human approval can pick up.
+
+**Gotchas**
+- When a card leaves from the place of an identical one, `check` reports overlapping text. Give the waiting card `exit: 'none'` and the leaving one `enter: 'none'`, both at the same time.
+- Draw bars from zero and to one scale. A first version of the token bars in `state` made the growth look about four times larger than it is.
+- A lone number as a sentence ("Twelve.") runs into the next one: make it part of a sentence.
+- `travelCard` stops with an error when its lines don't fit its height; the scenes' own small `card` helper does not, so look at stills for wrapped labels.
+- Runs that are not in the app's task bank can still be computed: write a policy in the throwaway test and pass it to `run`.
+- The throwaway test files of two parallel sessions need different names.
+
+**How long it takes:** five voice tracks 2 min 12 s side by side at 3 threads each, 45 scene sheets 10 s.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation ("ReAct" is spoken like "react").
+
 ## Decisions log
 - **2026-12-25, Phase 28:** the kit got two pieces: `filters` (`filterGrid`) and `meters` (`meterBoard`). The attention lines and the picture cut into tiles stay in their own videos, because no later video needs them. The Model selection video uses the app animation's "Model A" to "Model H" for the filters instead of the game's archetypes, and has an extra scene that closes the topic and points to Prompt Engineering. The Open models video says that going from 16 to 4 bits cuts the memory to about a quarter, which the lesson does not say (plain arithmetic, "real savings vary" on screen). The Multimodal video splits "Q3" into two tokens, as the GPT-4o tokenizer does; the app's `PatchTokens` animation shows it as one.
 - **2026-12-25, Phase 27:** "API" is spoken as three evenly stressed letters, chosen by the owner from five audio samples. The narration avoids "An API" and "API key", because the letters ran into the words beside them.
@@ -2511,6 +2547,9 @@ One ticket runs through all four: shipping, high, `A-10234`, "Parcel is late". `
 - 2026-12-26 · 34 · The kit got two pieces: `citetrail` and `testboard` · the evaluation videos (Phases 41 to 43) show claims against sources and test sets too. The card shuffle of the Reranking video and the list merge of the Hybrid search video stay in their own projects, because no later video needs them.
 - 2026-12-26 · 34 · The Citations video adds two claims that are not in the app: a used tent returned within 30 days, and gift cards refunded within 5 working days · both pass the two code checks and are still wrong, which is the lesson's point about supported claims. They are checked against the app's source text.
 - 2026-12-26 · 34 · The Company Knowledge Assistant video cites one source for the taxi answer, where the app's animation shows two, and leaves out its second sentence · only the first source supports the answer.
+- 2026-12-26 · 35 · The kit got five pieces: `lanes`, `toolcard`, `loop`, `trace` and `statecard` · the later agent, evaluation and observability videos show tools, runs and state too.
+- 2026-12-26 · 35 · The Agent loops video follows the app's damaged-tent task (7 steps) instead of the return question of the in-app animation · ReAct uses the return question, and order A-10234 stays the example across the first three videos.
+- 2026-12-26 · 35 · The State video refunds the water bottle on order A-10501, a run written for the video and computed with the app's engine · State Keeper's own refund run would give the game away, and a crash right after a payment shows why a checkpoint matters.
 
 ## Known issues
 **Lesson videos (2026-12-25)**

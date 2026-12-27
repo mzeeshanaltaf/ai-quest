@@ -87,11 +87,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Agents, Beginner (Phase 35)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Tool calling | `ai-agents/beginner/tool-calling` | To do |  |  |
-| Function calling | `ai-agents/beginner/function-calling` | To do |  |  |
-| Agent loops | `ai-agents/beginner/agent-loops` | To do |  |  |
-| ReAct | `ai-agents/beginner/react` | To do |  |  |
-| State | `ai-agents/beginner/state` | To do |  |  |
+| Tool calling | `ai-agents/beginner/tool-calling` | Made | 2:54 |  |
+| Function calling | `ai-agents/beginner/function-calling` | Made | 2:47 |  |
+| Agent loops | `ai-agents/beginner/agent-loops` | Made | 2:46 |  |
+| ReAct | `ai-agents/beginner/react` | Made | 2:45 |  |
+| State | `ai-agents/beginner/state` | Made | 2:36 |  |
 
 ## AI Agents, Intermediate (Phase 36)
 | Lesson | Folder | Status | Length | YouTube link |
