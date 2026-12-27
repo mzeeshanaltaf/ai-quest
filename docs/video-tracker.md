@@ -151,12 +151,12 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Evaluation & Security, Intermediate (Phase 42)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Hallucination testing | `ai-eval-security/intermediate/hallucination-testing` | To do |  |  |
-| RAG evaluation | `ai-eval-security/intermediate/rag-evaluation` | To do |  |  |
-| Indirect prompt injection | `ai-eval-security/intermediate/indirect-prompt-injection` | To do |  |  |
-| Sensitive data leakage | `ai-eval-security/intermediate/sensitive-data-leakage` | To do |  |  |
-| Authorization for AI | `ai-eval-security/intermediate/authorization` | To do |  |  |
-| Tenant isolation | `ai-eval-security/intermediate/tenant-isolation` | To do |  |  |
+| Hallucination testing | `ai-eval-security/intermediate/hallucination-testing` | Made | 3:20 |  |
+| RAG evaluation | `ai-eval-security/intermediate/rag-evaluation` | Made | 3:27 |  |
+| Indirect prompt injection | `ai-eval-security/intermediate/indirect-prompt-injection` | Made | 3:34 |  |
+| Sensitive data leakage | `ai-eval-security/intermediate/sensitive-data-leakage` | Made | 3:16 |  |
+| Authorization for AI | `ai-eval-security/intermediate/authorization` | Made | 3:09 |  |
+| Tenant isolation | `ai-eval-security/intermediate/tenant-isolation` | Made | 3:04 |  |
 
 ## AI Evaluation & Security, Advanced (Phase 43)
 | Lesson | Folder | Status | Length | YouTube link |

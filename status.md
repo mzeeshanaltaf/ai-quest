@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 42, [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md): run `/start-phase 42`. A phase of another topic can run beside it: Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), with `/start-phase 44`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 41 done: five AI Evaluation & Security Beginner videos)
+**Next up:** Phase 43, [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md): run `/start-phase 43`. Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), is being made in another session. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 42 done: six AI Evaluation & Security Intermediate videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -49,7 +49,7 @@
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ✅ Done | 2026-12-27 |
-| 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ⬜ Not started | |
+| 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ⬜ Not started | |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ⬜ Not started | |
@@ -406,9 +406,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 42: Videos: AI Evaluation & Security, Intermediate
-- [ ] Videos made: Hallucination testing, RAG evaluation, Indirect prompt injection, Sensitive data leakage, Authorization for AI, Tenant isolation
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Hallucination testing, RAG evaluation, Indirect prompt injection, Sensitive data leakage, Authorization for AI, Tenant isolation
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated
 
 ### Phase 43: Videos: AI Evaluation & Security, Advanced
 - [ ] Videos made: Agent task success, Tool-call accuracy, Trajectory evaluation, Tool abuse, Least privilege, Regression testing
@@ -2434,6 +2434,43 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation ("a hundred and forty-nine dollars" in `prompt-injection`; the speech check wrote it as $149).
 
+### Phase 42 (2026-12-27)
+**What exists:** six videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-eval-security\intermediate\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `hallucination-testing` | 3:20 | An answer about a jacket zip cut into three claims, with lines to a repair page and a ticket (supported, contradicted, not in the sources); ten test questions with two kinds of mistake |
+| `rag-evaluation` | 3:27 | Four cases in a two-by-two grid (right or wrong page, sticks to it or not), each with its fix; two setups that both get 9 of 12 and fail on different kinds of questions |
+| `indirect-prompt-injection` | 3:34 | An invitation to a camping fair as Lena sees it and as the model sees it, with a line in white; a triangle that breaks when a corner is taken away; an address check in code |
+| `sensitive-data-leakage` | 3:16 | Four blocks in the context with a tag for whose they are; three are taken out and the same question finds only Nina's own stove |
+| `authorization` | 3:09 | A managers' cabinet that opens for the assistant's key ring and stays shut for Leo's badge; a table of who may change a shift plan, run as six tests |
+| `tenant-isolation` | 3:04 | A canary in every place, a test robot signed in as the bike shop, and a new list of popular questions that gives two canaries away |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `claimlinks.js`: `claimLinks`, claims with a line to the source that decides them, in three verdicts.
+- `quadrant.js`: `quadrant`, a two-by-two grid. Fits tool-call accuracy (43).
+- `triad.js`: `triad`, three things that are only dangerous together. Fits tool abuse and least privilege (43).
+- `owned.js`: `ownedBlocks`, context blocks with owner tags.
+- `canary.js`: `canaryBird`, the planted made-up word as a bird that calls when it is found.
+- Not in the kit: the cabinet and the key ring (`authorization/scenes.js`), the board of places being checked (`tenant-isolation/scenes.js`). Move them there if a second video needs them; the key ring fits least privilege (43).
+
+**For the next phase:** `tenant-isolation` ends by announcing "In the next level, we test agents. Did they get the job done?", which is Agent task success. `indirect-prompt-injection` already shows an allowlist for email addresses and `authorization` the badge of the acting user, so Tool abuse and Least privilege should build on them.
+
+**Gotchas**
+- `sheet` and the end stills hide scenes that open almost empty. Look at the first four seconds of each scene; `at: -1` for names, sources and people is the usual fix.
+- A caption in the middle of a picture has to leave when the picture changes. `triad` takes an empty text (`['#cut1', '']`) for that.
+- `s.cue` needs hyphenated numbers as written: `'sixty-seven percent'`.
+- `caseBoard` next to a second one: `w: 870`, `rowH: 112` and labels of about ten letters. Taller cards make the ticks spill out.
+- "tents" is heard as "tense" and "plain code" as "plane code". The second was reworded, the first was left.
+- A card with `Leo: "..."` reads as if Leo says it. Write `To Leo: "..."` for the assistant's reply.
+- Remove a throwaway test from the repo right after reading its output, because the other session runs the tests too.
+
+**How long it takes:** three voice tracks side by side about 80 seconds at 4 threads each, 58 scene sheets a few seconds per video, renders a few minutes each at 6 workers while another session renders.
+
+**Verification done:** `check` has 0 errors on all six; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). `hallucination-testing` needed the AAC true-peak fix from the guide. Frames of the scenes and of the final MP4s were looked at against `facts.md`. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "canary", "deputy", "data minimisation", "tents" and "four zero seven one".
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2764,6 +2801,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 41 · Phase 41 ran before Phase 40 was done · "Order, and running phases in parallel" in the guide allows it: they are different topics.
 - 2026-12-27 · 41 · The Jailbreaks video uses a rule about wild mushrooms instead of the plan's gift-card refund, and the Prompt injection video a free tent and a sale date instead of the staff code and an old refund · the plan's examples are the ones in Jailbreak Lab and Injection Inspector. Both are harmless rules of the made-up shop.
 - 2026-12-27 · 41 · The LLM-as-a-judge, Test datasets and Guardrails videos use made-up cases, verdicts and scores, computed with `lib/evalsec/`, instead of the in-app animations' · the animations show the games' own data.
+- 2026-12-27 · phase 42 · In the Tenant isolation video the leak is a shared "popular questions" list, not the global cache the plan suggested · a shared semantic cache is an answer in both rounds of Isolation Suite. The invitation to a camping fair replaces the supplier PDF for the same reason: the PDF belongs to Hidden Orders' material.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
