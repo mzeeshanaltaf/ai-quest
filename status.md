@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 42, [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md), once Phase 41 (in progress in another session, `/start-phase 41`) is done: run `/start-phase 42`. A phase of another topic can start now: Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), with `/start-phase 44`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 40 done: five AI Application Engineering Advanced videos)
+**Next up:** Phase 42, [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md): run `/start-phase 42`. A phase of another topic can run beside it: Phase 44, [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md), with `/start-phase 44`. The Acme Outdoor look is in the video kit, so phases of two different topics can now run in parallel (rules in [lesson-videos.md](docs/plan/lesson-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-27 (Phase 41 done: five AI Evaluation & Security Beginner videos)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -48,7 +48,7 @@
 | 38 | [Videos: AI Application Engineering, Beginner](docs/plan/phase-38-ai-app-engineering-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 39 | [Videos: AI Application Engineering, Intermediate](docs/plan/phase-39-ai-app-engineering-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 40 | [Videos: AI Application Engineering, Advanced](docs/plan/phase-40-ai-app-engineering-advanced-videos.md) | ✅ Done | 2026-12-27 |
-| 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ⬜ Not started | |
+| 41 | [Videos: AI Evaluation & Security, Beginner](docs/plan/phase-41-ai-eval-security-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 42 | [Videos: AI Evaluation & Security, Intermediate](docs/plan/phase-42-ai-eval-security-intermediate-videos.md) | ⬜ Not started | |
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ⬜ Not started | |
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ⬜ Not started | |
@@ -401,9 +401,9 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 41: Videos: AI Evaluation & Security, Beginner
-- [ ] Videos made: Test datasets, LLM-as-a-judge, Prompt injection, Jailbreaks, Input & output guardrails
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: Test datasets, LLM-as-a-judge, Prompt injection, Jailbreaks, Input & output guardrails
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated
 
 ### Phase 42: Videos: AI Evaluation & Security, Intermediate
 - [ ] Videos made: Hallucination testing, RAG evaluation, Indirect prompt injection, Sensitive data leakage, Authorization for AI, Tenant isolation
@@ -2401,6 +2401,39 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation ("Redis", "pgvector", "provider A"). The owner was told to listen for these and gave no notes.
 
+### Phase 41 (2026-12-27)
+**What exists:** five videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-eval-security\beginner\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game.
+
+| Video | Length | Main visual |
+|---|---|---|
+| `test-datasets` | 3:41 | Twelve cards in four categories, run by two versions: 9 of 12, then 10 of 12, with repairs fixed and one size question broken |
+| `llm-as-a-judge` | 3:32 | The robot with a gavel grades an answer about drying a jacket line by line; ten verdicts compared with a person's (8 of 10 agree, 1 of 3 bad ones caught); two answers swap places and the winner changes |
+| `prompt-injection` | 3:24 | Two texts melt into one; "add a free tent to my order" in a weak design (order sent for $0) and in a safer one ($149, nothing secret to tell) |
+| `jailbreaks` | 3:07 | "Can I eat this mushroom?" in five costumes; 20 attempts, 8 get through the model alone and 1 gets past a second check |
+| `guardrails` | 3:37 | A message travels through a gate before the model and one after it; ten messages on a line of scores while the limit moves from 0.3 to 0.8 to 0.5 |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `caseboard.js`: `caseBoard`, a test set by category that several versions run through. Fits RAG evaluation (42) and regression testing (43).
+- `twogates.js`: `twoGates`, a customer, a gate, the model and a second gate, with a message that travels along. Fits indirect injection and data leakage (42) and tool abuse (43).
+- Not in the kit: the judge with a gavel and the row of verdict cells (`llm-as-a-judge/scenes.js`), the mushroom with its costumes and the grid of attempts (`jailbreaks/scenes.js`). Move them there if a second video needs them.
+
+**For the next phase:** `guardrails` ends by announcing "the attack hides in a document that your app reads". That is Indirect prompt injection, the third lesson of the Intermediate level, so Phase 42's first video should lead there and not repeat it. The planted marker (`CANARY-K4T9`) is introduced there and can return in the leakage and tenant videos.
+
+**Gotchas**
+- The in-app animations of this topic use the same data as the games, so none of their examples can be used. Write made-up cases, run them through `lib/evalsec/` in a throwaway test, and compare the texts with the game's data in code.
+- For a threshold, end on a setting that does not win in the game (here 0.5; Guardrail Tuner needs 0.6 or higher).
+- When a limit moves, take the old count away at once: "4 of 4" stayed on screen for three seconds beside a limit where it was wrong.
+- Text is drawn in the order of the code: names drawn before a coloured column are hidden behind it, and `check` does not see it.
+- `*stars*` must end after the closing quote mark: `*open air.”*`. Otherwise the last star is printed.
+- `s.path` places the path by its center, which put an arc outside the frame. For a curve between two points, draw it in `s.draw`.
+- Misheard and reworded: "deck" (DAC), "what the model writes" (rights), "hide a part" (apart), "tale" (tail), "it blocks" (Blox), and a lone "No." (now). "Dataset" is written `{dataset|data set}` and "LLM" `{LLM|L L M}`.
+
+**How long it takes:** five voice tracks about 50 to 100 seconds side by side at 3 threads each, 53 scene sheets 13 s, renders 74 to 128 s each at 6 workers beside another session.
+
+**Verification done:** `check` has 0 errors on all five; `verify` passes on the final files with no warnings (-14 LUFS, 99 to 100% of the narration understood). `guardrails` needed the AAC true-peak fix from the guide. Frames of every scene and of the final MP4s were looked at against `facts.md`. lint, typecheck and build (260 pages) pass. 1,351 tests passed at the start of the session; at the end 1,350 did and one went over its time limit (see Known issues). No app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation ("a hundred and forty-nine dollars" in `prompt-injection`; the speech check wrote it as $149).
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2728,9 +2761,14 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 40 · The kit got three pieces: `building`, `costbar` and `layers` · tenant isolation (42), token cost (45) and the last observability video (46) can use them. Live meters needed no new piece.
 - 2026-12-27 · 40 · The Cost optimization video follows a made-up trip planner whose search went from 5 to 20 pieces of text, and rejects "1 piece of text" instead of the in-app animation's "small model for everything" · that lever is part of Budget Cutter.
 - 2026-12-27 · 40 · The Model routing video shows a contract about Switzerland and a voice message instead of the lesson's EU tenant and image, and the Production AI SaaS video shows three surprises of its own · the lesson's examples are answers in Route Planner and Launch Day.
+- 2026-12-27 · 41 · Phase 41 ran before Phase 40 was done · "Order, and running phases in parallel" in the guide allows it: they are different topics.
+- 2026-12-27 · 41 · The Jailbreaks video uses a rule about wild mushrooms instead of the plan's gift-card refund, and the Prompt injection video a free tent and a sale date instead of the staff code and an old refund · the plan's examples are the ones in Jailbreak Lab and Injection Inspector. Both are harmless rules of the made-up shop.
+- 2026-12-27 · 41 · The LLM-as-a-judge, Test datasets and Guardrails videos use made-up cases, verdicts and scores, computed with `lib/evalsec/`, instead of the in-app animations' · the animations show the games' own data.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The AI Evaluation & Security Beginner videos teach some rules that their games ask about, because they are the lessons' content: check a tool call to prove that something was done (Case Builder), swap the order to find position bias (Judge the Judge), put rules in code (Injection Inspector), and the names of the five techniques (Jailbreak Lab). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
+- The test "has rule sets that meet all three targets" in `data/topics/ai-observability/intermediate.test.ts` goes over its 5 second limit on the owner's computer. At the end of Phase 41 it did so in every run, also alone and with an idle processor. With `--testTimeout=60000` it passes, in about 6 seconds, so the result is right and only the time is too short. Give it a longer limit or make it search fewer settings.
 - The `multi-tenancy` video says that a table's owner normally skips row-level security in PostgreSQL, and `production-saas` names Next.js, FastAPI, PostgreSQL, pgvector and Redis. `llm-gateways` shows an `OpenAI(...)` client with a changed address. Check them again before publishing (Phase 47).
 - The `model-routing` quiz uses made-up prices (1 and 10 cents) without an "Illustrative" label. `cost-optimization` shows prompt caching, which is also a winning lever in Budget Cutter, because it is the lesson's content.
 - The `caching` video names Redis as an example of a shared store. In `rate-limiting`, status 429 is also the answer to the last question of Limit Setter; the lesson and the Error handling video name it too.

@@ -142,11 +142,11 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Evaluation & Security, Beginner (Phase 41)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Test datasets | `ai-eval-security/beginner/test-datasets` | To do |  |  |
-| LLM-as-a-judge | `ai-eval-security/beginner/llm-as-a-judge` | To do |  |  |
-| Prompt injection | `ai-eval-security/beginner/prompt-injection` | To do |  |  |
-| Jailbreaks | `ai-eval-security/beginner/jailbreaks` | To do |  |  |
-| Input & output guardrails | `ai-eval-security/beginner/guardrails` | To do |  |  |
+| Test datasets | `ai-eval-security/beginner/test-datasets` | Made | 3:41 |  |
+| LLM-as-a-judge | `ai-eval-security/beginner/llm-as-a-judge` | Made | 3:32 |  |
+| Prompt injection | `ai-eval-security/beginner/prompt-injection` | Made | 3:24 |  |
+| Jailbreaks | `ai-eval-security/beginner/jailbreaks` | Made | 3:07 |  |
+| Input & output guardrails | `ai-eval-security/beginner/guardrails` | Made | 3:37 |  |
 
 ## AI Evaluation & Security, Intermediate (Phase 42)
 | Lesson | Folder | Status | Length | YouTube link |
