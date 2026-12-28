@@ -187,7 +187,7 @@ The YouTube column stays empty until the owner decides to publish.
 ## AI Observability, Advanced (Phase 46)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| GenAI semantic conventions | `ai-observability/advanced/genai-semantic-conventions` | To do |  |  |
-| Tool logs | `ai-observability/advanced/tool-logs` | To do |  |  |
-| Audit logs | `ai-observability/advanced/audit-logs` | To do |  |  |
-| From black box to full visibility | `ai-observability/advanced/full-visibility` | To do |  |  |
+| GenAI semantic conventions | `ai-observability/advanced/genai-semantic-conventions` | Made | 3:19 |  |
+| Tool logs | `ai-observability/advanced/tool-logs` | Made | 3:05 |  |
+| Audit logs | `ai-observability/advanced/audit-logs` | Made | 2:59 |  |
+| From black box to full visibility | `ai-observability/advanced/full-visibility` | Made | 3:34 |  |

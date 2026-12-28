@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 46, [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md): run `/start-phase 46`. It is the last video phase and closes the series; after it, only Phase 47 is left, which waits for the owner's decision to publish. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-27 (Phase 45 done: four AI Observability Intermediate videos)
+**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). It is **on hold until the owner decides to publish**; then run `/start-phase 47`. Every lesson has its video. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2026-12-28 (Phase 46 done: four AI Observability Advanced videos; all 102 lesson videos are made)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -53,7 +53,7 @@
 | 43 | [Videos: AI Evaluation & Security, Advanced](docs/plan/phase-43-ai-eval-security-advanced-videos.md) | ✅ Done | 2026-12-27 |
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ✅ Done | 2026-12-27 |
-| 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ⬜ Not started | |
+| 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ✅ Done | 2026-12-28 |
 | 47 | [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started (waits for the owner's decision to publish) | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
@@ -426,9 +426,10 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated
 
 ### Phase 46: Videos: AI Observability, Advanced
-- [ ] Videos made: GenAI semantic conventions, Tool logs, Audit logs, From black box to full visibility
-- [ ] Batch reviewed by the owner and notes fixed
-- [ ] Tracker updated
+- [x] Videos made: GenAI semantic conventions, Tool logs, Audit logs, From black box to full visibility
+- [x] Batch handed to the owner, who ran `/end-phase` without giving notes
+- [x] Tracker updated, and all 102 rows compared with the finished files
+- [x] Recap and end card of one video per topic compared
 
 ### Phase 47: Publish the lesson videos (waits for the owner)
 - [ ] Player on the lesson page, `data/videos.ts` + test, `video-play` event, `/about` note
@@ -2573,6 +2574,36 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "P ninety-five", "SDK", "OTLP" and "Spend Watch" and gave no notes.
 
+### Phase 46 (2026-12-28)
+**What exists:** four videos in `C:\Users\Zeeshan\.explainroo\videos\aiquest\ai-observability\advanced\` (outside this repo, no backup). The owner got the batch and ran `/end-phase` without giving notes. Each has `out/video.mp4`, subtitles, chapters, a cover, and a `facts.md` with the source of every value on screen and what was checked against the game. **All 102 lessons of the path now have a video.**
+
+| Video | Length | Main visual |
+|---|---|---|
+| `genai-semantic-conventions` | 3:19 | Three programs call the same thing engine, model_used and brain, so the dashboard shows "unknown" and 0; the Collector renames them and it fills up (68 and 52 calls, 48 conversations, 5 failures) |
+| `tool-logs` | 3:05 | An agent sets a $45 lantern to $4.50. The log shows why, a replay makes the same mistake, and a rule stops it while four other price changes still work |
+| `audit-logs` | 2:59 | The log says Mia approved $8,000 for kayaks. Six linked lines with real SHA-256 fingerprints show the edit, a missing line, and a full rewrite that only the kept fingerprint reveals |
+| `full-visibility` | 3:34 | A Christmas present "arrives on March 12": from the alarm to a courier that writes the day first, then the fix and a test; ends with all seven topics |
+
+**Added to the kit** (`_ai-quest/pieces/`, options in its README)
+- `dashboard.js`: `dashboard`, a screen with two to four tiles whose values change on cues; the tone `gray` is a hatched tile with nothing to show.
+- Not in the kit: the linked log lines (`chain` in `audit-logs/scenes.js`), the wall sockets (`genai-semantic-conventions/scenes.js`) and the black box that turns to glass (`full-visibility/scenes.js`).
+
+**Closing check of the series:** the tracker and the folders were compared: 102 rows, 102 finished MP4s, the same names. The recap and end card of one video per topic were put side by side and match. Only `tokenization` differs a little: its recap has its own title, and its end card has no "Next" line. It was left as it is.
+
+**For the next phase:** Phase 47 waits for the owner's decision to publish. Before uploading, go through the "Lesson videos" list under Known issues for facts that may have changed; for this level that is the `gen_ai` names (release v0.1.0) and the four platforms.
+
+**Gotchas**
+- A stub `scenes.js` made in the shell has to be read before the Write tool may replace it.
+- `s.cue` finds `{acme.campaign|...}` as one word, `'acme.campaign'`; `'acme'` is not found.
+- Two dashed places or cards that overlap are not reported by `check`; the sheets show it.
+- The icon set has no lantern or kayak that fits: the videos show a table lamp and sailboats.
+
+**How long it takes:** four voice tracks side by side at 4 threads each under 2 minutes, renders 44 to 52 s each at 10 workers, four `verify` runs together.
+
+**Verification done:** `check` has 0 errors on all four; `verify` passes on the final files with no warnings (-14 LUFS, 98 to 100% of the narration understood). Frames of the scenes and of the final MP4s were looked at against `facts.md`. The `gen_ai` names were checked on the official v0.1.0 pages. lint, typecheck, 1,351 tests and build (260 pages) pass; no app code changed.
+
+**Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "gen_ai", "acme.campaign", "Langfuse" and "Arize" and gave no notes.
+
 ## Decisions log
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
@@ -2913,9 +2944,13 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - 2026-12-27 · 45 · Started beside Phase 43, as the guide allows for another topic. The kit got three pieces: `histodots`, `daystack` and `collector` · Phase 46 can show the same charts and the Collector again.
 - 2026-12-27 · 45 · The videos use other examples than the plan, because those are in the games: photos sent at full size instead of a slow provider, hidden thinking tokens and one endless chat instead of longer replies and a loop, a broken product search instead of the reranker, and swapping one dashboard for another instead of sending to two.
 - 2026-12-27 · 45 · The Latency video leaves out merging histograms and points to the lesson · it is a question in P95 Hunter.
+- 2026-12-28 · 46 · The videos use other examples than the plan, because those are in the games or the in-app animations: conversations and failures instead of token counts, a lantern's price instead of a refund, a kayak bill instead of a changed refund amount, and a courier's date format instead of one of Night Shift's incidents.
+- 2026-12-28 · 46 · The kit got one piece, `dashboard`. The chain of hashed lines the plan suggested stays in the Audit logs video · no later video needs it.
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The AI Observability Advanced videos teach some rules that their games ask about, because they are the lessons' content: your own names never go under `gen_ai` (Attribute Fixer), a check in code fixes the replayed run (Replay Desk), and the first line that doesn't fit is the changed one (Audit Trail).
+- `genai-semantic-conventions` shows four official names and one rename from release v0.1.0 (in development), and `full-visibility` names LangSmith, Langfuse and Arize Phoenix. Check them again before publishing (Phase 47).
 - The AI Observability Intermediate videos teach some rules that their games ask about, because they are the lessons' content: p50 is the typical wait and the average hides the tail (P95 Hunter), a monthly limit warns too late (Spend Watch), a refusal is a quiet failure (Alert Desk), and the Collector cleans data and samples at the end (Collector Config). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The AI Observability Beginner videos teach some rules that their games ask about, because they are the lessons' content: the critical path and the missing `traceparent` (Trace Detective), a wrong argument and masking personal data (Span Inspector), versions on the span (Chunk Trail), and grouping by fingerprint (Log Sleuth). The examples are different. In `error-request-logs`, the bars behind "6,466 lines" show the day's 6,001 requests, not its lines.
 - The AI Evaluation & Security Beginner videos teach some rules that their games ask about, because they are the lessons' content: check a tool call to prove that something was done (Case Builder), swap the order to find position bias (Judge the Judge), put rules in code (Injection Inspector), and the names of the five techniques (Jailbreak Lab). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
