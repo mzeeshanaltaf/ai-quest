@@ -2,7 +2,7 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). It is **on hold until the owner decides to publish**; then run `/start-phase 47`. Every lesson has its video. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-overs and follow-ups in the handoff notes: confirm a `lesson-feedback` event in Umami, check the share images in a social-preview tool, then refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). It is **on hold until the owner decides to publish**; then run `/start-phase 47`. Every lesson has its video. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
 **Last updated:** 2026-12-28 (Phase 46 done: four AI Observability Advanced videos; all 102 lesson videos are made)
 
 ## Phase overview
@@ -319,7 +319,7 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] README (Deployment section) and CLAUDE.md updated
 - [x] Second push (`9653d8e`): Action green, build live after about 7 minutes; the live HTML has the Umami script, `/about` is in the sitemap (140 URLs), and a page view from the live site reaches Umami (`POST /api/send` returned 200, no console messages). Lighthouse 100 in all four categories on `/about` and on `tokens`.
 - [x] Release-end verification: lint, typecheck, 1,351 tests and build pass; all 140 sitemap URLs return 200 on the live domain; canonicals and share-image URLs use the live domain
-- [ ] Carry-over: a `lesson-feedback` event arriving in Umami (deliberately not sent, to keep real data clean), and the share images in a real social-preview tool
+- [x] Carry-overs 1 and 2, both confirmed by the owner (closed 2026-12-28): a `lesson-feedback` event arrives in Umami, and the share images look good
 
 ### Phase 25: Lesson videos, setup
 - [x] Shared kit in `C:\Users\Zeeshan\.explainroo\videos\_ai-quest\`, with `new-video.mjs` tried on a throwaway project
@@ -1843,9 +1843,9 @@ Not a numbered phase: three changes the owner asked for after using the lessons.
 - `CONTENT_UPDATED` is 2026-12-21; README has a Deployment section; CLAUDE.md's hosting line says the domain is confirmed.
 - Two pushes so far (`1653c9b`, `9653d8e`): both ran the "Deploy to Coolify" Action green (12–13 s, HTTP 200 on the first attempt). A build then takes about 3.5–7 minutes before it is live. A 401 from the workflow means the token scope, a 404 the UUID.
 
-**Carry-overs** (why this phase is ⚠️)
+**Carry-overs** (why this phase is ⚠️; 1 and 2 are closed, 3 is open)
 1. ~~**`lesson-feedback` in Umami is unverified.**~~ **Verified 2026-12-21:** the owner rated a lesson on the live site and the event shows under Events in Umami. Not checked: the event sent when leaving a lesson without picking a reason (`reason: "none"`).
-2. **Share images in a real social-preview tool.** They return 200 and their URLs are on the live domain, but no preview tool was run.
+2. ~~**Share images in a real social-preview tool.**~~ **Closed 2026-12-28:** the owner checked the share images and they look good.
 3. Lesson flow on real phones, with a screen reader, keyboard-only and in Safari and Firefox (see Known issues).
 
 **Verification done** (production build locally, then the live site; Chrome through `playwright-core`, `lighthouse` from the session scratchpad; scripts not committed)
