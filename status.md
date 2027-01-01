@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). It is **on hold until the owner decides to publish**; then run `/start-phase 47`. Every lesson has its video. All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2026-12-28 (Phase 46 done: four AI Observability Advanced videos; all 102 lesson videos are made)
+**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). Run `/start-phase 47`: it builds the player and links the 17 videos that are already on YouTube. Phases 48 to 52 then upload the other 85, one batch per session and quota day, and link them ([guide](docs/plan/publishing-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2027-01-01 (publishing planned: Phase 47 rewritten, Phases 48 to 52 added; 17 videos are on YouTube)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -54,7 +54,12 @@
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ✅ Done | 2026-12-28 |
-| 47 | [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started (waits for the owner's decision to publish) | |
+| 47 | [Show the lesson videos in the app](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started | |
+| 48 | [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md) | ⬜ Not started | |
+| 49 | [Publish videos: the rest of RAG, AI Agents Beginner and Intermediate](docs/plan/phase-49-publish-rag-and-ai-agents.md) | ⬜ Not started | |
+| 50 | [Publish videos: AI Agents Advanced, AI Application Engineering Beginner and Intermediate](docs/plan/phase-50-publish-ai-agents-and-app-engineering.md) | ⬜ Not started | |
+| 51 | [Publish videos: AI Application Engineering Advanced, AI Evaluation & Security Beginner and Intermediate](docs/plan/phase-51-publish-app-engineering-and-eval-security.md) | ⬜ Not started | |
+| 52 | [Publish videos: AI Evaluation & Security Advanced, AI Observability](docs/plan/phase-52-publish-eval-security-and-observability.md) | ⬜ Not started | |
 
 Status legend: ⬜ Not started · 🟨 In progress · ✅ Done · ⚠️ Done with carry-overs
 
@@ -431,10 +436,44 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] Tracker updated, and all 102 rows compared with the finished files
 - [x] Recap and end card of one video per topic compared
 
-### Phase 47: Publish the lesson videos (waits for the owner)
+### Phase 47: Show the lesson videos in the app
+- [x] Titles, descriptions, tags and thumbnails written for all 102 videos (planning session, 2027-01-01)
+- [ ] The two private Prompt Engineering videos made public
 - [ ] Player on the lesson page, `data/videos.ts` + test, `video-play` event, `/about` note
-- [ ] Titles, descriptions and playlists written; videos uploaded by the owner and linked
+- [ ] `link-videos.mjs` in the video kit; the 17 uploaded videos linked
+- [ ] CLAUDE.md contracts updated
 - [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+
+### Phase 48: Publish videos: Prompt Engineering and the first half of RAG
+- [ ] Facts checked
+- [ ] 18 videos uploaded as public
+- [ ] Videos linked; tracker updated
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+
+### Phase 49: Publish videos: the rest of RAG, AI Agents Beginner and Intermediate
+- [ ] Facts checked
+- [ ] 18 videos uploaded as public
+- [ ] Videos linked; tracker updated
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+
+### Phase 50: Publish videos: AI Agents Advanced, AI Application Engineering Beginner and Intermediate
+- [ ] Facts checked
+- [ ] 15 videos uploaded as public
+- [ ] Videos linked; tracker updated
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+
+### Phase 51: Publish videos: AI Application Engineering Advanced, AI Evaluation & Security Beginner and Intermediate
+- [ ] Facts checked
+- [ ] 16 videos uploaded as public
+- [ ] Videos linked; tracker updated
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+
+### Phase 52: Publish videos: AI Evaluation & Security Advanced, AI Observability
+- [ ] Facts checked
+- [ ] 18 videos uploaded as public
+- [ ] Videos linked; tracker updated
+- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+- [ ] Closing tasks for the whole series
 
 ## Handoff notes
 <!-- One subsection per phase, newest last. Record: what exists and where, contracts and props added,
@@ -2604,7 +2643,16 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Not checked by Claude:** motion, sound and pronunciation. The owner was told to listen for "gen_ai", "acme.campaign", "Langfuse" and "Arize" and gave no notes.
 
+### Publishing setup (2027-01-01)
+- The owner decided to publish. YouTube now accepts public uploads from unverified API projects, so Claude uploads the videos by script instead of the owner doing it by hand.
+- **On YouTube:** all 15 LLM Fundamentals videos (public), and `user-prompts` and `system-instructions` of Prompt Engineering Beginner (private). Nothing in the app shows them yet.
+- **Scripts and texts** are in the video kit, outside this repo: see "Where things are" in [publishing-videos.md](docs/plan/publishing-videos.md). `youtube.json` in each video's folder holds its YouTube ID. Until Phase 47 has filled `data/videos.ts`, those IDs exist only there and on YouTube.
+- **Channel:** https://www.youtube.com/@zeeshanaltaf-ai, with a new description and banner. It is about AI in general, not only AI Quest.
+- **Limits met:** the channel stopped at 10 videos and about 10 thumbnails in a day, before the owner's ID was verified. After that, 7 more went through the same day, until the API quota was used up.
+- **Git Bash:** `date` on this computer shows Pakistan time labelled as PST. Use PowerShell's `Get-Date` to work out when the quota resets.
+
 ## Decisions log
+- **2027-01-01, publishing planned:** the owner chose public uploads, captions for every video (they cost most of the quota), and one batch per session, where the same session also links the videos in the app. So Phase 47 no longer waits for uploads, Phases 48 to 52 do the other 85 videos, and the steps they share are in `docs/plan/publishing-videos.md`. The batches have 15 to 18 videos, below the 19 that fit in a day, so that most of them end at the end of a level.
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
 - **2026-12-27, Phase 39:** started beside Phase 37, as the guide allows for another topic. The videos use other examples than the plan and the lessons, because those are close to the games: a two hour recording instead of a 300-page upload, opening hours instead of the returns policy, washing and ironing a rain jacket instead of boots and gift cards, and a bucket of six permits instead of five. Semantic caching shows the limits 0.80 and 0.95 only, because 0.83 to 0.90 give full marks in Close Enough. The Async video adds a waiter comparison that the lesson does not have. The kit got four pieces: `gantt`, `jobcard`, `shelf` and `bucket`.
 - **2026-12-27, Phase 38:** started before Phases 36 and 37, as the guide allows for another topic. The kit got six pieces: `stations`, `stamp`, `idbadge` (badge and lights), `ladder`, `roles` and `textcard` (the plain text card that earlier videos each declared themselves). The Streaming video uses the app's 6.6 seconds, not the eight of the plan's opening question. The Authentication video adds an office-badge comparison that the lesson does not have, based on its `BadgeCheckpoint` animation.
@@ -2950,23 +2998,23 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 ## Known issues
 **Lesson videos (2026-12-25)**
 - The AI Observability Advanced videos teach some rules that their games ask about, because they are the lessons' content: your own names never go under `gen_ai` (Attribute Fixer), a check in code fixes the replayed run (Replay Desk), and the first line that doesn't fit is the changed one (Audit Trail).
-- `genai-semantic-conventions` shows four official names and one rename from release v0.1.0 (in development), and `full-visibility` names LangSmith, Langfuse and Arize Phoenix. Check them again before publishing (Phase 47).
+- `genai-semantic-conventions` shows four official names and one rename from release v0.1.0 (in development), and `full-visibility` names LangSmith, Langfuse and Arize Phoenix. Check them again before uploading (Phase 52).
 - The AI Observability Intermediate videos teach some rules that their games ask about, because they are the lessons' content: p50 is the typical wait and the average hides the tail (P95 Hunter), a monthly limit warns too late (Spend Watch), a refusal is a quiet failure (Alert Desk), and the Collector cleans data and samples at the end (Collector Config). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The AI Observability Beginner videos teach some rules that their games ask about, because they are the lessons' content: the critical path and the missing `traceparent` (Trace Detective), a wrong argument and masking personal data (Span Inspector), versions on the span (Chunk Trail), and grouping by fingerprint (Log Sleuth). The examples are different. In `error-request-logs`, the bars behind "6,466 lines" show the day's 6,001 requests, not its lines.
 - The AI Evaluation & Security Beginner videos teach some rules that their games ask about, because they are the lessons' content: check a tool call to prove that something was done (Case Builder), swap the order to find position bias (Judge the Judge), put rules in code (Injection Inspector), and the names of the five techniques (Jailbreak Lab). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.
 - The test "has rule sets that meet all three targets" in `data/topics/ai-observability/intermediate.test.ts` goes over its 5 second limit on the owner's computer. At the end of Phase 41 it did so in every run, also alone and with an idle processor. With `--testTimeout=60000` it passes, in about 6 seconds, so the result is right and only the time is too short. Give it a longer limit or make it search fewer settings.
-- The `multi-tenancy` video says that a table's owner normally skips row-level security in PostgreSQL, and `production-saas` names Next.js, FastAPI, PostgreSQL, pgvector and Redis. `llm-gateways` shows an `OpenAI(...)` client with a changed address. Check them again before publishing (Phase 47).
+- The `multi-tenancy` video says that a table's owner normally skips row-level security in PostgreSQL, and `production-saas` names Next.js, FastAPI, PostgreSQL, pgvector and Redis. `llm-gateways` shows an `OpenAI(...)` client with a changed address. Check them again before uploading (Phase 51).
 - The `model-routing` quiz uses made-up prices (1 and 10 cents) without an "Illustrative" label. `cost-optimization` shows prompt caching, which is also a winning lever in Budget Cutter, because it is the lesson's content.
 - The `caching` video names Redis as an example of a shared store. In `rate-limiting`, status 429 is also the answer to the last question of Limit Setter; the lesson and the Error handling video name it too.
-- The `langgraph`, `openai-agents-sdk`, `mcp` and `mcp-primitives` videos describe tools that change quickly (facts of December 2026; no version numbers on screen). `mcp` shows the method names `tools/list` and `tools/call`. Check them again before publishing (Phase 47).
+- The `langgraph`, `openai-agents-sdk`, `mcp` and `mcp-primitives` videos describe tools that change quickly (facts of December 2026; no version numbers on screen). `mcp` shows the method names `tools/list` and `tools/call`. Check them again before uploading (Phase 50).
 - The video kit and all video projects are only on the owner's computer, with no backup.
-- The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. Check them again before publishing (Phase 47): a YouTube video can't be corrected in place.
+- The `llm-apis` video shows OpenAI, Anthropic and Google field names dated December 2026. They were checked on 2027-01-01, before the upload, and were all current.
 - The `llm-apis` receipt shows 8 output tokens, like the lesson's `RequestRoundTrip` animation, labelled Illustrative. The GPT-4o tokenizer gives 9 for that sentence.
 - The speech check heard "open weights" as one word in the `open-models` video. The owner was told and approved the batch without notes.
 - The speech check did not confirm "a schema" in `structured-outputs` (1:05 to 1:36), "field" in `pydantic` (first 14 s) and "text" in `json-schema` (1:07 to 1:32). The owner was told and approved the batch.
 - The `pydantic` video uses a ticket field, `days_late`, that the lesson does not have.
 - The `context-engineering` and `prompt-versioning` videos show answers to parts of their games (Prompt Diet's second round, one scenario of Ship or Roll Back). The quiz numbers in `prompt-versioning` are made up and have no label on screen. The speech check misheard "rule sprawl" in `context-engineering` (about 1:15). The owner was told and approved the batch.
-- The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. Check them again before publishing (Phase 47).
+- The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. They were checked on 2027-01-01 and were all current; the video goes up in Phase 48.
 - The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
 - The `hybrid-search`, `reranking` and `retrieval-evaluation` videos show answers to parts of their games (Hybrid Blender's E-504 and parcel questions, the first round of Rerank Race, and the category that vector search fails in Retrieval Lab). This was only noticed after the owner had approved the batch.
 - The speech check did not confirm "BM25" and "E-504" in `hybrid-search`, or "bi-encoder" in `reranking`. The owner was told and approved the batch.

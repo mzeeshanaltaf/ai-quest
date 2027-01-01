@@ -2,9 +2,9 @@
 
 One row per lesson. The workflow is in [plan/lesson-videos.md](plan/lesson-videos.md). Folders are inside `C:\Users\Zeeshan\.explainroo\videos\aiquest\`.
 
-Status: To do → Made (rendered and reviewed). Phase 47 adds Linked (on YouTube and shown in its lesson).
+Status: To do → Made (rendered and reviewed) → Linked (public on YouTube and shown in its lesson).
 
-The YouTube column stays empty until the owner decides to publish.
+Phases 47 to 52 publish the videos, as described in [plan/publishing-videos.md](plan/publishing-videos.md). `link-videos.mjs` (built in Phase 47) fills in the YouTube column and sets the status to Linked.
 
 ## LLM Fundamentals, Beginner (Phase 26)
 | Lesson | Folder | Status | Length | YouTube link |

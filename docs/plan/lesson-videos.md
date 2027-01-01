@@ -5,7 +5,7 @@ Every lesson gets a short animated video for learners who would rather watch tha
 **Agreed with the owner (2026-12-25)**
 - One topic level (4 to 6 videos) per phase and session, in roadmap order.
 - The owner watches the whole batch at the end of a phase. Their notes are fixed before `/end-phase`.
-- For now the videos are only made. Uploading them to YouTube and showing them in the app is [Phase 47](phase-47-publish-lesson-videos.md), when the owner decides to publish.
+- These phases only make the videos. Phases 47 to 52 upload them to YouTube and show them in the app: see [publishing-videos.md](publishing-videos.md).
 - The style is the Tokens pilot (3:42): AI Quest's look, the robot, the `af_heart` voice at pace 1.05, and playful music.
 
 ## Where things are
