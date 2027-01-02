@@ -44,6 +44,8 @@ it("replaces the card with the focused player and records one event", () => {
   const iframe = host.querySelector("iframe")!;
   expect(iframe.src).toMatch(/^https:\/\/www\.youtube-nocookie\.com\/embed\/KEuYpMXsD0g\?autoplay=1/);
   expect(iframe.title).toBe("Video: tokens");
+  // YouTube's own "Copy link" button fails without it.
+  expect(iframe.getAttribute("allow")).toContain("clipboard-write");
   expect(iframe.getAttribute("referrerpolicy")).toBe("strict-origin-when-cross-origin");
   expect(document.activeElement).toBe(iframe);
   expect(host.querySelector("button")).toBeNull();

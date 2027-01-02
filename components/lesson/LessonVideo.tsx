@@ -44,12 +44,12 @@ export default function LessonVideo({ lessonId, title, video }: { lessonId: Less
   if (playing) {
     return (
       <section aria-label="Lesson video">
-        {/* YouTube refuses embeds that send no referrer. */}
+        {/* YouTube refuses embeds that send no referrer. Its "Copy link" needs clipboard-write. */}
         <iframe
           ref={player}
           src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&playsinline=1&rel=0`}
           title={`Video: ${title}`}
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
           className="aspect-video w-full rounded-card border border-line bg-ink"
         />

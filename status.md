@@ -2691,6 +2691,13 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 **Gotcha:** two phase sessions can overlap. This one started while Phase 47 was still finishing, so it waited for that commit before it edited the repo. Check `git status` before the first edit.
 
+### Fixes after Phase 48 (2027-01-02)
+Two bugs the owner reported.
+- **Steps stopped opening in a lesson visited before.** `LessonPlayer` held the auto-open back while the "You stopped at step N" / "You've finished this lesson" banner showed, so a learner who scrolled past it was stuck on "Keep scrolling". It affected every lesson with saved progress. The banner no longer holds steps back: it stays until an option is picked or the learner has scrolled to the saved step, and it is not shown when they stopped at step 2. Test: `components/lesson/LessonPlayer.test.tsx`.
+- **"Unable to copy link to clipboard" in the video player.** The iframe's `allow` lacked `clipboard-write`.
+
+**Verified** in Chrome on a local production build: all 102 lessons scroll to the end on a first visit, and open their steps with partial and with complete progress; YouTube's "Copy link" works.
+
 ## Decisions log
 - **2027-01-01, publishing planned:** the owner chose public uploads, captions for every video (they cost most of the quota), and one batch per session, where the same session also links the videos in the app. So Phase 47 no longer waits for uploads, Phases 48 to 52 do the other 85 videos, and the steps they share are in `docs/plan/publishing-videos.md`. The batches have 15 to 18 videos, below the 19 that fit in a day, so that most of them end at the end of a level.
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.

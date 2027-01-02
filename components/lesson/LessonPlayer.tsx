@@ -55,6 +55,12 @@ export default function LessonPlayer({
   const last = steps.length - 1;
   const blocked = blockedBy(flow, steps);
 
+  // Offered until the learner picks an option or scrolls as far as they were. It never holds the
+  // steps back: someone who scrolls past it just reads on from the top. Step 2 opens almost at
+  // once, so stopping there is not worth an offer.
+  const resumeAt = entry?.completedAt ? last : Math.min(last, entry?.stepReached ?? 0);
+  const offerResume = hydrated && !bannerClosed && resumeAt > 1 && flow.revealed < resumeAt;
+
   /** Saves how far the learner got. `scroll` also brings the step into view (used when resuming). */
   const reach = useCallback(
     (index: number, scroll = false) => {
@@ -69,13 +75,12 @@ export default function LessonPlayer({
   /** Shows the next step in place, below the one just read. No scrolling: the page simply grows. */
   const continueLesson = useCallback(() => {
     if (!canContinue(flow, steps)) return;
-    setBannerClosed(true);
+    if (!offerResume) setBannerClosed(true);
     dispatch({ type: "continue" });
     reach(flow.revealed + 1);
-  }, [flow, steps, reach]);
+  }, [flow, steps, reach, offerResume]);
 
   const skipGame = () => {
-    setBannerClosed(true);
     dispatch({ type: "resolve", index: flow.revealed });
   };
 
@@ -98,9 +103,6 @@ export default function LessonPlayer({
     section?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
   }, [flow.revealed, reducedMotion]);
 
-  const offerResume =
-    hydrated && !bannerClosed && flow.revealed === 0 && entry && (entry.completedAt || entry.stepReached > 0);
-  const resumeAt = Math.min(last, entry?.stepReached ?? 0);
   const finished = isLastStep(flow, steps);
 
   // The next step appears by itself once the end of the current one is on screen, so reading is
@@ -109,7 +111,7 @@ export default function LessonPlayer({
   const sentinel = useRef<HTMLDivElement>(null);
   const afterGate = steps[flow.revealed]?.kind === "check" || steps[flow.revealed]?.kind === "game";
   useEffect(() => {
-    if (!hydrated || offerResume || !canContinue(flow, steps)) return;
+    if (!hydrated || !canContinue(flow, steps)) return;
     const el = sentinel.current;
     if (!el) return;
     const delay = afterGate ? 1100 : 300;
@@ -126,7 +128,8 @@ export default function LessonPlayer({
       return disarm;
     }
     // Fires once when observing starts, so a step that ends above the fold continues at once.
-    const observer = new IntersectionObserver(([hit]) => (hit.isIntersecting ? arm() : disarm()), {
+    // Several changes can arrive together: only the latest one is true now.
+    const observer = new IntersectionObserver((hits) => (hits.at(-1)?.isIntersecting ? arm() : disarm()), {
       rootMargin: "0px 0px 80px 0px",
     });
     observer.observe(el);
@@ -134,7 +137,7 @@ export default function LessonPlayer({
       observer.disconnect();
       disarm();
     };
-  }, [hydrated, offerResume, flow, steps, afterGate, continueLesson]);
+  }, [hydrated, flow, steps, afterGate, continueLesson]);
 
   return (
     <LessonContext value={{ lessonId, steps, flow, resolve, recordFirstTry, continueLesson }}>
@@ -147,7 +150,7 @@ export default function LessonPlayer({
         </div>
       </div>
 
-      {offerResume && (
+      {offerResume && entry && (
         <Card className="mt-3 flex flex-col gap-3 border-brand-dark/50 bg-brand-light/30 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold">
             {entry.completedAt ? "You've finished this lesson." : `You stopped at step ${resumeAt + 1} of ${steps.length}.`}
