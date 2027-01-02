@@ -444,7 +444,7 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] The two Prompt Engineering videos linked
 - [x] CLAUDE.md contracts updated
 - [x] Acceptance criteria verified on a local production build; lint, typecheck, test and build pass
-- [ ] Live site checked after the push
+- [x] Live site checked after the push
 
 ### Phase 48: Publish videos: Prompt Engineering and the first half of RAG
 - [x] Facts checked
@@ -2669,6 +2669,10 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - The permission check blocked `youtube.mjs privacy ... public` until the owner approved the exact command, so an upload batch may need the same approval.
 - Without `allowFullScreen` on the iframe there is no console warning; `allow="fullscreen"` already covers it.
 - The player logs a browser warning from YouTube's own code (`powerPreference`); it is not ours.
+
+**Live site checked (2027-01-02):** the same walk passes on https://aiquest.zeeshanai.cloud: an LLM Fundamentals lesson of each level and both Prompt Engineering lessons play their video, and nothing loads from YouTube before the click.
+
+**Deploy:** the Phase 47 push (`30fcbfc`) did not deploy. All five attempts of the GitHub Action timed out after 90 seconds while connecting to Coolify (13:46 to 13:57 in Pakistan). The Phase 48 push, minutes later, got through at the first attempt and published both phases. The cause of the time-outs is not known. If a push is not live after about 10 minutes, look at `gh run list`, and run the workflow again.
 
 ### Phase 48 (2027-01-02)
 **What exists**
