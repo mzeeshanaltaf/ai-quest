@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 48, [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md). Run `/start-phase 48`. Phase 47 built the player and linked the first 17 videos; Phases 48 to 52 upload the other 85, one batch per session and quota day, and link them. The YouTube quota resets every day at 1:00 PM in Pakistan, and Phase 47 used about 150 of the 10,000 units of the day that began 2027-01-02 at 1:00 PM ([guide](docs/plan/publishing-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2027-01-02 (Phase 47: the lesson video player, 17 videos linked)
+**Next up:** Phase 49, [Publish videos: the rest of RAG, AI Agents Beginner and Intermediate](docs/plan/phase-49-publish-rag-and-ai-agents.md). Run `/start-phase 49` **after 1:00 PM in Pakistan on 2027-01-03**, when the YouTube quota resets: Phases 47 and 48 used about 9,150 of the 10,000 units of the day that began 2027-01-02 at 1:00 PM. 35 of the 102 lesson videos are public and linked; Phases 49 to 52 upload the other 67, one batch per session and quota day, and link them ([guide](docs/plan/publishing-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2027-01-02 (Phase 48: 18 videos uploaded and linked, 35 in total)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -55,7 +55,7 @@
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ✅ Done | 2026-12-28 |
 | 47 | [Show the lesson videos in the app](docs/plan/phase-47-publish-lesson-videos.md) | ✅ Done | 2027-01-02 |
-| 48 | [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md) | ⬜ Not started | |
+| 48 | [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md) | ✅ Done | 2027-01-02 |
 | 49 | [Publish videos: the rest of RAG, AI Agents Beginner and Intermediate](docs/plan/phase-49-publish-rag-and-ai-agents.md) | ⬜ Not started | |
 | 50 | [Publish videos: AI Agents Advanced, AI Application Engineering Beginner and Intermediate](docs/plan/phase-50-publish-ai-agents-and-app-engineering.md) | ⬜ Not started | |
 | 51 | [Publish videos: AI Application Engineering Advanced, AI Evaluation & Security Beginner and Intermediate](docs/plan/phase-51-publish-app-engineering-and-eval-security.md) | ⬜ Not started | |
@@ -447,10 +447,11 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [ ] Live site checked after the push
 
 ### Phase 48: Publish videos: Prompt Engineering and the first half of RAG
-- [ ] Facts checked
-- [ ] 18 videos uploaded as public
-- [ ] Videos linked; tracker updated
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass; live site checked
+- [x] Facts checked
+- [x] 18 videos uploaded as public
+- [x] Videos linked; tracker updated
+- [x] Acceptance criteria verified on a local production build; lint, typecheck, test and build pass
+- [ ] Live site checked after the push
 
 ### Phase 49: Publish videos: the rest of RAG, AI Agents Beginner and Intermediate
 - [ ] Facts checked
@@ -2669,6 +2670,21 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - Without `allowFullScreen` on the iframe there is no console warning; `allow="fullscreen"` already covers it.
 - The player logs a browser warning from YouTube's own code (`powerPreference`); it is not ours.
 
+### Phase 48 (2027-01-02)
+**What exists**
+- All 18 videos of the plan are public, with thumbnail, captions and playlist, and linked in `data/videos.ts` and the tracker. None were left over. Prompt Engineering is complete (12 of 12). RAG has 8 of 15, in a new public playlist, `PLTop0S8xI328`. No app code, contract or ID changed.
+- Two check scripts in the video kit, for Phases 49 to 52. Run them from `C:\Users\Zeeshan\.explainroo`:
+  - `node videos/_ai-quest/check-lesson-videos.mjs <base url> "<repo>" <topic>/<level>/<lesson> ...` opens each lesson in Chrome at 1280 and 375px. It checks the card, that nothing loads from YouTube or Google before the click, that the right video really plays, focus, page overflow and console errors, and it blocks analytics. A lesson without a video has to show no card. Without lesson names it uses this phase's. It works on a local build (`next start`) and on the live site.
+  - `node videos/_ai-quest/check-playlists.mjs "<repo>" <topic> ...` compares public playlists with the order in `data/videos.ts`. It uses no quota. It reads only the playlist page, which may not list every video of a very long playlist.
+
+**Facts checked (2027-01-02):** every `facts.md` in the batch was read. `pydantic` and `structured-outputs` agree with `data/facts.ts`, and `pydantic` with its lesson; its messages were made with Pydantic 2.12.5 and are the same as the 2.14.4 ones in `data/facts.ts`. `vector-databases` was checked against the official pages on 2027-01-01 and not again. Nothing was out of date.
+
+**Limits:** none met. All 18 uploads and thumbnails went through in one run, so a full batch in a day works. The batch needed about 9,000 quota units (an estimate; the API can't report it).
+
+**Verified** in Chrome on a local production build, at 1280 and 375px: `few-shot-prompting`, `pydantic`, `support-assistant`, `rag-pipeline` and `vector-databases` play their own video, and `metadata-filtering` (no video yet) shows no card. Both playlists are in lesson order. A second run of `link-videos.mjs` changed nothing. The other 13 videos were not opened in the app; `link-videos.mjs` checked that each is public and has the right title.
+
+**Gotcha:** two phase sessions can overlap. This one started while Phase 47 was still finishing, so it waited for that commit before it edited the repo. Check `git status` before the first edit.
+
 ## Decisions log
 - **2027-01-01, publishing planned:** the owner chose public uploads, captions for every video (they cost most of the quota), and one batch per session, where the same session also links the videos in the app. So Phase 47 no longer waits for uploads, Phases 48 to 52 do the other 85 videos, and the steps they share are in `docs/plan/publishing-videos.md`. The batches have 15 to 18 videos, below the 19 that fit in a day, so that most of them end at the end of a level.
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
@@ -3033,7 +3049,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - The speech check did not confirm "a schema" in `structured-outputs` (1:05 to 1:36), "field" in `pydantic` (first 14 s) and "text" in `json-schema` (1:07 to 1:32). The owner was told and approved the batch.
 - The `pydantic` video uses a ticket field, `days_late`, that the lesson does not have.
 - The `context-engineering` and `prompt-versioning` videos show answers to parts of their games (Prompt Diet's second round, one scenario of Ship or Roll Back). The quiz numbers in `prompt-versioning` are made up and have no label on screen. The speech check misheard "rule sprawl" in `context-engineering` (about 1:15). The owner was told and approved the batch.
-- The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. They were checked on 2027-01-01 and were all current; the video goes up in Phase 48.
+- The `vector-databases` video names Postgres with pgvector, Qdrant, Elasticsearch and OpenSearch, dated December 2026 on screen. They were checked on 2027-01-01 and were all current; the video went up on 2027-01-02.
 - The `metadata`, `vector-databases` and `metadata-filtering` videos show answers to parts of their games (Tag the Chunk, Index Keeper, Filter First). The speech check heard "pay bands" as "pay bans" in `metadata-filtering` (first 10 s). The owner was told and approved the batch.
 - The `hybrid-search`, `reranking` and `retrieval-evaluation` videos show answers to parts of their games (Hybrid Blender's E-504 and parcel questions, the first round of Rerank Race, and the category that vector search fails in Retrieval Lab). This was only noticed after the owner had approved the batch.
 - The speech check did not confirm "BM25" and "E-504" in `hybrid-search`, or "bi-encoder" in `reranking`. The owner was told and approved the batch.

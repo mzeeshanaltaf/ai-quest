@@ -38,40 +38,40 @@ Phases 47 to 52 publish the videos, as described in [plan/publishing-videos.md](
 |---|---|---|---|---|
 | User prompts | `prompt-engineering/beginner/user-prompts` | Linked | 3:02 | https://youtu.be/d3jyIOlLZwo |
 | System instructions | `prompt-engineering/beginner/system-instructions` | Linked | 3:16 | https://youtu.be/KQpLk-uZTLA |
-| Few-shot prompting | `prompt-engineering/beginner/few-shot-prompting` | Made | 3:06 |  |
-| Prompt templates | `prompt-engineering/beginner/prompt-templates` | Made | 3:03 |  |
+| Few-shot prompting | `prompt-engineering/beginner/few-shot-prompting` | Linked | 3:06 | https://youtu.be/x1Gl1Q_v0QM |
+| Prompt templates | `prompt-engineering/beginner/prompt-templates` | Linked | 3:03 | https://youtu.be/3mrWzj0QDK8 |
 
 ## Prompt Engineering, Intermediate (Phase 30)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Structured outputs | `prompt-engineering/intermediate/structured-outputs` | Made | 3:24 |  |
-| JSON Schema | `prompt-engineering/intermediate/json-schema` | Made | 3:10 |  |
-| Pydantic | `prompt-engineering/intermediate/pydantic` | Made | 3:12 |  |
-| Validating LLM output | `prompt-engineering/intermediate/output-validation` | Made | 3:05 |  |
+| Structured outputs | `prompt-engineering/intermediate/structured-outputs` | Linked | 3:24 | https://youtu.be/2LVr9hwSTPI |
+| JSON Schema | `prompt-engineering/intermediate/json-schema` | Linked | 3:10 | https://youtu.be/lxsX_zynMBI |
+| Pydantic | `prompt-engineering/intermediate/pydantic` | Linked | 3:12 | https://youtu.be/tUdbBI8LpyY |
+| Validating LLM output | `prompt-engineering/intermediate/output-validation` | Linked | 3:05 | https://youtu.be/NEi1pVlttJo |
 
 ## Prompt Engineering, Advanced (Phase 31)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Context engineering | `prompt-engineering/advanced/context-engineering` | Made | 3:43 |  |
-| Prompt versioning | `prompt-engineering/advanced/prompt-versioning` | Made | 3:21 |  |
-| Business logic belongs in code | `prompt-engineering/advanced/business-logic` | Made | 3:27 |  |
-| AI Customer Support Assistant | `prompt-engineering/advanced/support-assistant` | Made | 3:25 |  |
+| Context engineering | `prompt-engineering/advanced/context-engineering` | Linked | 3:43 | https://youtu.be/72LR7RsQspY |
+| Prompt versioning | `prompt-engineering/advanced/prompt-versioning` | Linked | 3:21 | https://youtu.be/3rQ_1qVwhVc |
+| Business logic belongs in code | `prompt-engineering/advanced/business-logic` | Linked | 3:27 | https://youtu.be/pUdTkNYuF-0 |
+| AI Customer Support Assistant | `prompt-engineering/advanced/support-assistant` | Linked | 3:25 | https://youtu.be/YfuA413Z7Q0 |
 
 ## RAG, Beginner (Phase 32)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| The RAG pipeline | `rag/beginner/rag-pipeline` | Made | 2:56 |  |
-| Chunking | `rag/beginner/chunking` | Made | 2:58 |  |
-| Embeddings for retrieval | `rag/beginner/embeddings` | Made | 3:05 |  |
-| Similarity search | `rag/beginner/similarity-search` | Made | 3:06 |  |
-| Grounding | `rag/beginner/grounding` | Made | 3:00 |  |
+| The RAG pipeline | `rag/beginner/rag-pipeline` | Linked | 2:56 | https://youtu.be/8vhu6wUHGvk |
+| Chunking | `rag/beginner/chunking` | Linked | 2:58 | https://youtu.be/Dv80FALxjcs |
+| Embeddings for retrieval | `rag/beginner/embeddings` | Linked | 3:05 | https://youtu.be/kraLVbgBw6k |
+| Similarity search | `rag/beginner/similarity-search` | Linked | 3:06 | https://youtu.be/SI8ardxxm94 |
+| Grounding | `rag/beginner/grounding` | Linked | 3:00 | https://youtu.be/lBbEUODgfls |
 
 ## RAG, Intermediate (Phase 33)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Parsing & OCR | `rag/intermediate/parsing-ocr` | Made | 2:59 |  |
-| Metadata | `rag/intermediate/metadata` | Made | 2:47 |  |
-| Vector databases | `rag/intermediate/vector-databases` | Made | 3:09 |  |
+| Parsing & OCR | `rag/intermediate/parsing-ocr` | Linked | 2:59 | https://youtu.be/dew05cY6APU |
+| Metadata | `rag/intermediate/metadata` | Linked | 2:47 | https://youtu.be/3nuItPEhVIw |
+| Vector databases | `rag/intermediate/vector-databases` | Linked | 3:09 | https://youtu.be/tPpakqZm1Zw |
 | Vector search at scale | `rag/intermediate/vector-search` | Made | 2:57 |  |
 | Metadata filtering | `rag/intermediate/metadata-filtering` | Made | 2:52 |  |
 
