@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import LessonHeader from "@/components/lesson/LessonHeader";
 import LessonNav from "@/components/lesson/LessonNav";
 import LessonPlayer, { type NextUp } from "@/components/lesson/LessonPlayer";
+import LessonVideo from "@/components/lesson/LessonVideo";
 import Container from "@/components/ui/Container";
 import { LIVE_TOPICS } from "@/data/curriculum";
 import { findLesson, lessonHref, lessonsFor, reviewHref } from "@/data/topics";
 import { loadLesson, REVIEWS } from "@/data/topics/loaders";
 import { LEVELS } from "@/data/types";
+import { videoFor } from "@/data/videos";
 
 // Only written lessons exist; everything else is a 404.
 export const dynamicParams = false;
@@ -49,6 +51,8 @@ export default async function LessonPage({ params }: Props) {
 
   const { default: Content, steps } = await loadLesson(topic.id, lesson.level, lesson.slug);
 
+  const video = videoFor(lesson.id);
+
   const available = lessonsFor(topic.id).filter((l) => l.available);
   const position = available.findIndex((l) => l.id === lesson.id);
   const previous = available[position - 1];
@@ -77,7 +81,12 @@ export default async function LessonPage({ params }: Props) {
         <div className="mt-2 mb-4">
           <LessonHeader topic={topic} lesson={lesson} />
         </div>
-        {/* The key resets the player when moving between lessons. */}
+        {/* The keys reset the video and the player when moving between lessons. */}
+        {video && (
+          <div className="mb-4">
+            <LessonVideo key={`video-${lesson.id}`} lessonId={lesson.id} title={lesson.title} video={video} />
+          </div>
+        )}
         <LessonPlayer key={lesson.id} lessonId={lesson.id} steps={steps} next={next}>
           <Content />
         </LessonPlayer>

@@ -2,8 +2,8 @@
 
 > Update this file at the end of every session (`/end-phase`). See the session workflow in [CLAUDE.md](CLAUDE.md).
 
-**Next up:** Phase 47, [Publish the lesson videos](docs/plan/phase-47-publish-lesson-videos.md). Run `/start-phase 47`: it builds the player and links the 17 videos that are already on YouTube. Phases 48 to 52 then upload the other 85, one batch per session and quota day, and link them ([guide](docs/plan/publishing-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
-**Last updated:** 2027-01-01 (publishing planned: Phase 47 rewritten, Phases 48 to 52 added; 17 videos are on YouTube)
+**Next up:** Phase 48, [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md). Run `/start-phase 48`. Phase 47 built the player and linked the first 17 videos; Phases 48 to 52 upload the other 85, one batch per session and quota day, and link them. The YouTube quota resets every day at 1:00 PM in Pakistan, and Phase 47 used about 150 of the 10,000 units of the day that began 2027-01-02 at 1:00 PM ([guide](docs/plan/publishing-videos.md)). All 24 app phases are built and the app is **live at https://aiquest.zeeshanai.cloud**. Still open outside the video phases: the Phase 24 carry-over (the lesson flow on real phones, with a screen reader, by keyboard only, and in Safari and Firefox) and follow-ups in the handoff notes: refine the feedback questions from real data, add Pathfinder's "Learn in depth" links (in the Pathfinder repo) and get a human review of the lesson content. Any new work is a numbered phase of its own: add a plan file first.
+**Last updated:** 2027-01-02 (Phase 47: the lesson video player, 17 videos linked)
 
 ## Phase overview
 | # | Phase | Status | Session date |
@@ -54,7 +54,7 @@
 | 44 | [Videos: AI Observability, Beginner](docs/plan/phase-44-ai-observability-beginner-videos.md) | ✅ Done | 2026-12-27 |
 | 45 | [Videos: AI Observability, Intermediate](docs/plan/phase-45-ai-observability-intermediate-videos.md) | ✅ Done | 2026-12-27 |
 | 46 | [Videos: AI Observability, Advanced](docs/plan/phase-46-ai-observability-advanced-videos.md) | ✅ Done | 2026-12-28 |
-| 47 | [Show the lesson videos in the app](docs/plan/phase-47-publish-lesson-videos.md) | ⬜ Not started | |
+| 47 | [Show the lesson videos in the app](docs/plan/phase-47-publish-lesson-videos.md) | ✅ Done | 2027-01-02 |
 | 48 | [Publish videos: Prompt Engineering and the first half of RAG](docs/plan/phase-48-publish-prompt-engineering-and-rag.md) | ⬜ Not started | |
 | 49 | [Publish videos: the rest of RAG, AI Agents Beginner and Intermediate](docs/plan/phase-49-publish-rag-and-ai-agents.md) | ⬜ Not started | |
 | 50 | [Publish videos: AI Agents Advanced, AI Application Engineering Beginner and Intermediate](docs/plan/phase-50-publish-ai-agents-and-app-engineering.md) | ⬜ Not started | |
@@ -438,11 +438,13 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 
 ### Phase 47: Show the lesson videos in the app
 - [x] Titles, descriptions, tags and thumbnails written for all 102 videos (planning session, 2027-01-01)
-- [ ] The two private Prompt Engineering videos made public
-- [ ] Player on the lesson page, `data/videos.ts` + test, `video-play` event, `/about` note
-- [ ] `link-videos.mjs` in the video kit; the 17 uploaded videos linked
-- [ ] CLAUDE.md contracts updated
-- [ ] Acceptance criteria verified; lint, typecheck, test and build pass
+- [x] The two private Prompt Engineering videos made public
+- [x] Player on the lesson page, `data/videos.ts` + test, `video-play` event, `/about` note
+- [x] `link-videos.mjs` in the video kit; the 15 public LLM Fundamentals videos linked
+- [x] The two Prompt Engineering videos linked
+- [x] CLAUDE.md contracts updated
+- [x] Acceptance criteria verified on a local production build; lint, typecheck, test and build pass
+- [ ] Live site checked after the push
 
 ### Phase 48: Publish videos: Prompt Engineering and the first half of RAG
 - [ ] Facts checked
@@ -2651,6 +2653,22 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 - **Limits met:** the channel stopped at 10 videos and about 10 thumbnails in a day, before the owner's ID was verified. After that, 7 more went through the same day, until the API quota was used up.
 - **Git Bash:** `date` on this computer shows Pakistan time labelled as PST. Use PowerShell's `Get-Date` to work out when the quota resets.
 
+### Phase 47 (2027-01-02)
+**What exists**
+- `data/videos.ts` (`VIDEOS`, `videoFor`) + test, `components/lesson/LessonVideo.tsx` + test, the lookup in the lesson page, and a video item and the `video-play` event on `/about`. The contracts are in CLAUDE.md.
+- `link-videos.mjs` in the video kit. It takes the order from `thumbnails.json`, checks new videos with oEmbed (access and title), and writes `data/videos.ts` and the tracker. It prints what it added, what it left out and why. `AIQUEST_REPO` points it at another copy of the repo. If an entry's ID differs from `youtube.json`, it reports that and changes nothing.
+- 17 videos are linked: all 15 of LLM Fundamentals, and `user-prompts` and `system-instructions` of Prompt Engineering Beginner, which became public on 2027-01-02 with their playlist.
+
+**For Phases 48 to 52:** after the upload run `node videos/_ai-quest/link-videos.mjs` from `C:\Users\Zeeshan\.explainroo`, then the checks. Nothing in the app's code has to change. `data/videos.test.ts` checks the lesson IDs, the order, the YouTube IDs and the lengths.
+
+**Verified** in Chrome on a local production build: six lessons, at 375 or 1280px (an LLM Fundamentals lesson of each level and both Prompt Engineering ones), play their video after the click, no request to YouTube or Google before it, focus lands on the player, the play button works by keyboard, no page overflow, tap targets at least 44px, progress unchanged, the next lesson shows its own card, and a RAG lesson shows no card and carries no other lesson's video ID.
+
+**Gotchas**
+- A browser test of a local build sends real Umami events when `.env.local` has the Umami variables: block the analytics host and stub `window.umami`.
+- The permission check blocked `youtube.mjs privacy ... public` until the owner approved the exact command, so an upload batch may need the same approval.
+- Without `allowFullScreen` on the iframe there is no console warning; `allow="fullscreen"` already covers it.
+- The player logs a browser warning from YouTube's own code (`powerPreference`); it is not ours.
+
 ## Decisions log
 - **2027-01-01, publishing planned:** the owner chose public uploads, captions for every video (they cost most of the quota), and one batch per session, where the same session also links the videos in the app. So Phase 47 no longer waits for uploads, Phases 48 to 52 do the other 85 videos, and the steps they share are in `docs/plan/publishing-videos.md`. The batches have 15 to 18 videos, below the 19 that fit in a day, so that most of them end at the end of a level.
 - **2026-12-27, Phase 37:** the videos use other examples than the plan, the lessons and the in-app animations, because those are also in the games: a newsletter graph instead of the refund with approval, a repairs desk and a translator instead of triage to billing, a trail server instead of check_stock, a workshop server, and the question of renting out tents instead of the ultralight tent. The MCP video leaves out `server/discover`, because the order of those six messages is a question in MCP Connect. Some definitions the games ask for (checkpointer, interrupt, handoff or tool, hints are not promises) are the lessons themselves and stay. The kit got one piece, `mesh`; message envelopes use the existing `lanes`.
@@ -2997,6 +3015,7 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 
 ## Known issues
 **Lesson videos (2026-12-25)**
+- The video player was checked in Chrome only. Not checked: real phones, Safari, Firefox and a screen reader. A phone may block the autoplay, and then the learner has to tap play a second time.
 - The AI Observability Advanced videos teach some rules that their games ask about, because they are the lessons' content: your own names never go under `gen_ai` (Attribute Fixer), a check in code fixes the replayed run (Replay Desk), and the first line that doesn't fit is the changed one (Audit Trail).
 - `genai-semantic-conventions` shows four official names and one rename from release v0.1.0 (in development), and `full-visibility` names LangSmith, Langfuse and Arize Phoenix. Check them again before uploading (Phase 52).
 - The AI Observability Intermediate videos teach some rules that their games ask about, because they are the lessons' content: p50 is the typical wait and the average hides the tail (P95 Hunter), a monthly limit warns too late (Spend Watch), a refusal is a quiet failure (Alert Desk), and the Collector cleans data and samples at the end (Collector Config). The examples are different. The quizzes' numbers are made up and have no "Illustrative" label.

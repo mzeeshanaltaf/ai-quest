@@ -124,6 +124,7 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - `data/topics/loaders.ts` (server only): the MDX loader map (`level/slug` → `import('@/content/...mdx')`) and `REVIEWS`.
 - `data/topics/<topicId>/reviews/<level>.ts`: review questions: `ReviewQuestion` = `Question` (in `data/types.ts`: `mcq`, `true-false`, `order`, `match`, `estimate`) plus `id` and the `lesson` slug. Any `Question` may carry `exhibits: { label, code }[]`, shown as code blocks under it.
 - `data/games.ts`: every `GameId` with its display name.
+- `data/videos.ts`: `VIDEOS: Partial<Record<LessonId, { youtubeId, seconds }>>`, the lessons' public YouTube videos in roadmap order. Read it with `videoFor(lessonId)`, on the server only. Never edit the entries by hand: after an upload, run `node videos/_ai-quest/link-videos.mjs` from `C:\Users\Zeeshan\.explainroo`, which checks each public, finished video with YouTube and writes its entry and its row in `docs/video-tracker.md` (one entry per line; the script reads that format). It never changes or removes an entry.
 - `data/facts.ts`: figures that change quickly (context sizes, prices, model names) with an `asOf` date. Lessons read these values instead of hard-coding them.
 
 **Lesson MDX** (`content/<topicId>/<level>/<nn>-<slug>.mdx`)
@@ -135,6 +136,7 @@ The routes are generic by `[topic]`. `generateStaticParams` builds only topics w
 - There is no Continue button: the next step opens by itself (after a short pause) once the end of the current one scrolls into view, with no scrolling jump. A `check` step has to be answered correctly before the next step opens. A wrong answer shows the explanation and lets the learner retry; after two wrong tries "Show the answer" also unlocks. Only the **first try** counts towards accuracy. Reviews give one try per question.
 - A `game` step unlocks Continue after the game is finished once **or** after "Skip for now". Games never block a lesson.
 - The lesson counts as complete when the last step is reached.
+- `LessonVideo` (`components/lesson/LessonVideo.tsx`) is the "Prefer to watch?" card between `LessonHeader` and `LessonPlayer`, shown only when the lesson has a video. Nothing is requested from YouTube before the click, so never use a YouTube thumbnail, script or preconnect. The click swaps the card for a focused `youtube-nocookie.com` iframe and sends the Umami event `video-play { lessonId }`. Watching doesn't change lesson progress. `/about` describes this.
 - The "Lesson complete" card asks for feedback, sent as the Umami event `lesson-feedback { lessonId, rating: 'up' | 'down', reason }`, where `reason` is `too-easy`, `too-hard`, `confusing`, `loved-game` or `none`. One event per rating.
 
 **Progress store** (`store/progress.ts`, key `ai-quest-progress` in `lib/storageKeys.ts`, starting at `version: 1`)

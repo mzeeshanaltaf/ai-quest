@@ -130,8 +130,12 @@ export default function AboutPage() {
           </li>
           <li>
             <strong>Analytics are simple and anonymous.</strong> The site uses a self-hosted Umami instance, which sets no cookies. It
-            counts page views, and when you rate a lesson it records the lesson, thumbs up or down and the reason you picked. It records
-            nothing about who you are.
+            counts page views, and when you rate a lesson it records the lesson, thumbs up or down and the reason you picked. When you
+            play a lesson video, it records which lesson. It records nothing about who you are.
+          </li>
+          <li>
+            <strong>Lesson videos are hosted by YouTube.</strong> Nothing loads from YouTube until you press play. After that,
+            YouTube&apos;s own privacy policy applies to the player.
           </li>
         </ul>
       </section>

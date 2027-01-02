@@ -9,35 +9,35 @@ Phases 47 to 52 publish the videos, as described in [plan/publishing-videos.md](
 ## LLM Fundamentals, Beginner (Phase 26)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| What LLMs are | `llm-fundamentals/beginner/what-llms-are` | Made | 3:09 |  |
-| Tokens | `llm-fundamentals/beginner/tokens` | Made | 3:42 |  |
-| Tokenization | `llm-fundamentals/beginner/tokenization` | Made | 3:14 |  |
-| Context window | `llm-fundamentals/beginner/context-window` | Made | 2:53 |  |
-| Hallucination | `llm-fundamentals/beginner/hallucination` | Made | 3:10 |  |
+| What LLMs are | `llm-fundamentals/beginner/what-llms-are` | Linked | 3:09 | https://youtu.be/jhHw2lqBzOc |
+| Tokens | `llm-fundamentals/beginner/tokens` | Linked | 3:42 | https://youtu.be/KEuYpMXsD0g |
+| Tokenization | `llm-fundamentals/beginner/tokenization` | Linked | 3:14 | https://youtu.be/g7EcgdwBfq4 |
+| Context window | `llm-fundamentals/beginner/context-window` | Linked | 2:53 | https://youtu.be/oePonuRJt7A |
+| Hallucination | `llm-fundamentals/beginner/hallucination` | Linked | 3:10 | https://youtu.be/_CoHYVluSxw |
 
 ## LLM Fundamentals, Intermediate (Phase 27)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Inference | `llm-fundamentals/intermediate/inference` | Made | 3:03 |  |
-| Embeddings | `llm-fundamentals/intermediate/embeddings` | Made | 3:00 |  |
-| Temperature | `llm-fundamentals/intermediate/temperature` | Made | 3:01 |  |
-| Top-p | `llm-fundamentals/intermediate/top-p` | Made | 3:05 |  |
-| Model limitations | `llm-fundamentals/intermediate/model-limitations` | Made | 2:55 |  |
-| Talking to LLM APIs | `llm-fundamentals/intermediate/llm-apis` | Made | 3:03 |  |
+| Inference | `llm-fundamentals/intermediate/inference` | Linked | 3:03 | https://youtu.be/ZO8iPB4xk_Q |
+| Embeddings | `llm-fundamentals/intermediate/embeddings` | Linked | 3:00 | https://youtu.be/dBfWBl4QcxQ |
+| Temperature | `llm-fundamentals/intermediate/temperature` | Linked | 3:01 | https://youtu.be/s2djDYf-7v8 |
+| Top-p | `llm-fundamentals/intermediate/top-p` | Linked | 3:05 | https://youtu.be/3pjul3TQBdE |
+| Model limitations | `llm-fundamentals/intermediate/model-limitations` | Linked | 2:55 | https://youtu.be/P48_jII-U78 |
+| Talking to LLM APIs | `llm-fundamentals/intermediate/llm-apis` | Linked | 3:03 | https://youtu.be/78iD3yDQvnw |
 
 ## LLM Fundamentals, Advanced (Phase 28)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| Inside the Transformer | `llm-fundamentals/advanced/transformer` | Made | 3:45 |  |
-| Open models | `llm-fundamentals/advanced/open-models` | Made | 3:23 |  |
-| Multimodal models | `llm-fundamentals/advanced/multimodal` | Made | 3:21 |  |
-| Model selection | `llm-fundamentals/advanced/model-selection` | Made | 3:43 |  |
+| Inside the Transformer | `llm-fundamentals/advanced/transformer` | Linked | 3:45 | https://youtu.be/r9NXl88_lyc |
+| Open models | `llm-fundamentals/advanced/open-models` | Linked | 3:23 | https://youtu.be/YARZiTarNFw |
+| Multimodal models | `llm-fundamentals/advanced/multimodal` | Linked | 3:21 | https://youtu.be/jEtDlDvNUJY |
+| Model selection | `llm-fundamentals/advanced/model-selection` | Linked | 3:43 | https://youtu.be/UodAT1A_7c4 |
 
 ## Prompt Engineering, Beginner (Phase 29)
 | Lesson | Folder | Status | Length | YouTube link |
 |---|---|---|---|---|
-| User prompts | `prompt-engineering/beginner/user-prompts` | Made | 3:02 |  |
-| System instructions | `prompt-engineering/beginner/system-instructions` | Made | 3:16 |  |
+| User prompts | `prompt-engineering/beginner/user-prompts` | Linked | 3:02 | https://youtu.be/d3jyIOlLZwo |
+| System instructions | `prompt-engineering/beginner/system-instructions` | Linked | 3:16 | https://youtu.be/KQpLk-uZTLA |
 | Few-shot prompting | `prompt-engineering/beginner/few-shot-prompting` | Made | 3:06 |  |
 | Prompt templates | `prompt-engineering/beginner/prompt-templates` | Made | 3:03 |  |
 
