@@ -451,7 +451,7 @@ Carry-overs: lessons from the other topics were not opened in a browser, the 128
 - [x] 18 videos uploaded as public
 - [x] Videos linked; tracker updated
 - [x] Acceptance criteria verified on a local production build; lint, typecheck, test and build pass
-- [ ] Live site checked after the push
+- [x] Live site checked after the push (2027-01-02): the same six lessons pass at 1280 and 375px
 
 ### Phase 49: Publish videos: the rest of RAG, AI Agents Beginner and Intermediate
 - [ ] Facts checked
@@ -2682,6 +2682,8 @@ Authentication is purple (badge and lights), authorization is blue (table and li
 **Limits:** none met. All 18 uploads and thumbnails went through in one run, so a full batch in a day works. The batch needed about 9,000 quota units (an estimate; the API can't report it).
 
 **Verified** in Chrome on a local production build, at 1280 and 375px: `few-shot-prompting`, `pydantic`, `support-assistant`, `rag-pipeline` and `vector-databases` play their own video, and `metadata-filtering` (no video yet) shows no card. Both playlists are in lesson order. A second run of `link-videos.mjs` changed nothing. The other 13 videos were not opened in the app; `link-videos.mjs` checked that each is public and has the right title.
+
+**Deploy:** the GitHub Action for the Phase 47 commit failed: the Coolify API timed out on all five attempts, from 1:46 to 1:57 PM. The Phase 48 deploy went through on its first attempt right after and carries both phases. The cause was not looked into.
 
 **Gotcha:** two phase sessions can overlap. This one started while Phase 47 was still finishing, so it waited for that commit before it edited the repo. Check `git status` before the first edit.
 
